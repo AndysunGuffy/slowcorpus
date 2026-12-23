@@ -2,13 +2,13 @@
   "site_title": "SlowCorpus · 海外慢思考双语精读库",
   "site_subtitle": "每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-23T17:40:10+08:00",
+  "generated_at": "2026-12-23T17:46:19+08:00",
   "stats": {
     "total": 4,
     "ai": 2,
     "cogsci": 2,
-    "rm2_synced": 1,
-    "rm2_pending": 3
+    "rm2_synced": 4,
+    "rm2_pending": 0
   },
   "articles": [
     {
@@ -36,7 +36,7 @@
         "未来文本可像冥想课一样按会话展开，并用演化中的提示支持理解与迁移，而不只是背事实。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-timeful-texts-4ef87e.json"
@@ -66,7 +66,7 @@
         "非开发者采用增速超过开发者；智能体降低跨任务边界成本，扩展个体可完成的工作集合。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-how-agents-are-transforming-work-2b6976.json"
@@ -134,7 +134,7 @@
         "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json"
