@@ -193,20 +193,32 @@ def _remote_file_exists(host: str, remote_path: str) -> bool:
     return proc.returncode == 0
 
 
+def _ensure_remote_cjk_ui_font(host: str) -> None:
+    """Link existing LXGW WenKai font on /home into ~/.local/share/fonts so xochitl displays Chinese names cleanly."""
+    cmd = (
+        "if [ -f /home/root/xovi/exthome/appload/riddle/cjk.ttf ] && "
+        "[ ! -e /home/root/.local/share/fonts/LXGWWenKai.ttf ]; then "
+        "mkdir -p /home/root/.local/share/fonts && "
+        "ln -sf /home/root/xovi/exthome/appload/riddle/cjk.ttf /home/root/.local/share/fonts/LXGWWenKai.ttf && "
+        "fc-cache -f /home/root/.local/share/fonts >/dev/null 2>&1 || true; fi"
+    )
+    subprocess.run(["ssh", *SSH_BASE_OPTS, host, cmd], capture_output=True, text=True, timeout=15)
+
+
 def _xovi_safe_reload(host: str) -> str:
     """Safely reload xochitl without disrupting active AppLoad apps or unhooking XOVI."""
     cmd = (
         "if pidof riddle paper-tutor >/dev/null 2>&1; then "
         "echo DEFERRED_APPLOAD_ACTIVE; "
         "elif [ -S /tmp/qtfb.sock ] && [ -x /home/root/xovi/start ]; then "
-        "/home/root/xovi/start >/dev/null 2>&1 & echo RELOADED_VIA_XOVI; "
+        "/home/root/xovi/start >/dev/null 2>&1 && echo RELOADED_VIA_XOVI; "
         "else systemctl restart xochitl && echo RELOADED_STOCK; fi"
     )
     proc = subprocess.run(
         ["ssh", *SSH_BASE_OPTS, host, cmd],
         capture_output=True,
         text=True,
-        timeout=15,
+        timeout=25,
     )
     return (proc.stdout or proc.stderr or "reload_unknown").strip()
 
@@ -233,6 +245,7 @@ def sync_pending_to_rm2(
         )
 
     report = RM2SyncReport(online=True, host=host)
+    _ensure_remote_cjk_ui_font(host)
     uploaded_any = False
 
     with tempfile.TemporaryDirectory(prefix="rm2_stage_") as tmp:

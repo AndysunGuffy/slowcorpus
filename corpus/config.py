@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
     rm2_wifi_host: str = Field(default="root@192.168.31.234", alias="RM2_WIFI_HOST")
     rm2_usb_host: str = Field(default="root@10.11.99.1", alias="RM2_USB_HOST")
-    rm2_root_folder: str = Field(default="海外精读 · Bilingual", alias="RM2_ROOT_FOLDER")
+    rm2_root_folder: str = Field(default="SlowCorpus · 海外精读", alias="RM2_ROOT_FOLDER")
 
     chrome_executable: str = Field(
         default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
