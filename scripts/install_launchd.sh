@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Install or uninstall a lightweight macOS launchd agent that polls for an online
-# reMarkable 2 (Wi-Fi or USB) every 10 minutes and silently pushes queued PDFs.
+# Install or uninstall a lightweight macOS launchd agent that runs every 10 minutes:
+# 1. Pulls new daily articles published by Grok Bot Cloud VM from GitHub origin/main into local Obsidian vault.
+# 2. Probes Wi-Fi / USB for an online reMarkable 2 and silently pushes pending bilingual PDFs.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -14,6 +15,7 @@ if [[ "${1:-}" == "--uninstall" ]]; then
 fi
 
 mkdir -p "$HOME/Library/LaunchAgents" "$ROOT/data/logs"
+chmod +x "$ROOT/scripts/mac_pull_and_sync_rm2.sh"
 
 cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
@@ -24,9 +26,8 @@ cat > "$PLIST" <<EOF
   <string>com.mac.bilingual-corpus.rm2sync</string>
   <key>ProgramArguments</key>
   <array>
-    <string>${ROOT}/.venv/bin/corpus</string>
-    <string>sync-rm2</string>
-    <string>--quiet</string>
+    <string>/bin/bash</string>
+    <string>${ROOT}/scripts/mac_pull_and_sync_rm2.sh</string>
   </array>
   <key>WorkingDirectory</key>
   <string>${ROOT}</string>
@@ -44,4 +45,4 @@ EOF
 
 launchctl unload "$PLIST" 2>/dev/null || true
 launchctl load "$PLIST"
-echo "Installed & loaded launchd agent: $PLIST (every 600s)"
+echo "Installed & loaded launchd agent: $PLIST (every 600s: git pull + rM2 silent sync)"

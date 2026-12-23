@@ -1,0 +1,58 @@
+[
+  {
+    "edition_date": "2026-12-23",
+    "track": "ai",
+    "title": "Claude Code: Best practices for agentic coding",
+    "source_platform": "Anthropic Engineering (via X)",
+    "author_name": "Anthropic Engineering",
+    "author_handle": "@AnthropicAI",
+    "original_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+    "canonical_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+    "published_at": "2025-04-18",
+    "reason_short_zh": "总结真实代码库中 Agent 编程工作流、CLAUDE.md 上下文治理与测试驱动验证实践。",
+    "engagement": {},
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-23",
+    "track": "ai",
+    "title": "Here's how I use LLMs to help me write code",
+    "source_platform": "Simon Willison's Weblog (via X)",
+    "author_name": "Simon Willison",
+    "author_handle": "@simonw",
+    "original_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code",
+    "canonical_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code",
+    "published_at": "2025-03-11",
+    "reason_short_zh": "一线资深工程师拆解日常用 LLM 写代码的真实心法、上下文投喂技巧与反幻觉检查清单。",
+    "engagement": {},
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-23",
+    "track": "cogsci",
+    "title": "Embark: Dynamic documents for making plans",
+    "source_platform": "Ink & Switch (via X)",
+    "author_name": "Ink & Switch",
+    "author_handle": "@inkandswitch",
+    "original_url": "https://www.inkandswitch.com/embark",
+    "canonical_url": "https://www.inkandswitch.com/embark",
+    "published_at": "2023-10-01",
+    "reason_short_zh": "探索将普通笔记文档升级为可交互计算媒介的界面原型，极具软件交互设计启发。",
+    "engagement": {},
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-23",
+    "track": "cogsci",
+    "title": "How can we develop transformative tools for thought?",
+    "source_platform": "Numinous Productions (via X)",
+    "author_name": "Andy Matuschak & Michael Nielsen",
+    "author_handle": "@michael_nielsen",
+    "original_url": "https://numinous.productions/ttft",
+    "canonical_url": "https://numinous.productions/ttft",
+    "published_at": "2019-10-01",
+    "reason_short_zh": "系统论述「思维工具」如何重塑人类深度理解复杂学科的认知边界。",
+    "engagement": {},
+    "ingested_article_id": null
+  }
+]

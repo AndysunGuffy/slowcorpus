@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from corpus.config import Settings
-from corpus.schema import BilingualArticle, RunnerUpCandidate, make_rm2_uuid, normalize_url, utc_now_iso
+from corpus.schema import BilingualArticle, RunnerUpCandidate, make_rm2_uuid, normalize_url, slugify, utc_now_iso
 
 
 SCHEMA_SQL = """
@@ -59,7 +59,9 @@ class CorpusStore:
         self.settings.data_dir.mkdir(parents=True, exist_ok=True)
         self.settings.articles_dir.mkdir(parents=True, exist_ok=True)
         self.db_path = settings.db_path
+        self.runner_ups_ledger_path = self.settings.data_dir / "runner_ups_ledger.json"
         self._init_db()
+        self.sync_index_from_disk()
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.db_path)
@@ -69,6 +71,69 @@ class CorpusStore:
     def _init_db(self) -> None:
         with self._connect() as conn:
             conn.executescript(SCHEMA_SQL)
+
+    def sync_index_from_disk(self) -> int:
+        """Reconstruct/reconcile local SQLite index from Git-tracked data/articles/ and runner_ups_ledger.json.
+
+        Enables stateless Cloud VM clones to preserve full history AND lets local Mac `git pull`
+        automatically discover newly pulled Cloud VM articles as `pending` for reMarkable 2 sync.
+        """
+        added = 0
+        if self.settings.articles_dir.exists():
+            for jp in sorted(self.settings.articles_dir.glob("*/*/article.json")):
+                try:
+                    art = BilingualArticle.model_validate(json.loads(jp.read_text(encoding="utf-8")))
+                except Exception:
+                    continue
+                art_dir = jp.parent
+                rm2_pdf = art_dir / f"{art.article_id}-rm2.pdf"
+                a4_pdf = art_dir / f"{art.article_id}-a4.pdf"
+                yyyy_mm = art.edition_date[:7] if len(art.edition_date) >= 7 else "archive"
+                stem = f"{art.edition_date}_{art.track_short}_{slugify(art.title_orig, 36)}"
+                md_path = self.settings.curated_dir / yyyy_mm / f"{stem}.md"
+                zhihu_path = self.settings.zhihu_dir / yyyy_mm / f"{stem}_知乎稿.md"
+
+                existing = self.get_article_row(art.article_id)
+                if not existing:
+                    added += 1
+                    self.save_article(
+                        art,
+                        md_path=md_path if md_path.exists() else None,
+                        zhihu_md_path=zhihu_path if zhihu_path.exists() else None,
+                        pdf_rm2_path=rm2_pdf if rm2_pdf.exists() else None,
+                        pdf_a4_path=a4_pdf if a4_pdf.exists() else None,
+                        preserve_rm2_status=False,
+                    )
+                else:
+                    # Reconcile local paths if repo moved across machines while strictly preserving rm2_status
+                    updates: dict[str, str] = {}
+                    if existing["json_path"] != str(jp):
+                        updates["json_path"] = str(jp)
+                    if rm2_pdf.exists() and existing["pdf_rm2_path"] != str(rm2_pdf):
+                        updates["pdf_rm2_path"] = str(rm2_pdf)
+                    if a4_pdf.exists() and existing["pdf_a4_path"] != str(a4_pdf):
+                        updates["pdf_a4_path"] = str(a4_pdf)
+                    if md_path.exists() and existing["md_path"] != str(md_path):
+                        updates["md_path"] = str(md_path)
+                    if zhihu_path.exists() and existing["zhihu_md_path"] != str(zhihu_path):
+                        updates["zhihu_md_path"] = str(zhihu_path)
+                    if updates:
+                        sets = ", ".join(f"{k} = ?" for k in updates)
+                        with self._connect() as conn:
+                            conn.execute(
+                                f"UPDATE articles SET {sets} WHERE article_id = ?",
+                                (*updates.values(), art.article_id),
+                            )
+
+        if self.runner_ups_ledger_path.exists():
+            try:
+                raw_list = json.loads(self.runner_ups_ledger_path.read_text(encoding="utf-8"))
+                if isinstance(raw_list, list) and raw_list:
+                    candidates = [RunnerUpCandidate.model_validate(item) for item in raw_list]
+                    self.save_runner_ups(candidates, export_ledger=False)
+            except Exception:
+                pass
+        return added
 
     def has_url(self, url: str) -> bool:
         norm = normalize_url(url)
@@ -247,7 +312,7 @@ class CorpusStore:
                 (status, synced_at, error, article_id),
             )
 
-    def save_runner_ups(self, candidates: list[RunnerUpCandidate]) -> None:
+    def save_runner_ups(self, candidates: list[RunnerUpCandidate], *, export_ledger: bool = True) -> None:
         if not candidates:
             return
         with self._connect() as conn:
@@ -275,6 +340,16 @@ class CorpusStore:
                         c.ingested_article_id,
                     ),
                 )
+        if export_ledger:
+            self.export_runner_ups_ledger()
+
+    def export_runner_ups_ledger(self) -> Path:
+        all_rus = [r.model_dump(mode="json") for r in self.list_runner_ups()]
+        self.runner_ups_ledger_path.write_text(
+            json.dumps(all_rus, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return self.runner_ups_ledger_path
 
     def list_runner_ups(self, edition_date: str | None = None) -> list[RunnerUpCandidate]:
         with self._connect() as conn:
@@ -302,6 +377,7 @@ class CorpusStore:
                 "UPDATE runner_ups SET ingested_article_id = ? WHERE canonical_url = ?",
                 (article_id, norm),
             )
+        self.export_runner_ups_ledger()
 
     def export_seen_urls(self) -> Path:
         with self._connect() as conn:

@@ -14,6 +14,7 @@ from corpus.rm2_sync import sync_pending_to_rm2
 from corpus.server import create_app
 from corpus.site_builder import build_static_site
 from corpus.storage import CorpusStore
+from corpus.x_scout import run_x_scout
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -48,6 +49,11 @@ def main(argv: list[str] | None = None) -> int:
     p_serve = sub.add_parser("serve", help="Run local live Web Reader station")
     p_serve.add_argument("--host", default="127.0.0.1")
     p_serve.add_argument("--port", type=int, default=8765)
+
+    p_scout = sub.add_parser("scout-x", help="Run native grok-4.7 x_search to discover today's Top 1 per track")
+    p_scout.add_argument("--date", default=None, help="Edition date YYYY-MM-DD (default: today)")
+    p_scout.add_argument("--ingest", action="store_true", help="Immediately run ingest after scouting")
+    p_scout.add_argument("--no-sync-rm2", action="store_true", help="Skip rM2 sync when --ingest is set")
 
     args = parser.parse_args(argv)
     settings = load_settings()
@@ -128,8 +134,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "serve":
         app = create_app(settings)
-        print(f"Serving InkCorpus Web Reader at http://{args.host}:{args.port}")
+        print(f"Serving SlowCorpus Web Reader at http://{args.host}:{args.port}")
         uvicorn.run(app, host=args.host, port=args.port, log_level="info")
+        return 0
+
+    if args.command == "scout-x":
+        out_path = run_x_scout(settings, edition_date=args.date)
+        print(f"X scout selection saved to: {out_path}")
+        if args.ingest:
+            res = run_daily_ingest(settings, store, sync_rm2=not args.no_sync_rm2)
+            print(f"Ingested ({len(res['ingested_ids'])}): {res['ingested_ids']}")
         return 0
 
     return 1

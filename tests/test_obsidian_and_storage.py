@@ -152,3 +152,33 @@ def test_daily_json_inbox_ingest_and_dedup(tmp_path: Path):
     res2 = run_daily_ingest(settings, store, sync_rm2=False, skip_translate=True, skip_pdf=True)
     assert len(res2["ingested_ids"]) == 0
     assert len(res2["skipped_urls"]) == 1
+
+
+def test_stateless_cloud_vm_to_mac_disk_sync(tmp_path: Path):
+    settings = load_settings(root_override=tmp_path)
+    store1 = CorpusStore(settings)
+    init_obsidian_vault(settings)
+
+    art = _sample_article()
+    done = process_and_persist_article(art, settings, store1, skip_translate=True, skip_pdf=True)
+    ru = RunnerUpCandidate(
+        edition_date="2026-12-23",
+        track="cogsci",
+        title="Tools for Thought",
+        source_platform="Numinous",
+        author_name="Andy Matuschak",
+        original_url="https://numinous.productions/ttft/",
+        canonical_url="https://numinous.productions/ttft/",
+        reason_short_zh="经典思维工具长文",
+    )
+    store1.save_runner_ups([ru])
+    assert store1.runner_ups_ledger_path.exists()
+
+    # Delete local SQLite DB to simulate a fresh Cloud VM git clone or a fresh Mac git pull
+    settings.db_path.unlink()
+    store2 = CorpusStore(settings)
+    rows = store2.list_articles()
+    assert len(rows) == 1
+    assert rows[0]["article_id"] == done.article_id
+    assert rows[0]["rm2_status"] == "pending"
+    assert len(store2.list_runner_ups()) == 1
