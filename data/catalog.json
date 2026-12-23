@@ -2,15 +2,75 @@
   "site_title": "SlowCorpus · 海外慢思考双语精读库",
   "site_subtitle": "每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-23T15:03:24+08:00",
+  "generated_at": "2026-12-23T15:46:05+08:00",
   "stats": {
-    "total": 2,
-    "ai": 1,
-    "cogsci": 1,
-    "rm2_synced": 2,
-    "rm2_pending": 0
+    "total": 4,
+    "ai": 2,
+    "cogsci": 2,
+    "rm2_synced": 0,
+    "rm2_pending": 4
   },
   "articles": [
+    {
+      "article_id": "20261223-cogsci-timeful-texts-4ef87e",
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "title_orig": "Timeful Texts",
+      "title_zh": "有时序的文本",
+      "source_platform": "Numinous Productions (via X)",
+      "author_name": "Andy Matuschak & Michael Nielsen",
+      "author_handle": "@andy_matuschak",
+      "original_url": "https://numinous.productions/timeful",
+      "canonical_url": "https://numinous.productions/timeful",
+      "published_at": "2020-07-01",
+      "source_lang": "en",
+      "word_count": 1542,
+      "reading_minutes": 7,
+      "engagement": {},
+      "why_selected_zh": "在「书为何无效」之后的关键续篇：提出 timeful texts（有时序文本）概念，把间隔重复与媒介设计结合起来，探讨如何让思想在数周数月中持续塑形读者——认知科学与思维工具赛道的必读长文。",
+      "tldr_zh": [
+        "真正改变人的书必须在时间中展开，而不是一次线性阅读后被遗忘。",
+        "间隔重复能维持细节记忆，但高质量提示难写，是采用的核心障碍。",
+        "未来文本可像冥想课一样按会话展开，并用演化中的提示支持理解与迁移，而不只是背事实。"
+      ],
+      "key_terms_count": 5,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-a4.pdf",
+      "detail_url": "./data/articles/20261223-cogsci-timeful-texts-4ef87e.json"
+    },
+    {
+      "article_id": "20261223-ai-how-agents-are-transforming-work-2b6976",
+      "edition_date": "2026-12-23",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "title_orig": "How agents are transforming work",
+      "title_zh": "智能体如何正在重塑工作",
+      "source_platform": "OpenAI (via X)",
+      "author_name": "Drew Johnston, David Holtz, et al.",
+      "author_handle": "@OpenAI",
+      "original_url": "https://x.com/OpenAI",
+      "canonical_url": "https://openai.com/index/how-agents-are-transforming-work",
+      "published_at": "2026-06-25",
+      "source_lang": "en",
+      "word_count": 1266,
+      "reading_minutes": 6,
+      "engagement": {},
+      "why_selected_zh": "OpenAI 经济研究团队基于 Codex 真实采用数据，刻画智能体如何把知识工作从短交互推向长时程委派，并给出非开发者跨越采用与跨职能劳动扩张的硬证据，是理解 Agent 经济潜力的关键长文。",
+      "tldr_zh": [
+        "Agentic AI 把工作单元从短聊变成可独立运行数分钟至数小时的委派任务。",
+        "在 OpenAI 内部，Codex 已占每周输出 token 的 99.8%，法务/招聘等非技术部门也以它为主工具。",
+        "非开发者采用增速超过开发者；智能体降低跨任务边界成本，扩展个体可完成的工作集合。"
+      ],
+      "key_terms_count": 5,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-a4.pdf",
+      "detail_url": "./data/articles/20261223-ai-how-agents-are-transforming-work-2b6976.json"
+    },
     {
       "article_id": "20261223-cogsci-why-books-don-t-work-8322e0",
       "edition_date": "2026-12-23",
@@ -40,7 +100,7 @@
         "少数读懂的人靠主动联系、质疑、总结与自我监控；这些元认知技能难学、费力，而静态文本无法随读者当下的理解实时回应。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json"
@@ -74,7 +134,7 @@
         "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json"
@@ -84,15 +144,19 @@
     {
       "edition_date": "2026-12-23",
       "track": "ai",
-      "title": "Claude Code: Best practices for agentic coding",
-      "source_platform": "Anthropic Engineering (via X)",
-      "author_name": "Anthropic Engineering",
+      "title": "Best practices for Claude Code",
+      "source_platform": "Anthropic / Claude Code Docs (via X)",
+      "author_name": "Anthropic",
       "author_handle": "@AnthropicAI",
-      "original_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "original_url": "https://x.com/aitoolboxnews/status/2132863628038803809",
       "canonical_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
-      "published_at": "2025-04-18",
-      "reason_short_zh": "总结真实代码库中 Agent 编程工作流、CLAUDE.md 上下文治理与测试驱动验证实践。",
-      "engagement": {},
+      "published_at": "2026-12-21",
+      "reason_short_zh": "2026-12-21 更新的 Agent 编程实战规范：上下文可见性、可运行校验与不可破例规则。",
+      "engagement": {
+        "likes": 3,
+        "bookmarks": 7,
+        "reposts": 3
+      },
       "ingested_article_id": null
     },
     {
@@ -118,8 +182,8 @@
       "author_handle": "@inkandswitch",
       "original_url": "https://www.inkandswitch.com/embark",
       "canonical_url": "https://www.inkandswitch.com/embark",
-      "published_at": "2023-10-01",
-      "reason_short_zh": "探索将普通笔记文档升级为可交互计算媒介的界面原型，极具软件交互设计启发。",
+      "published_at": "2023-11-01",
+      "reason_short_zh": "把笔记升级为可交互计划媒介的经典原型，适合与有时序文本对照。",
       "engagement": {},
       "ingested_article_id": null
     },
@@ -135,6 +199,38 @@
       "published_at": "2019-10-01",
       "reason_short_zh": "系统论述「思维工具」如何重塑人类深度理解复杂学科的认知边界。",
       "engagement": {},
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "ai",
+      "title": "Building effective AI agents",
+      "source_platform": "Anthropic Engineering (via X)",
+      "author_name": "Erik Schluntz & Barry Zhang",
+      "author_handle": "@AnthropicAI",
+      "original_url": "https://x.com/AnthropicAI",
+      "canonical_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "published_at": "2024-12-19",
+      "reason_short_zh": "今日已入库的 Agent 编排经典；仍可作为对照阅读的高口碑工程长文。",
+      "engagement": {},
+      "ingested_article_id": "20261223-ai-building-effective-ai-agents-7d24e5"
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "title": "AI and Education — Open Encyclopedia of Cognitive Science",
+      "source_platform": "OECS / MIT (via X)",
+      "author_name": "Shayan Doroudi",
+      "author_handle": "@EdTechMuser",
+      "original_url": "https://x.com/EdTechMuser/status/2133984726407139502",
+      "canonical_url": "https://oecs.mit.edu/pub/rkp74t0d",
+      "published_at": "2026-12-18",
+      "reason_short_zh": "认知科学开放百科中的 AI×教育条目，近 7 日在 X 上由作者发布。",
+      "engagement": {
+        "likes": 15,
+        "bookmarks": 4,
+        "reposts": 5
+      },
       "ingested_article_id": null
     }
   ]
