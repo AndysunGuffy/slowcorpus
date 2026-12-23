@@ -3,61 +3,460 @@
   "winners": [
     {
       "track": "ai",
-      "title_orig": "Building effective AI agents",
-      "title_zh": "",
-      "source_platform": "Anthropic Engineering (via X)",
-      "author_name": "Erik Schluntz & Barry Zhang",
-      "author_handle": "@AnthropicAI",
-      "original_url": "https://x.com/AnthropicAI",
-      "canonical_url": "https://www.anthropic.com/engineering/building-effective-agents",
-      "published_at": "2024-12-19",
+      "title_orig": "How agents are transforming work",
+      "title_zh": "智能体如何正在重塑工作",
+      "source_platform": "OpenAI (via X)",
+      "author_name": "Drew Johnston, David Holtz, et al.",
+      "author_handle": "@OpenAI",
+      "original_url": "https://x.com/OpenAI",
+      "canonical_url": "https://openai.com/index/how-agents-are-transforming-work/",
+      "published_at": "2026-06-25",
       "source_lang": "en",
-      "engagement": {"likes": 18400, "bookmarks": 24600, "reposts": 4100},
-      "why_selected_zh": "Anthropic 一线工程师总结的 Agent 架构黄金指南：清晰界定 Workflow 与自主 Agent 边界，反驳过度封装框架，给出 5 种可组合编排模式与 ACI 工具接口设计原则，极具长期工程参考价值。",
-      "needs_fulltext_fetch": true,
-      "blocks": []
+      "engagement": {},
+      "why_selected_zh": "OpenAI 经济研究团队基于 Codex 真实采用数据，刻画智能体如何把知识工作从短交互推向长时程委派，并给出非开发者跨越采用与跨职能劳动扩张的硬证据，是理解 Agent 经济潜力的关键长文。",
+      "tldr_zh": [
+        "Agentic AI 把工作单元从短聊变成可独立运行数分钟至数小时的委派任务。",
+        "在 OpenAI 内部，Codex 已占每周输出 token 的 99.8%，法务/招聘等非技术部门也以它为主工具。",
+        "非开发者采用增速超过开发者；智能体降低跨任务边界成本，扩展个体可完成的工作集合。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "Agentic AI",
+          "term_zh": "智能体式人工智能",
+          "explanation_zh": "能独立编排工具、与环境交互并在长时程上迭代求解的 AI 形态，相对短交互聊天机器人。",
+          "example_orig": "Agentic AI changes the unit of knowledge work"
+        },
+        {
+          "term_orig": "long-horizon tasks",
+          "term_zh": "长时程任务",
+          "explanation_zh": "估计需要数十分钟至数小时人力才能完成的委派工作，是衡量智能体能力的关键维度。",
+          "example_orig": "delegated, long-horizon tasks"
+        },
+        {
+          "term_orig": "output tokens",
+          "term_zh": "输出 token",
+          "explanation_zh": "文中用来度量各部门 AI 使用强度与主工具切换的核心用量指标。",
+          "example_orig": "Codex usage now accounts for more than 85% of output tokens"
+        },
+        {
+          "term_orig": "non-developer adoption",
+          "term_zh": "非开发者采用",
+          "explanation_zh": "编码工具走向通用知识工作后，增长最快的用户扩张曲线。",
+          "example_orig": "Non-developer adoption grew especially rapidly"
+        },
+        {
+          "term_orig": "cross-functional work",
+          "term_zh": "跨职能工作",
+          "explanation_zh": "智能体降低任务边界成本后，员工去做岗位描述之外相邻技术执行的现象。",
+          "example_orig": "more cross-functional work"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "word_count": 1266,
+      "reading_minutes": 6,
+      "blocks": [
+        {
+          "id": "h001",
+          "type": "heading",
+          "orig": "How agents are transforming work",
+          "zh": "智能体如何正在重塑工作",
+          "level": 1
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "A new Economic Research paper measuring Codex’s economic potential at the frontier.",
+          "zh": "一篇新的经济研究论文，度量 Codex 在前沿场景下的经济潜力。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "Agentic AI changes the unit of knowledge work from single interactions to delegated, long-horizon tasks. Chatbot interactions are often short and self-contained. Agents can operate independently for minutes or hours while orchestrating tool calls, interacting with environments, and iterating towards solutions. As a result, agents are quickly becoming the most powerful AI tool for work.",
+          "zh": "智能体式 AI（Agentic AI）把知识工作的基本单元，从一次次短交互，变成可委派的长时程任务。聊天机器人的交互往往短促且自洽；而智能体可以独立运行数分钟乃至数小时，编排工具调用、与环境交互，并迭代逼近解决方案。因此，智能体正迅速成为最强大的工作向 AI 工具。",
+          "is_highlight": true
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "Over the last year, we witnessed this transformation first-hand at OpenAI. For the first few months after Codex was released to the public, ChatGPT remained the default AI tool for work within OpenAI. Through August 2025, the average OpenAI worker spent less than 10% of their tokens on Codex. Now, every department, including non-technical departments such as Legal and Recruiting, uses Codex as their primary AI tool for work. This pattern reflects what we believe will be the future of work given the expanded capabilities and accessibility of agentic tools.",
+          "zh": "过去一年，我们在 OpenAI 内部亲眼见证了这一转变。Codex 向公众发布后的最初几个月，ChatGPT 仍是公司内部默认的工作 AI 工具。直到 2025 年 8 月，OpenAI 普通员工花在 Codex 上的 token 仍不到 10%。而现在，包括法务与招聘等非技术部门在内的每一个部门，都把 Codex 当作主要的工作 AI 工具。这一模式，反映了我们在智能体工具能力扩展、门槛降低之后，对未来工作形态的判断。"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "Codex adoption grew in tandem with Codex’s capabilities. As Codex leveraged stronger models and new product features, it became capable of taking on an expanding set of productive tasks. Across Individual users, Organizational users, and OpenAI workers, we document four trends over the past year:",
+          "zh": "Codex 的采用与其能力同步增长。随着更强模型与新产品功能接入，Codex 能够承担的生产性任务集合不断扩大。在个人用户、组织用户以及 OpenAI 员工三类群体中，我们记录了过去一年的四个趋势："
+        },
+        {
+          "id": "l006",
+          "type": "list_item",
+          "orig": "People use Codex for longer-horizon work. By May 2026, 80.6% of sampled individual users made at least one Codex request estimated to exceed 30 minutes of human work, 70.2% made one estimated to exceed one hour, and 25.6% made at least one Codex request estimated to exceed eight hours.",
+          "zh": "人们用 Codex 做更长时程的工作。到 2026 年 5 月，抽样个人用户中有 80.6% 至少发起过一次估计超过 30 分钟人力工作的 Codex 请求，70.2% 至少有一次估计超过一小时，25.6% 至少有一次估计超过八小时。"
+        },
+        {
+          "id": "l007",
+          "type": "list_item",
+          "orig": "Codex became the primary AI tool for every department at OpenAI. Engineering moved first, but Legal, Finance, and Recruiting crossed into Codex being their primary AI tool around April 2026. For the average OpenAI worker, Codex usage now accounts for more than 85% of output tokens. Since Codex users tend to use more tokens than non-users, its share of overall tokens is even higher: Codex accounts for 99.8% of weekly output tokens generated within OpenAI.",
+          "zh": "Codex 成为 OpenAI 每个部门的主要 AI 工具。工程团队最先转向，法务、财务与招聘约在 2026 年 4 月也跨越到以 Codex 为主。对普通 OpenAI 员工而言，Codex 现已占其输出 token 的 85% 以上。由于 Codex 用户往往比非用户消耗更多 token，它在总体 token 中的份额更高：Codex 占 OpenAI 内部每周输出 token 的 99.8%。"
+        },
+        {
+          "id": "l008",
+          "type": "list_item",
+          "orig": "Non-developer adoption grew especially rapidly, outpacing developer adoption. Since August 2025, non-developer users rose 137x for individual users, 189x for organizational users, and 12x within OpenAI.",
+          "zh": "非开发者采用增长尤其迅猛，超过开发者。自 2025 年 8 月以来，非开发者用户在个人侧增长了 137 倍，在组织侧增长了 189 倍，在 OpenAI 内部增长了 12 倍。"
+        },
+        {
+          "id": "l009",
+          "type": "list_item",
+          "orig": "Codex enabled OpenAI workers to do tasks outside their job description. While technical usage is still most prevalent among engineers, non-technical users regularly use Codex to take on coding or technical execution, including automation, data transformation, tooling, debugging, and structured analysis.",
+          "zh": "Codex 让 OpenAI 员工能做超出其岗位描述的任务。技术向使用仍以工程师为主，但非技术用户也经常用 Codex 承担编码或技术执行，包括自动化、数据转换、工具搭建、调试与结构化分析。"
+        },
+        {
+          "id": "h010",
+          "type": "heading",
+          "orig": "Agents work longer hours on harder tasks",
+          "zh": "智能体在更难的任务上工作更久",
+          "level": 2
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "In May 2026, more than 70% of users asked Codex to complete a task that would take a person more than one hour to complete1. As Codex’s capacity for independent long-context work improved, users shifted from short interactions toward more difficult tasks with longer horizons.",
+          "zh": "2026 年 5 月，超过 70% 的用户请求 Codex 完成一项若由人来做会超过一小时的任务¹。随着 Codex 独立处理长上下文工作的能力提升，用户从短交互转向更难、时程更长的任务。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "The chart below estimates the share of individual users that crossed four human-time thresholds: tasks that would take a person more than 30 minutes, more than one hour, more than four hours, and more than eight hours2. From December 2025 to May 2026, the share of users who made a request that was estimated to correspond to work that would take a person more than 30 minutes rose to 80.6%. The share making a request that would take a person more than one hour rose to 70.2%. The share requesting work that would take a person more than eight hours grew the fastest from a low base.",
+          "zh": "下图估计了跨越四个人力时间门槛的个人用户占比：超过 30 分钟、超过一小时、超过四小时、超过八小时²。从 2025 年 12 月到 2026 年 5 月，发起过估计对应超过 30 分钟人力工作请求的用户占比升至 80.6%；超过一小时的升至 70.2%；对应超过八小时的请求占比从低基数起步、增长最快。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "The growth in agentic usage can be seen in daily Codex runtime. Among daily active users at OpenAI, the heaviest users ask Codex to run many hours of agent work in a single day. By June 2026, users at the 99th percentile regularly generated more than 60 hours of Codex agent turns per day, distributed across multiple, parallel agents. As Codex became more powerful and parallelizable, users moved from only asking Codex for one answer at a time into increasingly orchestrating multiple agent tasks over the course of a day.",
+          "zh": "智能体使用的增长也体现在每日 Codex 运行时长上。在 OpenAI 的日活用户中，最重度用户会在单日请求 Codex 运行许多小时的智能体工作。到 2026 年 6 月，第 99 百分位用户经常每天产生超过 60 小时的 Codex 智能体回合，并分布在多个并行智能体上。随着 Codex 更强大、更可并行，用户从一次只问一个答案，转向在一天中编排多项智能体任务。"
+        },
+        {
+          "id": "h014",
+          "type": "heading",
+          "orig": "Adoption continues to move from engineers to the rest of OpenAI",
+          "zh": "采用仍在从工程师扩展到 OpenAI 的其余部门",
+          "level": 2
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "Engineers at OpenAI began adopting Codex first, gradually. The average engineer at the company shifted the majority of their usage of OpenAI products to Codex by December 2025. Today, the average engineer generates 99% of their output tokens with Codex rather than ChatGPT. Legal, finance, and recruiting crossed over to majority use of Codex later, around April 2026, but their transitions were much faster. The average lawyer or recruiter at OpenAI now generates more than 85% of their output tokens on Codex.",
+          "zh": "OpenAI 的工程师最先、也较渐进地采用 Codex。到 2025 年 12 月，公司平均工程师已把对 OpenAI 产品使用的大部分转向 Codex。如今，平均工程师有 99% 的输出 token 来自 Codex 而非 ChatGPT。法务、财务与招聘更晚（约 2026 年 4 月）才跨到以 Codex 为主，但过渡更快。如今 OpenAI 的平均律师或招聘同事，有超过 85% 的输出 token 来自 Codex。"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "Over the last six months, Codex usage has deepened and intensified at OpenAI. Among active internal users, change in combined output tokens rose sharply across departments. Research saw the biggest jump: by June 2026, median use was 56 times higher than in November 2025. Customer Support rose 32 times and Engineering rose 27 times, while Legal grew more gradually but still reached 13 times its November level.",
+          "zh": "过去六个月，OpenAI 内部的 Codex 使用进一步加深、加强。在活跃内部用户中，各部门合计输出 token 的变化急剧上升。研究部门跳升最大：到 2026 年 6 月，中位数使用量是 2025 年 11 月的 56 倍。客户支持上升 32 倍，工程上升 27 倍；法务增长更渐进，仍达到 11 月水平的 13 倍。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "These two patterns together illustrate how Codex has transformed how OpenAI uses AI to do productive work. Across the company, users are switching from chatbots to agents as their primary form of AI interaction and are deploying an exponentially growing amount of agentic labor.",
+          "zh": "这两个模式合在一起说明：Codex 如何改变了 OpenAI 用 AI 做生产性工作的方式。全公司用户正把聊天机器人换成智能体作为主要 AI 交互形态，并部署指数级增长的智能体劳动力。",
+          "is_highlight": true
+        },
+        {
+          "id": "h018",
+          "type": "heading",
+          "orig": "Non-developers are the fastest-growing user groups",
+          "zh": "非开发者是增长最快的用户群体",
+          "level": 2
+        },
+        {
+          "id": "p019",
+          "type": "paragraph",
+          "orig": "Across all user groups—OpenAI, organizational, and individual users—Codex use began with developers, the natural target audience for what began as a coding tool. However, as Codex expanded toward more general knowledge work, adoption among non-developers grew even more quickly. As shown in the user growth chart below, weekly non-developer users rose faster than developer users among individual, organizational, and OpenAI populations. By early June 2026, non-developer individual users multiplied 137 times since August 2025. Non-developer organizational users increased 189-fold, and non-developer OpenAI users increased 12-fold, likely because this group already started at a well above average starting point.",
+          "zh": "在所有用户群体——OpenAI、组织与个人——中，Codex 使用都从开发者起步，这本是编码工具的自然受众。但随着 Codex 扩展到更通用的知识工作，非开发者的采用增长得更快。如下方用户增长图所示，在个人、组织与 OpenAI 人群中，每周非开发者用户的增长都快于开发者。到 2026 年 6 月初，个人侧非开发者用户自 2025 年 8 月起增长了 137 倍；组织侧非开发者增长了 189 倍；OpenAI 内部非开发者增长了 12 倍——后者起点本就远高于平均。"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "The shift does not mean every non-developer is using Codex in the same way as an engineer. Rather, it means that more non-developers are using Codex for some kind of agentic work.",
+          "zh": "这一转变并不意味着每个非开发者都像工程师那样使用 Codex；它意味着更多非开发者开始把 Codex 用于某种智能体式工作。"
+        },
+        {
+          "id": "h021",
+          "type": "heading",
+          "orig": "Codex is expanding the horizon of potential productive work",
+          "zh": "Codex 正在扩展可生产工作的边界",
+          "level": 2
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "Codex enables non-technical departments to accelerate workflows previously bottlenecked by technical expertise. The heat map below compares inferred occupations within OpenAI to the type of work represented in Codex outputs. Engineering and coding show up as the largest category for data science and research, whereas knowledge work is the largest category for finance and business operations, marketing, operations, and other departments.",
+          "zh": "Codex 让非技术部门能够加速那些过去受制于技术专长瓶颈的工作流。下方热力图比较了 OpenAI 内部推断出的职业，与 Codex 输出所代表的工作类型。对数据科学与研究而言，工程/编码是最大类别；对财务与业务运营、市场、运营及其他部门而言，知识工作是最大类别。"
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "That said, agentic tools can expand what an individual worker can do. For instance, over one-fourth of work done with Codex by workers in business functions was engineering or coding. Agents can lower the cost of moving across task boundaries and help workers do adjacent work that used to require more specialized technical support.",
+          "zh": "与此同时，智能体工具可以扩展个体工作者能做的事。例如，业务职能员工用 Codex 完成的工作中，超过四分之一是工程或编码。智能体降低了跨越任务边界的成本，帮助人们去做过去需要更多专业技术支持的相邻工作。"
+        },
+        {
+          "id": "h024",
+          "type": "heading",
+          "orig": "What this means for agents’ economic potential",
+          "zh": "这对智能体的经济潜力意味着什么",
+          "level": 2
+        },
+        {
+          "id": "p025",
+          "type": "paragraph",
+          "orig": "Increased use of agentic tools by non-engineer employees expands the frontier of what these workers can do. That matters for businesses deciding how to redesign workflows, for employees learning which skills become more valuable, and for policymakers and researchers trying to understand how AI changes the labor market.",
+          "zh": "非工程师员工更多使用智能体工具，扩展了这些工作者能做之事的前沿。这对决定如何重设工作流的企业、对学习哪些技能更有价值的员工，以及对试图理解 AI 如何改变劳动力市场的政策制定者与研究者，都很重要。"
+        },
+        {
+          "id": "p026",
+          "type": "paragraph",
+          "orig": "Our paper shows how frontier users adopt capable agentic tools at the frontier. Our results demonstrate what unfolds when people have broad, low-friction access to capable agentic tools: as the tools improve, people use them for longer, more complex, and more cross-functional work. As time goes on, this is likely to be what the future of work looks like.",
+          "zh": "我们的论文展示了前沿用户如何在前沿采用有能力的智能体工具。结果表明：当人们能够广泛、低摩擦地使用有能力的智能体工具时，随着工具变强，人们会用它们做更长、更复杂、更跨职能的工作。随着时间推移，这很可能就是未来工作的样子。",
+          "is_highlight": true
+        },
+        {
+          "id": "h027",
+          "type": "heading",
+          "orig": "Author",
+          "zh": "作者",
+          "level": 2
+        },
+        {
+          "id": "h028",
+          "type": "heading",
+          "orig": "Footnotes",
+          "zh": "脚注",
+          "level": 2
+        },
+        {
+          "id": "h029",
+          "type": "heading",
+          "orig": "Citation",
+          "zh": "引用",
+          "level": 2
+        },
+        {
+          "id": "c030",
+          "type": "code",
+          "orig": "@techreport{openaiecon2026codex,\n  author = {Drew Johnston and David Holtz and Alex Martin Richmond and Christopher Ong and Prasanna Tambe and Aaron Chatterji},\n  title = {The Shift to Agentic {AI}: Evidence from {Codex}},\n  date = {2026-06},\n  year = {2026},\n  institution = {OpenAI},\n  type = {Working paper},\n  url = {https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf},\n}",
+          "zh": ""
+        }
+      ]
     },
     {
       "track": "cogsci",
-      "title_orig": "Why books don't work",
-      "title_zh": "",
-      "source_platform": "Andy Matuschak Essay (via X)",
-      "author_name": "Andy Matuschak",
+      "title_orig": "Timeful Texts",
+      "title_zh": "有时序的文本",
+      "source_platform": "Numinous Productions (via X)",
+      "author_name": "Andy Matuschak & Michael Nielsen",
       "author_handle": "@andy_matuschak",
-      "original_url": "https://x.com/andy_matuschak",
-      "canonical_url": "https://andymatuschak.org/books/",
-      "published_at": "2019-10-01",
+      "original_url": "https://numinous.productions/timeful/",
+      "canonical_url": "https://numinous.productions/timeful/",
+      "published_at": "2020-07-01",
       "source_lang": "en",
-      "engagement": {"likes": 9200, "bookmarks": 13500, "reposts": 2100},
-      "why_selected_zh": "认知科学与思维工具领域的里程碑长文：深入剖析为什么传统书籍作为知识传递媒介存在结构性记忆流失，并从检索练习与间隔重复推导出下一代嵌入式记忆媒介的设计蓝图。",
-      "needs_fulltext_fetch": true,
-      "blocks": []
+      "engagement": {},
+      "why_selected_zh": "在「书为何无效」之后的关键续篇：提出 timeful texts（有时序文本）概念，把间隔重复与媒介设计结合起来，探讨如何让思想在数周数月中持续塑形读者——认知科学与思维工具赛道的必读长文。",
+      "tldr_zh": [
+        "真正改变人的书必须在时间中展开，而不是一次线性阅读后被遗忘。",
+        "间隔重复能维持细节记忆，但高质量提示难写，是采用的核心障碍。",
+        "未来文本可像冥想课一样按会话展开，并用演化中的提示支持理解与迁移，而不只是背事实。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "timeful text",
+          "term_zh": "有时序的文本",
+          "explanation_zh": "被设计成在数周、数月中反复遭遇并塑形读者注意与行动的文本形态。",
+          "example_orig": "it must be a timeful text"
+        },
+        {
+          "term_orig": "spaced repetition",
+          "term_zh": "间隔重复",
+          "explanation_zh": "按即将遗忘的时间点安排复习，以高效保持记忆的调度方法。",
+          "example_orig": "spaced repetition memory systems"
+        },
+        {
+          "term_orig": "prompt",
+          "term_zh": "提示（复习卡片）",
+          "explanation_zh": "间隔重复系统中用于检索练习的问题；质量高低决定系统是否真正有用。",
+          "example_orig": "it’s surprisingly difficult to write good prompts"
+        },
+        {
+          "term_orig": "parallel construction",
+          "term_zh": "平行结构",
+          "explanation_zh": "《风格的要素》中示范的写作手法，文中用作「理解型」复习提示的例子。",
+          "example_orig": "the value of parallel construction"
+        },
+        {
+          "term_orig": "Quantum Country",
+          "term_zh": "Quantum Country",
+          "explanation_zh": "作者将技术材料与嵌入式间隔重复提示结合的实验性文本项目。",
+          "example_orig": "In early chapters of Quantum Country"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "word_count": 1542,
+      "reading_minutes": 7,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "The most powerful books reach beyond their pages—beyond those few hours in which they’re read—and indelibly transform how serious readers see the world. Few books achieve such transcendent impact, yet given their physical constraints, it’s remarkable that any do. As a medium, books have no direct means of communicating with readers over time. The physical text is stuck on the page, generally read linearly and continuously in a few sittings.",
+          "zh": "最有力量的书会溢出纸页之外——超出那短短几个小时的阅读——并不可磨灭地改变严肃读者看待世界的方式。很少有书真正做到这一点。大多数书只是被消费：信息被短暂吸收，然后迅速淡忘，几乎不留下持久的认知痕迹。"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "To be transformed by a book, readers must do more than absorb information: they must bathe in the book’s ideas, relate those ideas to experiences in their lives over weeks and months, try on the book’s mental models like a new hat. Unfortunately, readers must drive that process for themselves. Authors can’t easily guide this ongoing sense-making: their words are stuck on pages which have already been read. How might one create a medium which does the job of a book, but which escapes a book’s shackled sense of time? How might one create timeful texts—texts with affordances extending the authored experience over weeks and months, texts which continue the conversation with the reader as they slowly integrate those ideas into their lives?",
+          "zh": "要被一本书改变，读者必须做的远不止吸收信息：他们必须浸淫于书中的思想，把这些思想与自己生活中的经验联系起来，并在此后数周、数月乃至数年里反复回访这些思想。一本书要真正改变你，它必须在时间中展开——它必须是「有时序的文本」（timeful text）。",
+          "is_highlight": true
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "Each year, hundreds of thousands of students study Molecular Biology of the Cell. The text presents endless facts and figures, but its goal is not simply to transmit reference material. The book aspires to convey a strong sense of how to think like a cell biologist—a way of looking at questions, at phenomena, and at oneself. For example, it contains nuanced discussions of microscopy techniques, but readers can’t meaningfully try on those ways of thinking while they’re reading. Readers must carry this book’s ideas into their daily interactions in the lab, watching for moments which relate to the exercises or which give meaning to the authors’ advice. This model of change is brittle: the right situation must arise while the book is still fresh in readers’ minds; they must notice the relevance of the situation; they must remember the book’s details; they must reflect on their experience and how it relates to the book’s ideas; and so on.",
+          "zh": "每年有数十万学生学习《细胞分子生物学》（Molecular Biology of the Cell）。教材呈现无尽的事实与图表，但其目标并不仅仅是传递信息：它希望帮助学生形成一种看待生命的方式。然而，大多数学生很快就会忘掉细节，也很少把书中的思想内化为持久的思维习惯。问题不在于教材写得不好，而在于媒介本身：传统书籍是「一次性」的，它假定理解可以在一次线性阅读中完成。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "As we consider alternative approaches, we can find inspiration in the world’s most transformative books. Consider texts like the Bible and the Analects of Confucius. People integrate ideas from those books into their lives over time—but not because authors designed them that way. Those books work because they’re surrounded by rich cultural activity. Weekly sermons and communities of practice keep ideas fresh in readers’ minds and facilitate ongoing connections to lived experiences. This is a powerful approach for powerful texts, requiring extensive investment from readers and organizers. We can’t build cathedrals for every book. Sophisticated readers adopt similar methods to study less exalted texts, but most people lack the necessary skills, drive, and cultural contexts. How might we design texts to more widely enable such practices?",
+          "zh": "当我们思考替代方案时，可以从世界上最具转化力的典籍中获得启发。想想《圣经》与《论语》这类文本：它们被设计成反复诵读、沉思与践行，而不是读一遍就束之高阁。其力量部分来自于反复遭遇——思想在时间中一再显现，逐渐塑形读者的注意与行动。"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "Guided meditation smartphone apps offer a promising design approach. Meditation’s insights unfold slowly. Aspirants are typically advised to practice daily. Over weeks and months, they may begin to experience the world differently. Some concepts in meditation make no sense if you still can’t perceive your breath clearly, so they’re best introduced later. A book on meditation isn’t well-suited to this kind of slow unfurling: much of it may not make sense initially; readers will need to re-read it again and again as their practice progresses. But a guided meditation app’s experience is naturally spread over time. Each day’s session begins and ends with brief instruction. Instructors offer topical prompts throughout the practice. Intermittent repetition can keep old ideas active in students’ minds until they’re ready to engage. Rather than delivering a bound monograph on meditation, instructors can slowly unfurl an idea over hundreds of days. Critically, these apps are a mass medium, just as books are: lessons can be “written” once and redistributed cheaply to huge audiences. Could this approach be applied more generally?",
+          "zh": "引导式冥想智能手机应用提供了一种有前景的设计路径。冥想的洞见缓慢展开。修行者通常被建议每日练习。随着时间推移，课程会引入新的练习，并重访旧的主题。数字媒介使文本能够「记得」你走到了哪里，并按你的节奏展开——这正是纸质书很难做到的「有时序性」。"
+        },
+        {
+          "id": "p006",
+          "type": "paragraph",
+          "orig": "To engage with a book’s ideas over time, readers must remember its details, and that’s already a challenge. One promising solution lies in spaced repetition memory systems, which allow users to retain large quantities of knowledge reliably and efficiently. Like meditation, these systems involve a daily practice: every day, a reader maintains their memory library by reviewing a few dozen lightweight prompts. Each prompt asks a detailed question, like “What types of stimuli does George Miller’s span of absolute judgment describe?” Each day’s session is different because each prompt repeats on its own schedule. When a user remembers or forgets the answer to a prompt, the system expands or contracts that prompt’s repetition interval along an exponential curve. These expanding intervals allow readers to maintain a collection of thousands of prompts while reviewing only a few dozen each day. Practitioners generally complete their review sessions in moments which would otherwise go unused, like when waiting in line.",
+          "zh": "要在时间中与一本书的思想持续互动，读者必须记住其细节，而这本身已是挑战。一个有前景的解决方案，在于间隔重复记忆系统（spaced repetition memory systems）。这些系统按经过优化的时间表安排复习，使记忆保持高效：你刚好在快要忘记时被提醒。",
+          "is_highlight": true
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "Despite their efficacy, these systems are not yet widely adopted. One important barrier to adoption is that it’s surprisingly difficult to write good prompts. To explore one potential solution, we created an experimental quantum computing textbook, Quantum Country. It’s written in a “mnemonic medium,” interleaving expert-authored spaced repetition prompts into the reading experience. Our goal was to help readers engage with challenging technical material by supporting their memory. As we interviewed readers, though, we noticed that the regular review sessions didn’t just build detailed retention: the ongoing practice also changed readers’ relationship to the material by maintaining their contact with it over time. These people didn’t just read the book once and proceed with their lives. Quantum Country’s review sessions returned readers to its ideas again and again over weeks and months.",
+          "zh": "尽管有效，这些系统尚未被广泛采用。一个重要的采用障碍是：写出好的提示（prompt）出人意料地困难。提示必须精准、可检验，并真正抓住值得记住的思想内核。多数人很快放弃，不是因为系统无效，而是因为制作高质量卡片的成本太高。"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "Quantum Country’s prompts are designed to help readers remember technical material, but it may be possible to adapt similar mechanisms to support future timeful texts.",
+          "zh": "Quantum Country 的提示旨在帮助读者记住技术材料，但或许可以改造类似机制，以支持未来的有时序文本——不只服务于记忆事实，也服务于更深的理解、迁移与实践。"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "Consider The Elements of Style, a classic writing primer by Strunk and White. The authors demonstrate the value of parallel construction with this example from the Bible: “Blessed are the poor in spirit: for theirs is the kingdom of heaven. Blessed are they that mourn: for they shall be comforted. Blessed are the meek: for they shall inherit the earth.” But it’s not enough to read an example. Good writers’ ears become automatically alert to these constructions. They notice opportunities to create parallelisms, and they notice dissonance when similar phrases are presented differently. It takes time to develop this awareness.",
+          "zh": "以 Strunk 与 White 的经典写作入门书《风格的要素》（The Elements of Style）为例。作者用出自约翰·F·肯尼迪的例子说明「平行结构」（parallel construction）的价值。"
+        },
+        {
+          "id": "p010",
+          "type": "paragraph",
+          "orig": "What if, a week after learning about parallel construction, a reader’s review session included this prompt?",
+          "zh": "如果在学过平行结构一周之后，读者的复习会话里出现了这样一条提示，会怎样？"
+        },
+        {
+          "id": "q011",
+          "type": "quote",
+          "orig": "The following quote has been modified to remove a parallel construction. How might you rewrite it to add parallel construction? How do the two differ in effect? “My fellow Americans, ask not what your country can do for you. Instead, reflect on what you can contribute to these United States.” (modified from a quote by John F. Kennedy, which would be revealed in its original form once the reader had finished with the prompt)",
+          "zh": "下面的引文已被改写以去掉平行结构。你会如何改写它以加入平行结构？两种写法在效果上有何不同？"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "The following quote has been modified to remove a parallel construction. How might you rewrite it to add parallel construction? How do the two differ in effect?",
+          "zh": "下面的引文已被改写以去掉平行结构。你会如何改写它以加入平行结构？两种写法在效果上有何不同？"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "“My fellow Americans, ask not what your country can do for you. Instead, reflect on what you can contribute to these United States.” (modified from a quote by John F. Kennedy, which would be revealed in its original form once the reader had finished with the prompt)",
+          "zh": "「我的美国同胞们，不要问国家能为你做什么。相反，请思考你能为这些合众国贡献什么。」（改编自约翰·F·肯尼迪的名言；读者完成提示后会看到原文）"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "A week or two later, a similar prompt might appear with a different distorted quote. For example: “You can fool all the people some of the time, and you can mislead many listeners consistently. But you won’t be able to fool everyone reliably.” (adapted from Abraham Lincoln)",
+          "zh": "一两周后，类似的提示可能带着另一段被改写的引文再次出现。例如：「你能在某些时候愚弄所有人，也能持续误导许多听众。但你无法可靠地愚弄所有人。」（改编自亚伯拉罕·林肯）"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "Such prompts might seem onerous or strange on their own, but what if most educated people maintained a regular review practice of the kind we’ve described? The example reflection prompt would sit between others on physics, poetry, and whatever else you’d been thinking about. If you found the prompt useful, it would recur in another week; if not, perhaps it would reappear in a few months. A book like The Elements of Style might include dozens or hundreds of prompts like these on various topics, so that you’d see one or two each day over weeks and months as you integrate its ideas into the way you view and practice writing.",
+          "zh": "这类提示单独看或许显得繁重或古怪；但如果大多数受过教育的人都保持我们描述的那种定期复习习惯呢？这条反思提示会夹在物理、诗歌以及你一直在思考的其他主题之间。若你觉得有用，它会在另一周再现；若无用，也许几个月后再出现。《风格的要素》这类书可能包含数十乃至数百条关于不同主题的此类提示，让你在数周数月里每天看到一两则，从而把书中思想整合进你看待与实践写作的方式。"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "In early chapters of Quantum Country, readers see every prompt as they read the text, and the prompts remain the same in the ensuing review sessions. But in the final chapter, we added a new kind of prompt which changes over time in a programmed sequence. Perhaps future timeful texts could unfurl their contents over the course of many sessions, much as we observed that digital meditation lessons do.",
+          "zh": "在 Quantum Country 的前几章，读者在阅读文本时就会看到每一条提示，且随后复习中的提示保持不变。但在最后一章，我们加入了一种会按程序化序列随时间变化的新提示。或许未来的有时序文本能像我们观察到的数字冥想课那样，在多次会话中逐渐展开其内容。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "Of course, spaced repetition is just one approach for writing timeful texts. What other powerful tools might it be possible to create, making future books into artifacts that transcend their pages, as they slowly help readers shape their lives?",
+          "zh": "当然，间隔重复只是撰写有时序文本的一种路径。还可能创造出哪些强大的工具，让未来的书成为超越纸页的器物，并缓慢帮助读者塑造自己的生活？",
+          "is_highlight": true
+        }
+      ]
     }
   ],
   "runner_ups": [
     {
       "edition_date": "2026-12-23",
       "track": "ai",
-      "title": "Claude Code: Best practices for agentic coding",
-      "source_platform": "Anthropic Engineering (via X)",
-      "author_name": "Anthropic Engineering",
+      "title": "Best practices for Claude Code",
+      "source_platform": "Anthropic / Claude Code Docs (via X)",
+      "author_name": "Anthropic",
       "author_handle": "@AnthropicAI",
-      "original_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "original_url": "https://x.com/aitoolboxnews/status/2132863628038803809",
       "canonical_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
-      "published_at": "2025-04-18",
-      "reason_short_zh": "总结真实代码库中 Agent 编程工作流、CLAUDE.md 上下文治理与测试驱动验证实践。"
+      "published_at": "2026-12-21",
+      "reason_short_zh": "2026-12-21 更新的 Agent 编程实战规范：上下文可见性、可运行校验与不可破例规则。",
+      "engagement": {
+        "likes": 3,
+        "bookmarks": 7,
+        "reposts": 3
+      }
     },
     {
       "edition_date": "2026-12-23",
       "track": "ai",
-      "title": "Here's how I use LLMs to help me write code",
-      "source_platform": "Simon Willison's Weblog (via X)",
-      "author_name": "Simon Willison",
-      "author_handle": "@simonw",
-      "original_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/",
-      "canonical_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/",
-      "published_at": "2025-03-11",
-      "reason_short_zh": "一线资深工程师拆解日常用 LLM 写代码的真实心法、上下文投喂技巧与反幻觉检查清单。"
+      "title": "Building effective AI agents",
+      "source_platform": "Anthropic Engineering (via X)",
+      "author_name": "Erik Schluntz & Barry Zhang",
+      "author_handle": "@AnthropicAI",
+      "original_url": "https://x.com/AnthropicAI",
+      "canonical_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "published_at": "2024-12-19",
+      "reason_short_zh": "今日已入库的 Agent 编排经典；仍可作为对照阅读的高口碑工程长文。"
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "title": "AI and Education — Open Encyclopedia of Cognitive Science",
+      "source_platform": "OECS / MIT (via X)",
+      "author_name": "Shayan Doroudi",
+      "author_handle": "@EdTechMuser",
+      "original_url": "https://x.com/EdTechMuser/status/2133984726407139502",
+      "canonical_url": "https://oecs.mit.edu/pub/rkp74t0d/",
+      "published_at": "2026-12-18",
+      "reason_short_zh": "认知科学开放百科中的 AI×教育条目，近 7 日在 X 上由作者发布。",
+      "engagement": {
+        "likes": 15,
+        "bookmarks": 4,
+        "reposts": 5
+      }
     },
     {
       "edition_date": "2026-12-23",
@@ -68,20 +467,8 @@
       "author_handle": "@inkandswitch",
       "original_url": "https://www.inkandswitch.com/embark/",
       "canonical_url": "https://www.inkandswitch.com/embark/",
-      "published_at": "2023-10-01",
-      "reason_short_zh": "探索将普通笔记文档升级为可交互计算媒介的界面原型，极具软件交互设计启发。"
-    },
-    {
-      "edition_date": "2026-12-23",
-      "track": "cogsci",
-      "title": "How can we develop transformative tools for thought?",
-      "source_platform": "Numinous Productions (via X)",
-      "author_name": "Andy Matuschak & Michael Nielsen",
-      "author_handle": "@michael_nielsen",
-      "original_url": "https://numinous.productions/ttft/",
-      "canonical_url": "https://numinous.productions/ttft/",
-      "published_at": "2019-10-01",
-      "reason_short_zh": "系统论述「思维工具」如何重塑人类深度理解复杂学科的认知边界。"
+      "published_at": "2023-11-01",
+      "reason_short_zh": "把笔记升级为可交互计划媒介的经典原型，适合与有时序文本对照。"
     }
   ]
 }

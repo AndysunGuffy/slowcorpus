@@ -2,15 +2,19 @@
   {
     "edition_date": "2026-12-23",
     "track": "ai",
-    "title": "Claude Code: Best practices for agentic coding",
-    "source_platform": "Anthropic Engineering (via X)",
-    "author_name": "Anthropic Engineering",
+    "title": "Best practices for Claude Code",
+    "source_platform": "Anthropic / Claude Code Docs (via X)",
+    "author_name": "Anthropic",
     "author_handle": "@AnthropicAI",
-    "original_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+    "original_url": "https://x.com/aitoolboxnews/status/2132863628038803809",
     "canonical_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
-    "published_at": "2025-04-18",
-    "reason_short_zh": "总结真实代码库中 Agent 编程工作流、CLAUDE.md 上下文治理与测试驱动验证实践。",
-    "engagement": {},
+    "published_at": "2026-12-21",
+    "reason_short_zh": "2026-12-21 更新的 Agent 编程实战规范：上下文可见性、可运行校验与不可破例规则。",
+    "engagement": {
+      "likes": 3,
+      "bookmarks": 7,
+      "reposts": 3
+    },
     "ingested_article_id": null
   },
   {
@@ -36,8 +40,8 @@
     "author_handle": "@inkandswitch",
     "original_url": "https://www.inkandswitch.com/embark",
     "canonical_url": "https://www.inkandswitch.com/embark",
-    "published_at": "2023-10-01",
-    "reason_short_zh": "探索将普通笔记文档升级为可交互计算媒介的界面原型，极具软件交互设计启发。",
+    "published_at": "2023-11-01",
+    "reason_short_zh": "把笔记升级为可交互计划媒介的经典原型，适合与有时序文本对照。",
     "engagement": {},
     "ingested_article_id": null
   },
@@ -53,6 +57,38 @@
     "published_at": "2019-10-01",
     "reason_short_zh": "系统论述「思维工具」如何重塑人类深度理解复杂学科的认知边界。",
     "engagement": {},
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-23",
+    "track": "ai",
+    "title": "Building effective AI agents",
+    "source_platform": "Anthropic Engineering (via X)",
+    "author_name": "Erik Schluntz & Barry Zhang",
+    "author_handle": "@AnthropicAI",
+    "original_url": "https://x.com/AnthropicAI",
+    "canonical_url": "https://www.anthropic.com/engineering/building-effective-agents",
+    "published_at": "2024-12-19",
+    "reason_short_zh": "今日已入库的 Agent 编排经典；仍可作为对照阅读的高口碑工程长文。",
+    "engagement": {},
+    "ingested_article_id": "20261223-ai-building-effective-ai-agents-7d24e5"
+  },
+  {
+    "edition_date": "2026-12-23",
+    "track": "cogsci",
+    "title": "AI and Education — Open Encyclopedia of Cognitive Science",
+    "source_platform": "OECS / MIT (via X)",
+    "author_name": "Shayan Doroudi",
+    "author_handle": "@EdTechMuser",
+    "original_url": "https://x.com/EdTechMuser/status/2133984726407139502",
+    "canonical_url": "https://oecs.mit.edu/pub/rkp74t0d",
+    "published_at": "2026-12-18",
+    "reason_short_zh": "认知科学开放百科中的 AI×教育条目，近 7 日在 X 上由作者发布。",
+    "engagement": {
+      "likes": 15,
+      "bookmarks": 4,
+      "reposts": 5
+    },
     "ingested_article_id": null
   }
 ]
