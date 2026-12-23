@@ -1,0 +1,141 @@
+{
+  "site_title": "SlowCorpus · 海外慢思考双语精读库",
+  "site_subtitle": "每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互",
+  "custom_domain": "slowcorpus.com",
+  "generated_at": "2026-12-23T14:16:01+08:00",
+  "stats": {
+    "total": 2,
+    "ai": 1,
+    "cogsci": 1,
+    "rm2_synced": 0,
+    "rm2_pending": 2
+  },
+  "articles": [
+    {
+      "article_id": "20261223-cogsci-why-books-don-t-work-8322e0",
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "title_orig": "Why books don't work",
+      "title_zh": "为什么书不起作用：媒介默认的错误学习模型",
+      "source_platform": "Andy Matuschak Essay (via X)",
+      "author_name": "Andy Matuschak",
+      "author_handle": "@andy_matuschak",
+      "original_url": "https://x.com/andy_matuschak",
+      "canonical_url": "https://andymatuschak.org/books",
+      "published_at": "2019-10-01",
+      "source_lang": "en",
+      "word_count": 5093,
+      "reading_minutes": 23,
+      "engagement": {
+        "likes": 9200,
+        "bookmarks": 13500,
+        "reposts": 2100
+      },
+      "why_selected_zh": "认知科学与思维工具领域的里程碑长文：深入剖析为什么传统书籍作为知识传递媒介存在结构性记忆流失，并从检索练习与间隔重复推导出下一代嵌入式记忆媒介的设计蓝图。",
+      "tldr_zh": [
+        "解释性非虚构书投入巨大，但多数读者只留下几句可复述的表层印象；追问一来，理解的大厦就会塌。",
+        "书和讲座失败的共同原因是传输主义：默认“作者/讲师说出句子，读者/学生听完就理解”，却没有关于人如何真正学习的显式认知模型。",
+        "少数读懂的人靠主动联系、质疑、总结与自我监控；这些元认知技能难学、费力，而静态文本无法随读者当下的理解实时回应。"
+      ],
+      "key_terms_count": 7,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-a4.pdf",
+      "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json"
+    },
+    {
+      "article_id": "20261223-ai-building-effective-ai-agents-7d24e5",
+      "edition_date": "2026-12-23",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "title_orig": "Building effective AI agents",
+      "title_zh": "构建有效的 AI Agent：从简单可组合模式出发",
+      "source_platform": "Anthropic Engineering (via X)",
+      "author_name": "Erik Schluntz & Barry Zhang",
+      "author_handle": "@AnthropicAI",
+      "original_url": "https://x.com/AnthropicAI",
+      "canonical_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "published_at": "2024-12-19",
+      "source_lang": "en",
+      "word_count": 2818,
+      "reading_minutes": 13,
+      "engagement": {
+        "likes": 18400,
+        "bookmarks": 24600,
+        "reposts": 4100
+      },
+      "why_selected_zh": "Anthropic 一线工程师总结的 Agent 架构黄金指南：清晰界定 Workflow 与自主 Agent 边界，反驳过度封装框架，给出 5 种可组合编排模式与 ACI 工具接口设计原则，极具长期工程参考价值。",
+      "tldr_zh": [
+        "最成功的实现往往不用复杂框架，而是用简单、可组合的模式；许多应用优化单次LLM调用，加上检索与上下文示例就已足够。",
+        "Workflow沿预定义代码路径编排，强调可预测与一致；Agent由模型动态决定流程和工具使用，适合步骤数无法预知的开放问题，但会牺牲延迟、成本并放大误差。",
+        "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
+      ],
+      "key_terms_count": 8,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
+      "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json"
+    }
+  ],
+  "runner_ups": [
+    {
+      "edition_date": "2026-12-23",
+      "track": "ai",
+      "title": "Claude Code: Best practices for agentic coding",
+      "source_platform": "Anthropic Engineering (via X)",
+      "author_name": "Anthropic Engineering",
+      "author_handle": "@AnthropicAI",
+      "original_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "canonical_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "published_at": "2025-04-18",
+      "reason_short_zh": "总结真实代码库中 Agent 编程工作流、CLAUDE.md 上下文治理与测试驱动验证实践。",
+      "engagement": {},
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "ai",
+      "title": "Here's how I use LLMs to help me write code",
+      "source_platform": "Simon Willison's Weblog (via X)",
+      "author_name": "Simon Willison",
+      "author_handle": "@simonw",
+      "original_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code",
+      "canonical_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code",
+      "published_at": "2025-03-11",
+      "reason_short_zh": "一线资深工程师拆解日常用 LLM 写代码的真实心法、上下文投喂技巧与反幻觉检查清单。",
+      "engagement": {},
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "title": "Embark: Dynamic documents for making plans",
+      "source_platform": "Ink & Switch (via X)",
+      "author_name": "Ink & Switch",
+      "author_handle": "@inkandswitch",
+      "original_url": "https://www.inkandswitch.com/embark",
+      "canonical_url": "https://www.inkandswitch.com/embark",
+      "published_at": "2023-10-01",
+      "reason_short_zh": "探索将普通笔记文档升级为可交互计算媒介的界面原型，极具软件交互设计启发。",
+      "engagement": {},
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "title": "How can we develop transformative tools for thought?",
+      "source_platform": "Numinous Productions (via X)",
+      "author_name": "Andy Matuschak & Michael Nielsen",
+      "author_handle": "@michael_nielsen",
+      "original_url": "https://numinous.productions/ttft",
+      "canonical_url": "https://numinous.productions/ttft",
+      "published_at": "2019-10-01",
+      "reason_short_zh": "系统论述「思维工具」如何重塑人类深度理解复杂学科的认知边界。",
+      "engagement": {},
+      "ingested_article_id": null
+    }
+  ]
+}
