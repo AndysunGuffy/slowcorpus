@@ -235,6 +235,20 @@
 
     const blocksHtml = (a.blocks || [])
       .map((b) => {
+        if (b.type === "image") {
+          const src = b.image_web_url || b.image_url || "";
+          if (!src) return "";
+          const capOrig = b.orig ? `<div class="fig-cap-orig">${escapeHtml(b.orig)}</div>` : "";
+          const capZh = b.zh ? `<div class="fig-cap-zh">图注：${escapeHtml(b.zh)}</div>` : "";
+          return `
+            <figure class="b-figure">
+              <a href="${escapeHtml(src)}" target="_blank" rel="noopener" title="点击查看原图">
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(b.orig || b.zh || "Diagram")}" loading="lazy" />
+              </a>
+              ${capOrig || capZh ? `<figcaption>${capOrig}${capZh}</figcaption>` : ""}
+            </figure>
+          `;
+        }
         if (b.type === "code") {
           return `<div class="b-row b-code"><pre><code>${escapeHtml(b.orig)}</code></pre>${
             b.zh ? `<div class="col-zh" style="margin-top:6px;font-size:13px;color:var(--text-muted);">${escapeHtml(b.zh)}</div>` : ""

@@ -1,23 +1,30 @@
 from __future__ import annotations
 
+import base64
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from xml.etree import ElementTree as ET
 
 import httpx
 import trafilatura
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 from corpus.config import Settings
+from corpus.diagrams import extract_nextjs_vegalite_specs
 from corpus.schema import BilingualBlock
 
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+
+RELATED_HEADING_RE = re.compile(
+    r"^\s*(related|keep reading|more from|more articles|further reading|recommended|up next|latest news)\b",
+    re.IGNORECASE,
 )
 
 
@@ -36,7 +43,7 @@ class ExtractedArticle:
 def _count_words(blocks: list[BilingualBlock]) -> int:
     total = 0
     for b in blocks:
-        if b.type == "code":
+        if b.type in ("code", "image"):
             continue
         total += len(re.findall(r"\b\w+\b", b.orig))
     return total
@@ -44,6 +51,230 @@ def _count_words(blocks: list[BilingualBlock]) -> int:
 
 def _clean_text(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "")).strip()
+
+
+def _anchor_norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()[:72]
+
+
+def _resolve_img_url(raw_src: str, base_url: str) -> str:
+    src = (raw_src or "").strip()
+    if not src or src.startswith("data:image/gif"):
+        return ""
+    if src.startswith("data:image/"):
+        return src
+    if "/_next/image" in src:
+        qs = parse_qs(urlparse(src).query)
+        inner = qs.get("url", [""])[0]
+        if inner:
+            src = unquote(inner)
+    return urljoin(base_url, src) if base_url else src
+
+
+def _is_tiny_or_junk_img(img: Tag, resolved_url: str) -> bool:
+    if not resolved_url:
+        return True
+    low = resolved_url.lower()
+    if any(tok in low for tok in ("avatar", "favicon", "sprite", "emoji", "pixel", "tracking", "/icon")):
+        return True
+    for attr in ("width", "height"):
+        val = str(img.get(attr) or "").strip().rstrip("px")
+        if val.isdigit() and int(val) < 80:
+            return True
+    alt_low = (img.get("alt") or "").lower()
+    if " | card" in alt_low or "— cover" in alt_low:
+        return True
+    return False
+
+
+def _extract_figures_in_order(html: str, base_url: str) -> list[tuple[str, BilingualBlock]]:
+    """Extract in-article figures (<img>, inline <svg>, Next.js Vega-Lite charts) paired with preceding text anchor."""
+    if not html:
+        return []
+    chart_specs = extract_nextjs_vegalite_specs(html)
+    soup = BeautifulSoup(html, "lxml")
+    for junk in soup(["script", "style", "nav", "footer", "header", "aside", "noscript", "form"]):
+        junk.decompose()
+
+    root = soup.find("article") or soup.find("main") or soup.body or soup
+
+    # Prune trailing "Related articles / Keep reading" recommendation sections
+    for heading in list(root.find_all(["h2", "h3", "h4"])):
+        if RELATED_HEADING_RE.match(_clean_text(heading.get_text(" ", strip=True))):
+            sec = heading.find_parent("section")
+            if sec is not None and sec is not root:
+                sec.decompose()
+            else:
+                for sib in list(heading.find_next_siblings()):
+                    sib.decompose()
+                heading.decompose()
+
+    figures: list[tuple[str, BilingualBlock]] = []
+    seen_urls: set[str] = set()
+    last_anchor = ""
+    fig_seq = 0
+
+    for el in root.find_all(["h1", "h2", "h3", "h4", "p", "li", "blockquote", "figure", "img", "div"]):
+        name = el.name.lower()
+        if name in ("h1", "h2", "h3", "h4", "p", "li", "blockquote"):
+            if el.find_parent("figure"):
+                continue
+            txt = _clean_text(el.get_text(" ", strip=True))
+            if len(txt) >= 12:
+                last_anchor = _anchor_norm(txt)
+            continue
+
+        if name == "div":
+            div_id = str(el.get("id") or "")
+            if div_id.startswith("chart-"):
+                cid = div_id[len("chart-") :]
+                if cid in chart_specs and f"vegalite://{cid}" not in seen_urls:
+                    spec = chart_specs[cid]
+                    seen_urls.add(f"vegalite://{cid}")
+                    fig_seq += 1
+                    title = str(spec.get("title") or spec.get("description") or "").strip()
+                    figures.append(
+                        (
+                            last_anchor,
+                            BilingualBlock(
+                                id=f"i{fig_seq:03d}",
+                                type="image",
+                                orig=title,
+                                image_url=f"vegalite://{cid}",
+                                vega_spec=spec,
+                            ),
+                        )
+                    )
+            continue
+
+        if name == "figure":
+            # Check for embedded chart div first
+            chart_div = el.find("div", id=re.compile(r"^chart-"))
+            if chart_div:
+                cid = str(chart_div.get("id"))[len("chart-") :]
+                if cid in chart_specs and f"vegalite://{cid}" not in seen_urls:
+                    spec = chart_specs[cid]
+                    seen_urls.add(f"vegalite://{cid}")
+                    fig_seq += 1
+                    cap_el = el.find("figcaption")
+                    cap = _clean_text(cap_el.get_text(" ", strip=True)) if cap_el else ""
+                    title = cap or str(spec.get("title") or spec.get("description") or "").strip()
+                    figures.append(
+                        (
+                            last_anchor,
+                            BilingualBlock(
+                                id=f"i{fig_seq:03d}",
+                                type="image",
+                                orig=title,
+                                image_url=f"vegalite://{cid}",
+                                vega_spec=spec,
+                            ),
+                        )
+                    )
+                continue
+
+            im = el.find("img")
+            if im:
+                src = _resolve_img_url(str(im.get("src") or im.get("data-src") or ""), base_url)
+                if not _is_tiny_or_junk_img(im, src) and src not in seen_urls:
+                    seen_urls.add(src)
+                    fig_seq += 1
+                    cap_el = el.find("figcaption")
+                    cap = _clean_text(cap_el.get_text(" ", strip=True)) if cap_el else _clean_text(str(im.get("alt") or ""))
+                    figures.append(
+                        (
+                            last_anchor,
+                            BilingualBlock(id=f"i{fig_seq:03d}", type="image", orig=cap, image_url=src),
+                        )
+                    )
+                continue
+
+            svg = el.find("svg")
+            if svg:
+                svg_str = str(svg)
+                if len(svg_str) > 300:
+                    b64 = base64.b64encode(svg_str.encode("utf-8")).decode("ascii")
+                    data_uri = f"data:image/svg+xml;base64,{b64}"
+                    if data_uri not in seen_urls:
+                        seen_urls.add(data_uri)
+                        fig_seq += 1
+                        cap_el = el.find("figcaption")
+                        cap = _clean_text(cap_el.get_text(" ", strip=True)) if cap_el else ""
+                        figures.append(
+                            (
+                                last_anchor,
+                                BilingualBlock(id=f"i{fig_seq:03d}", type="image", orig=cap, image_url=data_uri),
+                            )
+                        )
+            continue
+
+        if name == "img":
+            if el.find_parent("figure"):
+                continue
+            # Skip images wrapped in anchor cards (typically "Related posts" thumbnails)
+            parent_a = el.find_parent("a")
+            if parent_a and len(_clean_text(parent_a.get_text(" ", strip=True))) > 15:
+                continue
+            src = _resolve_img_url(str(el.get("src") or el.get("data-src") or ""), base_url)
+            if not _is_tiny_or_junk_img(el, src) and src not in seen_urls:
+                seen_urls.add(src)
+                fig_seq += 1
+                cap = _clean_text(str(el.get("alt") or ""))
+                figures.append(
+                    (
+                        last_anchor,
+                        BilingualBlock(id=f"i{fig_seq:03d}", type="image", orig=cap, image_url=src),
+                    )
+                )
+
+    return figures
+
+
+def merge_figures_into_blocks(
+    blocks: list[BilingualBlock],
+    figures: list[tuple[str, BilingualBlock]],
+) -> list[BilingualBlock]:
+    """Insert figure blocks right after their matching preceding prose block anchor."""
+    if not figures:
+        return blocks
+
+    norm_blocks = [_anchor_norm(b.orig) for b in blocks]
+    insertions: dict[int, list[BilingualBlock]] = {}
+    cursor = 0
+
+    for anchor, fig_block in figures:
+        pos = -1
+        if anchor:
+            key = anchor[:44]
+            for idx in range(cursor, len(norm_blocks)):
+                if key and (key in norm_blocks[idx] or norm_blocks[idx][:44] in anchor):
+                    pos = idx
+                    cursor = idx
+                    break
+            if pos == -1:
+                for idx in range(0, len(norm_blocks)):
+                    if key and (key in norm_blocks[idx] or norm_blocks[idx][:44] in anchor):
+                        pos = idx
+                        break
+        if pos == -1:
+            pos = max(-1, cursor)
+        insertions.setdefault(pos, []).append(fig_block)
+
+    merged: list[BilingualBlock] = []
+    if -1 in insertions:
+        merged.extend(insertions[-1])
+    for idx, b in enumerate(blocks):
+        merged.append(b)
+        if idx in insertions:
+            merged.extend(insertions[idx])
+
+    # Ensure unique IDs across all blocks
+    used_ids: set[str] = set()
+    for seq, b in enumerate(merged, 1):
+        if not b.id or b.id in used_ids:
+            b.id = f"{b.type[0]}{seq:03d}"
+        used_ids.add(b.id)
+    return merged
 
 
 def _parse_trafilatura_xml(xml_str: str) -> list[BilingualBlock]:
@@ -107,7 +338,7 @@ def _parse_html_semantic_fallback(html: str) -> list[BilingualBlock]:
         return f"{prefix}{idx:03d}"
 
     for el in root.find_all(["h1", "h2", "h3", "h4", "p", "blockquote", "pre", "li"]):
-        if el.find_parent(["blockquote", "pre"]):
+        if el.find_parent(["blockquote", "pre", "figure"]):
             continue
         name = el.name.lower()
         if name in ("h1", "h2", "h3", "h4"):
@@ -134,7 +365,7 @@ def _parse_html_semantic_fallback(html: str) -> list[BilingualBlock]:
     return blocks
 
 
-def _fetch_html_http(url: str, proxy: str | None) -> str | None:
+def fetch_html_with_final_url(url: str, proxy: str | None) -> tuple[str | None, str]:
     kwargs: dict[str, Any] = {
         "follow_redirects": True,
         "timeout": 30.0,
@@ -146,10 +377,15 @@ def _fetch_html_http(url: str, proxy: str | None) -> str | None:
         with httpx.Client(**kwargs) as client:
             resp = client.get(url)
             if resp.status_code < 400 and resp.text:
-                return resp.text
+                return resp.text, str(resp.url)
     except Exception:
-        return None
-    return None
+        return None, url
+    return None, url
+
+
+def _fetch_html_http(url: str, proxy: str | None) -> str | None:
+    html, _final = fetch_html_with_final_url(url, proxy)
+    return html
 
 
 def _fetch_html_chrome(url: str, settings: Settings) -> str | None:
@@ -198,18 +434,20 @@ def extract_blocks_from_html(html: str, url: str = "") -> ExtractedArticle:
         if _count_words(fallback_blocks) > _count_words(blocks):
             blocks = fallback_blocks
 
-    # Deduplicate consecutive identical blocks
+    # Deduplicate consecutive identical prose blocks
     deduped: list[BilingualBlock] = []
     for b in blocks:
         if deduped and deduped[-1].orig == b.orig:
             continue
         deduped.append(b)
-    # Re-index IDs cleanly
     for idx, b in enumerate(deduped, 1):
-        prefix = b.type[0]
-        b.id = f"{prefix}{idx:03d}"
+        b.id = f"{b.type[0]}{idx:03d}"
 
-    wc = _count_words(deduped)
+    # Interleave in-article diagrams / figures / Vega-Lite charts at their exact anchors
+    figures = _extract_figures_in_order(html, url)
+    merged = merge_figures_into_blocks(deduped, figures)
+
+    wc = _count_words(merged)
     domain = urlparse(url).netloc.replace("www.", "") if url else ""
     title = (meta.title if meta and meta.title else "").strip()
     if not title:
@@ -229,19 +467,19 @@ def extract_blocks_from_html(html: str, url: str = "") -> ExtractedArticle:
         source_lang="en",
         word_count=wc,
         reading_minutes=max(3, round(wc / 220)) if wc else 5,
-        blocks=deduped,
+        blocks=merged,
     )
 
 
 def extract_article_from_url(url: str, settings: Settings) -> ExtractedArticle:
     """Fetch and parse a long-form web article with HTTP + Chrome Headless fallback."""
-    html = _fetch_html_http(url, settings.effective_proxy)
-    extracted = extract_blocks_from_html(html, url) if html else ExtractedArticle()
+    html, final_url = fetch_html_with_final_url(url, settings.effective_proxy)
+    extracted = extract_blocks_from_html(html, final_url) if html else ExtractedArticle()
 
     if extracted.word_count < 350:
         chrome_html = _fetch_html_chrome(url, settings)
         if chrome_html:
-            chrome_ext = extract_blocks_from_html(chrome_html, url)
+            chrome_ext = extract_blocks_from_html(chrome_html, final_url)
             if chrome_ext.word_count > extracted.word_count:
                 extracted = chrome_ext
 

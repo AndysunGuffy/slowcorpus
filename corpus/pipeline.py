@@ -5,7 +5,13 @@ from pathlib import Path
 from typing import Any
 
 from corpus.config import Settings
-from corpus.extractor import extract_article_from_url
+from corpus.diagrams import materialize_article_diagrams
+from corpus.extractor import (
+    _extract_figures_in_order,
+    extract_article_from_url,
+    fetch_html_with_final_url,
+    merge_figures_into_blocks,
+)
 from corpus.obsidian_cms import (
     curated_note_stem,
     init_obsidian_vault,
@@ -110,8 +116,11 @@ def process_and_persist_article(
         article.needs_fulltext_fetch = False
 
     if article.word_count == 0 and article.blocks:
-        article.word_count = sum(len(b.orig.split()) for b in article.blocks if b.type != "code")
+        article.word_count = sum(len(b.orig.split()) for b in article.blocks if b.type not in ("code", "image"))
         article.reading_minutes = max(3, round(article.word_count / 220))
+
+    art_dir = store.article_dir(article)
+    article = materialize_article_diagrams(article, art_dir, settings)
 
     zhihu_titles: list[str] = []
     zhihu_lead = ""
@@ -124,7 +133,6 @@ def process_and_persist_article(
         lead_in_zh=zhihu_lead or (article.zhihu_draft.lead_in_zh if article.zhihu_draft else None),
     )
 
-    art_dir = store.article_dir(article)
     pdf_rm2_path: Path | None = None
     pdf_a4_path: Path | None = None
     if not skip_pdf:
@@ -333,3 +341,68 @@ def rebuild_article_from_obsidian(
     refresh_glossary_and_moc(settings, store)
     build_static_site(settings, store)
     return updated
+
+
+def backfill_diagrams_for_existing_articles(
+    settings: Settings,
+    store: CorpusStore,
+    *,
+    force_sync_rm2: bool = False,
+) -> dict[str, Any]:
+    """Re-fetch source HTML for existing articles, inject diagrams/Vega-Lite charts in place,
+    preserve existing prose translations, translate only new figure captions, and rebuild PDFs/Obsidian/Web."""
+    updated_counts: dict[str, int] = {}
+    for row in store.list_articles():
+        art = store.load_article(row["article_id"])
+        if not art or not art.canonical_url:
+            continue
+        html, final_url = fetch_html_with_final_url(art.canonical_url, settings.effective_proxy)
+        if not html:
+            continue
+        figures = _extract_figures_in_order(html, final_url)
+        if not figures:
+            continue
+
+        prose_only = [b for b in art.blocks if b.type != "image"]
+        art.blocks = merge_figures_into_blocks(prose_only, figures)
+        art_dir = store.article_dir(art)
+        art = materialize_article_diagrams(art, art_dir, settings)
+        img_count = sum(1 for b in art.blocks if b.type == "image" and b.image_asset)
+        if img_count == 0:
+            continue
+
+        # Translate only newly inserted non-empty captions
+        if settings.llm_api_key:
+            art, _, _ = enrich_and_translate_article(art, settings)
+
+        art.zhihu_draft = compose_zhihu_draft(
+            art,
+            title_candidates=art.zhihu_draft.title_candidates if art.zhihu_draft else None,
+            lead_in_zh=art.zhihu_draft.lead_in_zh if art.zhihu_draft else None,
+        )
+        pdf_rm2_path, pdf_a4_path = render_bilingual_pdfs(art, settings, art_dir, copy_to_vault=True)
+        zhihu_md_path = write_zhihu_note(settings, art)
+        curated_md_path = write_curated_bilingual_note(
+            settings,
+            art,
+            pdf_rm2_name=pdf_rm2_path.name,
+            pdf_a4_name=pdf_a4_path.name,
+            zhihu_note_stem=zhihu_md_path.stem,
+        )
+        store.save_article(
+            art,
+            md_path=curated_md_path,
+            zhihu_md_path=zhihu_md_path,
+            pdf_rm2_path=pdf_rm2_path,
+            pdf_a4_path=pdf_a4_path,
+            preserve_rm2_status=False,
+        )
+        updated_counts[art.article_id] = img_count
+
+    refresh_glossary_and_moc(settings, store)
+    build_static_site(settings, store)
+    rm2_report = sync_pending_to_rm2(settings, store, force=True) if (force_sync_rm2 and updated_counts) else None
+    if rm2_report and (rm2_report.synced_ids or rm2_report.skipped_existing_ids):
+        refresh_glossary_and_moc(settings, store)
+        build_static_site(settings, store)
+    return {"updated_counts": updated_counts, "rm2_report": rm2_report}

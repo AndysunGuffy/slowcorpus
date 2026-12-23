@@ -423,7 +423,14 @@ def write_curated_bilingual_note(
 
     for b in article.blocks:
         parts.append(f"<!-- block:{b.id} type:{b.type} -->")
-        if b.type == "heading":
+        if b.type == "image":
+            if b.image_asset:
+                parts.append(f"![[{article.article_id}_{b.image_asset}]]")
+            if b.orig:
+                parts.append(f"*{b.orig}*")
+            if b.zh:
+                parts.append(f"> {b.zh}")
+        elif b.type == "heading":
             lvl = max(2, min(4, (b.level or 2) + 1))
             hashes = "#" * lvl
             parts.append(f"{hashes} {b.orig}")

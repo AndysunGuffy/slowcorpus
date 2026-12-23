@@ -74,3 +74,55 @@ def test_render_rm2_and_a4_vector_pdfs(tmp_path: Path):
     assert abs(float(box_a4.height) - 841.89) < 6.0
     a4_text = "\n".join(p.extract_text() or "" for p in a4_reader.pages)
     assert "Why books don't work" in a4_text
+
+
+def test_diagram_and_vegalite_pdf_and_site_pipeline(tmp_path: Path):
+    from corpus.pipeline import process_and_persist_article
+    from corpus.site_builder import build_static_site
+    from corpus.storage import CorpusStore
+
+    settings = load_settings(root_override=tmp_path)
+    store = CorpusStore(settings)
+
+    vl_spec = {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "title": "Sample Agent Adoption",
+        "data": {"values": [{"x": "2025", "y": 30}, {"x": "2026", "y": 85}]},
+        "mark": "bar",
+        "encoding": {
+            "x": {"field": "x", "type": "nominal"},
+            "y": {"field": "y", "type": "quantitative"},
+            "color": {"value": "theme2"},
+        },
+    }
+
+    art = BilingualArticle(
+        article_id="20261223-ai-diagram-test-555666",
+        edition_date="2026-12-23",
+        track="ai",
+        title_orig="Agent Diagrams",
+        title_zh="智能体架构图测试",
+        original_url="https://example.com/agent-diagrams",
+        canonical_url="https://example.com/agent-diagrams",
+        why_selected_zh="图表与动态 Vega-Lite 渲染测试。",
+        tldr_zh=["支持静态架构图与动态 Vega-Lite 渲染"],
+        blocks=[
+            BilingualBlock(id="p001", type="paragraph", orig="See the chart below.", zh="见下方图表。"),
+            BilingualBlock(
+                id="i002",
+                type="image",
+                orig="Sample Agent Adoption",
+                zh="智能体采用率示例图",
+                image_url="vegalite://sample_chart",
+                vega_spec=vl_spec,
+            ),
+        ],
+    )
+    done = process_and_persist_article(art, settings, store, skip_translate=True, skip_pdf=False)
+    assert done.blocks[1].image_asset == "fig_001.png"
+    assert done.blocks[1].vega_spec is None
+    assert done.zhihu_draft is not None
+    assert "https://slowcorpus.com/images/20261223-ai-diagram-test-555666/fig_001.png" in done.zhihu_draft.rich_html
+
+    dist = build_static_site(settings, store)
+    assert (dist / "images" / done.article_id / "fig_001.png").exists()

@@ -21,6 +21,7 @@ dependencies = [
     "fastapi>=0.115.0",
     "uvicorn>=0.30.0",
     "typst>=0.15.0",
+    "vl-convert-python>=1.6.0",
     "pysocks>=1.7.1",
     "pypdf>=5.0.0",
 ]

@@ -65,6 +65,16 @@ Agentic AI changes the unit of knowledge work from single interactions to delega
 Over the last year, we witnessed this transformation first-hand at OpenAI. For the first few months after Codex was released to the public, ChatGPT remained the default AI tool for work within OpenAI. Through August 2025, the average OpenAI worker spent less than 10% of their tokens on Codex. Now, every department, including non-technical departments such as Legal and Recruiting, uses Codex as their primary AI tool for work. This pattern reflects what we believe will be the future of work given the expanded capabilities and accessibility of agentic tools.
 > 过去一年，我们在 OpenAI 内部亲眼见证了这一转变。Codex 向公众发布后的最初几个月，ChatGPT 仍是公司内部默认的工作 AI 工具。直到 2025 年 8 月，OpenAI 普通员工花在 Codex 上的 token 仍不到 10%。而现在，包括法务与招聘等非技术部门在内的每一个部门，都把 Codex 当作主要的工作 AI 工具。这一模式，反映了我们在智能体工具能力扩展、门槛降低之后，对未来工作形态的判断。
 
+<!-- block:i001 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_001.png]]
+*Share of active users using Codex*
+> 使用 Codex 的活跃用户占比
+
+<!-- block:i002 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_002.png]]
+*Share of output tokens from Codex*
+> 来自 Codex 的输出 token 占比
+
 <!-- block:p005 type:paragraph -->
 Codex adoption grew in tandem with Codex’s capabilities. As Codex leveraged stronger models and new product features, it became capable of taking on an expanding set of productive tasks. Across Individual users, Organizational users, and OpenAI workers, we document four trends over the past year:
 > Codex 的采用与其能力同步增长。随着更强模型与新产品功能接入，Codex 能够承担的生产性任务集合不断扩大。在个人用户、组织用户以及 OpenAI 员工三类群体中，我们记录了过去一年的四个趋势：
@@ -97,9 +107,19 @@ In May 2026, more than 70% of users asked Codex to complete a task that would ta
 The chart below estimates the share of individual users that crossed four human-time thresholds: tasks that would take a person more than 30 minutes, more than one hour, more than four hours, and more than eight hours2. From December 2025 to May 2026, the share of users who made a request that was estimated to correspond to work that would take a person more than 30 minutes rose to 80.6%. The share making a request that would take a person more than one hour rose to 70.2%. The share requesting work that would take a person more than eight hours grew the fastest from a low base.
 > 下图估计了跨越四个人力时间门槛的个人用户占比：超过 30 分钟、超过一小时、超过四小时、超过八小时²。从 2025 年 12 月到 2026 年 5 月，发起过估计对应超过 30 分钟人力工作请求的用户占比升至 80.6%；超过一小时的升至 70.2%；对应超过八小时的请求占比从低基数起步、增长最快。
 
+<!-- block:i003 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_003.png]]
+*Requests above human-time thresholds*
+> 超过人类时间阈值的请求
+
 <!-- block:p013 type:paragraph -->
 The growth in agentic usage can be seen in daily Codex runtime. Among daily active users at OpenAI, the heaviest users ask Codex to run many hours of agent work in a single day. By June 2026, users at the 99th percentile regularly generated more than 60 hours of Codex agent turns per day, distributed across multiple, parallel agents. As Codex became more powerful and parallelizable, users moved from only asking Codex for one answer at a time into increasingly orchestrating multiple agent tasks over the course of a day.
 > 智能体使用的增长也体现在每日 Codex 运行时长上。在 OpenAI 的日活用户中，最重度用户会在单日请求 Codex 运行许多小时的智能体工作。到 2026 年 6 月，第 99 百分位用户经常每天产生超过 60 小时的 Codex 智能体回合，并分布在多个并行智能体上。随着 Codex 更强大、更可并行，用户从一次只问一个答案，转向在一天中编排多项智能体任务。
+
+<!-- block:i004 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_004.png]]
+*Codex agent-turn hours by DAU percentile*
+> 按日活跃用户百分位 (DAU percentile) 划分的 Codex 智能体回合小时数 (agent-turn hours)
 
 <!-- block:h014 type:heading -->
 ### Adoption continues to move from engineers to the rest of OpenAI
@@ -109,9 +129,19 @@ The growth in agentic usage can be seen in daily Codex runtime. Among daily acti
 Engineers at OpenAI began adopting Codex first, gradually. The average engineer at the company shifted the majority of their usage of OpenAI products to Codex by December 2025. Today, the average engineer generates 99% of their output tokens with Codex rather than ChatGPT. Legal, finance, and recruiting crossed over to majority use of Codex later, around April 2026, but their transitions were much faster. The average lawyer or recruiter at OpenAI now generates more than 85% of their output tokens on Codex.
 > OpenAI 的工程师最先、也较渐进地采用 Codex。到 2025 年 12 月，公司平均工程师已把对 OpenAI 产品使用的大部分转向 Codex。如今，平均工程师有 99% 的输出 token 来自 Codex 而非 ChatGPT。法务、财务与招聘更晚（约 2026 年 4 月）才跨到以 Codex 为主，但过渡更快。如今 OpenAI 的平均律师或招聘同事，有超过 85% 的输出 token 来自 Codex。
 
+<!-- block:i005 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_005.png]]
+*Share of work at OpenAI on Codex by department since August 2025*
+> 自 2025 年 8 月以来 OpenAI 各部门在 Codex 上的工作占比
+
 <!-- block:p016 type:paragraph -->
 Over the last six months, Codex usage has deepened and intensified at OpenAI. Among active internal users, change in combined output tokens rose sharply across departments. Research saw the biggest jump: by June 2026, median use was 56 times higher than in November 2025. Customer Support rose 32 times and Engineering rose 27 times, while Legal grew more gradually but still reached 13 times its November level.
 > 过去六个月，OpenAI 内部的 Codex 使用进一步加深、加强。在活跃内部用户中，各部门合计输出 token 的变化急剧上升。研究部门跳升最大：到 2026 年 6 月，中位数使用量是 2025 年 11 月的 56 倍。客户支持上升 32 倍，工程上升 27 倍；法务增长更渐进，仍达到 11 月水平的 13 倍。
+
+<!-- block:i006 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_006.png]]
+*Change in combined output tokens by department since November 2025*
+> 自 2025 年 11 月以来各部门合计输出 token 的变化
 
 <!-- block:p017 type:paragraph -->
 These two patterns together illustrate how Codex has transformed how OpenAI uses AI to do productive work. Across the company, users are switching from chatbots to agents as their primary form of AI interaction and are deploying an exponentially growing amount of agentic labor.
@@ -128,6 +158,16 @@ Across all user groups—OpenAI, organizational, and individual users—Codex us
 <!-- block:p020 type:paragraph -->
 The shift does not mean every non-developer is using Codex in the same way as an engineer. Rather, it means that more non-developers are using Codex for some kind of agentic work.
 > 这一转变并不意味着每个非开发者都像工程师那样使用 Codex；它意味着更多非开发者开始把 Codex 用于某种智能体式工作。
+
+<!-- block:i007 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_007.png]]
+*Developer*
+> 开发者
+
+<!-- block:i008 type:image -->
+![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_008.png]]
+*Non-developer*
+> 非开发者
 
 <!-- block:h021 type:heading -->
 ### Codex is expanding the horizon of potential productive work

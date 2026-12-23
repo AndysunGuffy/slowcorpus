@@ -37,7 +37,7 @@ def _font_paths(settings: Settings) -> list[str]:
     return [str(p) for p in candidates if p.exists()]
 
 
-def _build_typst_payload(article: BilingualArticle, has_qr: bool) -> dict[str, Any]:
+def _build_typst_payload(article: BilingualArticle, has_qr: bool, available_images: set[str]) -> dict[str, Any]:
     handle = f" ({article.author_handle})" if article.author_handle else ""
     return {
         "article_id": article.article_id,
@@ -64,6 +64,12 @@ def _build_typst_payload(article: BilingualArticle, has_qr: bool) -> dict[str, A
                 "type": b.type,
                 "orig": b.orig,
                 "zh": b.zh or "",
+                "image_rel": (
+                    f"images/{b.image_asset}"
+                    if (b.type == "image" and b.image_asset and b.image_asset in available_images)
+                    else ""
+                ),
+                "image_tall": bool(b.image_tall),
             }
             for b in article.blocks
         ],
@@ -79,9 +85,22 @@ def _build_typst_payload(article: BilingualArticle, has_qr: bool) -> dict[str, A
     }
 
 
-def _stage_typst_dir(article: BilingualArticle, tmp_dir: Path, template_name: str) -> Path:
+def _stage_typst_dir(
+    article: BilingualArticle,
+    tmp_dir: Path,
+    template_name: str,
+    images_src_dir: Path | None = None,
+) -> Path:
     qr_ok = _write_qr_png(article.canonical_url or article.original_url, tmp_dir / "qr.png")
-    payload = _build_typst_payload(article, has_qr=qr_ok)
+    available_images: set[str] = set()
+    if images_src_dir and images_src_dir.exists():
+        dst_img_dir = tmp_dir / "images"
+        dst_img_dir.mkdir(parents=True, exist_ok=True)
+        for img_file in images_src_dir.iterdir():
+            if img_file.is_file() and img_file.suffix.lower() in (".png", ".jpg", ".jpeg", ".svg"):
+                shutil.copy2(img_file, dst_img_dir / img_file.name)
+                available_images.add(img_file.name)
+    payload = _build_typst_payload(article, has_qr=qr_ok, available_images=available_images)
     (tmp_dir / "article.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     typ_dst = tmp_dir / template_name
     shutil.copy2(TEMPLATES_DIR / template_name, typ_dst)
@@ -100,13 +119,19 @@ def render_bilingual_pdfs(
     rm2_pdf = out_dir / f"{article.article_id}-rm2.pdf"
     a4_pdf = out_dir / f"{article.article_id}-a4.pdf"
     fonts = _font_paths(settings)
+    images_src = out_dir / "images"
+    if not images_src.exists():
+        yyyy_mm = article.edition_date[:7] if len(article.edition_date) >= 7 else "archive"
+        alt_src = settings.articles_dir / yyyy_mm / article.article_id / "images"
+        if alt_src.exists():
+            images_src = alt_src
 
     with tempfile.TemporaryDirectory(prefix="corpus_typst_") as tmp:
         tmp_dir = Path(tmp)
-        rm2_typ = _stage_typst_dir(article, tmp_dir, "pdf_rm2.typ")
+        rm2_typ = _stage_typst_dir(article, tmp_dir, "pdf_rm2.typ", images_src_dir=images_src)
         typst.compile(input=str(rm2_typ), output=str(rm2_pdf), font_paths=fonts)
 
-        a4_typ = _stage_typst_dir(article, tmp_dir, "pdf_a4.typ")
+        a4_typ = _stage_typst_dir(article, tmp_dir, "pdf_a4.typ", images_src_dir=images_src)
         typst.compile(input=str(a4_typ), output=str(a4_pdf), font_paths=fonts)
 
     if copy_to_vault:
@@ -129,9 +154,11 @@ def render_rm2_preview_png(
     """Render page 1 of the rM2 157x209mm E-Ink PDF as a crisp PNG preview."""
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fonts = _font_paths(settings)
+    yyyy_mm = article.edition_date[:7] if len(article.edition_date) >= 7 else "archive"
+    images_src = settings.articles_dir / yyyy_mm / article.article_id / "images"
     with tempfile.TemporaryDirectory(prefix="corpus_typst_png_") as tmp:
         tmp_dir = Path(tmp)
-        rm2_typ = _stage_typst_dir(article, tmp_dir, "pdf_rm2.typ")
+        rm2_typ = _stage_typst_dir(article, tmp_dir, "pdf_rm2.typ", images_src_dir=images_src)
         pages = typst.compile(input=str(rm2_typ), format="png", ppi=ppi, font_paths=fonts)
         if isinstance(pages, list) and pages:
             out_png.write_bytes(pages[0])

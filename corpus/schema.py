@@ -76,12 +76,16 @@ def utc_now_iso() -> str:
 
 class BilingualBlock(BaseModel):
     id: str
-    type: Literal["heading", "paragraph", "quote", "code", "list_item"] = "paragraph"
+    type: Literal["heading", "paragraph", "quote", "code", "list_item", "image"] = "paragraph"
     level: int | None = None
     code_lang: str | None = None
     orig: str
     zh: str = ""
     is_highlight: bool = False
+    image_url: str | None = None
+    image_asset: str | None = None
+    image_tall: bool = False
+    vega_spec: dict[str, Any] | None = None
 
 
 class KeyTermItem(BaseModel):

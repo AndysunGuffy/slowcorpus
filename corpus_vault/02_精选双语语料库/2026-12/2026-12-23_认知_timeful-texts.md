@@ -53,29 +53,54 @@ up: '[[00_语料库总入口_MOC]]'
 The most powerful books reach beyond their pages—beyond those few hours in which they’re read—and indelibly transform how serious readers see the world. Few books achieve such transcendent impact, yet given their physical constraints, it’s remarkable that any do. As a medium, books have no direct means of communicating with readers over time. The physical text is stuck on the page, generally read linearly and continuously in a few sittings.
 > 最有力量的书会溢出纸页之外——超出那短短几个小时的阅读——并不可磨灭地改变严肃读者看待世界的方式。很少有书真正做到这一点。大多数书只是被消费：信息被短暂吸收，然后迅速淡忘，几乎不留下持久的认知痕迹。
 
+<!-- block:i001 type:image -->
+![[20261223-cogsci-timeful-texts-4ef87e_fig_001.png]]
+
 <!-- block:p002 type:paragraph -->
 To be transformed by a book, readers must do more than absorb information: they must bathe in the book’s ideas, relate those ideas to experiences in their lives over weeks and months, try on the book’s mental models like a new hat. Unfortunately, readers must drive that process for themselves. Authors can’t easily guide this ongoing sense-making: their words are stuck on pages which have already been read. How might one create a medium which does the job of a book, but which escapes a book’s shackled sense of time? How might one create timeful texts—texts with affordances extending the authored experience over weeks and months, texts which continue the conversation with the reader as they slowly integrate those ideas into their lives?
 > 要被一本书改变，读者必须做的远不止吸收信息：他们必须浸淫于书中的思想，把这些思想与自己生活中的经验联系起来，并在此后数周、数月乃至数年里反复回访这些思想。一本书要真正改变你，它必须在时间中展开——它必须是「有时序的文本」（timeful text）。
+
+<!-- block:i002 type:image -->
+![[20261223-cogsci-timeful-texts-4ef87e_fig_002.png]]
+*This figure illustrates how parts of a book might related to various activities in life, including conversation, other books, and film.*
+> 本图说明一本书的各个部分如何可能与生活中的各种活动相关联，包括对话、其他书籍以及电影。
 
 <!-- block:p003 type:paragraph -->
 Each year, hundreds of thousands of students study Molecular Biology of the Cell. The text presents endless facts and figures, but its goal is not simply to transmit reference material. The book aspires to convey a strong sense of how to think like a cell biologist—a way of looking at questions, at phenomena, and at oneself. For example, it contains nuanced discussions of microscopy techniques, but readers can’t meaningfully try on those ways of thinking while they’re reading. Readers must carry this book’s ideas into their daily interactions in the lab, watching for moments which relate to the exercises or which give meaning to the authors’ advice. This model of change is brittle: the right situation must arise while the book is still fresh in readers’ minds; they must notice the relevance of the situation; they must remember the book’s details; they must reflect on their experience and how it relates to the book’s ideas; and so on.
 > 每年有数十万学生学习《细胞分子生物学》（Molecular Biology of the Cell）。教材呈现无尽的事实与图表，但其目标并不仅仅是传递信息：它希望帮助学生形成一种看待生命的方式。然而，大多数学生很快就会忘掉细节，也很少把书中的思想内化为持久的思维习惯。问题不在于教材写得不好，而在于媒介本身：传统书籍是「一次性」的，它假定理解可以在一次线性阅读中完成。
 
+<!-- block:i003 type:image -->
+![[20261223-cogsci-timeful-texts-4ef87e_fig_003.png]]
+
 <!-- block:p004 type:paragraph -->
 As we consider alternative approaches, we can find inspiration in the world’s most transformative books. Consider texts like the Bible and the Analects of Confucius. People integrate ideas from those books into their lives over time—but not because authors designed them that way. Those books work because they’re surrounded by rich cultural activity. Weekly sermons and communities of practice keep ideas fresh in readers’ minds and facilitate ongoing connections to lived experiences. This is a powerful approach for powerful texts, requiring extensive investment from readers and organizers. We can’t build cathedrals for every book. Sophisticated readers adopt similar methods to study less exalted texts, but most people lack the necessary skills, drive, and cultural contexts. How might we design texts to more widely enable such practices?
 > 当我们思考替代方案时，可以从世界上最具转化力的典籍中获得启发。想想《圣经》与《论语》这类文本：它们被设计成反复诵读、沉思与践行，而不是读一遍就束之高阁。其力量部分来自于反复遭遇——思想在时间中一再显现，逐渐塑形读者的注意与行动。
+
+<!-- block:i004 type:image -->
+![[20261223-cogsci-timeful-texts-4ef87e_fig_004.png]]
 
 <!-- block:p005 type:paragraph -->
 Guided meditation smartphone apps offer a promising design approach. Meditation’s insights unfold slowly. Aspirants are typically advised to practice daily. Over weeks and months, they may begin to experience the world differently. Some concepts in meditation make no sense if you still can’t perceive your breath clearly, so they’re best introduced later. A book on meditation isn’t well-suited to this kind of slow unfurling: much of it may not make sense initially; readers will need to re-read it again and again as their practice progresses. But a guided meditation app’s experience is naturally spread over time. Each day’s session begins and ends with brief instruction. Instructors offer topical prompts throughout the practice. Intermittent repetition can keep old ideas active in students’ minds until they’re ready to engage. Rather than delivering a bound monograph on meditation, instructors can slowly unfurl an idea over hundreds of days. Critically, these apps are a mass medium, just as books are: lessons can be “written” once and redistributed cheaply to huge audiences. Could this approach be applied more generally?
 > 引导式冥想智能手机应用提供了一种有前景的设计路径。冥想的洞见缓慢展开。修行者通常被建议每日练习。随着时间推移，课程会引入新的练习，并重访旧的主题。数字媒介使文本能够「记得」你走到了哪里，并按你的节奏展开——这正是纸质书很难做到的「有时序性」。
 
+<!-- block:i005 type:image -->
+![[20261223-cogsci-timeful-texts-4ef87e_fig_005.png]]
+
 <!-- block:p006 type:paragraph -->
 To engage with a book’s ideas over time, readers must remember its details, and that’s already a challenge. One promising solution lies in spaced repetition memory systems, which allow users to retain large quantities of knowledge reliably and efficiently. Like meditation, these systems involve a daily practice: every day, a reader maintains their memory library by reviewing a few dozen lightweight prompts. Each prompt asks a detailed question, like “What types of stimuli does George Miller’s span of absolute judgment describe?” Each day’s session is different because each prompt repeats on its own schedule. When a user remembers or forgets the answer to a prompt, the system expands or contracts that prompt’s repetition interval along an exponential curve. These expanding intervals allow readers to maintain a collection of thousands of prompts while reviewing only a few dozen each day. Practitioners generally complete their review sessions in moments which would otherwise go unused, like when waiting in line.
 > 要在时间中与一本书的思想持续互动，读者必须记住其细节，而这本身已是挑战。一个有前景的解决方案，在于间隔重复记忆系统（spaced repetition memory systems）。这些系统按经过优化的时间表安排复习，使记忆保持高效：你刚好在快要忘记时被提醒。
 
+<!-- block:i006 type:image -->
+![[20261223-cogsci-timeful-texts-4ef87e_fig_006.png]]
+*This figure illustrates pages of a book being presented along a timeline of expanding intervals.*
+> 本图说明一本书的页面如何沿着一条间隔不断扩大的时间线被呈现出来。
+
 <!-- block:p007 type:paragraph -->
 Despite their efficacy, these systems are not yet widely adopted. One important barrier to adoption is that it’s surprisingly difficult to write good prompts. To explore one potential solution, we created an experimental quantum computing textbook, Quantum Country. It’s written in a “mnemonic medium,” interleaving expert-authored spaced repetition prompts into the reading experience. Our goal was to help readers engage with challenging technical material by supporting their memory. As we interviewed readers, though, we noticed that the regular review sessions didn’t just build detailed retention: the ongoing practice also changed readers’ relationship to the material by maintaining their contact with it over time. These people didn’t just read the book once and proceed with their lives. Quantum Country’s review sessions returned readers to its ideas again and again over weeks and months.
 > 尽管有效，这些系统尚未被广泛采用。一个重要的采用障碍是：写出好的提示（prompt）出人意料地困难。提示必须精准、可检验，并真正抓住值得记住的思想内核。多数人很快放弃，不是因为系统无效，而是因为制作高质量卡片的成本太高。
+
+<!-- block:i007 type:image -->
+![[20261223-cogsci-timeful-texts-4ef87e_fig_007.png]]
 
 <!-- block:p008 type:paragraph -->
 Quantum Country’s prompts are designed to help readers remember technical material, but it may be possible to adapt similar mechanisms to support future timeful texts.

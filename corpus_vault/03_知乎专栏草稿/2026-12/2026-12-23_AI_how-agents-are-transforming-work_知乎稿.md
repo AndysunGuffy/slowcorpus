@@ -43,6 +43,12 @@ tags:
 
 过去一年，我们在 OpenAI 内部亲眼见证了这一转变。Codex 向公众发布后的最初几个月，ChatGPT 仍是公司内部默认的工作 AI 工具。直到 2025 年 8 月，OpenAI 普通员工花在 Codex 上的 token 仍不到 10%。而现在，包括法务与招聘等非技术部门在内的每一个部门，都把 Codex 当作主要的工作 AI 工具。这一模式，反映了我们在智能体工具能力扩展、门槛降低之后，对未来工作形态的判断。
 
+![使用 Codex 的活跃用户占比](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_001.png)
+*图：使用 Codex 的活跃用户占比*
+
+![来自 Codex 的输出 token 占比](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_002.png)
+*图：来自 Codex 的输出 token 占比*
+
 Codex 的采用与其能力同步增长。随着更强模型与新产品功能接入，Codex 能够承担的生产性任务集合不断扩大。在个人用户、组织用户以及 OpenAI 员工三类群体中，我们记录了过去一年的四个趋势：
 
 - 人们用 Codex 做更长时程的工作。到 2026 年 5 月，抽样个人用户中有 80.6% 至少发起过一次估计超过 30 分钟人力工作的 Codex 请求，70.2% 至少有一次估计超过一小时，25.6% 至少有一次估计超过八小时。
@@ -55,13 +61,25 @@ Codex 的采用与其能力同步增长。随着更强模型与新产品功能�
 
 下图估计了跨越四个人力时间门槛的个人用户占比：超过 30 分钟、超过一小时、超过四小时、超过八小时²。从 2025 年 12 月到 2026 年 5 月，发起过估计对应超过 30 分钟人力工作请求的用户占比升至 80.6%；超过一小时的升至 70.2%；对应超过八小时的请求占比从低基数起步、增长最快。
 
+![超过人类时间阈值的请求](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_003.png)
+*图：超过人类时间阈值的请求*
+
 智能体使用的增长也体现在每日 Codex 运行时长上。在 OpenAI 的日活用户中，最重度用户会在单日请求 Codex 运行许多小时的智能体工作。到 2026 年 6 月，第 99 百分位用户经常每天产生超过 60 小时的 Codex 智能体回合，并分布在多个并行智能体上。随着 Codex 更强大、更可并行，用户从一次只问一个答案，转向在一天中编排多项智能体任务。
+
+![按日活跃用户百分位 (DAU percentile) 划分的 Codex 智能体回合小时数 (agent-turn hours)](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_004.png)
+*图：按日活跃用户百分位 (DAU percentile) 划分的 Codex 智能体回合小时数 (agent-turn hours)*
 
 ## 采用仍在从工程师扩展到 OpenAI 的其余部门
 
 OpenAI 的工程师最先、也较渐进地采用 Codex。到 2025 年 12 月，公司平均工程师已把对 OpenAI 产品使用的大部分转向 Codex。如今，平均工程师有 99% 的输出 token 来自 Codex 而非 ChatGPT。法务、财务与招聘更晚（约 2026 年 4 月）才跨到以 Codex 为主，但过渡更快。如今 OpenAI 的平均律师或招聘同事，有超过 85% 的输出 token 来自 Codex。
 
+![自 2025 年 8 月以来 OpenAI 各部门在 Codex 上的工作占比](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_005.png)
+*图：自 2025 年 8 月以来 OpenAI 各部门在 Codex 上的工作占比*
+
 过去六个月，OpenAI 内部的 Codex 使用进一步加深、加强。在活跃内部用户中，各部门合计输出 token 的变化急剧上升。研究部门跳升最大：到 2026 年 6 月，中位数使用量是 2025 年 11 月的 56 倍。客户支持上升 32 倍，工程上升 27 倍；法务增长更渐进，仍达到 11 月水平的 13 倍。
+
+![自 2025 年 11 月以来各部门合计输出 token 的变化](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_006.png)
+*图：自 2025 年 11 月以来各部门合计输出 token 的变化*
 
 这两个模式合在一起说明：Codex 如何改变了 OpenAI 用 AI 做生产性工作的方式。全公司用户正把聊天机器人换成智能体作为主要 AI 交互形态，并部署指数级增长的智能体劳动力。
 
@@ -72,6 +90,12 @@ OpenAI 的工程师最先、也较渐进地采用 Codex。到 2025 年 12 月，
 在所有用户群体——OpenAI、组织与个人——中，Codex 使用都从开发者起步，这本是编码工具的自然受众。但随着 Codex 扩展到更通用的知识工作，非开发者的采用增长得更快。如下方用户增长图所示，在个人、组织与 OpenAI 人群中，每周非开发者用户的增长都快于开发者。到 2026 年 6 月初，个人侧非开发者用户自 2025 年 8 月起增长了 137 倍；组织侧非开发者增长了 189 倍；OpenAI 内部非开发者增长了 12 倍——后者起点本就远高于平均。
 
 这一转变并不意味着每个非开发者都像工程师那样使用 Codex；它意味着更多非开发者开始把 Codex 用于某种智能体式工作。
+
+![开发者](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_007.png)
+*图：开发者*
+
+![非开发者](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_008.png)
+*图：非开发者*
 
 ## Codex 正在扩展可生产工作的边界
 

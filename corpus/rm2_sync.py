@@ -183,14 +183,20 @@ def probe_rm2_host(settings: Settings) -> str | None:
     return None
 
 
-def _remote_file_exists(host: str, remote_path: str) -> bool:
+def _remote_file_size(host: str, remote_path: str) -> int | None:
     proc = subprocess.run(
-        ["ssh", *SSH_BASE_OPTS, host, f"[ -f '{remote_path}' ]"],
+        ["ssh", *SSH_BASE_OPTS, host, f"stat -c%s '{remote_path}' 2>/dev/null || echo -1"],
         capture_output=True,
         text=True,
         timeout=6,
     )
-    return proc.returncode == 0
+    if proc.returncode != 0:
+        return None
+    try:
+        val = int(proc.stdout.strip())
+        return val if val >= 0 else None
+    except ValueError:
+        return None
 
 
 def _ensure_remote_cjk_ui_font(host: str) -> None:
@@ -257,7 +263,9 @@ def sync_pending_to_rm2(
             pdf_path = Path(row["pdf_rm2_path"])
             doc_id = make_rm2_uuid(art.canonical_url)
 
-            if not force and _remote_file_exists(host, f"{XOCHITL_REMOTE_DIR}/{doc_id}.pdf"):
+            local_size = pdf_path.stat().st_size
+            remote_size = None if force else _remote_file_size(host, f"{XOCHITL_REMOTE_DIR}/{doc_id}.pdf")
+            if not force and remote_size == local_size:
                 store.update_rm2_status(art.article_id, "synced")
                 report.skipped_existing_ids.append(art.article_id)
                 continue

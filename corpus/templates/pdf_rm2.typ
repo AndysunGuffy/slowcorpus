@@ -107,6 +107,32 @@
         #text(font: font_zh, size: 10.6pt, weight: "bold", fill: rgb("#1f1f1f"))[#b.zh]
       ]
     ]
+  ] else if b.type == "image" and b.image_rel != "" [
+    #block(
+      width: 100%,
+      stroke: 0.6pt + rgb("#888888"),
+      inset: 6pt,
+      below: 10pt,
+      breakable: false,
+    )[
+      #align(center)[
+        #if b.image_tall [
+          #image(b.image_rel, height: 105mm, fit: "contain")
+        ] else [
+          #image(b.image_rel, width: 95%)
+        ]
+      ]
+      #if b.orig != "" or b.zh != "" [
+        #v(4pt)
+        #if b.orig != "" [
+          #align(center)[#text(font: font_en, size: 8.4pt, style: "italic", fill: rgb("#333333"))[#b.orig]]
+        ]
+        #if b.zh != "" [
+          #v(1.5pt)
+          #align(center)[#text(font: font_zh, size: 8.6pt, fill: rgb("#1f1f1f"))[图注：#b.zh]]
+        ]
+      ]
+    ]
   ] else if b.type == "code" [
     #block(
       width: 100%,

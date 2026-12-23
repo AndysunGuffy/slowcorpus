@@ -35,21 +35,42 @@ tags:
 
 最有力量的书会溢出纸页之外——超出那短短几个小时的阅读——并不可磨灭地改变严肃读者看待世界的方式。很少有书真正做到这一点。大多数书只是被消费：信息被短暂吸收，然后迅速淡忘，几乎不留下持久的认知痕迹。
 
+![原文架构图](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_001.png)
+*图：原文架构图*
+
 要被一本书改变，读者必须做的远不止吸收信息：他们必须浸淫于书中的思想，把这些思想与自己生活中的经验联系起来，并在此后数周、数月乃至数年里反复回访这些思想。一本书要真正改变你，它必须在时间中展开——它必须是「有时序的文本」（timeful text）。
 
 > **原文金句：** To be transformed by a book, readers must do more than absorb information: they must bathe in the book’s ideas, relate those ideas to experiences in their lives over weeks and months, try on the book’s mental models like a new hat. Unfortunately, readers must drive that process for themselves. Authors can’t easily guide this ongoing sense-making: their words are stuck on pages which have already been read. How might one create a medium which does the job of a book, but which escapes a book’s shackled sense of time? How might one create timeful texts—texts with affordances extending the authored experience over weeks and months, texts which continue the conversation with the reader as they slowly integrate those ideas into their lives?
 
+![本图说明一本书的各个部分如何可能与生活中的各种活动相关联，包括对话、其他书籍以及电影。](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_002.png)
+*图：本图说明一本书的各个部分如何可能与生活中的各种活动相关联，包括对话、其他书籍以及电影。*
+
 每年有数十万学生学习《细胞分子生物学》（Molecular Biology of the Cell）。教材呈现无尽的事实与图表，但其目标并不仅仅是传递信息：它希望帮助学生形成一种看待生命的方式。然而，大多数学生很快就会忘掉细节，也很少把书中的思想内化为持久的思维习惯。问题不在于教材写得不好，而在于媒介本身：传统书籍是「一次性」的，它假定理解可以在一次线性阅读中完成。
+
+![原文架构图](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_003.png)
+*图：原文架构图*
 
 当我们思考替代方案时，可以从世界上最具转化力的典籍中获得启发。想想《圣经》与《论语》这类文本：它们被设计成反复诵读、沉思与践行，而不是读一遍就束之高阁。其力量部分来自于反复遭遇——思想在时间中一再显现，逐渐塑形读者的注意与行动。
 
+![原文架构图](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_004.png)
+*图：原文架构图*
+
 引导式冥想智能手机应用提供了一种有前景的设计路径。冥想的洞见缓慢展开。修行者通常被建议每日练习。随着时间推移，课程会引入新的练习，并重访旧的主题。数字媒介使文本能够「记得」你走到了哪里，并按你的节奏展开——这正是纸质书很难做到的「有时序性」。
+
+![原文架构图](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_005.png)
+*图：原文架构图*
 
 要在时间中与一本书的思想持续互动，读者必须记住其细节，而这本身已是挑战。一个有前景的解决方案，在于间隔重复记忆系统（spaced repetition memory systems）。这些系统按经过优化的时间表安排复习，使记忆保持高效：你刚好在快要忘记时被提醒。
 
 > **原文金句：** To engage with a book’s ideas over time, readers must remember its details, and that’s already a challenge. One promising solution lies in spaced repetition memory systems, which allow users to retain large quantities of knowledge reliably and efficiently. Like meditation, these systems involve a daily practice: every day, a reader maintains their memory library by reviewing a few dozen lightweight prompts. Each prompt asks a detailed question, like “What types of stimuli does George Miller’s span of absolute judgment describe?” Each day’s session is different because each prompt repeats on its own schedule. When a user remembers or forgets the answer to a prompt, the system expands or contracts that prompt’s repetition interval along an exponential curve. These expanding intervals allow readers to maintain a collection of thousands of prompts while reviewing only a few dozen each day. Practitioners generally complete their review sessions in moments which would otherwise go unused, like when waiting in line.
 
+![本图说明一本书的页面如何沿着一条间隔不断扩大的时间线被呈现出来。](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_006.png)
+*图：本图说明一本书的页面如何沿着一条间隔不断扩大的时间线被呈现出来。*
+
 尽管有效，这些系统尚未被广泛采用。一个重要的采用障碍是：写出好的提示（prompt）出人意料地困难。提示必须精准、可检验，并真正抓住值得记住的思想内核。多数人很快放弃，不是因为系统无效，而是因为制作高质量卡片的成本太高。
+
+![原文架构图](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_007.png)
+*图：原文架构图*
 
 Quantum Country 的提示旨在帮助读者记住技术材料，但或许可以改造类似机制，以支持未来的有时序文本——不只服务于记忆事实，也服务于更深的理解、迁移与实践。
 

@@ -9,7 +9,12 @@ import uvicorn
 
 from corpus.config import load_settings
 from corpus.obsidian_cms import init_obsidian_vault, refresh_glossary_and_moc
-from corpus.pipeline import ingest_url, rebuild_article_from_obsidian, run_daily_ingest
+from corpus.pipeline import (
+    backfill_diagrams_for_existing_articles,
+    ingest_url,
+    rebuild_article_from_obsidian,
+    run_daily_ingest,
+)
 from corpus.rm2_sync import sync_pending_to_rm2
 from corpus.server import create_app
 from corpus.site_builder import build_static_site
@@ -54,6 +59,9 @@ def main(argv: list[str] | None = None) -> int:
     p_scout.add_argument("--date", default=None, help="Edition date YYYY-MM-DD (default: today)")
     p_scout.add_argument("--ingest", action="store_true", help="Immediately run ingest after scouting")
     p_scout.add_argument("--no-sync-rm2", action="store_true", help="Skip rM2 sync when --ingest is set")
+
+    p_bf = sub.add_parser("backfill-diagrams", help="Extract & embed missing diagrams/Vega-Lite charts for existing articles")
+    p_bf.add_argument("--force-sync-rm2", action="store_true", help="Force re-upload updated PDFs to reMarkable 2")
 
     args = parser.parse_args(argv)
     settings = load_settings()
@@ -144,6 +152,14 @@ def main(argv: list[str] | None = None) -> int:
         if args.ingest:
             res = run_daily_ingest(settings, store, sync_rm2=not args.no_sync_rm2)
             print(f"Ingested ({len(res['ingested_ids'])}): {res['ingested_ids']}")
+        return 0
+
+    if args.command == "backfill-diagrams":
+        res = backfill_diagrams_for_existing_articles(settings, store, force_sync_rm2=args.force_sync_rm2)
+        print(f"Backfilled diagrams: {json.dumps(res['updated_counts'], ensure_ascii=False)}")
+        rep = res.get("rm2_report")
+        if rep:
+            print(f"rM2 sync: online={rep.online} synced={len(rep.synced_ids)} reload={rep.reload_status}")
         return 0
 
     return 1

@@ -141,6 +141,11 @@ In this section, we’ll explore the common patterns for agentic systems we’ve
 The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory. Our current models can actively use these capabilities—generating their own search queries, selecting appropriate tools, and determining what information to retain.
 > 智能体系统的基本构建模块，是经过检索 (retrieval)、工具 (tools) 与记忆 (memory) 等增强能力强化的大语言模型。我们当前的模型能够主动运用这些能力——自行生成搜索查询、选择合适的工具，并决定保留哪些信息。
 
+<!-- block:i001 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_001.png]]
+*The augmented LLM*
+> 增强型大语言模型 (Augmented LLM)
+
 <!-- block:p024 type:paragraph -->
 We recommend focusing on two key aspects of the implementation: tailoring these capabilities to your specific use case and ensuring they provide an easy, well-documented interface for your LLM. While there are many ways to implement these augmentations, one approach is through our recently released Model Context Protocol, which allows developers to integrate with a growing ecosystem of third-party tools with a simple client implementation.
 > 我们建议在实现上聚焦两个方面：将这些能力针对你的具体用例进行定制，并确保它们为大语言模型提供易于使用、文档完善的接口。实现这些增强能力的方式有很多，其中一种是通过我们最近发布的模型上下文协议 (Model Context Protocol)，它允许开发者借助简单的客户端实现，接入不断壮大的第三方工具生态。
@@ -156,6 +161,11 @@ For the remainder of this post, we'll assume each LLM call has access to these a
 <!-- block:p027 type:paragraph -->
 Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one. You can add programmatic checks (see "gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.
 > 提示链 (Prompt chaining) 将任务分解为一系列步骤，其中每一次大语言模型调用都处理上一次调用的输出。你可以在任意中间步骤加入程序化检查（见下图中的“门控 (gate)”），以确保流程仍在正轨上。
+
+<!-- block:i002 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_002.png]]
+*The prompt chaining workflow*
+> 提示链工作流 (Prompt Chaining)
 
 <!-- block:p028 type:paragraph -->
 When to use this workflow: This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks. The main goal is to trade off latency for higher accuracy, by making each LLM call an easier task.
@@ -180,6 +190,11 @@ Examples where prompt chaining is useful:
 <!-- block:p033 type:paragraph -->
 Routing classifies an input and directs it to a specialized followup task. This workflow allows for separation of concerns, and building more specialized prompts. Without this workflow, optimizing for one kind of input can hurt performance on other inputs.
 > 路由会对输入进行分类，并将其导向专门的后续任务。这种工作流有助于实现关注点分离，并构建更专门化的提示词。若没有这种工作流，针对某一类输入进行优化，可能会损害对其他输入的表现。
+
+<!-- block:i003 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_003.png]]
+*The routing workflow*
+> 路由工作流 (Routing)
 
 <!-- block:p034 type:paragraph -->
 When to use this workflow: Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.
@@ -212,6 +227,11 @@ LLMs can sometimes work simultaneously on a task and have their outputs aggregat
 <!-- block:l041 type:list_item -->
 - Voting: Running the same task multiple times to get diverse outputs.
 > 投票 (Voting)：多次运行同一任务以获得多样化的输出。
+
+<!-- block:i004 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_004.png]]
+*The parallelization workflow*
+> 并行化工作流 (Parallelization)
 
 <!-- block:p042 type:paragraph -->
 When to use this workflow: Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed for higher confidence results. For complex tasks with multiple considerations, LLMs generally perform better when each consideration is handled by a separate LLM call, allowing focused attention on each specific aspect.
@@ -253,6 +273,11 @@ Examples where parallelization is useful:
 In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.
 > 在编排者-工作者工作流中，一个中心 LLM 会动态拆解任务，将其委派给工作者 LLM，并综合它们的结果。
 
+<!-- block:i005 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_005.png]]
+*The orchestrator-workers workflow*
+> 编排器–工作者工作流 (Orchestrator-Workers)
+
 <!-- block:p052 type:paragraph -->
 When to use this workflow: This workflow is well-suited for complex tasks where you can’t predict the subtasks needed (in coding, for example, the number of files that need to be changed and the nature of the change in each file likely depend on the task). Whereas it’s topographically similar, the key difference from parallelization is its flexibility—subtasks aren't pre-defined, but determined by the orchestrator based on the specific input.
 > 何时使用此工作流：该工作流非常适合那些无法预先预测所需子任务的复杂任务（例如在编程中，需要修改的文件数量以及每个文件中变更的性质，很可能取决于具体任务）。尽管它在拓扑结构上与并行化相似，但关键区别在于灵活性——子任务并非预先定义，而是由编排者根据具体输入来确定。
@@ -277,6 +302,11 @@ Example where orchestrator-workers is useful:
 In the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.
 > 在评估器-优化器工作流 (evaluator-optimizer workflow) 中，一次大语言模型 (LLM) 调用生成回复，另一次则在循环中提供评估与反馈。
 
+<!-- block:i006 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_006.png]]
+*The evaluator-optimizer workflow*
+> 评估器–优化器工作流 (Evaluator-Optimizer)
+
 <!-- block:p058 type:paragraph -->
 When to use this workflow: This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value. The two signs of good fit are, first, that LLM responses can be demonstrably improved when a human articulates their feedback; and second, that the LLM can provide such feedback. This is analogous to the iterative writing process a human writer might go through when producing a polished document.
 > 何时使用此工作流：当我们拥有清晰的评估标准，且迭代优化能带来可衡量的价值时，这一工作流尤为有效。判断其是否适用有两个标志：第一，当人类清晰表达反馈时，LLM 的回复能够被切实改进；第二，LLM 本身也能提供此类反馈。这类似于人类作者在打磨一篇精炼文稿时所经历的迭代写作过程。
@@ -296,6 +326,11 @@ Examples where evaluator-optimizer is useful:
 <!-- block:h062 type:heading -->
 #### Agents
 > 智能体
+
+<!-- block:i007 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_007.png]]
+*Autonomous agent*
+> 自主智能体 (Autonomous Agent)
 
 <!-- block:p063 type:paragraph -->
 Agents are emerging in production as LLMs mature in key capabilities—understanding complex inputs, engaging in reasoning and planning, using tools reliably, and recovering from errors. Agents begin their work with either a command from, or interactive discussion with, the human user. Once the task is clear, agents plan and operate independently, potentially returning to the human for further information or judgement. During execution, it's crucial for the agents to gain “ground truth” from the environment at each step (such as tool call results or code execution) to assess its progress. Agents can then pause for human feedback at checkpoints or when encountering blockers. The task often terminates upon completion, but it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control.
@@ -328,6 +363,11 @@ The following examples are from our own implementations:
 <!-- block:l070 type:list_item -->
 - Our “computer use” reference implementation, where Claude uses a computer to accomplish tasks.
 > 我们的“计算机使用 (computer use)”参考实现，其中 Claude 使用计算机来完成任务。
+
+<!-- block:i008 type:image -->
+![[20261223-ai-building-effective-ai-agents-7d24e5_fig_008.png]]
+*High-level flow of a coding agent*
+> 编程智能体的高层流程
 
 <!-- block:h071 type:heading -->
 ### Combining and customizing these patterns

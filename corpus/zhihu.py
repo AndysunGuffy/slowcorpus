@@ -69,6 +69,20 @@ def compose_zhihu_draft(
             html_parts.append("</ul>")
             in_list = False
 
+        if b.type == "image":
+            if b.image_asset:
+                pub_url = f"https://slowcorpus.com/images/{article.article_id}/{b.image_asset}"
+                cap = (b.zh or b.orig or "原文架构图").strip()
+                md_lines.append(f"![{cap}]({pub_url})")
+                if cap:
+                    md_lines.append(f"*图：{cap}*")
+                md_lines.append("")
+                html_parts.append(
+                    f'<figure><img src="{html_lib.escape(pub_url)}" alt="{html_lib.escape(cap)}" />'
+                    f"<figcaption>{html_lib.escape(cap)}</figcaption></figure>"
+                )
+            continue
+
         zh_text = (b.zh or b.orig).strip()
         if b.type == "heading":
             lvl = 2 if (b.level or 2) <= 2 else 3

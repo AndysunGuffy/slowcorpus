@@ -535,6 +535,45 @@ a:hover { text-decoration: underline; }
   margin: 0;
 }
 
+.b-figure {
+  margin: 22px auto;
+  max-width: 860px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.b-figure img {
+  max-width: 100%;
+  max-height: 620px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+.b-figure figcaption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2ddd4;
+  color: #333333;
+}
+
+.fig-cap-orig {
+  font-family: "Charter", Georgia, serif;
+  font-style: italic;
+  font-size: 13.5px;
+  color: #444444;
+}
+
+.fig-cap-zh {
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: #1c1b18;
+}
+
 .en-hint {
   text-align: center;
   font-size: 12.5px;

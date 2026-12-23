@@ -10,7 +10,7 @@ tags:
 
 > [!summary] 语料库实时状态
 > - **已入库精读长文**：**4** 篇（AI / Agent 工程 `2` 篇 ｜ 认知 / 教育 / 硬件交互 `2` 篇）
-> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `4` 篇
+> - **reMarkable 2 同步**：已同步 `1` 篇 ｜ 待推队列 `3` 篇
 > - **沉淀术语与地道表达**：**25** 条 → [[00_术语总索引]]
 > - **落选高分候选池**：共 `6` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
 
@@ -29,5 +29,5 @@ corpus build-site      # 导出纯静态站点到 site_dist/（用于 Cloudflare
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-23 | 认知 | [[2026-12-23_认知_timeful-texts]] | [[2026-12-23_认知_timeful-texts_知乎稿]] | [[20261223-cogsci-timeful-texts-4ef87e-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-23 | AI | [[2026-12-23_AI_how-agents-are-transforming-work]] | [[2026-12-23_AI_how-agents-are-transforming-work_知乎稿]] | [[20261223-ai-how-agents-are-transforming-work-2b6976-rm2.pdf]] | ⏳ 待同步 |
-| 2026-12-23 | 认知 | [[2026-12-23_认知_why-books-don-t-work]] | [[2026-12-23_认知_why-books-don-t-work_知乎稿]] | [[20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf]] | ⏳ 待同步 |
+| 2026-12-23 | 认知 | [[2026-12-23_认知_why-books-don-t-work]] | [[2026-12-23_认知_why-books-don-t-work_知乎稿]] | [[20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf]] | ✅ 已同步 |
 | 2026-12-23 | AI | [[2026-12-23_AI_building-effective-ai-agents]] | [[2026-12-23_AI_building-effective-ai-agents_知乎稿]] | [[20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf]] | ⏳ 待同步 |

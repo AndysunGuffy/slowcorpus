@@ -146,8 +146,12 @@ async def enrich_and_translate_article_async(
 
     Returns (updated_article, zhihu_title_candidates, zhihu_lead_in_zh).
     """
-    non_code_blocks = [b for b in article.blocks if b.type != "code"]
-    untranslated = [b for b in non_code_blocks if not b.zh.strip()]
+    translatable_blocks = [
+        b
+        for b in article.blocks
+        if b.type != "code" and (b.type != "image" or len(b.orig.strip()) >= 3)
+    ]
+    untranslated = [b for b in translatable_blocks if not b.zh.strip()]
     needs_meta = (
         not article.title_zh.strip()
         or len(article.tldr_zh) < 2
