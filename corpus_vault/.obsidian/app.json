@@ -1,0 +1,9 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "01_Inbox_每日投递与待审",
+  "attachmentFolderPath": "99_模板与PDF归档/PDF",
+  "showFrontmatter": true,
+  "propertiesInDocument": "visible",
+  "readableLineLength": true
+}

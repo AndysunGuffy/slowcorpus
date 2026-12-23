@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ article.title_zh or article.title_orig }} (A4 双栏对照)</title>
+  <style>
+    {% if font_url %}
+    @font-face {
+      font-family: "LXGWWenKaiLocal";
+      src: url("{{ font_url }}") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    {% endif %}
+
+    @page {
+      size: A4;
+      margin: 14mm 13mm 16mm 13mm;
+      @bottom-left {
+        content: "SlowCorpus Bilingual A4 · {{ article.edition_date }}";
+        font-family: "LXGWWenKaiLocal", "PingFang SC", Georgia, serif;
+        font-size: 7.5pt;
+        color: #555555;
+      }
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font-family: Georgia, serif;
+        font-size: 7.5pt;
+        color: #555555;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #111111;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .doc-header {
+      border-top: 2.2pt solid #111111;
+      border-bottom: 1pt solid #333333;
+      padding: 9pt 0 10pt 0;
+      margin-bottom: 12pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14pt;
+    }
+
+    .doc-meta {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 0.9pt solid #111111;
+      padding: 1.5pt 7pt;
+      font-family: "LXGWWenKaiLocal", "PingFang SC", sans-serif;
+      font-size: 8pt;
+      margin-bottom: 5pt;
+    }
+
+    .title-zh {
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 16.5pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 4pt 0;
+    }
+
+    .title-orig {
+      font-family: "Charter", "Georgia", serif;
+      font-size: 11.5pt;
+      color: #333333;
+      margin: 0 0 6pt 0;
+    }
+
+    .meta-line {
+      font-family: "LXGWWenKaiLocal", "PingFang SC", sans-serif;
+      font-size: 8.4pt;
+      line-height: 1.55;
+      color: #2c2c2c;
+    }
+
+    .meta-url {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 7.4pt;
+      color: #444444;
+      word-break: break-all;
+    }
+
+    .qr-box {
+      width: 64pt;
+      text-align: center;
+      border: 0.8pt solid #222222;
+      padding: 3pt;
+      flex-shrink: 0;
+    }
+
+    .qr-box img {
+      width: 56pt;
+      height: 56pt;
+      display: block;
+      margin: 0 auto 2pt auto;
+    }
+
+    .qr-caption {
+      font-family: "LXGWWenKaiLocal", "PingFang SC", sans-serif;
+      font-size: 6.8pt;
+    }
+
+    .brief-box {
+      background: #f8f8f8;
+      border-left: 2.5pt solid #111111;
+      padding: 7pt 10pt;
+      margin-bottom: 13pt;
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 9pt;
+      line-height: 1.55;
+      break-inside: avoid;
+    }
+
+    .brief-box ul {
+      margin: 4pt 0 0 0;
+      padding-left: 14pt;
+    }
+
+    .col-headers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16pt;
+      border-bottom: 0.8pt solid #666666;
+      padding-bottom: 4pt;
+      margin-bottom: 8pt;
+      font-family: "LXGWWenKaiLocal", "PingFang SC", sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #444444;
+      letter-spacing: 0.5pt;
+    }
+
+    .bilingual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 16pt;
+      margin-bottom: 8.5pt;
+      break-inside: avoid-page;
+      align-items: start;
+    }
+
+    .row-heading {
+      margin-top: 12pt;
+      margin-bottom: 6pt;
+      padding-bottom: 3pt;
+      border-bottom: 0.6pt solid #aaaaaa;
+      break-after: avoid;
+    }
+
+    .cell-orig {
+      font-family: "Charter", "Georgia", serif;
+      font-size: 9.7pt;
+      line-height: 1.5;
+      color: #111111;
+    }
+
+    .cell-zh {
+      font-family: "LXGWWenKaiLocal", "Songti SC", "PingFang SC", serif;
+      font-size: 9.3pt;
+      line-height: 1.65;
+      color: #1a1a1a;
+    }
+
+    .row-heading .cell-orig {
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .row-heading .cell-zh {
+      font-size: 10.6pt;
+      font-weight: 700;
+    }
+
+    .row-quote .cell-orig,
+    .row-quote .cell-zh {
+      border-left: 2pt solid #444444;
+      padding-left: 7pt;
+      font-style: italic;
+    }
+
+    .row-list .cell-orig::before,
+    .row-list .cell-zh::before {
+      content: "• ";
+      font-weight: 700;
+    }
+
+    .row-code {
+      grid-template-columns: 1fr;
+    }
+
+    .row-code pre {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 8pt;
+      line-height: 1.4;
+      background: #f6f6f6;
+      border: 0.6pt solid #cccccc;
+      padding: 6pt 8pt;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .glossary-section {
+      margin-top: 16pt;
+      padding-top: 8pt;
+      border-top: 1.4pt solid #111111;
+    }
+
+    .glossary-section h2 {
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 11.5pt;
+      margin: 0 0 8pt 0;
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8pt 14pt;
+    }
+
+    .term-card {
+      border: 0.6pt solid #cccccc;
+      padding: 6pt 8pt;
+      break-inside: avoid;
+    }
+
+    .term-head {
+      font-family: "Charter", "LXGWWenKaiLocal", serif;
+      font-size: 9.2pt;
+      font-weight: 700;
+      margin-bottom: 2pt;
+    }
+
+    .term-exp {
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 8.6pt;
+      line-height: 1.48;
+      color: #222222;
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="doc-meta">
+      <div class="badge">{{ article.edition_date }} · {{ article.track_label }} · A4 双栏精读版</div>
+      <h1 class="title-zh">{{ article.title_zh or article.title_orig }}</h1>
+      <div class="title-orig">{{ article.title_orig }}</div>
+      <div class="meta-line">
+        <strong>来源：</strong>{{ article.source_platform }} ｜ <strong>作者：</strong>{{ article.author_name }}{% if article.author_handle %} ({{ article.author_handle }}){% endif %} ｜ <strong>发布：</strong>{{ article.published_at or "见原文" }} ｜ <strong>语种：</strong>{{ article.source_lang | upper }} ↔ 中文
+      </div>
+      <div class="meta-url">{{ article.canonical_url }}</div>
+    </div>
+    {% if qr_data_uri %}
+    <div class="qr-box">
+      <img src="{{ qr_data_uri }}" alt="QR" />
+      <div class="qr-caption">原文直达</div>
+    </div>
+    {% endif %}
+  </header>
+
+  <section class="brief-box">
+    <div><strong>今日入选理由：</strong>{{ article.why_selected_zh or "今日赛道精选深度长文。" }}</div>
+    {% if article.tldr_zh %}
+    <ul>
+      {% for item in article.tldr_zh %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <div class="col-headers">
+    <div>ORIGINAL TEXT ({{ article.source_lang | upper }})</div>
+    <div>简体中文精译 (CHINESE)</div>
+  </div>
+
+  <main>
+    {% for b in article.blocks %}
+      {% if b.type == "code" %}
+        <div class="bilingual-row row-code">
+          <pre>{{ b.orig }}</pre>
+        </div>
+      {% else %}
+        <div class="bilingual-row {% if b.type == 'heading' %}row-heading{% elif b.type == 'quote' %}row-quote{% elif b.type == 'list_item' %}row-list{% endif %}">
+          <div class="cell-orig">{{ b.orig }}</div>
+          <div class="cell-zh">{{ b.zh or b.orig }}</div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </main>
+
+  {% if article.key_terms %}
+  <section class="glossary-section">
+    <h2>核心术语与高价值英文表达 (Key Terms &amp; Expressions)</h2>
+    <div class="glossary-grid">
+      {% for kt in article.key_terms %}
+      <div class="term-card">
+        <div class="term-head">{{ kt.term_orig }} — {{ kt.term_zh }}</div>
+        <div class="term-exp">{{ kt.explanation_zh }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</body>
+</html>

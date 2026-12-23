@@ -1,0 +1,87 @@
+{
+  "edition_date": "2026-12-23",
+  "winners": [
+    {
+      "track": "ai",
+      "title_orig": "Building effective AI agents",
+      "title_zh": "",
+      "source_platform": "Anthropic Engineering (via X)",
+      "author_name": "Erik Schluntz & Barry Zhang",
+      "author_handle": "@AnthropicAI",
+      "original_url": "https://x.com/AnthropicAI",
+      "canonical_url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "published_at": "2024-12-19",
+      "source_lang": "en",
+      "engagement": {"likes": 18400, "bookmarks": 24600, "reposts": 4100},
+      "why_selected_zh": "Anthropic 一线工程师总结的 Agent 架构黄金指南：清晰界定 Workflow 与自主 Agent 边界，反驳过度封装框架，给出 5 种可组合编排模式与 ACI 工具接口设计原则，极具长期工程参考价值。",
+      "needs_fulltext_fetch": true,
+      "blocks": []
+    },
+    {
+      "track": "cogsci",
+      "title_orig": "Why books don't work",
+      "title_zh": "",
+      "source_platform": "Andy Matuschak Essay (via X)",
+      "author_name": "Andy Matuschak",
+      "author_handle": "@andy_matuschak",
+      "original_url": "https://x.com/andy_matuschak",
+      "canonical_url": "https://andymatuschak.org/books/",
+      "published_at": "2019-10-01",
+      "source_lang": "en",
+      "engagement": {"likes": 9200, "bookmarks": 13500, "reposts": 2100},
+      "why_selected_zh": "认知科学与思维工具领域的里程碑长文：深入剖析为什么传统书籍作为知识传递媒介存在结构性记忆流失，并从检索练习与间隔重复推导出下一代嵌入式记忆媒介的设计蓝图。",
+      "needs_fulltext_fetch": true,
+      "blocks": []
+    }
+  ],
+  "runner_ups": [
+    {
+      "edition_date": "2026-12-23",
+      "track": "ai",
+      "title": "Claude Code: Best practices for agentic coding",
+      "source_platform": "Anthropic Engineering (via X)",
+      "author_name": "Anthropic Engineering",
+      "author_handle": "@AnthropicAI",
+      "original_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "canonical_url": "https://www.anthropic.com/engineering/claude-code-best-practices",
+      "published_at": "2025-04-18",
+      "reason_short_zh": "总结真实代码库中 Agent 编程工作流、CLAUDE.md 上下文治理与测试驱动验证实践。"
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "ai",
+      "title": "Here's how I use LLMs to help me write code",
+      "source_platform": "Simon Willison's Weblog (via X)",
+      "author_name": "Simon Willison",
+      "author_handle": "@simonw",
+      "original_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/",
+      "canonical_url": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/",
+      "published_at": "2025-03-11",
+      "reason_short_zh": "一线资深工程师拆解日常用 LLM 写代码的真实心法、上下文投喂技巧与反幻觉检查清单。"
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "title": "Embark: Dynamic documents for making plans",
+      "source_platform": "Ink & Switch (via X)",
+      "author_name": "Ink & Switch",
+      "author_handle": "@inkandswitch",
+      "original_url": "https://www.inkandswitch.com/embark/",
+      "canonical_url": "https://www.inkandswitch.com/embark/",
+      "published_at": "2023-10-01",
+      "reason_short_zh": "探索将普通笔记文档升级为可交互计算媒介的界面原型，极具软件交互设计启发。"
+    },
+    {
+      "edition_date": "2026-12-23",
+      "track": "cogsci",
+      "title": "How can we develop transformative tools for thought?",
+      "source_platform": "Numinous Productions (via X)",
+      "author_name": "Andy Matuschak & Michael Nielsen",
+      "author_handle": "@michael_nielsen",
+      "original_url": "https://numinous.productions/ttft/",
+      "canonical_url": "https://numinous.productions/ttft/",
+      "published_at": "2019-10-01",
+      "reason_short_zh": "系统论述「思维工具」如何重塑人类深度理解复杂学科的认知边界。"
+    }
+  ]
+}

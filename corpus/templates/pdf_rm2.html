@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ article.title_zh or article.title_orig }}</title>
+  <style>
+    {% if font_url %}
+    @font-face {
+      font-family: "LXGWWenKaiLocal";
+      src: url("{{ font_url }}") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+    }
+    {% endif %}
+
+    @page {
+      size: 157mm 209mm;
+      margin: 11mm 16mm 14mm 11mm;
+      @bottom-left {
+        content: "SlowCorpus · {{ article.edition_date }} · {{ article.track_short }}";
+        font-family: "LXGWWenKaiLocal", "PingFang SC", Georgia, serif;
+        font-size: 7.2pt;
+        color: #444444;
+      }
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font-family: Georgia, serif;
+        font-size: 7.2pt;
+        color: #444444;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cover-header {
+      border-top: 2.2pt solid #000000;
+      border-bottom: 1.2pt solid #000000;
+      padding: 8pt 0 9pt 0;
+      margin-bottom: 10pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10pt;
+    }
+
+    .cover-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-pill {
+      display: inline-block;
+      border: 1pt solid #000000;
+      padding: 1.5pt 6pt;
+      font-family: "LXGWWenKaiLocal", "PingFang SC", "Songti SC", serif;
+      font-size: 7.8pt;
+      letter-spacing: 0.4pt;
+      margin-bottom: 5pt;
+    }
+
+    .title-zh {
+      font-family: "LXGWWenKaiLocal", "Songti SC", "PingFang SC", serif;
+      font-size: 15.5pt;
+      line-height: 1.32;
+      font-weight: 700;
+      margin: 0 0 4pt 0;
+      color: #000000;
+    }
+
+    .title-orig {
+      font-family: "Charter", "Georgia", "Times New Roman", serif;
+      font-size: 11.2pt;
+      line-height: 1.32;
+      font-weight: 600;
+      margin: 0 0 6pt 0;
+      color: #1f1f1f;
+    }
+
+    .meta-grid {
+      font-family: "LXGWWenKaiLocal", "PingFang SC", sans-serif;
+      font-size: 8.2pt;
+      line-height: 1.5;
+      color: #222222;
+    }
+
+    .meta-url {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 7pt;
+      color: #333333;
+      word-break: break-all;
+      margin-top: 2pt;
+    }
+
+    .qr-box {
+      width: 62pt;
+      flex-shrink: 0;
+      text-align: center;
+      border: 0.8pt solid #000000;
+      padding: 3pt;
+    }
+
+    .qr-box img {
+      width: 54pt;
+      height: 54pt;
+      display: block;
+      margin: 0 auto 2pt auto;
+    }
+
+    .qr-caption {
+      font-family: "LXGWWenKaiLocal", "PingFang SC", sans-serif;
+      font-size: 6.8pt;
+      color: #000000;
+    }
+
+    .brief-box {
+      border: 0.9pt solid #000000;
+      padding: 7pt 9pt;
+      margin-bottom: 12pt;
+      break-inside: avoid;
+    }
+
+    .brief-label {
+      font-family: "LXGWWenKaiLocal", "PingFang SC", sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.5pt;
+      margin: 0 0 3pt 0;
+      text-transform: uppercase;
+    }
+
+    .brief-why {
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 9.2pt;
+      line-height: 1.55;
+      margin: 0 0 6pt 0;
+      color: #111111;
+    }
+
+    .tldr-list {
+      margin: 0;
+      padding-left: 13pt;
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 9pt;
+      line-height: 1.52;
+      color: #111111;
+    }
+
+    .tldr-list li {
+      margin-bottom: 2.5pt;
+    }
+
+    .block {
+      margin-bottom: 9.5pt;
+      break-inside: avoid-page;
+    }
+
+    .block-heading {
+      margin-top: 13pt;
+      margin-bottom: 7pt;
+      border-bottom: 0.7pt solid #333333;
+      padding-bottom: 3pt;
+      break-after: avoid;
+    }
+
+    .h-orig {
+      font-family: "Charter", "Georgia", serif;
+      font-size: 12.2pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 2pt 0;
+      color: #000000;
+    }
+
+    .h-zh {
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 11pt;
+      font-weight: 700;
+      line-height: 1.38;
+      margin: 0;
+      color: #1a1a1a;
+    }
+
+    .p-orig {
+      font-family: "Charter", "Georgia", "Times New Roman", serif;
+      font-size: 11.1pt;
+      line-height: 1.5;
+      margin: 0 0 3.5pt 0;
+      color: #000000;
+      text-align: left;
+    }
+
+    .p-zh {
+      font-family: "LXGWWenKaiLocal", "Songti SC", "PingFang SC", serif;
+      font-size: 10.1pt;
+      line-height: 1.66;
+      margin: 0;
+      padding-left: 7pt;
+      border-left: 1.6pt solid #3a3a3a;
+      color: #1d1d1d;
+    }
+
+    .block-quote {
+      border-left: 2.4pt solid #000000;
+      padding-left: 8pt;
+      margin: 8pt 0 10pt 2pt;
+    }
+
+    .block-quote .p-orig {
+      font-style: italic;
+    }
+
+    .block-quote .p-zh {
+      border-left: none;
+      padding-left: 0;
+      color: #222222;
+    }
+
+    .block-list .p-orig::before {
+      content: "• ";
+      font-weight: 700;
+    }
+
+    .block-code pre {
+      font-family: "SF Mono", "Menlo", "Monaco", monospace;
+      font-size: 8.2pt;
+      line-height: 1.42;
+      border: 0.8pt solid #222222;
+      padding: 6pt 7pt;
+      margin: 0 0 3pt 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #000000;
+    }
+
+    .glossary-section {
+      margin-top: 15pt;
+      padding-top: 8pt;
+      border-top: 1.6pt solid #000000;
+      break-before: auto;
+    }
+
+    .glossary-title {
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 12pt;
+      font-weight: 700;
+      margin: 0 0 7pt 0;
+    }
+
+    .term-item {
+      margin-bottom: 6pt;
+      padding-bottom: 5pt;
+      border-bottom: 0.5pt dotted #555555;
+      break-inside: avoid;
+    }
+
+    .term-head {
+      font-family: "Charter", "LXGWWenKaiLocal", serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .term-exp {
+      font-family: "LXGWWenKaiLocal", "Songti SC", serif;
+      font-size: 9.2pt;
+      line-height: 1.5;
+      margin: 2pt 0 0 0;
+      color: #1f1f1f;
+    }
+
+    .term-ex {
+      font-family: "Charter", "Georgia", serif;
+      font-style: italic;
+      font-size: 8.5pt;
+      color: #333333;
+      margin: 1.5pt 0 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="cover-header">
+    <div class="cover-main">
+      <div class="track-pill">{{ article.edition_date }} · {{ article.track_label }}</div>
+      <h1 class="title-zh">{{ article.title_zh or article.title_orig }}</h1>
+      <div class="title-orig">{{ article.title_orig }}</div>
+      <div class="meta-grid">
+        <div><strong>来源：</strong>{{ article.source_platform }} ｜ <strong>作者：</strong>{{ article.author_name }}{% if article.author_handle %} ({{ article.author_handle }}){% endif %}</div>
+        <div><strong>发布时间：</strong>{{ article.published_at or "见原文" }} ｜ <strong>语种：</strong>{{ article.source_lang | upper }} ↔ 中文 ｜ <strong>约 {{ article.word_count }} 词 · {{ article.reading_minutes }} 分钟</strong></div>
+        <div class="meta-url">{{ article.canonical_url }}</div>
+      </div>
+    </div>
+    {% if qr_data_uri %}
+    <div class="qr-box">
+      <img src="{{ qr_data_uri }}" alt="QR" />
+      <div class="qr-caption">扫码看原文</div>
+    </div>
+    {% endif %}
+  </header>
+
+  <section class="brief-box">
+    <div class="brief-label">今日入选理由 · Why This One Today</div>
+    <p class="brief-why">{{ article.why_selected_zh or "今日赛道严选高密度深度长文。" }}</p>
+    {% if article.tldr_zh %}
+    <div class="brief-label">核心洞察 · TL;DR</div>
+    <ul class="tldr-list">
+      {% for item in article.tldr_zh %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <main>
+    {% for b in article.blocks %}
+      {% if b.type == "heading" %}
+        <div class="block block-heading">
+          <div class="h-orig">{{ b.orig }}</div>
+          {% if b.zh %}<div class="h-zh">{{ b.zh }}</div>{% endif %}
+        </div>
+      {% elif b.type == "code" %}
+        <div class="block block-code">
+          <pre>{{ b.orig }}</pre>
+          {% if b.zh %}<div class="p-zh">{{ b.zh }}</div>{% endif %}
+        </div>
+      {% elif b.type == "quote" %}
+        <div class="block block-quote">
+          <p class="p-orig">{{ b.orig }}</p>
+          {% if b.zh %}<p class="p-zh">{{ b.zh }}</p>{% endif %}
+        </div>
+      {% elif b.type == "list_item" %}
+        <div class="block block-list">
+          <p class="p-orig">{{ b.orig }}</p>
+          {% if b.zh %}<p class="p-zh">{{ b.zh }}</p>{% endif %}
+        </div>
+      {% else %}
+        <div class="block">
+          <p class="p-orig">{{ b.orig }}</p>
+          {% if b.zh %}<p class="p-zh">{{ b.zh }}</p>{% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </main>
+
+  {% if article.key_terms %}
+  <section class="glossary-section">
+    <h2 class="glossary-title">核心术语与高价值英文表达 (Key Terms &amp; Expressions)</h2>
+    {% for kt in article.key_terms %}
+    <div class="term-item">
+      <div class="term-head">{{ kt.term_orig }} — {{ kt.term_zh }}</div>
+      <div class="term-exp">{{ kt.explanation_zh }}</div>
+      {% if kt.example_orig %}<div class="term-ex">“{{ kt.example_orig }}”</div>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</body>
+</html>

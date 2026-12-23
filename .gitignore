@@ -1,0 +1,16 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+assets/fonts/*.ttf
+assets/fonts/*.otf
+data/corpus.db
+data/corpus.db-journal
+data/corpus.db-wal
+data/corpus.db-shm
+site_dist/
+*.egg-info/
+dist/
+build/

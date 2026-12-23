@@ -1,0 +1,142 @@
+from __future__ import annotations
+
+import json
+import shutil
+import tempfile
+from pathlib import Path
+from typing import Any
+
+import qrcode
+import typst
+
+from corpus.config import Settings
+from corpus.schema import BilingualArticle
+
+
+TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
+
+
+def _write_qr_png(url: str, out_path: Path) -> bool:
+    if not url:
+        return False
+    qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=5, border=1)
+    qr.add_data(url)
+    qr.make(fit=True)
+    img = qr.make_image(fill_color="black", back_color="white")
+    img.save(out_path)
+    return True
+
+
+def _font_paths(settings: Settings) -> list[str]:
+    candidates = [
+        settings.font_path.parent,
+        Path("/System/Library/Fonts"),
+        Path("/System/Library/Fonts/Supplemental"),
+        Path("/Library/Fonts"),
+    ]
+    return [str(p) for p in candidates if p.exists()]
+
+
+def _build_typst_payload(article: BilingualArticle, has_qr: bool) -> dict[str, Any]:
+    handle = f" ({article.author_handle})" if article.author_handle else ""
+    return {
+        "article_id": article.article_id,
+        "edition_date": article.edition_date,
+        "track": article.track,
+        "track_label": article.track_label,
+        "track_short": article.track_short,
+        "title_orig": article.title_orig,
+        "title_zh": article.title_zh or article.title_orig,
+        "source_platform": article.source_platform,
+        "author_display": f"{article.author_name}{handle}",
+        "published_at": article.published_at or "见原文",
+        "source_lang_upper": (article.source_lang or "en").upper(),
+        "lang_pair": f"{(article.source_lang or 'en').upper()} ↔ 中文",
+        "word_count": article.word_count,
+        "reading_minutes": article.reading_minutes,
+        "canonical_url": article.canonical_url or article.original_url,
+        "why_selected_zh": article.why_selected_zh or "今日赛道严选高密度深度长文。",
+        "tldr_zh": list(article.tldr_zh or []),
+        "has_qr": has_qr,
+        "blocks": [
+            {
+                "id": b.id,
+                "type": b.type,
+                "orig": b.orig,
+                "zh": b.zh or "",
+            }
+            for b in article.blocks
+        ],
+        "key_terms": [
+            {
+                "term_orig": kt.term_orig,
+                "term_zh": kt.term_zh,
+                "explanation_zh": kt.explanation_zh,
+                "example_orig": kt.example_orig or "",
+            }
+            for kt in article.key_terms
+        ],
+    }
+
+
+def _stage_typst_dir(article: BilingualArticle, tmp_dir: Path, template_name: str) -> Path:
+    qr_ok = _write_qr_png(article.canonical_url or article.original_url, tmp_dir / "qr.png")
+    payload = _build_typst_payload(article, has_qr=qr_ok)
+    (tmp_dir / "article.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    typ_dst = tmp_dir / template_name
+    shutil.copy2(TEMPLATES_DIR / template_name, typ_dst)
+    return typ_dst
+
+
+def render_bilingual_pdfs(
+    article: BilingualArticle,
+    settings: Settings,
+    out_dir: Path,
+    *,
+    copy_to_vault: bool = True,
+) -> tuple[Path, Path]:
+    """Render both rM2 10.3-inch E-Ink PDF (157x209mm) and Desktop A4 Dual-Column PDF via Typst."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rm2_pdf = out_dir / f"{article.article_id}-rm2.pdf"
+    a4_pdf = out_dir / f"{article.article_id}-a4.pdf"
+    fonts = _font_paths(settings)
+
+    with tempfile.TemporaryDirectory(prefix="corpus_typst_") as tmp:
+        tmp_dir = Path(tmp)
+        rm2_typ = _stage_typst_dir(article, tmp_dir, "pdf_rm2.typ")
+        typst.compile(input=str(rm2_typ), output=str(rm2_pdf), font_paths=fonts)
+
+        a4_typ = _stage_typst_dir(article, tmp_dir, "pdf_a4.typ")
+        typst.compile(input=str(a4_typ), output=str(a4_pdf), font_paths=fonts)
+
+    if copy_to_vault:
+        yyyy_mm = article.edition_date[:7] if len(article.edition_date) >= 7 else "archive"
+        vault_pdf_month = settings.vault_pdf_dir / yyyy_mm
+        vault_pdf_month.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(rm2_pdf, vault_pdf_month / rm2_pdf.name)
+        shutil.copy2(a4_pdf, vault_pdf_month / a4_pdf.name)
+
+    return rm2_pdf, a4_pdf
+
+
+def render_rm2_preview_png(
+    article: BilingualArticle,
+    settings: Settings,
+    out_png: Path,
+    *,
+    ppi: float = 144.0,
+) -> Path:
+    """Render page 1 of the rM2 157x209mm E-Ink PDF as a crisp PNG preview."""
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    fonts = _font_paths(settings)
+    with tempfile.TemporaryDirectory(prefix="corpus_typst_png_") as tmp:
+        tmp_dir = Path(tmp)
+        rm2_typ = _stage_typst_dir(article, tmp_dir, "pdf_rm2.typ")
+        pages = typst.compile(input=str(rm2_typ), format="png", ppi=ppi, font_paths=fonts)
+        if isinstance(pages, list) and pages:
+            out_png.write_bytes(pages[0])
+        elif isinstance(pages, (bytes, bytearray)):
+            out_png.write_bytes(bytes(pages))
+        else:
+            raise RuntimeError("Typst PNG preview returned empty output")
+    return out_png

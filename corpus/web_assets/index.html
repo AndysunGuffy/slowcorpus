@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlowCorpus · 海外慢思考双语精读库</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-mark">SC</span>
+        <div>
+          <h1 id="siteTitle">SlowCorpus · 海外慢思考双语精读库</h1>
+          <p id="siteSubtitle">每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="modeBadge" class="pill pill-muted">静态阅读模式</span>
+        <button id="btnAddModal" class="btn btn-primary hidden" type="button">+ 投递链接</button>
+        <button id="btnSyncRm2" class="btn btn-outline hidden" type="button">同步 rM2</button>
+        <button id="btnTheme" class="btn btn-ghost" type="button" title="切换纸感 / 护眼 / 暗色主题">纸感</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Catalog / Home View -->
+    <section id="homeView">
+      <div class="toolbar">
+        <div class="track-tabs" role="tablist">
+          <button class="tab active" data-track="all" type="button">全部精选</button>
+          <button class="tab" data-track="ai" type="button">AI · Agent · 软件工程</button>
+          <button class="tab" data-track="cogsci" type="button">认知 · 教育 · 硬件交互</button>
+        </div>
+        <div class="toolbar-right">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜索标题、作者、核心洞察…" />
+          <div id="statsBar" class="stats-bar"></div>
+        </div>
+      </div>
+
+      <div id="editionsContainer" class="editions-list"></div>
+
+      <section id="runnerUpsSection" class="runner-ups-section hidden">
+        <div class="section-head">
+          <h2>当日高分候选备查池 (Runner-ups)</h2>
+          <p>每领域每天仅自动推 Top 1 上墨水屏；以下落选高分长文可按需一键补抓或直达原文。</p>
+        </div>
+        <div id="runnerUpsList" class="runner-ups-grid"></div>
+      </section>
+    </section>
+
+    <!-- Article Reader View -->
+    <section id="readerView" class="hidden">
+      <div class="reader-nav">
+        <button id="btnBack" class="btn btn-ghost" type="button">← 返回每日精选</button>
+        <div class="reader-tools">
+          <div class="view-switcher" role="group" aria-label="双语阅读模式">
+            <button class="mode-btn active" data-mode="side" type="button">左右双栏</button>
+            <button class="mode-btn" data-mode="alt" type="button">上下对照</button>
+            <button class="mode-btn" data-mode="en" type="button">沉浸纯原文</button>
+            <button class="mode-btn" data-mode="zh" type="button">纯中文速览</button>
+          </div>
+          <div class="export-btns">
+            <a id="linkPdfRm2" class="btn btn-outline" target="_blank" rel="noopener">📱 rM2 墨水屏 PDF</a>
+            <a id="linkPdfA4" class="btn btn-outline" target="_blank" rel="noopener">🖨️ A4 双栏 PDF</a>
+            <button id="btnZhihu" class="btn btn-accent" type="button">知乎专栏稿</button>
+          </div>
+        </div>
+      </div>
+
+      <article id="articleRoot" class="article-shell"></article>
+    </section>
+  </main>
+
+  <!-- Zhihu Column Drawer / Modal -->
+  <div id="zhihuModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="zhihuModalTitle">
+    <div class="modal-backdrop" data-close="zhihuModal"></div>
+    <div class="modal-panel modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="zhihuModalTitle">知乎专栏精读稿 · 一键安全直贴</h2>
+          <p class="modal-sub">含导语洞察、中文精读配英文金句引用块、术语速查表与原作者出处声明，零风控 10 秒发稿。</p>
+        </div>
+        <button class="btn btn-ghost" data-close="zhihuModal" type="button">关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="zhihu-titles">
+          <label class="field-label">选择或微调知乎标题：</label>
+          <div id="zhihuTitlePills" class="title-pills"></div>
+          <input id="zhihuSelectedTitle" class="text-input" type="text" />
+        </div>
+        <div class="zhihu-actions">
+          <button id="btnCopyZhihuRich" class="btn btn-primary" type="button">复制知乎富文本 (推荐 Cmd+V 直贴)</button>
+          <button id="btnDownloadZhihuMd" class="btn btn-outline" type="button">下载知乎 Markdown</button>
+          <a class="btn btn-accent" href="https://zhuanlan.zhihu.com/write" target="_blank" rel="noopener">打开知乎写文章页 ↗</a>
+        </div>
+        <div id="zhihuPreview" class="zhihu-preview"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Live Mode: Add URL Modal -->
+  <div id="addModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="addModal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>手动投递海外长文 URL</h2>
+        <button class="btn btn-ghost" data-close="addModal" type="button">关闭</button>
+      </div>
+      <form id="addForm" class="modal-body form-stack">
+        <label class="field-label">文章链接 (URL)</label>
+        <input id="addUrlInput" class="text-input" type="url" required placeholder="https://..." />
+        <label class="field-label">赛道领域</label>
+        <select id="addTrackSelect" class="text-input">
+          <option value="ai">AI · 大模型 · Agent 与软件工程</option>
+          <option value="cogsci">认知科学 · 教育科技 · 硬件交互</option>
+        </select>
+        <label class="field-label">推荐理由（可选，留空由大模型自动提炼）</label>
+        <textarea id="addWhyInput" class="text-input" rows="3" placeholder="为什么这篇文章值得精读…"></textarea>
+        <div class="form-footer">
+          <button id="btnSubmitAdd" class="btn btn-primary" type="submit">抓取、精译并生成双版 PDF</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

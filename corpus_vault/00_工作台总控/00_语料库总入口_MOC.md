@@ -1,0 +1,31 @@
+---
+type: moc
+title: 00_语料库总入口_MOC
+tags:
+- moc
+- bilingual-corpus
+---
+
+# 00 · InkCorpus 海外高质量双语语料库总控台 (MOC)
+
+> [!summary] 语料库实时状态
+> - **已入库精读长文**：**2** 篇（AI / Agent 工程 `1` 篇 ｜ 认知 / 教育 / 硬件交互 `1` 篇）
+> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `2` 篇
+> - **沉淀术语与地道表达**：**15** 条 → [[00_术语总索引]]
+> - **落选高分候选池**：共 `4` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
+
+## 常用本地命令
+
+```bash
+corpus ingest          # 扫描 Obsidian Inbox（含 Grok Bot 投递与 [x] 勾选候选）并全链路构建
+corpus sync-rm2        # 自动探测 Wi-Fi / USB 将待推 PDF 安全同步至 reMarkable 2
+corpus serve           # 启动本地双语阅读 Web 站 (http://127.0.0.1:8765)
+corpus build-site      # 导出纯静态站点到 site_dist/（用于 Cloudflare Pages / GitHub Pages）
+```
+
+## 精选双语语料总览
+
+| 日期 | 赛道 | 双语精读笔记 | 知乎专栏稿 | rM2 PDF | rM2 状态 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-23 | 认知 | [[2026-12-23_认知_why-books-don-t-work]] | [[2026-12-23_认知_why-books-don-t-work_知乎稿]] | [[20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf]] | ⏳ 待同步 |
+| 2026-12-23 | AI | [[2026-12-23_AI_building-effective-ai-agents]] | [[2026-12-23_AI_building-effective-ai-agents_知乎稿]] | [[20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf]] | ⏳ 待同步 |
