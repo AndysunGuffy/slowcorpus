@@ -27,7 +27,11 @@ fi
 TMP_WT="$(mktemp -d)"
 trap 'git worktree remove --force "$TMP_WT" 2>/dev/null || rm -rf "$TMP_WT"' EXIT
 
-if git show-ref --verify --quiet refs/heads/gh-pages; then
+git fetch origin gh-pages --quiet 2>/dev/null || true
+if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+    git branch -f gh-pages origin/gh-pages
+    git worktree add "$TMP_WT" gh-pages
+elif git show-ref --verify --quiet refs/heads/gh-pages; then
     git worktree add "$TMP_WT" gh-pages
 else
     git worktree add --detach "$TMP_WT"
