@@ -93,7 +93,7 @@ To engage with a book’s ideas over time, readers must remember its details, an
 <!-- block:i006 type:image -->
 ![[20261223-cogsci-timeful-texts-4ef87e_fig_006.png]]
 *This figure illustrates pages of a book being presented along a timeline of expanding intervals.*
-> 本图说明一本书的页面如何沿着一条间隔不断扩大的时间线被呈现出来。
+> 本图说明一本书的各页如何沿着一条间隔不断拉长的时间线呈现。
 
 <!-- block:p007 type:paragraph -->
 Despite their efficacy, these systems are not yet widely adopted. One important barrier to adoption is that it’s surprisingly difficult to write good prompts. To explore one potential solution, we created an experimental quantum computing textbook, Quantum Country. It’s written in a “mnemonic medium,” interleaving expert-authored spaced repetition prompts into the reading experience. Our goal was to help readers engage with challenging technical material by supporting their memory. As we interviewed readers, though, we noticed that the regular review sessions didn’t just build detailed retention: the ongoing practice also changed readers’ relationship to the material by maintaining their contact with it over time. These people didn’t just read the book once and proceed with their lives. Quantum Country’s review sessions returned readers to its ideas again and again over weeks and months.

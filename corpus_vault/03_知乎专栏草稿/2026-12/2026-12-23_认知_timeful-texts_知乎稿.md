@@ -64,8 +64,8 @@ tags:
 
 > **原文金句：** To engage with a book’s ideas over time, readers must remember its details, and that’s already a challenge. One promising solution lies in spaced repetition memory systems, which allow users to retain large quantities of knowledge reliably and efficiently. Like meditation, these systems involve a daily practice: every day, a reader maintains their memory library by reviewing a few dozen lightweight prompts. Each prompt asks a detailed question, like “What types of stimuli does George Miller’s span of absolute judgment describe?” Each day’s session is different because each prompt repeats on its own schedule. When a user remembers or forgets the answer to a prompt, the system expands or contracts that prompt’s repetition interval along an exponential curve. These expanding intervals allow readers to maintain a collection of thousands of prompts while reviewing only a few dozen each day. Practitioners generally complete their review sessions in moments which would otherwise go unused, like when waiting in line.
 
-![本图说明一本书的页面如何沿着一条间隔不断扩大的时间线被呈现出来。](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_006.png)
-*图：本图说明一本书的页面如何沿着一条间隔不断扩大的时间线被呈现出来。*
+![本图说明一本书的各页如何沿着一条间隔不断拉长的时间线呈现。](https://slowcorpus.com/images/20261223-cogsci-timeful-texts-4ef87e/fig_006.png)
+*图：本图说明一本书的各页如何沿着一条间隔不断拉长的时间线呈现。*
 
 尽管有效，这些系统尚未被广泛采用。一个重要的采用障碍是：写出好的提示（prompt）出人意料地困难。提示必须精准、可检验，并真正抓住值得记住的思想内核。多数人很快放弃，不是因为系统无效，而是因为制作高质量卡片的成本太高。
 

@@ -119,7 +119,7 @@ The growth in agentic usage can be seen in daily Codex runtime. Among daily acti
 <!-- block:i004 type:image -->
 ![[20261223-ai-how-agents-are-transforming-work-2b6976_fig_004.png]]
 *Codex agent-turn hours by DAU percentile*
-> 按日活跃用户百分位 (DAU percentile) 划分的 Codex 智能体回合小时数 (agent-turn hours)
+> 按日活跃用户 (DAU) 百分位划分的 Codex 智能体回合时长
 
 <!-- block:h014 type:heading -->
 ### Adoption continues to move from engineers to the rest of OpenAI
@@ -193,30 +193,13 @@ Increased use of agentic tools by non-engineer employees expands the frontier of
 Our paper shows how frontier users adopt capable agentic tools at the frontier. Our results demonstrate what unfolds when people have broad, low-friction access to capable agentic tools: as the tools improve, people use them for longer, more complex, and more cross-functional work. As time goes on, this is likely to be what the future of work looks like.
 > 我们的论文展示了前沿用户如何在前沿采用有能力的智能体工具。结果表明：当人们能够广泛、低摩擦地使用有能力的智能体工具时，随着工具变强，人们会用它们做更长、更复杂、更跨职能的工作。随着时间推移，这很可能就是未来工作的样子。
 
-<!-- block:h027 type:heading -->
-### Author
-> 作者
-
-<!-- block:h028 type:heading -->
-### Footnotes
-> 脚注
-
 <!-- block:h029 type:heading -->
 ### Citation
 > 引用
 
-<!-- block:c030 type:code -->
-```
-@techreport{openaiecon2026codex,
-  author = {Drew Johnston and David Holtz and Alex Martin Richmond and Christopher Ong and Prasanna Tambe and Aaron Chatterji},
-  title = {The Shift to Agentic {AI}: Evidence from {Codex}},
-  date = {2026-06},
-  year = {2026},
-  institution = {OpenAI},
-  type = {Working paper},
-  url = {https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf},
-}
-```
+<!-- block:c030 type:quote -->
+*Paper Citation: Drew Johnston and David Holtz and Alex Martin Richmond and Christopher Ong and Prasanna Tambe and Aaron Chatterji (2026), "The Shift to Agentic AI: Evidence from Codex", OpenAI. https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf*
+> 论文引用出处：Drew Johnston and David Holtz and Alex Martin Richmond and Christopher Ong and Prasanna Tambe and Aaron Chatterji (2026)，《The Shift to Agentic AI: Evidence from Codex》，OpenAI。原文 PDF：https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf
 
 ## 核心术语与高价值英文表达
 

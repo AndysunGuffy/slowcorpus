@@ -8,6 +8,7 @@ from corpus.config import Settings
 from corpus.diagrams import materialize_article_diagrams
 from corpus.extractor import (
     _extract_figures_in_order,
+    clean_trailing_boilerplate_blocks,
     extract_article_from_url,
     fetch_html_with_final_url,
     merge_figures_into_blocks,
@@ -363,10 +364,10 @@ def backfill_diagrams_for_existing_articles(
         if not figures:
             continue
 
-        prose_only = [b for b in art.blocks if b.type != "image"]
+        prose_only = clean_trailing_boilerplate_blocks([b for b in art.blocks if b.type != "image"])
         art.blocks = merge_figures_into_blocks(prose_only, figures)
         art_dir = store.article_dir(art)
-        art = materialize_article_diagrams(art, art_dir, settings)
+        art = materialize_article_diagrams(art, art_dir, settings, overwrite=True)
         img_count = sum(1 for b in art.blocks if b.type == "image" and b.image_asset)
         if img_count == 0:
             continue

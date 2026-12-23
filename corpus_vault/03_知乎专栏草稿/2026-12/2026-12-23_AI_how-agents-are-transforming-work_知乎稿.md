@@ -66,8 +66,8 @@ Codex 的采用与其能力同步增长。随着更强模型与新产品功能�
 
 智能体使用的增长也体现在每日 Codex 运行时长上。在 OpenAI 的日活用户中，最重度用户会在单日请求 Codex 运行许多小时的智能体工作。到 2026 年 6 月，第 99 百分位用户经常每天产生超过 60 小时的 Codex 智能体回合，并分布在多个并行智能体上。随着 Codex 更强大、更可并行，用户从一次只问一个答案，转向在一天中编排多项智能体任务。
 
-![按日活跃用户百分位 (DAU percentile) 划分的 Codex 智能体回合小时数 (agent-turn hours)](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_004.png)
-*图：按日活跃用户百分位 (DAU percentile) 划分的 Codex 智能体回合小时数 (agent-turn hours)*
+![按日活跃用户 (DAU) 百分位划分的 Codex 智能体回合时长](https://slowcorpus.com/images/20261223-ai-how-agents-are-transforming-work-2b6976/fig_004.png)
+*图：按日活跃用户 (DAU) 百分位划分的 Codex 智能体回合时长*
 
 ## 采用仍在从工程师扩展到 OpenAI 的其余部门
 
@@ -111,23 +111,11 @@ Codex 让非技术部门能够加速那些过去受制于技术专长瓶颈的�
 
 > **原文金句：** Our paper shows how frontier users adopt capable agentic tools at the frontier. Our results demonstrate what unfolds when people have broad, low-friction access to capable agentic tools: as the tools improve, people use them for longer, more complex, and more cross-functional work. As time goes on, this is likely to be what the future of work looks like.
 
-## 作者
-
-## 脚注
-
 ## 引用
 
-```
-@techreport{openaiecon2026codex,
-  author = {Drew Johnston and David Holtz and Alex Martin Richmond and Christopher Ong and Prasanna Tambe and Aaron Chatterji},
-  title = {The Shift to Agentic {AI}: Evidence from {Codex}},
-  date = {2026-06},
-  year = {2026},
-  institution = {OpenAI},
-  type = {Working paper},
-  url = {https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf},
-}
-```
+> 论文引用出处：Drew Johnston and David Holtz and Alex Martin Richmond and Christopher Ong and Prasanna Tambe and Aaron Chatterji (2026)，《The Shift to Agentic AI: Evidence from Codex》，OpenAI。原文 PDF：https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf
+> 
+> **原文：** *Paper Citation: Drew Johnston and David Holtz and Alex Martin Richmond and Christopher Ong and Prasanna Tambe and Aaron Chatterji (2026), "The Shift to Agentic AI: Evidence from Codex", OpenAI. https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf*
 
 ---
 

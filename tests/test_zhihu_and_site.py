@@ -62,6 +62,24 @@ def test_zhihu_composer_static_site_and_fastapi(tmp_path: Path):
     assert (dist / ".nojekyll").exists()
     assert (dist / "_headers").exists()
     assert (dist / "CNAME").read_text(encoding="utf-8").strip() == "inkcorpus.com"
+    idx_html = (dist / "index.html").read_text(encoding="utf-8")
+    assert "./app.js?v=" in idx_html and "./styles.css?v=" in idx_html
+
+    from corpus.extractor import clean_trailing_boilerplate_blocks
+    cleaned = clean_trailing_boilerplate_blocks(
+        [
+            BilingualBlock(id="h1", type="heading", level=2, orig="Author", zh="作者"),
+            BilingualBlock(id="h2", type="heading", level=2, orig="Footnotes", zh="脚注"),
+            BilingualBlock(id="h3", type="heading", level=2, orig="Citation", zh="引用"),
+            BilingualBlock(
+                id="c4",
+                type="code",
+                orig='@techreport{test2026,\n author = {Alice},\n title = {Agentic {AI}},\n year = {2026},\n institution = {OpenAI}\n}',
+            ),
+        ]
+    )
+    assert [b.orig for b in cleaned if b.type == "heading"] == ["Citation"]
+    assert cleaned[-1].type == "quote" and "Agentic AI" in cleaned[-1].orig
 
     catalog = json.loads((dist / "data" / "catalog.json").read_text(encoding="utf-8"))
     assert catalog["stats"]["total"] == 1

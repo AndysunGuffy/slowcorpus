@@ -35,9 +35,99 @@ THEME_COLOR_MAP: dict[str, str] = {
 }
 
 
+PALETTE_FALLBACK = ["#111827", "#2563eb", "#059669", "#d97706", "#7c3aed", "#dc2626", "#0891b2"]
+
+
+def _matrix_to_vegalite_spec(data: dict[str, Any]) -> dict[str, Any] | None:
+    """Convert an OpenAI-style BubbleMatrix / shareOnly table payload into a crisp Vega-Lite Heatmap."""
+    columns = data.get("columns") or []
+    rows = data.get("rows") or []
+    if not isinstance(columns, list) or not isinstance(rows, list) or not columns or not rows:
+        return None
+
+    records: list[dict[str, Any]] = []
+    row_order: list[str] = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        r_label = str(r.get("label") or "").strip()
+        vals = r.get("values") or []
+        if not r_label or not isinstance(vals, list):
+            continue
+        row_order.append(r_label)
+        for idx, col_name in enumerate(columns):
+            if idx >= len(vals):
+                continue
+            cell = vals[idx]
+            share = cell.get("share") if isinstance(cell, dict) else cell
+            try:
+                num = float(share)
+            except (TypeError, ValueError):
+                continue
+            records.append(
+                {
+                    "row": r_label,
+                    "column": str(col_name),
+                    "share": num,
+                    "label": f"{int(round(num))}%",
+                }
+            )
+    if not records:
+        return None
+
+    title = str(data.get("title") or "Matrix Heatmap").strip()
+    row_title = str(data.get("rowHeaderLabel") or "Department").strip()
+    col_title = str(data.get("columnHeaderLabel") or "Category").strip()
+    return {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "title": title,
+        "background": "#ffffff",
+        "width": 520,
+        "height": max(210, 44 * len(row_order)),
+        "data": {"values": records},
+        "encoding": {
+            "x": {
+                "field": "column",
+                "type": "nominal",
+                "sort": [str(c) for c in columns],
+                "axis": {"title": col_title, "orient": "top", "labelAngle": -18, "labelLimit": 130},
+            },
+            "y": {
+                "field": "row",
+                "type": "nominal",
+                "sort": row_order,
+                "axis": {"title": row_title, "labelLimit": 160},
+            },
+        },
+        "layer": [
+            {
+                "mark": {"type": "rect", "stroke": "#ffffff", "strokeWidth": 2},
+                "encoding": {
+                    "color": {
+                        "field": "share",
+                        "type": "quantitative",
+                        "scale": {"scheme": "blues", "domain": [0, 80]},
+                        "legend": {"orient": "bottom", "title": "Share of output tokens (%)"},
+                    }
+                },
+            },
+            {
+                "mark": {"type": "text", "fontWeight": "bold", "fontSize": 12},
+                "encoding": {
+                    "text": {"field": "label", "type": "nominal"},
+                    "color": {
+                        "condition": {"test": "datum.share >= 42", "value": "#ffffff"},
+                        "value": "#111827",
+                    },
+                },
+            },
+        ],
+    }
+
+
 def extract_nextjs_vegalite_specs(html: str) -> dict[str, dict[str, Any]]:
-    """Extract self-contained Vega-Lite specs embedded in Next.js __next_f RSC flight payloads."""
-    if not html or "vegaLiteSpec" not in html:
+    """Extract Vega-Lite specs and matrix heatmap payloads embedded in Next.js __next_f RSC flight payloads."""
+    if not html or ("vegaLiteSpec" not in html and "rowHeaderLabel" not in html):
         return {}
     chunks = re.findall(r'self\.__next_f\.push\(\[1,"((?:\\.|[^"\\])*)"\]\)', html)
     if not chunks:
@@ -49,8 +139,6 @@ def extract_nextjs_vegalite_specs(html: str) -> dict[str, dict[str, Any]]:
         except Exception:
             continue
     full = "".join(parts)
-    if "vegaLiteSpec" not in full:
-        return {}
 
     specs: dict[str, dict[str, Any]] = {}
     decoder = json.JSONDecoder()
@@ -60,11 +148,30 @@ def extract_nextjs_vegalite_specs(html: str) -> dict[str, dict[str, Any]]:
             obj, _end = decoder.raw_decode(full, m.start())
         except Exception:
             continue
-        if isinstance(obj, dict):
-            data = obj.get("data")
-            if isinstance(data, dict) and isinstance(data.get("vegaLiteSpec"), dict):
-                specs[chart_id] = data["vegaLiteSpec"]
+        if not isinstance(obj, dict):
+            continue
+        data = obj.get("data")
+        if not isinstance(data, dict):
+            continue
+        if isinstance(data.get("vegaLiteSpec"), dict):
+            specs[chart_id] = data["vegaLiteSpec"]
+        elif isinstance(data.get("columns"), list) and isinstance(data.get("rows"), list):
+            mat_spec = _matrix_to_vegalite_spec(data)
+            if mat_spec:
+                specs[chart_id] = mat_spec
+                title_key = str(data.get("title") or "").strip().lower()
+                if title_key:
+                    specs[f"title:{title_key}"] = mat_spec
     return specs
+
+
+def _is_valid_css_color(s: str) -> bool:
+    t = s.strip().lower()
+    if t.startswith("#") and len(t) in (4, 7, 9):
+        return True
+    if t.startswith(("rgb(", "rgba(", "hsl(", "hsla(")):
+        return True
+    return t in {"black", "white", "red", "blue", "green", "gray", "grey", "orange", "purple", "teal", "navy"}
 
 
 def _replace_theme_tokens(obj: Any) -> Any:
@@ -73,8 +180,40 @@ def _replace_theme_tokens(obj: Any) -> Any:
     if isinstance(obj, list):
         return [_replace_theme_tokens(x) for x in obj]
     if isinstance(obj, dict):
-        return {k: _replace_theme_tokens(v) for k, v in obj.items()}
+        out: dict[str, Any] = {}
+        for k, v in obj.items():
+            if k == "range" and isinstance(v, list) and v and all(isinstance(x, str) for x in v):
+                fixed = []
+                for idx, tok in enumerate(v):
+                    mapped = THEME_COLOR_MAP.get(tok, tok)
+                    if not _is_valid_css_color(mapped):
+                        mapped = PALETTE_FALLBACK[idx % len(PALETTE_FALLBACK)]
+                    fixed.append(mapped)
+                out[k] = fixed
+            else:
+                out[k] = _replace_theme_tokens(v)
+        return out
     return obj
+
+
+def _fix_legend_positions(vl: dict[str, Any]) -> None:
+    """Move color legends to top (unless explicitly bottom/null) so they never overlap right-edge endpoint labels."""
+    def _walk_enc(enc: Any) -> None:
+        if not isinstance(enc, dict):
+            return
+        color = enc.get("color")
+        if isinstance(color, dict) and "legend" in color:
+            leg = color["legend"]
+            if isinstance(leg, dict) and leg.get("orient") != "bottom":
+                leg["orient"] = "top"
+                leg["title"] = None
+        elif isinstance(color, dict) and "field" in color and "legend" not in color:
+            color["legend"] = {"orient": "top", "title": None}
+
+    _walk_enc(vl.get("encoding"))
+    for layer in vl.get("layer") or []:
+        if isinstance(layer, dict):
+            _walk_enc(layer.get("encoding"))
 
 
 def render_vegalite_to_png_bytes(spec: dict[str, Any]) -> bytes:
@@ -82,12 +221,13 @@ def render_vegalite_to_png_bytes(spec: dict[str, Any]) -> bytes:
     import vl_convert as vlc
 
     vl = _replace_theme_tokens(copy.deepcopy(spec))
+    _fix_legend_positions(vl)
     vl["background"] = "#ffffff"
     has_composite = any(k in vl for k in ("hconcat", "vconcat", "concat", "facet", "repeat"))
     if not has_composite:
         vl.setdefault("width", 560)
         vl.setdefault("height", 280)
-    vl.setdefault("padding", 12)
+    vl.setdefault("padding", {"left": 10, "top": 12, "right": 18, "bottom": 10})
     return vlc.vegalite_to_png(vl, scale=2.0)
 
 
@@ -158,11 +298,16 @@ def materialize_article_diagrams(
     article: BilingualArticle,
     art_dir: Path,
     settings: Settings,
+    *,
+    overwrite: bool = False,
 ) -> BilingualArticle:
     """Download/render all image/diagram blocks into art_dir/images/ and vault archive; prune invalid icons."""
     img_dir = art_dir / "images"
     yyyy_mm = article.edition_date[:7] if len(article.edition_date) >= 7 else "archive"
     vault_img_dir = settings.vault_pdf_dir / yyyy_mm / "images"
+
+    if overwrite and img_dir.exists():
+        shutil.rmtree(img_dir, ignore_errors=True)
 
     cleaned_blocks: list[BilingualBlock] = []
     fig_idx = 0
@@ -172,8 +317,13 @@ def materialize_article_diagrams(
             cleaned_blocks.append(b)
             continue
 
-        # Reuse already materialized asset if present
-        if b.image_asset and (img_dir / b.image_asset).exists() and (img_dir / b.image_asset).stat().st_size > 0:
+        # Reuse already materialized asset if present and not overwriting
+        if (
+            not overwrite
+            and b.image_asset
+            and (img_dir / b.image_asset).exists()
+            and (img_dir / b.image_asset).stat().st_size > 0
+        ):
             fig_idx += 1
             vault_img_dir.mkdir(parents=True, exist_ok=True)
             vault_copy = vault_img_dir / f"{article.article_id}_{b.image_asset}"

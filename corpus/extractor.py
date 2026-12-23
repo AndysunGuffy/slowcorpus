@@ -190,22 +190,44 @@ def _extract_figures_in_order(html: str, base_url: str) -> list[tuple[str, Bilin
                 continue
 
             svg = el.find("svg")
-            if svg:
+            if svg and len(str(svg)) > 300:
                 svg_str = str(svg)
-                if len(svg_str) > 300:
-                    b64 = base64.b64encode(svg_str.encode("utf-8")).decode("ascii")
-                    data_uri = f"data:image/svg+xml;base64,{b64}"
-                    if data_uri not in seen_urls:
-                        seen_urls.add(data_uri)
-                        fig_seq += 1
-                        cap_el = el.find("figcaption")
-                        cap = _clean_text(cap_el.get_text(" ", strip=True)) if cap_el else ""
-                        figures.append(
-                            (
-                                last_anchor,
-                                BilingualBlock(id=f"i{fig_seq:03d}", type="image", orig=cap, image_url=data_uri),
-                            )
+                b64 = base64.b64encode(svg_str.encode("utf-8")).decode("ascii")
+                data_uri = f"data:image/svg+xml;base64,{b64}"
+                if data_uri not in seen_urls:
+                    seen_urls.add(data_uri)
+                    fig_seq += 1
+                    cap_el = el.find("figcaption")
+                    cap = _clean_text(cap_el.get_text(" ", strip=True)) if cap_el else ""
+                    figures.append(
+                        (
+                            last_anchor,
+                            BilingualBlock(id=f"i{fig_seq:03d}", type="image", orig=cap, image_url=data_uri),
                         )
+                    )
+                continue
+
+            # Check for custom matrix / heatmap component matched by figure heading title
+            fig_heading = el.find(["h2", "h3", "h4", "figcaption"])
+            if fig_heading:
+                htitle = _clean_text(fig_heading.get_text(" ", strip=True)).lower()
+                tkey = f"title:{htitle}"
+                if tkey in chart_specs and f"vegalite://{tkey}" not in seen_urls:
+                    spec = chart_specs[tkey]
+                    seen_urls.add(f"vegalite://{tkey}")
+                    fig_seq += 1
+                    figures.append(
+                        (
+                            last_anchor,
+                            BilingualBlock(
+                                id=f"i{fig_seq:03d}",
+                                type="image",
+                                orig=str(spec.get("title") or htitle),
+                                image_url=f"vegalite://{tkey}",
+                                vega_spec=spec,
+                            ),
+                        )
+                    )
             continue
 
         if name == "img":
@@ -417,6 +439,83 @@ def _fetch_html_chrome(url: str, settings: Settings) -> str | None:
     return None
 
 
+ORPHAN_META_HEADINGS = {
+    "author",
+    "authors",
+    "footnotes",
+    "footnote",
+    "notes",
+    "references",
+    "citation",
+    "citations",
+    "acknowledgments",
+    "acknowledgements",
+    "share",
+    "subscribe",
+}
+
+
+def _format_bibtex_block(raw: str) -> tuple[str, str] | None:
+    if not re.match(r"^\s*@(?:techreport|article|misc|inproceedings|book)\s*\{", raw, flags=re.IGNORECASE):
+        return None
+
+    def _field(name: str) -> str:
+        m = re.search(rf"\b{name}\s*=\s*\{{([^{{}}]*(?:\{{[^{{}}]*\}}[^{{}}]*)*)\}}", raw, flags=re.IGNORECASE)
+        if not m:
+            return ""
+        return re.sub(r"[{}]", "", m.group(1)).strip()
+
+    author = _field("author")
+    title = _field("title")
+    year = _field("year") or _field("date")[:4]
+    inst = _field("institution") or _field("journal") or _field("publisher")
+    url = _field("url")
+    if not title:
+        return None
+    orig = f'Paper Citation: {author} ({year}), "{title}"'
+    if inst:
+        orig += f", {inst}"
+    if url:
+        orig += f". {url}"
+    zh = f"论文引用出处：{author} ({year})，《{title}》"
+    if inst:
+        zh += f"，{inst}"
+    if url:
+        zh += f"。原文 PDF：{url}"
+    return orig, zh
+
+
+def clean_trailing_boilerplate_blocks(blocks: list[BilingualBlock]) -> list[BilingualBlock]:
+    """Convert raw BibTeX dumps to clean academic reference quotes and strip empty orphan metadata headings."""
+    transformed: list[BilingualBlock] = []
+    for b in blocks:
+        if b.type in ("code", "paragraph"):
+            bib = _format_bibtex_block(b.orig)
+            if bib:
+                orig_q, zh_q = bib
+                transformed.append(
+                    BilingualBlock(
+                        id=b.id,
+                        type="quote",
+                        orig=orig_q,
+                        zh=zh_q,
+                    )
+                )
+                continue
+        transformed.append(b)
+
+    # Remove empty orphan metadata headings (followed immediately by another heading or end-of-doc)
+    cleaned: list[BilingualBlock] = []
+    n = len(transformed)
+    for i, b in enumerate(transformed):
+        if b.type == "heading" and b.orig.strip().lower() in ORPHAN_META_HEADINGS:
+            next_b = transformed[i + 1] if i + 1 < n else None
+            if next_b is None or next_b.type == "heading":
+                continue
+        cleaned.append(b)
+    return cleaned
+
+
 def extract_blocks_from_html(html: str, url: str = "") -> ExtractedArticle:
     meta = trafilatura.extract_metadata(html, default_url=url or None)
     xml_out = trafilatura.extract(
@@ -445,7 +544,7 @@ def extract_blocks_from_html(html: str, url: str = "") -> ExtractedArticle:
 
     # Interleave in-article diagrams / figures / Vega-Lite charts at their exact anchors
     figures = _extract_figures_in_order(html, url)
-    merged = merge_figures_into_blocks(deduped, figures)
+    merged = clean_trailing_boilerplate_blocks(merge_figures_into_blocks(deduped, figures))
 
     wc = _count_words(merged)
     domain = urlparse(url).netloc.replace("www.", "") if url else ""

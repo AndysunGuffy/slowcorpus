@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import time
 from pathlib import Path
 from typing import Any
 
@@ -17,10 +18,22 @@ CLOUDFLARE_HEADERS = """/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/app.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/styles.css
+  Cache-Control: public, max-age=0, must-revalidate
+
 /data/*
-  Cache-Control: public, max-age=120
+  Cache-Control: public, max-age=60
 
 /pdfs/*
+  Cache-Control: public, max-age=86400
+
+/images/*
   Cache-Control: public, max-age=86400
 """
 
@@ -42,11 +55,18 @@ def build_static_site(
     pdfs_out.mkdir(parents=True, exist_ok=True)
     images_out.mkdir(parents=True, exist_ok=True)
 
-    # Copy static frontend assets
+    # Copy static frontend assets and stamp cache-busting build version on CSS/JS
+    build_ver = str(int(time.time()))
     if WEB_ASSETS_DIR.exists():
         for src in WEB_ASSETS_DIR.iterdir():
             if src.is_file():
-                shutil.copy2(src, target / src.name)
+                dst = target / src.name
+                shutil.copy2(src, dst)
+                if src.name == "index.html":
+                    html_txt = dst.read_text(encoding="utf-8")
+                    html_txt = html_txt.replace('./styles.css"', f'./styles.css?v={build_ver}"')
+                    html_txt = html_txt.replace('./app.js"', f'./app.js?v={build_ver}"')
+                    dst.write_text(html_txt, encoding="utf-8")
 
     # Deployment metadata files for GitHub Pages & Cloudflare Pages
     (target / ".nojekyll").write_text("", encoding="utf-8")
