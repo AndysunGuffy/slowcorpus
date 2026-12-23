@@ -30,7 +30,8 @@ trap 'git worktree remove --force "$TMP_WT" 2>/dev/null || rm -rf "$TMP_WT"' EXI
 if git show-ref --verify --quiet refs/heads/gh-pages; then
     git worktree add "$TMP_WT" gh-pages
 else
-    git worktree add --orphan -b gh-pages "$TMP_WT"
+    git worktree add --detach "$TMP_WT"
+    (cd "$TMP_WT" && git checkout --orphan gh-pages && git rm -rf . >/dev/null 2>&1 || true)
 fi
 
 rm -rf "$TMP_WT"/*
