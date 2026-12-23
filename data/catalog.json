@@ -2,13 +2,13 @@
   "site_title": "SlowCorpus · 海外慢思考双语精读库",
   "site_subtitle": "每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-23T14:16:01+08:00",
+  "generated_at": "2026-12-23T15:03:24+08:00",
   "stats": {
     "total": 2,
     "ai": 1,
     "cogsci": 1,
-    "rm2_synced": 0,
-    "rm2_pending": 2
+    "rm2_synced": 2,
+    "rm2_pending": 0
   },
   "articles": [
     {
@@ -40,7 +40,7 @@
         "少数读懂的人靠主动联系、质疑、总结与自我监控；这些元认知技能难学、费力，而静态文本无法随读者当下的理解实时回应。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json"
@@ -74,7 +74,7 @@
         "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json"
