@@ -2,15 +2,83 @@
   "site_title": "SlowCorpus · 海外慢思考双语精读库",
   "site_subtitle": "每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-23T17:57:07+08:00",
+  "generated_at": "2026-12-24T09:08:43+08:00",
   "stats": {
-    "total": 4,
-    "ai": 2,
-    "cogsci": 2,
-    "rm2_synced": 4,
-    "rm2_pending": 0
+    "total": 6,
+    "ai": 3,
+    "cogsci": 3,
+    "rm2_synced": 0,
+    "rm2_pending": 6
   },
   "articles": [
+    {
+      "article_id": "20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb",
+      "edition_date": "2026-12-24",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "title_orig": "You don't need another AI tool. You need this 500-year-old Venetian note-taking system.",
+      "title_zh": "你不需要又一个 AI 工具，你需要这套有 500 年历史的威尼斯笔记法",
+      "source_platform": "X Article (via X)",
+      "author_name": "JA Westenberg",
+      "author_handle": "@jawestenberg",
+      "original_url": "https://x.com/jawestenberg/status/2135206398858530881",
+      "canonical_url": "https://x.com/jawestenberg/status/2135206398858530881",
+      "published_at": "2026-12-22",
+      "source_lang": "en",
+      "word_count": 1868,
+      "reading_minutes": 8,
+      "engagement": {
+        "likes": 119,
+        "bookmarks": 227,
+        "reposts": 17
+      },
+      "why_selected_zh": "过去 7 天认知/思维工具方向书签最高的达标长文（227 书签，书签赞比约 1.9），正文约 1,855 词。从牛顿的废纸本、利希滕贝格的涂鸦册，追溯到 1494 年威尼斯复式记账的三本账，提出「废纸本—日志—总账」的分层笔记流程，直指思维工具与知识工作。24 小时内该赛道无更高口碑的达标长文。",
+      "tldr_zh": [
+        "笔记与知识工作的问题早于 AI：我们囤积内容，却很少真正使用它。",
+        "威尼斯商人的三本账——废纸本（Memoriale）、日记账（Giornale）、总账（Quaderno）——把无过滤的捕捉、定期整理与长期保存分开。",
+        "一体化的数字笔记软件把三层压缩成一层，让人变成数据库的保管员；用三本廉价笔记本恢复捕捉、每周筛选、每月归档的流程。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-a4.pdf",
+      "detail_url": "./data/articles/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb.json"
+    },
+    {
+      "article_id": "20261224-ai-we-are-entering-the-software-sin-e5f811",
+      "edition_date": "2026-12-24",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "title_orig": "We are entering the software singularity",
+      "title_zh": "我们正在进入软件奇点",
+      "source_platform": "Boris Cherny's Blog (via X)",
+      "author_name": "Boris Cherny",
+      "author_handle": "@bcherny",
+      "original_url": "https://x.com/bcherny/status/2135160262756123032",
+      "canonical_url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "published_at": "2026-12-21",
+      "source_lang": "en",
+      "word_count": 1734,
+      "reading_minutes": 8,
+      "engagement": {
+        "likes": 10821,
+        "bookmarks": 14726,
+        "reposts": 1095
+      },
+      "why_selected_zh": "过去 7 天 X 上 AI/软件工程赛道书签最高的深度长文（约 1.47 万书签）。Claude Code 负责人以一线数据回顾从机器码到提示词的抽象跃迁，提出「软件奇点」：软件变得比规划它更快。过去 24 小时内无同等量级的达标长文，故以 7 天内高口碑长文补位。",
+      "tldr_zh": [
+        "以「摩擦」（friction）为线索，把编程史分为机器码与汇编、高级语言、提示 AI 三个时代，每次抽象跃迁都让把想法变成程序的成本下降一个数量级。",
+        "Anthropic 内部由 Claude 编写并合并的代码占比，从 2025 年 2 月的个位数低位升至如今接近 100%；一名产品工程师的产出相当于几年前 10–100 名工程师。",
+        "瓶颈从写代码转向说清楚要构建什么；作者据此定义「软件奇点」：软件变得比规划它更快的那个时刻。"
+      ],
+      "key_terms_count": 5,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-a4.pdf",
+      "detail_url": "./data/articles/20261224-ai-we-are-entering-the-software-sin-e5f811.json"
+    },
     {
       "article_id": "20261223-cogsci-timeful-texts-4ef87e",
       "edition_date": "2026-12-23",
@@ -36,7 +104,7 @@
         "未来文本可像冥想课一样按会话展开，并用演化中的提示支持理解与迁移，而不只是背事实。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-timeful-texts-4ef87e.json"
@@ -66,7 +134,7 @@
         "非开发者采用增速超过开发者；智能体降低跨任务边界成本，扩展个体可完成的工作集合。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-how-agents-are-transforming-work-2b6976.json"
@@ -100,7 +168,7 @@
         "少数读懂的人靠主动联系、质疑、总结与自我监控；这些元认知技能难学、费力，而静态文本无法随读者当下的理解实时回应。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json"
@@ -134,13 +202,85 @@
         "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json"
     }
   ],
   "runner_ups": [
+    {
+      "edition_date": "2026-12-24",
+      "track": "ai",
+      "title": "Testing for coding agents",
+      "source_platform": "X Article (via X)",
+      "author_name": "Addy Osmani",
+      "author_handle": "@addyosmani",
+      "original_url": "https://x.com/addyosmani/status/2133821323004760171",
+      "canonical_url": "https://x.com/addyosmani/status/2133821323004760171",
+      "published_at": "2026-12-18",
+      "reason_short_zh": "约 2,510 词的实战长文，讲清单元、集成与端到端测试如何成为编码智能体的自我校验回路；书签约 6,203，仅次于今日 Top 1。",
+      "engagement": {
+        "likes": 2944,
+        "bookmarks": 6203,
+        "reposts": 324
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-24",
+      "track": "ai",
+      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "source_platform": "X Article (via X)",
+      "author_name": "Hamel Husain & Antaripa Saha",
+      "author_handle": "@HamelHusain",
+      "original_url": "https://x.com/HamelHusain/status/2133598108437316080",
+      "canonical_url": "https://x.com/HamelHusain/status/2133598108437316080",
+      "published_at": "2026-12-17",
+      "reason_short_zh": "约 2,456 词，讨论如何审计公共 AI 基准，以及为何不能用排行榜替代面向具体产品的评测。",
+      "engagement": {
+        "likes": 545,
+        "bookmarks": 689,
+        "reposts": 83
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-24",
+      "track": "cogsci",
+      "title": "The Paradox of Abundance",
+      "source_platform": "X Article (via X)",
+      "author_name": "Lucas Vogel",
+      "author_handle": "@lucassvogell",
+      "original_url": "https://x.com/lucassvogell/status/2133607023161856335",
+      "canonical_url": "https://x.com/lucassvogell/status/2133607023161856335",
+      "published_at": "2026-12-17",
+      "reason_short_zh": "约 2,267 词的学习随笔：当答案唾手可得时，为何仍值得忍受挣扎、去做一个初学者。互动偏低（9 书签），但主题贴合学习科学。",
+      "engagement": {
+        "likes": 30,
+        "bookmarks": 9,
+        "reposts": 1
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-24",
+      "track": "cogsci",
+      "title": "Machines I built in my sleep",
+      "source_platform": "One Useful Thing / Substack (via X)",
+      "author_name": "Ethan Mollick",
+      "author_handle": "@emollick",
+      "original_url": "https://x.com/emollick/status/2135097816351699390",
+      "canonical_url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+      "published_at": "2026-12-21",
+      "reason_short_zh": "Mollick 记录一周内让新模型独立完成游戏、影片、研究论文和教学工具的过程，关注 AI 自主做出的判断；偏 AI 能力展示，作为认知与教育方向的备选。",
+      "engagement": {
+        "likes": 2603,
+        "bookmarks": 2617,
+        "reposts": 223
+      },
+      "ingested_article_id": null
+    },
     {
       "edition_date": "2026-12-23",
       "track": "ai",
