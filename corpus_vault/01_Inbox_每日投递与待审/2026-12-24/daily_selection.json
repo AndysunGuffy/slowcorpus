@@ -1,0 +1,807 @@
+{
+  "edition_date": "2026-12-24",
+  "winners": [
+    {
+      "track": "ai",
+      "title_orig": "We are entering the software singularity",
+      "title_zh": "我们正在进入软件奇点",
+      "source_platform": "Boris Cherny's Blog (via X)",
+      "author_name": "Boris Cherny",
+      "author_handle": "@bcherny",
+      "original_url": "https://x.com/bcherny/status/2135160262756123032",
+      "canonical_url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "published_at": "2026-12-21",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 10821,
+        "bookmarks": 14726,
+        "reposts": 1095
+      },
+      "why_selected_zh": "过去 7 天 X 上 AI/软件工程赛道书签最高的深度长文（约 1.47 万书签）。Claude Code 负责人以一线数据回顾从机器码到提示词的抽象跃迁，提出「软件奇点」：软件变得比规划它更快。过去 24 小时内无同等量级的达标长文，故以 7 天内高口碑长文补位。",
+      "tldr_zh": [
+        "以「摩擦」（friction）为线索，把编程史分为机器码与汇编、高级语言、提示 AI 三个时代，每次抽象跃迁都让把想法变成程序的成本下降一个数量级。",
+        "Anthropic 内部由 Claude 编写并合并的代码占比，从 2025 年 2 月的个位数低位升至如今接近 100%；一名产品工程师的产出相当于几年前 10–100 名工程师。",
+        "瓶颈从写代码转向说清楚要构建什么；作者据此定义「软件奇点」：软件变得比规划它更快的那个时刻。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "software singularity",
+          "term_zh": "软件奇点",
+          "explanation_zh": "软件变得比规划它更快的那个时刻：模型把想法变成可运行软件的速度，超过了人决定下一步做什么的速度。",
+          "example_orig": "the point at which software becomes faster to build than to plan"
+        },
+        {
+          "term_orig": "friction",
+          "term_zh": "摩擦",
+          "explanation_zh": "人想要的东西与机器实际执行之间的额外开销，经济学家称之为交易成本。",
+          "example_orig": "the overhead between what a person wants and a machine doing it"
+        },
+        {
+          "term_orig": "transaction cost",
+          "term_zh": "交易成本",
+          "explanation_zh": "经济学概念，文中借用来描述从意图到可运行程序之间的额外成本。",
+          "example_orig": "economists might call transaction cost"
+        },
+        {
+          "term_orig": "double-leveraged",
+          "term_zh": "双重杠杆",
+          "explanation_zh": "模型既编写代码，又改进交付代码的基础设施，使交付更快、更便宜。",
+          "example_orig": "the model is double-leveraged"
+        },
+        {
+          "term_orig": "phase shift",
+          "term_zh": "相变",
+          "explanation_zh": "借自物理学的说法，指过去两三年软件开发方式发生的根本性转变。",
+          "example_orig": "the last couple of years have represented a phase shift"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "h001",
+          "type": "heading",
+          "level": 1,
+          "orig": "We are entering the software singularity",
+          "zh": "我们正在进入软件奇点"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "In 1948, the era of software began. Starting with machine code, we began to program by loading virtual instructions into a computer’s memory rather than using physical punch cards and switches as we had done in the decades prior. We then built the first high level languages. These increased in sophistication over the coming decades: from COBOL, to Prolog, to Python and Haskell and Java and every language family in between. Now, we write prompts that the model uses to generate source code.",
+          "zh": "1948 年，软件时代开始了。从机器码（machine code）起步，我们开始把虚拟指令加载进计算机内存来编程，而不再像此前几十年那样使用实体的打孔卡和开关。随后我们构建了第一批高级语言（high level languages）。在接下来的几十年里，这些语言日益精进：从 COBOL 到 Prolog，再到 Python、Haskell、Java，以及其间的每一个语言家族。如今，我们编写提示词（prompts），由模型据此生成源代码。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "If we plot the universe of programs by language, we can compare how much code it takes to represent a given program over time. The x-axis represents the year the language was introduced.",
+          "zh": "如果按语言绘制程序的全域，我们就能比较：随着时间推移，表示同一个程序需要多少代码。横轴代表该语言问世的年份。"
+        },
+        {
+          "id": "i004",
+          "type": "image",
+          "image_url": "https://borischerny.com/assets/images/2026-12-21-software-singularity/dots.png",
+          "orig": "Chart of how many characters it takes to express the universe of programs over time",
+          "zh": "随时间推移，表达程序全域所需字符数的变化图"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "This is an imperfect proxy for what I call friction, or economists might call transaction cost: the overhead between what a person wants and a machine doing it. Looking at it through this lens, there are three distinct eras of software programming:",
+          "zh": "这是对我所称的「摩擦」（friction）——经济学家或许会称之为「交易成本」（transaction cost）——的一种不完美的替代指标：即一个人想要的东西与机器去执行它之间的额外开销。从这个视角看，软件编程有三个截然不同的时代："
+        },
+        {
+          "id": "l006",
+          "type": "list_item",
+          "orig": "Machine code and assembly (1948–1957)",
+          "zh": "机器码与汇编（1948–1957）"
+        },
+        {
+          "id": "l007",
+          "type": "list_item",
+          "orig": "High level languages (1957–2024)",
+          "zh": "高级语言（1957–2024）"
+        },
+        {
+          "id": "l008",
+          "type": "list_item",
+          "orig": "Prompting AI (2024–present)",
+          "zh": "提示 AI（2024 年至今）"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "High level languages were closer to English than to the ones-and-zeros of computer hardware. Coming from Assembly, the friction it cost to will a program into existence dropped by an order of magnitude: not only did it take less keystrokes to build working software, but it also required less specialized education and domain expertise. By offloading some of the hard work to the compiler, programmers became more productive. At the same time, the higher level of abstraction made the field accessible to more people. This increased the demand for programmers and ballooned the volume of software in the world, in turn making it easier to reach for software as the solution to a much broader set of problems. Over the better part of a century, software grew from being a niche technology focused on government and research, to becoming something that powers most of modern life, from transportation, to finance, to health care, commerce, and entertainment. And yet, the vast majority of problems that could be solved with software were not, because there were still relatively few programmers in the world. Much of the time, the cost was simply too high to be worth it.",
+          "zh": "高级语言更接近英语，而不是计算机硬件的 0 和 1。与汇编相比，把一个程序「意愿」出来所需的摩擦下降了一个数量级：不仅构建可运行软件所需的击键更少，所需的专门教育和领域专长也更少。通过把一部分艰苦工作交给编译器，程序员的生产力提高了。与此同时，更高层次的抽象让更多人得以进入这个领域。这增加了对程序员的需求，也让世界上的软件总量急剧膨胀，进而使人们更容易把软件当作解决方案，去应对范围宽广得多的问题。在近一个世纪的时间里，软件从一种聚焦于政府和科研的小众技术，成长为驱动现代生活大部分领域的东西：从交通、金融，到医疗、商业和娱乐。然而，绝大多数本可以用软件解决的问题并没有被解决，因为世界上的程序员仍然相对稀少。很多时候，成本只是 太高，不值得去做。"
+        },
+        {
+          "id": "i010",
+          "type": "image",
+          "image_url": "https://borischerny.com/assets/images/2026-12-21-software-singularity/planets.png",
+          "orig": "How many people in the world can program, over time, visualized as planets",
+          "zh": "以行星形式呈现的、随时间变化的全球会编程的人数"
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "A few years ago, friction began to drop again, by another order of magnitude, as LLMs became powerful enough to enable us to create programs through prompting rather than writing source code by hand. The friction continues to drop: it takes less prompting to write a program today than it did a year ago. The length of task a model can finish on its own, measured in skilled human time, was about fifty minutes in March 2025 and is now roughly thirty to forty hours, and often significantly longer in practice. We have gone from hardware, to machine code, to high level languages, to agents, to agents managing agents.",
+          "zh": "几年前，随着大语言模型（LLMs）强大到足以让我们通过提示词、而不是手写源代码来创建程序，摩擦再次下降了一个数量级。摩擦还在继续下降：今天写出一个程序所需的提示，比一年前更少。以熟练人类所需的时间来衡量，模型能够独立完成的任务长度，在 2025 年 3 月约为五十分钟，如今大约是三十到四十小时，而在实践中往往还要长得多。我们经历了从硬件，到机器码，到高级语言，到智能体（agents），再到由智能体管理智能体的过程。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "Models are becoming better at writing code, and as a result, they are writing an increasing percentage of the code across the industry. When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100%, and I haven’t written a line by hand in over a year. At Google, the share of new code written by AI tripled, to three-quarters, in about a year and a half. LLMs writing more of the code has become increasingly common across the industry.",
+          "zh": "模型越来越擅长写代码，因此它们在整个行业中编写的代码占比也越来越高。2025 年 2 月 Claude Code 发布时，Anthropic 合并的代码中由 Claude 编写的只占个位数的低位百分比。十五个月后，这一比例超过了 80%。如今已接近 100%，而我本人已经一年多没有手写过一行代码。在 Google，由 AI 编写的新代码占比在大约一年半里增长了两倍，达到四分之三。由大语言模型编写更多代码，在整个行业中已变得越来越普遍。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "As the friction to write code declines, so the pace of software development accelerates. At Anthropic, the output of one product engineer is what the output of 10-100 engineers used to be a couple of years ago, and the rate of increase in output is itself accelerating (this is not a statement about acceleration in model research, but rather the pace of development of the products that we build for ourselves and for customers). And even as we produce more code, shipped defects have decreased substantially, and reliability and performance have improved as a result. Over the last year, many of us have stopped manually writing, debugging, and optimizing code; we have also increasingly automated the process of shepherding code to production. Claude Code is written using Claude, as is our tooling for releasing code to production.",
+          "zh": "随着写代码的摩擦下降，软件开发的速度也随之加快。在 Anthropic，一名产品工程师的产出，相当于几年前 10 到 100 名工程师的产出，而且产出增长的速度本身也在加快（这并不是在说模型研究的加速，而是指我们为自己和客户构建的产品的开发速度）。而且，尽管我们产出了更多代码，交付后的缺陷却大幅减少，可靠性和性能因此得到提升。过去一年里，我们中的许多人已经不再手动编写、调试和优化代码；我们也越来越多地把把代码护送上线的过程自动化了。Claude Code 是用 Claude 编写的，我们把代码发布到生产环境的工具链也是如此。"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "Getting there was not a straight path. In March I shipped a bug that made Claude forgetful for two weeks, a change that made it past every human and automated check we had. When we replayed the review afterward with all of the code in view, Opus 4.6 still missed it, and Opus 4.7, released ten weeks later, caught it. I have experienced many such mistakes on the road from high level languages to prompting; each failure is a test case that I examine, iterate on, and automate the solution for so that it does not happen again.",
+          "zh": "走到这一步并不是一条直线。今年 3 月，我发布了一个 bug，让 Claude 连续两周变得健忘；这项改动躲过了我们所有的人工和自动化检查。事后我们在能看到全部代码的情况下重放了那次评审，Opus 4.6 仍然漏掉了它，而十周后发布的 Opus 4.7 则发现了它。在从高级语言走向提示词的路上，我经历过许多这样的错误；每一次失败都是一个测试用例，我会审视它、迭代它，并把解决方案自动化，以免它再次发生。"
+        },
+        {
+          "id": "i015",
+          "type": "image",
+          "image_url": "https://borischerny.com/assets/images/2026-12-21-software-singularity/leverage.png",
+          "orig": "Speech, then printing press, then software, then AI",
+          "zh": "语言，然后是印刷机，然后是软件，然后是 AI"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "The acceleration in product development is driven partly by repeatedly identifying and resolving bottlenecks across design, coding, permission prompts, code review, merging code, security review, and other processes. Because our infrastructure is expressed in code, the model is double-leveraged: it both writes the code, and makes it even faster and cheaper to deliver that code to users via better infrastructure. Much of the speed-up is also cultural: at Anthropic, individuals are empowered to experiment with new ideas, to propose and own large product areas and business lines, and to do their work with little unnecessary red tape and bureaucracy. As a result, the scope of work that a single person owns is rapidly expanding: it is often the case that one or two engineers own products and features that previously would have required dozens or hundreds of engineers. Very small teams, sometimes just one or two people, are building new programming languages, browsers, and operating systems (these are some of the most complex kinds of software we have built, as an industry). In a growing number of domains, we have to keep finding harder problems to give the model.",
+          "zh": "产品开发的加速，部分源于我们反复识别并解决设计、编码、权限提示、代码评审、代码合并、安全评审以及其他流程中的瓶颈。因为我们的基础设施是用代码表达的，模型获得了双重杠杆（double-leveraged）：它既编写代码，又通过更好的基础设施，让把这些代码交付给用户变得更快、更便宜。速度的提升很大程度上也来自文化：在 Anthropic，个人被授权去试验新想法，去提出并负责大型产品领域和业务线，并在几乎没有不必要的繁文缛节和官僚流程的情况下开展工作。结果是，单个人所负责的工作范围正在迅速扩大：常常是一两名工程师负责过去需要几十甚至几百名工程师的产品和功能。非常小的团队，有时只有一两个人，正在构建新的编程语言、浏览器和操作系统（这些是我们这个行业所构建过的最复杂的软件类型之一）。在越来越多的领域里，我们不得不持续寻找更难的问题交给模型。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "As building software hits less friction, the time it takes to complete work is collapsing. In the past, I worked on software projects that were measured in weeks, months, and years. Large new products, major infrastructure migrations and new systems – these sometimes took hundreds or thousands of engineers many years to complete. Now, it is vanishingly rare for a project to take this long. What took hundreds of engineers several years now takes a handful of engineers a few months. The distance from idea to production continues to shrink. I see this in my own work, my colleagues’ work, and hear this in conversations with friends, customers, and CTOs.",
+          "zh": "随着构建软件遇到的摩擦减少，完成工作所需的时间正在急剧缩短。过去，我参与的软件项目是以周、月和年来衡量的。大型新产品、重大基础设施迁移和新系统，有时需要数百乃至数千名工程师花费多年才能完成。现在，一个项目要花这么长时间已经极为罕见。过去需要数百名工程师花费数年的工作，如今只需少数几名工程师花几个月。从想法到上线的距离仍在不断缩短。我在自己的工作、同事的工作中看到了这一点，也在与朋友、客户和 CTO 的交谈中听到了这一点。"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "There are still exceptions: some large infrastructure projects continue to take many months to complete; significant product changes impacting many users, or requiring coordination across many teams, can still take a long time. In most cases the slowdown is caused by coordination with non-engineering functions, other teams and organizations, or a company’s own processes. In some cases, it still requires significant human effort to steer the model to produce the correct code and coherent systems and usable products – this is something that I struggle with, and expect will soon be improved by more advanced models.",
+          "zh": "仍然存在例外：一些大型基础设施项目仍然需要许多个月才能完成；影响大量用户、或需要跨多个团队协调的重大产品变更，仍然可能耗时很久。多数情况下，拖慢进度的原因是与非工程职能、其他团队和组织之间的协调，或公司自身的流程。在某些情况下，仍然需要大量人力去引导模型产出正确的代码、连贯的系统和可用的产品——这是我自己也在为之头疼的问题，我预计更先进的模型很快会改善这一点。"
+        },
+        {
+          "id": "i019",
+          "type": "image",
+          "image_url": "https://borischerny.com/assets/images/2026-12-21-software-singularity/inside.png",
+          "orig": "Approaching an event horizon",
+          "zh": "正在逼近事件视界"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "It is becoming harder to see ahead. When I started the Claude Code team, we built six-month roadmaps to plot the course for where the product is going. Our first roadmap took 4-6 months to complete; the one after took 2-3 months; then one month; we have since given up on long-term roadmapping, and instead focus on improving our process for iterating and figuring out what to build next. As a team we set a goal, agree on a shared approach, then we leave it up to individuals and sub-teams to decide how to get there. I am increasingly finding that most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built: the product problem, the high level system design, the process for verifying assumptions. Once we can clearly state these, we hand off execution to Claude to build while we dream up the next big idea.",
+          "zh": "看清前方正变得越来越难。我刚组建 Claude Code 团队时，我们会制定六个月的路线图，来规划产品的走向。第一份路线图花了 4 到 6 个月完成；下一份花了 2 到 3 个月；再下一份一个月；此后我们放弃了长期路线图规划，转而专注于改进迭代流程，以及弄清楚下一步该构建什么。作为团队，我们设定一个目标，就共同的路径达成一致，然后把如何到达那里交给个人和小组去决定。我越来越发现，构建软件所需的大部分工作已经不再是编码，而是阐明应该构建什么：产品问题、高层系统设计，以及验证假设的流程。一旦我们能把这些清楚地表述出来，就把执行交给 Claude 去构建，而我们则去构想下一个大想法。"
+        },
+        {
+          "id": "p021",
+          "type": "paragraph",
+          "orig": "I often find myself asking what the software of the future will look like. Imagine explaining Chromium to a programmer in 1950, or Grand Theft Auto to a game developer in the 1970s – because the level of abstraction had not yet been built up enough, and because creating software was a slow and tedious process, it was hard to imagine large-scale applications like these, let alone the market demanding more internet applications and home video games. I also think about explaining to my grandfather – a programmer in the 60’s and 70’s – how prompting now makes it possible for non-engineers to write the software of their choosing in the blink of an eye. As we’ve moved up the abstraction ladder, we have a new higher level language to express code, and it turns out that it’s English (or Japanese, or Spanish, …)! Both of these ideas must have sounded impossible a few decades ago. What will exist a decade from now that sounds impossible to us today?",
+          "zh": "我常常问自己，未来的软件会是什么样子。想象一下向 1950 年的程序员解释 Chromium，或向 1970 年代的游戏开发者解释《侠盗猎车手》（Grand Theft Auto）——由于抽象层次尚未搭建得足够高，也由于创造软件是一个缓慢而繁琐的过程，当时很难想象这类大规模应用，更不用说市场会需要更多互联网应用和家用电子游戏。我也会想到，要如何向我的祖父——一位 20 世纪六七十年代的程序员——解释：如今通过提示词，非工程师也能在眨眼之间写出自己想要的软件。随着我们沿着抽象阶梯向上攀登，我们有了一种新的、层次更高的语言来表达代码，而它竟然就是英语（或日语、西班牙语……）！几十年前，这两个想法听起来一定都像是不可能的。十年后，又会有什么东西存在，是今天的我们听起来觉得不可能的呢？"
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "It is easy to get caught up in the day-to-day as a programmer, but stepping back, the last couple of years have represented a phase shift. A small team can do an order of magnitude more work, an order of magnitude faster, tackling the hardest possible software projects that in the past were inaccessible if your team was too small, or if you didn’t have the right education or experience. It is becoming harder and harder to see what is ahead because by the time we can imagine it, we can simply build it. Every day, it feels like the limit is no longer the code – it is my own ability to imagine what’s next.",
+          "zh": "作为程序员，很容易陷在日常琐事里；但退后一步看，过去两三年代表了一次相变（phase shift）。一个小团队能以快一个数量级的速度，完成多一个数量级的工作，去攻克那些最难的软件项目——过去，如果你的团队太小，或者你没有合适的教育背景或经验，这些项目是无法企及的。看清前方正变得越来越难，因为当我们能够想象出某样东西时，我们往往已经可以直接把它构建出来。每天我都感觉到，限制不再是代码，而是我自己想象下一步的能力。",
+          "is_highlight": true
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "We are entering the software singularity: the point at which software becomes faster to build than to plan. It is a narrower idea than the singularity of Good, Vinge, Kurzweil, and Hanson. It doesn’t require machines smarter than we are, only ones that can turn an idea into working software faster than we can decide what comes next. And perhaps, it is the first evidence of a general singularity in the making.",
+          "zh": "我们正在进入软件奇点（software singularity）：软件变得比规划它更快的那个时刻。这是一个比古德（Good）、文奇（Vinge）、库兹韦尔（Kurzweil）和汉森（Hanson）所说的奇点更狭义的概念。它不需要比我们更聪明的机器，只需要能把一个想法变成可运行软件、且速度超过我们决定下一步做什么的机器。或许，这也是一场更普遍的奇点正在形成的第一个证据。",
+          "is_highlight": true
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "What comes next? That is up to all of us.",
+          "zh": "接下来会发生什么？这取决于我们所有人。"
+        },
+        {
+          "id": "i025",
+          "type": "image",
+          "image_url": "https://borischerny.com/assets/images/2026-12-21-software-singularity/closing-4-prompt.png",
+          "orig": "",
+          "zh": ""
+        }
+      ]
+    },
+    {
+      "track": "cogsci",
+      "title_orig": "You don't need another AI tool. You need this 500-year-old Venetian note-taking system.",
+      "title_zh": "你不需要又一个 AI 工具，你需要这套有 500 年历史的威尼斯笔记法",
+      "source_platform": "X Article (via X)",
+      "author_name": "JA Westenberg",
+      "author_handle": "@jawestenberg",
+      "original_url": "https://x.com/jawestenberg/status/2135206398858530881",
+      "canonical_url": "https://x.com/jawestenberg/status/2135206398858530881",
+      "published_at": "2026-12-22",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 119,
+        "bookmarks": 227,
+        "reposts": 17
+      },
+      "why_selected_zh": "过去 7 天认知/思维工具方向书签最高的达标长文（227 书签，书签赞比约 1.9），正文约 1,855 词。从牛顿的废纸本、利希滕贝格的涂鸦册，追溯到 1494 年威尼斯复式记账的三本账，提出「废纸本—日志—总账」的分层笔记流程，直指思维工具与知识工作。24 小时内该赛道无更高口碑的达标长文。",
+      "tldr_zh": [
+        "笔记与知识工作的问题早于 AI：我们囤积内容，却很少真正使用它。",
+        "威尼斯商人的三本账——废纸本（Memoriale）、日记账（Giornale）、总账（Quaderno）——把无过滤的捕捉、定期整理与长期保存分开。",
+        "一体化的数字笔记软件把三层压缩成一层，让人变成数据库的保管员；用三本廉价笔记本恢复捕捉、每周筛选、每月归档的流程。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "Waste Book",
+          "term_zh": "废纸本",
+          "explanation_zh": "不做筛选、不求整洁地随手记下一切想法的第一本笔记，用完即可丢弃。",
+          "example_orig": "scrawled two profoundly unglamorous words across the cover - Waste Book"
+        },
+        {
+          "term_orig": "Memoriale",
+          "term_zh": "备忘录（废纸本）",
+          "explanation_zh": "威尼斯记账法中的第一本账，按发生顺序原样记录所有交易。",
+          "example_orig": "The Memoriale (the Waste Book)"
+        },
+        {
+          "term_orig": "Giornale",
+          "term_zh": "日记账（日志）",
+          "explanation_zh": "定期把废纸本内容整理、核对后誊入的第二本账，对应每周的加工环节。",
+          "example_orig": "The Giornale (the Journal)"
+        },
+        {
+          "term_orig": "Quaderno",
+          "term_zh": "总账",
+          "explanation_zh": "按类别系统整理、长期保存的正式记录，对应每月精选归档的第三本笔记。",
+          "example_orig": "The Quaderno (the Ledger)"
+        },
+        {
+          "term_orig": "Sudelbücher",
+          "term_zh": "涂鸦册",
+          "explanation_zh": "利希滕贝格三十年间记录零散观察与想法的「潦草本」，承袭商人的随手记录习惯。",
+          "example_orig": "he filled a stack of Sudelbücher"
+        },
+        {
+          "term_orig": "Reconciliation Window",
+          "term_zh": "对账时段",
+          "explanation_zh": "每周留出的 30–45 分钟，用来翻检废纸本并把值得保留的内容转入日志。",
+          "example_orig": "Set aside a Reconciliation Window."
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "h001",
+          "type": "heading",
+          "level": 1,
+          "orig": "You don't need another AI tool. You need this 500-year-old Venetian note-taking system.",
+          "zh": "你不需要又一个 AI 工具，你需要这套有 500 年历史的威尼斯笔记法"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "Note-taking and knowledge work was broken long before AI.",
+          "zh": "早在 AI 出现之前，笔记和知识工作就已经坏掉了。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "We're drowning in content and context, in piles of digital ephemera, and we've lost all sense of what actually matters.",
+          "zh": "我们淹没在内容和上下文里，淹没在成堆的数字蜉蝣之中，已经完全失去了对什么才真正重要的感知。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "We don't save, so much as we hoard.",
+          "zh": "与其说我们在保存，不如说我们在囤积。"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "What we call processing is just boxing everything up.",
+          "zh": "我们所谓的加工，不过是把所有东西装箱。"
+        },
+        {
+          "id": "p006",
+          "type": "paragraph",
+          "orig": "We don't use our knowledge; we take screenshots of it for clout, all the while sinking further beneath the surface of the things we've collected, the things we don't know and can't articulate, but are convinced we desperately need.",
+          "zh": "我们并不使用自己的知识；我们给它截图，拿去换取关注，同时不断沉入自己收集的那些东西之下——那些我们并不了解、也无法表达，却深信自己迫切需要的东西。"
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "It doesn't have to be like this.",
+          "zh": "事情本不必如此。"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "You don't need to point Claude at a graph, or rebuild your tagging system; you need structure, clarity and a tried and tested workflow.",
+          "zh": "你不需要让 Claude 去处理一张图谱，也不需要重建你的标签体系；你需要的是结构、清晰，以及一套经过检验的工作流。"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "Mine goes back more than 500 years...",
+          "zh": "我的这套方法，可以追溯到 500 多年前……"
+        },
+        {
+          "id": "i010",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HaG_81TaoAASljM.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "In February 1664, twenty-one-year-old Isaac Newton got his hands on a thick notebook belonging to his stepfather, the Reverend Barnabas Smith.",
+          "zh": "1664 年 2 月，21 岁的艾萨克·牛顿（Isaac Newton）拿到了一本厚厚的笔记本，它属于他的继父，巴纳巴斯·史密斯牧师（Reverend Barnabas Smith）。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "...the one man Newton hated, above all others.",
+          "zh": "……那是牛顿最痛恨的一个人。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "As a teenager, he’d secretly written in cipher about burning his stepfather’s house down with him inside it. So naturally, Newton had zero interest in the notebook’s theological sermons and fragments, or anything that would remind him of the Reverend himself.",
+          "zh": "少年时，他曾用密码偷偷写下想把继父连同房子一起烧掉。所以很自然地，牛顿对笔记本里的神学布道和残篇毫无兴趣，对任何会让他想起这位牧师本人的东西也毫无兴趣。"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "What caught his eye was the fact that most of the book was blank and ready to be splashed with ink...",
+          "zh": "吸引他目光的是：这本书大部分是空白的，正等着被墨水泼洒……"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "Newton flipped past the used pages, scrawled two profoundly unglamorous words across the cover - Waste Book - and went to work. Over the next two years, he filled his pages with half-baked equations, dead-end proofs, marginalia, and raw mental static.",
+          "zh": "牛顿翻过已经用过的页面，在封面上潦草地写下两个极其不光鲜的词——废纸本（Waste Book）——然后开始工作。在接下来的两年里，他在纸页上填满了半成品的方程、走进死胡同的证明、页边批注，以及未经整理的思绪杂音。"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "Somewhere inside that glorious mess, he invented Calculus.",
+          "zh": "就在那片壮丽的混乱之中，他发明了微积分。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "People assume the secret to Newton’s research was pure genius. And of course, his raw material eclipsed most of his contemporaries, and most thinkers since.",
+          "zh": "人们以为牛顿研究的秘诀是纯粹的天才。当然，他的天赋确实让大多数同时代人、以及此后的大多数思想家都相形见绌。"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "But that misses the tool at the heart of his work.",
+          "zh": "但这忽略了他工作核心处的那个工具。"
+        },
+        {
+          "id": "p019",
+          "type": "paragraph",
+          "orig": "Newton didn’t draft his breakthroughs in a curated heirloom destined for greatness and posterity. He didn’t drag his own thinking process down with complexity, or tags or the expectational weight of a Second Brain. He drafted them in a book for which he had zero respect - a container built to be ruined.",
+          "zh": "牛顿并没有把突破起草在一本精心保管、注定要传之后世的传家宝里。他没有让复杂性、标签，或「第二大脑」（Second Brain）所带来的期待压力，拖累自己的思考过程。他把这些突破起草在一本他毫无敬意的本子里——一个生来就是要被弄脏、被用坏的容器。"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "Because he wasn’t trying to keep it clean, he had permission to think.",
+          "zh": "正因为他并不打算保持它的整洁，他才获得了思考的许可。",
+          "is_highlight": true
+        },
+        {
+          "id": "p021",
+          "type": "paragraph",
+          "orig": "A century later, the caustic German physicist Georg Christoph Lichtenberg proposed a system for that exact habit. Over thirty years, he filled a stack of Sudelbücher - ”scribble books” - with 10,000 stray observations, jokes, and half-formed theories that would later shape everyone from Schopenhauer to Wittgenstein.",
+          "zh": "一个世纪后，言辞尖刻的德国物理学家格奥尔格·克里斯托夫·利希滕贝格（Georg Christoph Lichtenberg）为这种习惯提出了一套方法。三十年间，他用 10,000 条零散的观察、玩笑和尚未成形的理论，填满了一摞涂鸦册（Sudelbücher，即「潦草本」），这些内容后来影响了从叔本华到维特根斯坦的许多人。"
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "Lichtenberg never pretended that he invented the practice himself.",
+          "zh": "利希滕贝格从未假装这种做法是他自己发明的。"
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "In fact, he explicitly told other thinkers where he borrowed it: from the merchants.",
+          "zh": "事实上，他明确告诉其他思想家自己是从哪里借来的：从商人那里。"
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "Merchants, Lichtenberg noted, would never try to run a business out of a single spotless notebook. They relied on a strict firewall between raw capture and permanent record - a three-book system first put into print back in 1494 by a Franciscan monk in Venice.",
+          "zh": "利希滕贝格指出，商人绝不会试图用一本一尘不染的笔记本经营生意。他们依赖原始记录与永久记录之间一道严格的防火墙——一套三本账的体系，最早于 1494 年由威尼斯的一位方济各会修士付印。"
+        },
+        {
+          "id": "h025",
+          "type": "heading",
+          "level": 2,
+          "orig": "The Venetian Firewall",
+          "zh": "威尼斯防火墙"
+        },
+        {
+          "id": "i026",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HaG_5vnaoAA-RJb.jpg",
+          "orig": "A portrait of Luca Pacioli",
+          "zh": "卢卡·帕乔利（Luca Pacioli）画像"
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "532 years ago, Friar Luca Pacioli produced the first printed How To guide to what was known as the ‘Method of Venice’, double-entry book-keeping - without which, it’s difficult to imagine the rise of modern capitalism.",
+          "zh": "532 年前，卢卡·帕乔利修士写出了第一本印刷出版的操作指南，介绍被称为「威尼斯方法」（Method of Venice）的复式记账法（double-entry book-keeping）——没有它，很难想象现代资本主义的兴起。"
+        },
+        {
+          "id": "p028",
+          "type": "paragraph",
+          "orig": "Instead of a single spotless record of all commercial transactions, Venetian merchants - plying a risky trade in equally risky environments - abandoned the false economy of trying to marry speed with perfection.",
+          "zh": "威尼斯商人从事的是高风险的贸易，所处的环境同样充满风险。他们没有用一本一尘不染的单一记录来记载所有商业交易，而是放弃了那种试图把速度与完美结合起来的虚假节约。"
+        },
+        {
+          "id": "p029",
+          "type": "paragraph",
+          "orig": "Instead, they used a watertight separation between:",
+          "zh": "相反，他们在以下三者之间做了滴水不漏的分隔："
+        },
+        {
+          "id": "l030",
+          "type": "list_item",
+          "orig": "The Memoriale (the Waste Book): in which all transactions, sales, purchases, credits, debits, were noted down, without any administrative load or filter, in the order in which they occurred; “...a book in which the merchant shall put down all his transactions, day by day, hour by hour.”",
+          "zh": "备忘录（Memoriale，即废纸本）：所有交易、销售、采购、贷方、借方，都不加任何管理负担或筛选，按发生顺序记录下来；「……一本商人应按日、按时记下自己所有交易的簿册。」"
+        },
+        {
+          "id": "l031",
+          "type": "list_item",
+          "orig": "The Giornale (the Journal): into which the contents of the Waste Book were transposed, at daily or weekly intervals, once tidied up and arithmetically checked; and",
+          "zh": "日记账（Giornale，即日志）：废纸本的内容经过整理和算术核对后，按日或按周誊入其中；以及"
+        },
+        {
+          "id": "l032",
+          "type": "list_item",
+          "orig": "The Quaderno (the Ledger): the formal, systematic, balanced, categorically-arranged (as opposed to temporally-sequenced) and, consequently, long-lived, record of the merchant’s business.",
+          "zh": "总账（Quaderno，即分类账）：商人业务的正式、系统、平衡、按类别排列（而非按时间先后排列）的记录，因此也是能够长久保存的记录。"
+        },
+        {
+          "id": "p033",
+          "type": "paragraph",
+          "orig": "What happened to the Waste Book once its contents had been transferred?",
+          "zh": "废纸本的内容被转移之后，它本身会怎么样？"
+        },
+        {
+          "id": "p034",
+          "type": "paragraph",
+          "orig": "It was, quite literally, cast aside.",
+          "zh": "它确实就是被丢在一边了。"
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "The benefit of the system is simple; instead of wasting time on busy work, deciding what was worth saving and where to put it and how to phrase it, you capture everything.",
+          "zh": "这套体系的好处很简单：你不必把时间浪费在瞎忙上，去判断什么值得保存、该放在哪里、该怎么措辞，而是把一切都记下来。"
+        },
+        {
+          "id": "p036",
+          "type": "paragraph",
+          "orig": "As Pacioli himself put it:",
+          "zh": "正如帕乔利本人所说："
+        },
+        {
+          "id": "q037",
+          "type": "quote",
+          "orig": "“Finally, I must say that in this memorandum book nothing should be omitted. If it were possible, it should be noted what many others had said during the transaction because, as we have said about the Inventory, the merchant never can be too plain.”",
+          "zh": "「最后，我必须说，这本备忘簿里什么都不该遗漏。如果可能的话，还应记下交易过程中许多其他人说过的话，因为正如我们在谈财产清单时所说，商人永远不可能写得太明白。」"
+        },
+        {
+          "id": "p038",
+          "type": "paragraph",
+          "orig": "But you also keep a clear Journal of the stuff that matters, by maintaining an active practice of sifting and saving. And you create a long-term knowledge base by reviewing and and processing your Journal. Each layer both adds necessary friction and reduces useless friction - with the result being a clear pipeline for your knowledge.",
+          "zh": "但你也会通过持续地筛选和保存，为真正重要的东西保留一份清晰的日志。再通过回顾和加工你的日志，建立长期的知识库。每一层既增加了必要的摩擦，也减少了无用的摩擦——结果就是一条清晰的知识管道。"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "It was a practice that enabled the famed Merchants of Venice to create immense wealth, long before the notion of a personal computer was born.",
+          "zh": "正是这种做法，让著名的威尼斯商人创造出巨大的财富，而这远在个人电脑的概念诞生之前。"
+        },
+        {
+          "id": "h040",
+          "type": "heading",
+          "level": 2,
+          "orig": "How Software Broke Your Brain",
+          "zh": "软件如何弄坏了你的大脑"
+        },
+        {
+          "id": "i041",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HaHEQDobUAA1-26.jpg",
+          "orig": "Diagram of a weekly reconciliation flow from waste book to journal to ledger",
+          "zh": "从废纸本到日志再到总账的每周整理流程图"
+        },
+        {
+          "id": "p042",
+          "type": "paragraph",
+          "orig": "So why has this tripartite arrangement, good enough for Venetian commerce, Newtonian science and Lichtenbergian philosophy, fallen into disuse?",
+          "zh": "那么，这套对威尼斯商业、牛顿的科学和利希滕贝格的哲学都足够好用的三层安排，为什么会逐渐被废弃？"
+        },
+        {
+          "id": "p043",
+          "type": "paragraph",
+          "orig": "Blame software.",
+          "zh": "要怪就怪软件。"
+        },
+        {
+          "id": "p044",
+          "type": "paragraph",
+          "orig": "Captured by the omnivorous, cloud-based, hyperlinked, endlessly-expandable, perpetually-available, exhaustively-indexable digital notebook, whether it’s Apple Notes, Roam Research, Obsidian or, pre-eminently, Notion, we’ve compressed the old concepts of the Waste Book, Journal and Ledger into one.",
+          "zh": "我们被那种无所不吞、基于云端、相互超链接、可以无限扩展、永远在线、可以被彻底索引的数字笔记本俘获了——无论是 Apple Notes、Roam Research、Obsidian，还是尤其是 Notion——我们把废纸本、日志和总账这些旧概念压缩成了一个。"
+        },
+        {
+          "id": "p045",
+          "type": "paragraph",
+          "orig": "By shoving every thought into a black hole of content and context, built for infinite and indefinite retention, we become obsessive inner archivists; with the result that, before we’ve committed more than a few halting words to ‘paper’, we find ourselves asking: ‘But where exactly should this be filed? Under what heading? In which notebook? With what tags?’",
+          "zh": "我们把每一个想法都塞进一个为无限期、无期限保存而建的内容与上下文黑洞，于是变成了执念深重的内心档案管理员；结果是，还没在「纸」上写下几个磕磕绊绊的词，我们就开始问自己：「但这到底该归档到哪里？放在哪个标题下？放进哪个笔记本？打什么标签？」"
+        },
+        {
+          "id": "p046",
+          "type": "paragraph",
+          "orig": "We’ve turned ourselves into custodians of infinite databases rather than actual thinkers, writers or builders. We keep our sketches and our would-be masterpieces under one and the same roof; and we mistake a cognitive necessity (the unfinished thought) for a moral failing.",
+          "zh": "我们把自己变成了无限数据库的保管员，而不是真正的思考者、写作者或建造者。我们把草图和那些可能成为杰作的东西放在同一个屋檐下；并且把一种认知上的必需（尚未完成的想法）误当成了道德上的失败。"
+        },
+        {
+          "id": "p047",
+          "type": "paragraph",
+          "orig": "There is more to be gained from Waste Books than just an antidote to perfectionism.",
+          "zh": "废纸本带来的好处，不只是一剂对抗完美主义的解药。"
+        },
+        {
+          "id": "p048",
+          "type": "paragraph",
+          "orig": "Lichtenberg was well aware that innovations frequently come from linking the unexpected. Product problems benefit from being set out alongside personal problems; science benefits from rubbing shoulders with history, etc. I don’t think human thinking is meant to always be neatly categorised and colour coded.",
+          "zh": "利希滕贝格很清楚，创新常常来自把意想不到的东西联系起来。产品问题与个人问题并置时会受益；科学与历史擦肩时会受益，等等。我不认为人类的思考注定要总是被整齐地分类、用颜色编码。"
+        },
+        {
+          "id": "p049",
+          "type": "paragraph",
+          "orig": "Instead of sorting and filing every experience and every observation like so many obsessive and neurotic squirrels, we might let our ideas fall where they may; and possibly leave room for the informal and organic connections only a human mind can intuit.",
+          "zh": "与其像一群执念而神经质的松鼠那样，把每一次经历、每一条观察都分门别类地归档，我们不如让想法落在它们自然落下的地方；或许还能为那些只有人类心智才能直觉到的非正式、有机的联系留出空间。"
+        },
+        {
+          "id": "p050",
+          "type": "paragraph",
+          "orig": "We have to give our ideas some elbow-room; the space and permission to be half-formed, to be jumbled up and unsorted, to be unclassified and unprocessed.",
+          "zh": "我们必须给想法一些回旋的余地：允许它们半成形、杂乱无序、未被分类、未经加工的空间和许可。"
+        },
+        {
+          "id": "p051",
+          "type": "paragraph",
+          "orig": "If we don't, we'll simply wear ourselves into the groove of our own mundanity, tagging ourselves to death and smothering the spark of creativity.",
+          "zh": "如果不这样做，我们只会把自己磨进自身平庸的车辙里，用标签把自己标签到死，并把创造力的火花闷灭。"
+        },
+        {
+          "id": "h052",
+          "type": "heading",
+          "level": 2,
+          "orig": "How to Run the Waste Book System",
+          "zh": "如何运行废纸本体系"
+        },
+        {
+          "id": "i053",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HaHCwSDbgAAGnQO.jpg",
+          "orig": "Three books for your best ideas: of every 100 thoughts you write down, 10-20 reach the Journal and 1-4 reach the Ledger",
+          "zh": "承载你最佳想法的三本书：每写下 100 个想法，有 10–20 个进入日志，1–4 个进入总账"
+        },
+        {
+          "id": "p054",
+          "type": "paragraph",
+          "orig": "All you need is a stack of 3 inexpensive notebooks. The important thing is that it costs next to nothing. If staying digital matters, you might prefer a feature-poor, standalone, i.e. non-Ledger, application: Apple Notes will do; a .txt file is even better.",
+          "zh": "你只需要一摞 3 本廉价笔记本。重要的是它几乎不花钱。如果坚持数字化对你很重要，你或许会更喜欢一个功能贫乏、独立的应用，也就是不做总账用的应用：Apple Notes 就够了；一个 .txt 文件甚至更好。"
+        },
+        {
+          "id": "h055",
+          "type": "heading",
+          "level": 3,
+          "orig": "Book 1: The Waste Book (Zero-Filter Capture)",
+          "zh": "第一本：废纸本（零过滤捕捉）"
+        },
+        {
+          "id": "p056",
+          "type": "paragraph",
+          "orig": "Rule: Record observations, reflections, upsets, ideas, anecdotes, figures, quotations, conjectures, comparisons, pictures, plans, problems and everything else you can think of, good, bad and indifferent. Avoid any arrangement, classification, amendment, interconnection, systematization or any other form of post-hoc fiddling. Just shove the thoughts wherever they fit.",
+          "zh": "规则：记录观察、反思、烦心事、想法、轶事、数字、引文、猜想、比较、图画、计划、问题，以及你能想到的其他一切，无论好坏还是无关紧要。避免任何排列、分类、修改、相互关联、系统化，或任何其他事后的摆弄。只管把想法塞进任何放得下的地方。"
+        },
+        {
+          "id": "p057",
+          "type": "paragraph",
+          "orig": "Habit: At the first hint of a potentially interesting thought, just write it down. Don’t make it perfect, don’t even make it good, necessarily; just let it take shape.",
+          "zh": "习惯：一出现可能有意思的想法的苗头，就把它写下来。不必追求完美，甚至不必追求好；只要让它成形。"
+        },
+        {
+          "id": "h058",
+          "type": "heading",
+          "level": 3,
+          "orig": "Book 2: The Journal (The Weekly Refinery)",
+          "zh": "第二本：日志（每周的精炼厂）"
+        },
+        {
+          "id": "p059",
+          "type": "paragraph",
+          "orig": "Rule: Set aside a Reconciliation Window. About 30-45 minutes, at the end of your week or the start of the next. Save any curating, collating and categorization for this session, and use it to sift through your Waste Book thoughts and move them into your Journal.",
+          "zh": "规则：留出一个对账时段（Reconciliation Window）。大约 30–45 分钟，放在一周结束时或下一周开始时。把所有的策展、整理和分类都留到这个时段，用它来筛查废纸本里的想法，并把它们移入日志。"
+        },
+        {
+          "id": "p060",
+          "type": "paragraph",
+          "orig": "Practice: Poring over recent Waste Book entries you’ll discover that the bulk (eighty per cent, or thereabout) are chaff: throwaway remarks, truisms, non-sequiturs, non starters, etc. Ignore these. The rest (ten-to-twenty per cent) should be transferred to your Journal (digital or otherwise) as you go. Try to actually challenge these, and ask yourself if they add to your knowledge, if you can act on them, if they’ll still have value in a month’s time. Format everything you save, flesh it out and finish every thought.",
+          "zh": "做法：细读近期的废纸本条目，你会发现大部分（大约百分之八十）是糠秕：随口的话、陈词滥调、前言不搭后语的句子、根本立不住的想法等等。忽略它们。其余的（百分之十到二十）应在过程中转入你的日志（数字或其他形式）。试着真正质疑这些内容，问问自己它们是否增加了你的知识，你是否能据此行动，一个月后它们是否仍有价值。把你保存的一切整理成格式，充实它，并把每一个想法写完整。"
+        },
+        {
+          "id": "h061",
+          "type": "heading",
+          "level": 3,
+          "orig": "Book 3: The Ledger (Permanent Accounts)",
+          "zh": "第三本：总账（永久账目）"
+        },
+        {
+          "id": "p062",
+          "type": "paragraph",
+          "orig": "Rule: At the end of every month, go through your Journal, and find the best 10-20% of those ideas and notes, too. Transfer them to your Ledger, properly categorized and tagged, if you’re using a digital ledger, neatly recorded and captured if it’s a physical notebook.",
+          "zh": "规则：每个月末，翻阅你的日志，同样找出其中最好的 10–20% 的想法和笔记。把它们转入总账：如果用的是数字总账，就妥善分类并打上标签；如果是实体笔记本，就工整地记录下来。"
+        },
+        {
+          "id": "p063",
+          "type": "paragraph",
+          "orig": "Practice: Again - be brutal and be honest about what has value and what doesn’t. If you’vee convinced yourself that actually, most of what you’ve saved is intellectual Gold, you’re probably doing it wrong.",
+          "zh": "做法：同样——对什么有价值、什么没有价值，要残酷，也要诚实。如果你说服了自己，其实你保存的大部分都是智力上的黄金，那你多半做错了。"
+        },
+        {
+          "id": "h064",
+          "type": "heading",
+          "level": 3,
+          "orig": "When You’re Done: Throw the Waste Book Away",
+          "zh": "完成后：把废纸本扔掉"
+        },
+        {
+          "id": "p065",
+          "type": "paragraph",
+          "orig": "When you’ve used the last page of your current Waste Book, and you’ve finished moving anything of value into your Journal, chuck it in the bin (or, for the sentimentally-inclined, leave it at the bottom of a box in the loft). If you’re a digital Waste Booker: just delete everything. Then open a new book, or start a new .txt file and begin again.",
+          "zh": "当你用完当前废纸本的最后一页，并且已经把所有有价值的内容移入日志，就把它扔进垃圾桶（或者，如果你比较念旧，就把它放在阁楼某个箱子的最底下）。如果你是数字废纸本使用者：直接全部删除。然后打开一本新本子，或新建一个 .txt 文件，重新开始。"
+        },
+        {
+          "id": "h066",
+          "type": "heading",
+          "level": 3,
+          "orig": "Three Errors That Break the System",
+          "zh": "会毁掉这套体系的三个错误"
+        },
+        {
+          "id": "p067",
+          "type": "paragraph",
+          "orig": "Buying an expensive notebook. The more dear your Waste Book is, the more likely you are to overthink your own thinking; to pause before committing anything to paper in case the spark proves unworthy. This misses the point. You’re not trying to create an artefact that will stand the test of time; it’s a Waste Book. It’s there to be wasted. If you’re a fan of $100 notebooks, buy one for your Ledger. For the daily work, thirty-five bucks of Tuscan calfskin will stifle more ideas than it’s worth. Aim for cheap and disposable. I prefer Field Notes for mine, and I keep a stack of 3 with me at all times.",
+          "zh": "买一本昂贵的笔记本。废纸本越珍贵，你就越可能对自己的思考想得过多；在把任何东西写到纸上之前停下来，生怕那点火花其实不值得。这就错过了重点。你并不是要创造一件经得起时间考验的物件；它是废纸本，本来就是拿来浪费的。如果你喜欢 100 美元的笔记本，那就给总账买一本。对于日常工作，三十五美元的托斯卡纳小牛皮会扼杀的想法，比它本身的价值更多。目标是便宜、可丢弃。我自己偏好 Field Notes，而且随时随身带着一摞 3 本。"
+        },
+        {
+          "id": "p068",
+          "type": "paragraph",
+          "orig": "Forgetting (or neglecting) to actually do the work of sifting and collating. Unreconciled Waste Books will pile up and become a mental load, and eventually you’ll avoid writing anything down because you feel a terrible sense of guilt. You’re not meant to take capturing so seriously; it truly doesn’t matter whether an idea is good or bad. But you do need to take your Journal and your Ledger seriously, or the whole thing falls apart.",
+          "zh": "忘记（或疏于）真正去做筛选和整理的工作。没有对账的废纸本会越积越多，变成心理负担，最终你会因为可怕的愧疚感而避免写下任何东西。你本不该把捕捉看得那么重；一个想法是好是坏，真的无关紧要。但你确实需要认真对待日志和总账，否则整套体系就会垮掉。"
+        },
+        {
+          "id": "p069",
+          "type": "paragraph",
+          "orig": "Failing to differentiate. You have to remember what each notebook is for, and maintain a strict and unyielding firewall. The Waste Book is for capturing. The Journal is for processing. The Ledger is for keeping. Don’t get confused about their purpose, or everything falls apart.",
+          "zh": "没有区分清楚。你必须记住每本笔记是做什么用的，并维持一道严格而不妥协的防火墙。废纸本用于捕捉。日志用于加工。总账用于保存。不要混淆它们的用途，否则一切都会垮掉。"
+        },
+        {
+          "id": "p070",
+          "type": "paragraph",
+          "orig": "Finally - embrace imperfection.",
+          "zh": "最后——拥抱不完美。"
+        },
+        {
+          "id": "p071",
+          "type": "paragraph",
+          "orig": "You don’t have to get everything - anything - right the first time.",
+          "zh": "你不必第一次就把所有事情——任何事情——都做对。"
+        },
+        {
+          "id": "p072",
+          "type": "paragraph",
+          "orig": "It’s worth remembering these final lines from Pacioli:",
+          "zh": "值得记住帕乔利的这句结语："
+        },
+        {
+          "id": "q073",
+          "type": "quote",
+          "orig": "“If you do nothing, you make no mistakes, and if you make no mistakes you do not learn.”",
+          "zh": "「如果你什么都不做，你就不会犯错；而如果你不犯错，你就学不到东西。」"
+        }
+      ]
+    }
+  ],
+  "runner_ups": [
+    {
+      "edition_date": "2026-12-24",
+      "track": "ai",
+      "title": "Testing for coding agents",
+      "source_platform": "X Article (via X)",
+      "author_name": "Addy Osmani",
+      "author_handle": "@addyosmani",
+      "original_url": "https://x.com/addyosmani/status/2133821323004760171",
+      "canonical_url": "https://x.com/addyosmani/status/2133821323004760171",
+      "published_at": "2026-12-18",
+      "reason_short_zh": "约 2,510 词的实战长文，讲清单元、集成与端到端测试如何成为编码智能体的自我校验回路；书签约 6,203，仅次于今日 Top 1。",
+      "engagement": {
+        "likes": 2944,
+        "bookmarks": 6203,
+        "reposts": 324
+      }
+    },
+    {
+      "edition_date": "2026-12-24",
+      "track": "ai",
+      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "source_platform": "X Article (via X)",
+      "author_name": "Hamel Husain & Antaripa Saha",
+      "author_handle": "@HamelHusain",
+      "original_url": "https://x.com/HamelHusain/status/2133598108437316080",
+      "canonical_url": "https://x.com/HamelHusain/status/2133598108437316080",
+      "published_at": "2026-12-17",
+      "reason_short_zh": "约 2,456 词，讨论如何审计公共 AI 基准，以及为何不能用排行榜替代面向具体产品的评测。",
+      "engagement": {
+        "likes": 545,
+        "bookmarks": 689,
+        "reposts": 83
+      }
+    },
+    {
+      "edition_date": "2026-12-24",
+      "track": "cogsci",
+      "title": "The Paradox of Abundance",
+      "source_platform": "X Article (via X)",
+      "author_name": "Lucas Vogel",
+      "author_handle": "@lucassvogell",
+      "original_url": "https://x.com/lucassvogell/status/2133607023161856335",
+      "canonical_url": "https://x.com/lucassvogell/status/2133607023161856335",
+      "published_at": "2026-12-17",
+      "reason_short_zh": "约 2,267 词的学习随笔：当答案唾手可得时，为何仍值得忍受挣扎、去做一个初学者。互动偏低（9 书签），但主题贴合学习科学。",
+      "engagement": {
+        "likes": 30,
+        "bookmarks": 9,
+        "reposts": 1
+      }
+    },
+    {
+      "edition_date": "2026-12-24",
+      "track": "cogsci",
+      "title": "Machines I built in my sleep",
+      "source_platform": "One Useful Thing / Substack (via X)",
+      "author_name": "Ethan Mollick",
+      "author_handle": "@emollick",
+      "original_url": "https://x.com/emollick/status/2135097816351699390",
+      "canonical_url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+      "published_at": "2026-12-21",
+      "reason_short_zh": "Mollick 记录一周内让新模型独立完成游戏、影片、研究论文和教学工具的过程，关注 AI 自主做出的判断；偏 AI 能力展示，作为认知与教育方向的备选。",
+      "engagement": {
+        "likes": 2603,
+        "bookmarks": 2617,
+        "reposts": 223
+      }
+    }
+  ]
+}

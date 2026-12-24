@@ -1,5 +1,77 @@
 [
   {
+    "edition_date": "2026-12-24",
+    "track": "ai",
+    "title": "Testing for coding agents",
+    "source_platform": "X Article (via X)",
+    "author_name": "Addy Osmani",
+    "author_handle": "@addyosmani",
+    "original_url": "https://x.com/addyosmani/status/2133821323004760171",
+    "canonical_url": "https://x.com/addyosmani/status/2133821323004760171",
+    "published_at": "2026-12-18",
+    "reason_short_zh": "约 2,510 词的实战长文，讲清单元、集成与端到端测试如何成为编码智能体的自我校验回路；书签约 6,203，仅次于今日 Top 1。",
+    "engagement": {
+      "likes": 2944,
+      "bookmarks": 6203,
+      "reposts": 324
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-24",
+    "track": "ai",
+    "title": "Lies, Damned Lies, and AI Benchmarks",
+    "source_platform": "X Article (via X)",
+    "author_name": "Hamel Husain & Antaripa Saha",
+    "author_handle": "@HamelHusain",
+    "original_url": "https://x.com/HamelHusain/status/2133598108437316080",
+    "canonical_url": "https://x.com/HamelHusain/status/2133598108437316080",
+    "published_at": "2026-12-17",
+    "reason_short_zh": "约 2,456 词，讨论如何审计公共 AI 基准，以及为何不能用排行榜替代面向具体产品的评测。",
+    "engagement": {
+      "likes": 545,
+      "bookmarks": 689,
+      "reposts": 83
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-24",
+    "track": "cogsci",
+    "title": "The Paradox of Abundance",
+    "source_platform": "X Article (via X)",
+    "author_name": "Lucas Vogel",
+    "author_handle": "@lucassvogell",
+    "original_url": "https://x.com/lucassvogell/status/2133607023161856335",
+    "canonical_url": "https://x.com/lucassvogell/status/2133607023161856335",
+    "published_at": "2026-12-17",
+    "reason_short_zh": "约 2,267 词的学习随笔：当答案唾手可得时，为何仍值得忍受挣扎、去做一个初学者。互动偏低（9 书签），但主题贴合学习科学。",
+    "engagement": {
+      "likes": 30,
+      "bookmarks": 9,
+      "reposts": 1
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-24",
+    "track": "cogsci",
+    "title": "Machines I built in my sleep",
+    "source_platform": "One Useful Thing / Substack (via X)",
+    "author_name": "Ethan Mollick",
+    "author_handle": "@emollick",
+    "original_url": "https://x.com/emollick/status/2135097816351699390",
+    "canonical_url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+    "published_at": "2026-12-21",
+    "reason_short_zh": "Mollick 记录一周内让新模型独立完成游戏、影片、研究论文和教学工具的过程，关注 AI 自主做出的判断；偏 AI 能力展示，作为认知与教育方向的备选。",
+    "engagement": {
+      "likes": 2603,
+      "bookmarks": 2617,
+      "reposts": 223
+    },
+    "ingested_article_id": null
+  },
+  {
     "edition_date": "2026-12-23",
     "track": "ai",
     "title": "Best practices for Claude Code",
