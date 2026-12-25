@@ -9,10 +9,10 @@ tags:
 # 00 · InkCorpus 海外高质量双语语料库总控台 (MOC)
 
 > [!summary] 语料库实时状态
-> - **已入库精读长文**：**6** 篇（AI / Agent 工程 `3` 篇 ｜ 认知 / 教育 / 硬件交互 `3` 篇）
-> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `6` 篇
-> - **沉淀术语与地道表达**：**36** 条 → [[00_术语总索引]]
-> - **落选高分候选池**：共 `10` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
+> - **已入库精读长文**：**8** 篇（AI / Agent 工程 `4` 篇 ｜ 认知 / 教育 / 硬件交互 `4` 篇）
+> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `8` 篇
+> - **沉淀术语与地道表达**：**46** 条 → [[00_术语总索引]]
+> - **落选高分候选池**：共 `11` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
 
 ## 常用本地命令
 
@@ -27,6 +27,8 @@ corpus build-site      # 导出纯静态站点到 site_dist/（用于 Cloudflare
 
 | 日期 | 赛道 | 双语精读笔记 | 知乎专栏稿 | rM2 PDF | rM2 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-25 | 认知 | [[2026-12-25_认知_how-to-learn-anything-with-ai-in-1-d]] | [[2026-12-25_认知_how-to-learn-anything-with-ai-in-1-d_知乎稿]] | [[20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-rm2.pdf]] | ⏳ 待同步 |
+| 2026-12-25 | AI | [[2026-12-25_AI_a-sonnet-for-another-machine]] | [[2026-12-25_AI_a-sonnet-for-another-machine_知乎稿]] | [[20261225-ai-a-sonnet-for-another-machine-11af01-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-24 | 认知 | [[2026-12-24_认知_you-don-t-need-another-ai-tool-you-n]] | [[2026-12-24_认知_you-don-t-need-another-ai-tool-you-n_知乎稿]] | [[20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-24 | AI | [[2026-12-24_AI_we-are-entering-the-software-singula]] | [[2026-12-24_AI_we-are-entering-the-software-singula_知乎稿]] | [[20261224-ai-we-are-entering-the-software-sin-e5f811-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-23 | 认知 | [[2026-12-23_认知_timeful-texts]] | [[2026-12-23_认知_timeful-texts_知乎稿]] | [[20261223-cogsci-timeful-texts-4ef87e-rm2.pdf]] | ⏳ 待同步 |
