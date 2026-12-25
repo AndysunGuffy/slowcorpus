@@ -2556,7 +2556,7 @@
   "needs_fulltext_fetch": false,
   "track_label": "认知科学 · 教育科技 · 硬件交互",
   "track_short": "认知",
-  "rm2_status": "pending",
+  "rm2_status": "synced",
   "pdf_rm2_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-rm2.pdf",
   "pdf_a4_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-a4.pdf"
 }

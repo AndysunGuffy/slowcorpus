@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" data-base="..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Andy Sun · SlowCorpus</title>
+  <meta name="description" content="About Andy Sun and SlowCorpus independent research studio.">
+  <meta property="og:title" content="About · Andy Sun · SlowCorpus">
+  <meta property="og:description" content="About Andy Sun and SlowCorpus independent research studio.">
+  <meta property="og:type" content="website">
+<meta property="og:url" content="https://slowcorpus.com/about/">  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css?v=1798180442">
+</head>
+<body>
+  <div id="localStudioBar" class="local-bar" hidden>
+    <div class="wrap row">
+      <span id="localStudioStatus">LOCAL STUDIO</span>
+      <span class="push"></span>
+      <button id="btnOpenIngest" type="button">+ Ingest URL</button>
+      <button id="btnSyncRm2" type="button">Sync rM2</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="masthead row">
+      <a class="brand" href="../">Andy Sun · <i>SlowCorpus</i></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../" class="">Index</a>
+        <a href="../corpus/" class="">Corpus</a>
+        <a href="../about/" class="active">About</a>
+      </nav>
+    </header>
+
+    <main>
+<section class="grid page">
+  <small>About / 个人简介</small>
+  <div class="prose">
+    <h1>Andy Sun</h1>
+    <p>I run SlowCorpus, an independent research studio exploring how people think, learn, and create alongside machines—spanning autonomous agent engineering, cognitive and learning sciences, and new interaction paradigms for human-AI synergy.</p>
+<p lang="zh">我关注人与机器如何共同思考与创造。SlowCorpus 是一个独立研究与慢思考实验室，持续沉淀高质量双语精读、探索 AI 智能体与认知科学，并专注新技术、新体验、新交互下的人机协同。</p>
+
+    <div class="pillars" style="margin-top: 44px;">
+      <div class="pillar">
+        <span class="mono">01</span>
+        <strong>AI Agents &amp; Engineering</strong>
+        <span lang="zh">长程自主智能体、工具编排与工程化可靠性</span>
+      </div>
+      <div class="pillar">
+        <span class="mono">02</span>
+        <strong>Cognition &amp; Learning Science</strong>
+        <span lang="zh">知识表征、慢思考媒介与高信噪比学习系统</span>
+      </div>
+      <div class="pillar">
+        <span class="mono">03</span>
+        <strong>Human-AI Synergy &amp; Interaction</strong>
+        <span lang="zh">专注新技术、新体验、新交互的人机协同</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grid page" style="border-top: var(--rule); padding-top: 44px;">
+  <div>
+    <h2>Colophon</h2>
+    <small style="display: block; margin-top: 8px;">Automated Reading Pipeline</small>
+  </div>
+  <div>
+    <div class="step">
+      <span class="mono">01</span>Cloud Agent 09:00 ↓    </div>
+    <div class="step">
+      <span class="mono">02</span>Obsidian Vault ↓    </div>
+    <div class="step">
+      <span class="mono">03</span>Typst Dual PDF ↓    </div>
+    <div class="step">
+      <span class="mono">04</span>reMarkable 2 XOVI Sync    </div>
+
+    <div class="tabs" style="margin-top: 32px;">
+      <a class="link" href="https://github.com/AndysunGuffy" target="_blank" rel="noopener">GitHub @AndysunGuffy ↗</a>
+      <a class="link" href="https://www.zhihu.com" target="_blank" rel="noopener">Zhihu Column ↗</a>
+    </div>
+  </div>
+</section>
+    </main>
+
+    <footer class="site-footer row mono">
+      <span>Andy Sun · SlowCorpus</span>
+      <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top ↑</button>
+    </footer>
+  </div>
+
+  <dialog id="ingestDialog" aria-labelledby="ingestDialogTitle">
+    <div class="row">
+      <h2 id="ingestDialogTitle">Ingest Overseas Essay</h2>
+      <button id="btnCloseIngest" type="button">Close ×</button>
+    </div>
+    <p class="mono">Local live station · fetch, translate, compile dual Typst PDFs &amp; queue rM2 sync.</p>
+    <form id="ingestForm" class="form-stack">
+      <label class="form-field">
+        <small>Canonical URL</small>
+        <input id="ingestUrl" type="url" required placeholder="https://...">
+      </label>
+      <label class="form-field">
+        <small>Research Track</small>
+        <select id="ingestTrack" class="field-select">
+          <option value="ai">AI &amp; Systems</option>
+          <option value="cogsci">Cognition &amp; Interfaces</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <small>Curator Note (Optional)</small>
+        <input id="ingestWhy" type="text" placeholder="入选理由或精读聚焦点…">
+      </label>
+      <div class="row" style="justify-content: flex-start; margin-top: 8px;">
+        <button id="btnSubmitIngest" class="action-btn" type="submit">Ingest &amp; Build</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+  <script defer src="../app.js?v=1798180442"></script>
+</body>
+</html>

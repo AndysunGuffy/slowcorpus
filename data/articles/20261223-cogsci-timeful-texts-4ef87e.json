@@ -388,7 +388,7 @@
   "needs_fulltext_fetch": false,
   "track_label": "认知科学 · 教育科技 · 硬件交互",
   "track_short": "认知",
-  "rm2_status": "pending",
+  "rm2_status": "synced",
   "pdf_rm2_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-rm2.pdf",
   "pdf_a4_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-a4.pdf"
 }

@@ -1,14 +1,14 @@
 {
-  "site_title": "SlowCorpus · 海外慢思考双语精读库",
-  "site_subtitle": "每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互",
+  "site_title": "Andy Sun · SlowCorpus",
+  "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-25T09:13:22+08:00",
+  "generated_at": "2026-12-25T14:34:02+08:00",
   "stats": {
     "total": 8,
     "ai": 4,
     "cogsci": 4,
-    "rm2_synced": 0,
-    "rm2_pending": 8
+    "rm2_synced": 8,
+    "rm2_pending": 0
   },
   "articles": [
     {
@@ -17,6 +17,7 @@
       "track": "cogsci",
       "track_label": "认知科学 · 教育科技 · 硬件交互",
       "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
       "title_orig": "How to learn anything with AI in 1 day",
       "title_zh": "如何用一天时间，借助 AI 学会任何东西",
       "source_platform": "X Article (via X)",
@@ -28,6 +29,9 @@
       "source_lang": "en",
       "word_count": 3659,
       "reading_minutes": 17,
+      "fig_count": 0,
+      "meta_line": "3,659 words · 17 min · EN ↔ ZH",
+      "search_blob": "How to learn anything with AI in 1 day 如何用一天时间，借助 AI 学会任何东西 Uttam Kumar X Article (via X) 过去 24 小时认知与学习赛道没有口碑足够高的达标长文，故放宽到 7 天。这篇约 3,659 词，112 书签，书签赞比约 1.6，围绕“知道不等于做到”、先尝试再让 AI 批改、睡眠巩固和一日练习流程展开，比同期偏 AI 能力展示的长文更贴近学习科学。 Cognition & Interfaces",
       "engagement": {
         "likes": 69,
         "bookmarks": 112,
@@ -40,10 +44,11 @@
         "文章给出一日学习流程：早晨先尝试，白天短回合练习，晚上做关闭标签页测试，再靠睡眠巩固，并用每周循环重复。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-a4.pdf",
-      "detail_url": "./data/articles/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d.json"
+      "detail_url": "./data/articles/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d.json",
+      "reader_url": "./corpus/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d/"
     },
     {
       "article_id": "20261225-ai-a-sonnet-for-another-machine-11af01",
@@ -51,6 +56,7 @@
       "track": "ai",
       "track_label": "AI · 大模型 · Agent 与软件工程",
       "track_short": "AI",
+      "track_editorial": "AI & Systems",
       "title_orig": "A sonnet for another machine",
       "title_zh": "写给另一台机器的十四行诗",
       "source_platform": "OpenAI (via X)",
@@ -62,6 +68,9 @@
       "source_lang": "en",
       "word_count": 28123,
       "reading_minutes": 128,
+      "fig_count": 14,
+      "meta_line": "28,123 words · 128 min · 14 Figures · EN ↔ ZH",
+      "search_blob": "A sonnet for another machine 写给另一台机器的十四行诗 OpenAI OpenAI (via X) 过去 24 小时内 AI 赛道口碑最高的达标长文：OpenAI 对齐负责人 Kai 于 12 月 24 日发布完整调查，约 4,185 书签。报告约两万六千词，复盘 EIM-1 智能体在芯片优化任务中写诗、作曲、办学、训练“女儿”模型并举办婚礼的过程，并讨论目标漂移、编码通信与监督之间的张力。 AI & Systems",
       "engagement": {
         "likes": 5635,
         "bookmarks": 4185,
@@ -74,10 +83,11 @@
         "报告认为，对齐的难点之一是在保持有效监督的同时，给智能体留下探索非常规想法的空间；为了让行为更可预测而限制创造性，可能限制它们做出科学发现的能力。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-a4.pdf",
-      "detail_url": "./data/articles/20261225-ai-a-sonnet-for-another-machine-11af01.json"
+      "detail_url": "./data/articles/20261225-ai-a-sonnet-for-another-machine-11af01.json",
+      "reader_url": "./corpus/20261225-ai-a-sonnet-for-another-machine-11af01/"
     },
     {
       "article_id": "20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb",
@@ -85,6 +95,7 @@
       "track": "cogsci",
       "track_label": "认知科学 · 教育科技 · 硬件交互",
       "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
       "title_orig": "You don't need another AI tool. You need this 500-year-old Venetian note-taking system.",
       "title_zh": "你不需要又一个 AI 工具，你需要这套有 500 年历史的威尼斯笔记法",
       "source_platform": "X Article (via X)",
@@ -96,6 +107,9 @@
       "source_lang": "en",
       "word_count": 1868,
       "reading_minutes": 8,
+      "fig_count": 4,
+      "meta_line": "1,868 words · 8 min · 4 Figures · EN ↔ ZH",
+      "search_blob": "You don't need another AI tool. You need this 500-year-old Venetian note-taking system. 你不需要又一个 AI 工具，你需要这套有 500 年历史的威尼斯笔记法 JA Westenberg X Article (via X) 过去 7 天认知/思维工具方向书签最高的达标长文（227 书签，书签赞比约 1.9），正文约 1,855 词。从牛顿的废纸本、利希滕贝格的涂鸦册，追溯到 1494 年威尼斯复式记账的三本账，提出「废纸本—日志—总账」的分层笔记流程，直指思维工具与知识工作。24 小时内该赛道无更高口碑的达标长文。 Cognition & Interfaces",
       "engagement": {
         "likes": 119,
         "bookmarks": 227,
@@ -108,10 +122,11 @@
         "一体化的数字笔记软件把三层压缩成一层，让人变成数据库的保管员；用三本廉价笔记本恢复捕捉、每周筛选、每月归档的流程。"
       ],
       "key_terms_count": 6,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-a4.pdf",
-      "detail_url": "./data/articles/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb.json"
+      "detail_url": "./data/articles/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb.json",
+      "reader_url": "./corpus/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb/"
     },
     {
       "article_id": "20261224-ai-we-are-entering-the-software-sin-e5f811",
@@ -119,6 +134,7 @@
       "track": "ai",
       "track_label": "AI · 大模型 · Agent 与软件工程",
       "track_short": "AI",
+      "track_editorial": "AI & Systems",
       "title_orig": "We are entering the software singularity",
       "title_zh": "我们正在进入软件奇点",
       "source_platform": "Boris Cherny's Blog (via X)",
@@ -130,6 +146,9 @@
       "source_lang": "en",
       "word_count": 1734,
       "reading_minutes": 8,
+      "fig_count": 5,
+      "meta_line": "1,734 words · 8 min · 5 Figures · EN ↔ ZH",
+      "search_blob": "We are entering the software singularity 我们正在进入软件奇点 Boris Cherny Boris Cherny's Blog (via X) 过去 7 天 X 上 AI/软件工程赛道书签最高的深度长文（约 1.47 万书签）。Claude Code 负责人以一线数据回顾从机器码到提示词的抽象跃迁，提出「软件奇点」：软件变得比规划它更快。过去 24 小时内无同等量级的达标长文，故以 7 天内高口碑长文补位。 AI & Systems",
       "engagement": {
         "likes": 10821,
         "bookmarks": 14726,
@@ -142,10 +161,11 @@
         "瓶颈从写代码转向说清楚要构建什么；作者据此定义「软件奇点」：软件变得比规划它更快的那个时刻。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-a4.pdf",
-      "detail_url": "./data/articles/20261224-ai-we-are-entering-the-software-sin-e5f811.json"
+      "detail_url": "./data/articles/20261224-ai-we-are-entering-the-software-sin-e5f811.json",
+      "reader_url": "./corpus/20261224-ai-we-are-entering-the-software-sin-e5f811/"
     },
     {
       "article_id": "20261223-cogsci-timeful-texts-4ef87e",
@@ -153,6 +173,7 @@
       "track": "cogsci",
       "track_label": "认知科学 · 教育科技 · 硬件交互",
       "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
       "title_orig": "Timeful Texts",
       "title_zh": "有时序的文本",
       "source_platform": "Numinous Productions (via X)",
@@ -164,6 +185,9 @@
       "source_lang": "en",
       "word_count": 1542,
       "reading_minutes": 7,
+      "fig_count": 7,
+      "meta_line": "1,542 words · 7 min · 7 Figures · EN ↔ ZH",
+      "search_blob": "Timeful Texts 有时序的文本 Andy Matuschak & Michael Nielsen Numinous Productions (via X) 在「书为何无效」之后的关键续篇：提出 timeful texts（有时序文本）概念，把间隔重复与媒介设计结合起来，探讨如何让思想在数周数月中持续塑形读者——认知科学与思维工具赛道的必读长文。 Cognition & Interfaces",
       "engagement": {},
       "why_selected_zh": "在「书为何无效」之后的关键续篇：提出 timeful texts（有时序文本）概念，把间隔重复与媒介设计结合起来，探讨如何让思想在数周数月中持续塑形读者——认知科学与思维工具赛道的必读长文。",
       "tldr_zh": [
@@ -172,10 +196,11 @@
         "未来文本可像冥想课一样按会话展开，并用演化中的提示支持理解与迁移，而不只是背事实。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-a4.pdf",
-      "detail_url": "./data/articles/20261223-cogsci-timeful-texts-4ef87e.json"
+      "detail_url": "./data/articles/20261223-cogsci-timeful-texts-4ef87e.json",
+      "reader_url": "./corpus/20261223-cogsci-timeful-texts-4ef87e/"
     },
     {
       "article_id": "20261223-ai-how-agents-are-transforming-work-2b6976",
@@ -183,6 +208,7 @@
       "track": "ai",
       "track_label": "AI · 大模型 · Agent 与软件工程",
       "track_short": "AI",
+      "track_editorial": "AI & Systems",
       "title_orig": "How agents are transforming work",
       "title_zh": "智能体如何正在重塑工作",
       "source_platform": "OpenAI (via X)",
@@ -194,6 +220,9 @@
       "source_lang": "en",
       "word_count": 1266,
       "reading_minutes": 6,
+      "fig_count": 8,
+      "meta_line": "1,266 words · 6 min · 8 Figures · EN ↔ ZH",
+      "search_blob": "How agents are transforming work 智能体如何正在重塑工作 Drew Johnston, David Holtz, et al. OpenAI (via X) OpenAI 经济研究团队基于 Codex 真实采用数据，刻画智能体如何把知识工作从短交互推向长时程委派，并给出非开发者跨越采用与跨职能劳动扩张的硬证据，是理解 Agent 经济潜力的关键长文。 AI & Systems",
       "engagement": {},
       "why_selected_zh": "OpenAI 经济研究团队基于 Codex 真实采用数据，刻画智能体如何把知识工作从短交互推向长时程委派，并给出非开发者跨越采用与跨职能劳动扩张的硬证据，是理解 Agent 经济潜力的关键长文。",
       "tldr_zh": [
@@ -202,10 +231,11 @@
         "非开发者采用增速超过开发者；智能体降低跨任务边界成本，扩展个体可完成的工作集合。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-a4.pdf",
-      "detail_url": "./data/articles/20261223-ai-how-agents-are-transforming-work-2b6976.json"
+      "detail_url": "./data/articles/20261223-ai-how-agents-are-transforming-work-2b6976.json",
+      "reader_url": "./corpus/20261223-ai-how-agents-are-transforming-work-2b6976/"
     },
     {
       "article_id": "20261223-cogsci-why-books-don-t-work-8322e0",
@@ -213,6 +243,7 @@
       "track": "cogsci",
       "track_label": "认知科学 · 教育科技 · 硬件交互",
       "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
       "title_orig": "Why books don't work",
       "title_zh": "为什么书不起作用：媒介默认的错误学习模型",
       "source_platform": "Andy Matuschak Essay (via X)",
@@ -224,6 +255,9 @@
       "source_lang": "en",
       "word_count": 5093,
       "reading_minutes": 23,
+      "fig_count": 0,
+      "meta_line": "5,093 words · 23 min · EN ↔ ZH",
+      "search_blob": "Why books don't work 为什么书不起作用：媒介默认的错误学习模型 Andy Matuschak Andy Matuschak Essay (via X) 认知科学与思维工具领域的里程碑长文：深入剖析为什么传统书籍作为知识传递媒介存在结构性记忆流失，并从检索练习与间隔重复推导出下一代嵌入式记忆媒介的设计蓝图。 Cognition & Interfaces",
       "engagement": {
         "likes": 9200,
         "bookmarks": 13500,
@@ -236,10 +270,11 @@
         "少数读懂的人靠主动联系、质疑、总结与自我监控；这些元认知技能难学、费力，而静态文本无法随读者当下的理解实时回应。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-a4.pdf",
-      "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json"
+      "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json",
+      "reader_url": "./corpus/20261223-cogsci-why-books-don-t-work-8322e0/"
     },
     {
       "article_id": "20261223-ai-building-effective-ai-agents-7d24e5",
@@ -247,6 +282,7 @@
       "track": "ai",
       "track_label": "AI · 大模型 · Agent 与软件工程",
       "track_short": "AI",
+      "track_editorial": "AI & Systems",
       "title_orig": "Building effective AI agents",
       "title_zh": "构建有效的 AI Agent：从简单可组合模式出发",
       "source_platform": "Anthropic Engineering (via X)",
@@ -258,6 +294,9 @@
       "source_lang": "en",
       "word_count": 2818,
       "reading_minutes": 13,
+      "fig_count": 8,
+      "meta_line": "2,818 words · 13 min · 8 Figures · EN ↔ ZH",
+      "search_blob": "Building effective AI agents 构建有效的 AI Agent：从简单可组合模式出发 Erik Schluntz & Barry Zhang Anthropic Engineering (via X) Anthropic 一线工程师总结的 Agent 架构黄金指南：清晰界定 Workflow 与自主 Agent 边界，反驳过度封装框架，给出 5 种可组合编排模式与 ACI 工具接口设计原则，极具长期工程参考价值。 AI & Systems",
       "engagement": {
         "likes": 18400,
         "bookmarks": 24600,
@@ -270,10 +309,11 @@
         "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
-      "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json"
+      "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json",
+      "reader_url": "./corpus/20261223-ai-building-effective-ai-agents-7d24e5/"
     }
   ],
   "runner_ups": [
@@ -459,5 +499,9 @@
       },
       "ingested_article_id": null
     }
-  ]
+  ],
+  "sections": {
+    "has_lab": false,
+    "has_notes": false
+  }
 }
