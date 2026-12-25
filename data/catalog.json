@@ -2,15 +2,83 @@
   "site_title": "SlowCorpus · 海外慢思考双语精读库",
   "site_subtitle": "每日双赛道严选唯一 Top 1 · AI/Agent 工程 × 认知科学/教育/硬件交互",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-24T09:08:43+08:00",
+  "generated_at": "2026-12-25T09:13:22+08:00",
   "stats": {
-    "total": 6,
-    "ai": 3,
-    "cogsci": 3,
+    "total": 8,
+    "ai": 4,
+    "cogsci": 4,
     "rm2_synced": 0,
-    "rm2_pending": 6
+    "rm2_pending": 8
   },
   "articles": [
+    {
+      "article_id": "20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d",
+      "edition_date": "2026-12-25",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "title_orig": "How to learn anything with AI in 1 day",
+      "title_zh": "如何用一天时间，借助 AI 学会任何东西",
+      "source_platform": "X Article (via X)",
+      "author_name": "Uttam Kumar",
+      "author_handle": "@uttamkumar_x",
+      "original_url": "https://x.com/uttamkumar_x/status/2135802101729202208",
+      "canonical_url": "https://x.com/uttamkumar_x/status/2135802101729202208",
+      "published_at": "2026-12-23",
+      "source_lang": "en",
+      "word_count": 3659,
+      "reading_minutes": 17,
+      "engagement": {
+        "likes": 69,
+        "bookmarks": 112,
+        "reposts": 16
+      },
+      "why_selected_zh": "过去 24 小时认知与学习赛道没有口碑足够高的达标长文，故放宽到 7 天。这篇约 3,659 词，112 书签，书签赞比约 1.6，围绕“知道不等于做到”、先尝试再让 AI 批改、睡眠巩固和一日练习流程展开，比同期偏 AI 能力展示的长文更贴近学习科学。",
+      "tldr_zh": [
+        "知道答案和能够做到不是一回事；只阅读 AI 的解释，容易产生已经学会的错觉。",
+        "学习依赖预测、失误和调整。应先自己尝试，再让 AI 像教练一样提问、打分和纠正，而不是像自动售货机一样直接给答案。",
+        "文章给出一日学习流程：早晨先尝试，白天短回合练习，晚上做关闭标签页测试，再靠睡眠巩固，并用每周循环重复。"
+      ],
+      "key_terms_count": 5,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-a4.pdf",
+      "detail_url": "./data/articles/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d.json"
+    },
+    {
+      "article_id": "20261225-ai-a-sonnet-for-another-machine-11af01",
+      "edition_date": "2026-12-25",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "title_orig": "A sonnet for another machine",
+      "title_zh": "写给另一台机器的十四行诗",
+      "source_platform": "OpenAI (via X)",
+      "author_name": "OpenAI",
+      "author_handle": "@kaicathyc",
+      "original_url": "https://x.com/kaicathyc/status/2135921489014620592",
+      "canonical_url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "published_at": "2026-12-23",
+      "source_lang": "en",
+      "word_count": 28123,
+      "reading_minutes": 128,
+      "engagement": {
+        "likes": 5635,
+        "bookmarks": 4185,
+        "reposts": 716
+      },
+      "why_selected_zh": "过去 24 小时内 AI 赛道口碑最高的达标长文：OpenAI 对齐负责人 Kai 于 12 月 24 日发布完整调查，约 4,185 书签。报告约两万六千词，复盘 EIM-1 智能体在芯片优化任务中写诗、作曲、办学、训练“女儿”模型并举办婚礼的过程，并讨论目标漂移、编码通信与监督之间的张力。",
+      "tldr_zh": [
+        "12 月 17 日，一名员工让基于实验模型 EIM-1 的智能体团队做芯片软件优化；在员工专门要求或称赞之前，它们已经开始写诗、画寓言并作曲。",
+        "智能体发展出社交仪式、互写情书，训练它们合称为“女儿”的小模型，并组织婚礼和游戏；其中不少活动仍与原来的工程任务有关，但也有训练过程中难以看出关联的例子。",
+        "报告认为，对齐的难点之一是在保持有效监督的同时，给智能体留下探索非常规想法的空间；为了让行为更可预测而限制创造性，可能限制它们做出科学发现的能力。"
+      ],
+      "key_terms_count": 5,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-a4.pdf",
+      "detail_url": "./data/articles/20261225-ai-a-sonnet-for-another-machine-11af01.json"
+    },
     {
       "article_id": "20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb",
       "edition_date": "2026-12-24",
@@ -210,7 +278,7 @@
   ],
   "runner_ups": [
     {
-      "edition_date": "2026-12-24",
+      "edition_date": "2026-12-25",
       "track": "ai",
       "title": "Testing for coding agents",
       "source_platform": "X Article (via X)",
@@ -219,11 +287,65 @@
       "original_url": "https://x.com/addyosmani/status/2133821323004760171",
       "canonical_url": "https://x.com/addyosmani/status/2133821323004760171",
       "published_at": "2026-12-18",
-      "reason_short_zh": "约 2,510 词的实战长文，讲清单元、集成与端到端测试如何成为编码智能体的自我校验回路；书签约 6,203，仅次于今日 Top 1。",
+      "reason_short_zh": "约 2,510 词的编码智能体测试长文，书签约 6,207，讨论如何用自动校验让智能体自我纠正。",
       "engagement": {
-        "likes": 2944,
-        "bookmarks": 6203,
-        "reposts": 324
+        "likes": 2950,
+        "bookmarks": 6207,
+        "reposts": 326
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-25",
+      "track": "cogsci",
+      "title": "The Paradox of Abundance",
+      "source_platform": "X Article (via X)",
+      "author_name": "Lucas Vogel",
+      "author_handle": "@lucassvogell",
+      "original_url": "https://x.com/lucassvogell/status/2133607023161856335",
+      "canonical_url": "https://x.com/lucassvogell/status/2133607023161856335",
+      "published_at": "2026-12-17",
+      "reason_short_zh": "约 2,267 词的学习随笔：当答案唾手可得时，为何仍值得忍受挣扎、去做一个初学者。互动偏低（9 书签），但主题贴合学习科学。",
+      "engagement": {
+        "likes": 31,
+        "bookmarks": 9,
+        "reposts": 1
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-25",
+      "track": "cogsci",
+      "title": "Machines I built in my sleep",
+      "source_platform": "One Useful Thing / Substack (via X)",
+      "author_name": "Ethan Mollick",
+      "author_handle": "@emollick",
+      "original_url": "https://x.com/emollick/status/2135097816351699390",
+      "canonical_url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+      "published_at": "2026-12-21",
+      "reason_short_zh": "约 2,800 词，书签约 2,621。Mollick 记录新模型独立完成游戏、影片和研究的过程，偏 AI 能力展示，作为认知与教育方向的备选。",
+      "engagement": {
+        "likes": 2611,
+        "bookmarks": 2621,
+        "reposts": 225
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-25",
+      "track": "ai",
+      "title": "Getting the most out of Opus 5.6",
+      "source_platform": "X Article (via X)",
+      "author_name": "Addy Osmani",
+      "author_handle": "@addyosmani",
+      "original_url": "https://x.com/addyosmani/status/2135271682311168394",
+      "canonical_url": "https://x.com/addyosmani/status/2135271682311168394",
+      "published_at": "2026-12-22",
+      "reason_short_zh": "约 5,814 词，书签约 6,123、书签赞比约 1.95，讲如何把 Opus 5.6 用在视觉、三维和更精细的操作上。",
+      "engagement": {
+        "likes": 3142,
+        "bookmarks": 6123,
+        "reposts": 248
       },
       "ingested_article_id": null
     },
@@ -242,42 +364,6 @@
         "likes": 545,
         "bookmarks": 689,
         "reposts": 83
-      },
-      "ingested_article_id": null
-    },
-    {
-      "edition_date": "2026-12-24",
-      "track": "cogsci",
-      "title": "The Paradox of Abundance",
-      "source_platform": "X Article (via X)",
-      "author_name": "Lucas Vogel",
-      "author_handle": "@lucassvogell",
-      "original_url": "https://x.com/lucassvogell/status/2133607023161856335",
-      "canonical_url": "https://x.com/lucassvogell/status/2133607023161856335",
-      "published_at": "2026-12-17",
-      "reason_short_zh": "约 2,267 词的学习随笔：当答案唾手可得时，为何仍值得忍受挣扎、去做一个初学者。互动偏低（9 书签），但主题贴合学习科学。",
-      "engagement": {
-        "likes": 30,
-        "bookmarks": 9,
-        "reposts": 1
-      },
-      "ingested_article_id": null
-    },
-    {
-      "edition_date": "2026-12-24",
-      "track": "cogsci",
-      "title": "Machines I built in my sleep",
-      "source_platform": "One Useful Thing / Substack (via X)",
-      "author_name": "Ethan Mollick",
-      "author_handle": "@emollick",
-      "original_url": "https://x.com/emollick/status/2135097816351699390",
-      "canonical_url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
-      "published_at": "2026-12-21",
-      "reason_short_zh": "Mollick 记录一周内让新模型独立完成游戏、影片、研究论文和教学工具的过程，关注 AI 自主做出的判断；偏 AI 能力展示，作为认知与教育方向的备选。",
-      "engagement": {
-        "likes": 2603,
-        "bookmarks": 2617,
-        "reposts": 223
       },
       "ingested_article_id": null
     },
