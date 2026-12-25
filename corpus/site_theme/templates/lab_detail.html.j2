@@ -1,0 +1,61 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<div class="grid page">
+  <aside>
+    <small>
+      <a href="{{ base_prefix }}/lab/">← Lab</a>
+      {% if project.date %}<br>{{ project.date.replace('-', '.') }}{% endif %}
+    </small>
+    {% if project.is_draft %}
+    <div style="margin-top: 12px;"><span class="draft-tag" style="margin-left: 0;">DRAFT PREVIEW</span></div>
+    {% endif %}
+    {% if project.repo_url %}
+    <p class="mono" style="margin-top: 18px;">
+      <a class="link" href="{{ project.repo_url }}" target="_blank" rel="noopener">Source Repository ↗</a>
+    </p>
+    {% endif %}
+  </aside>
+  <div>
+    <h1>{{ project.title }}</h1>
+    {% if project.subtitle_zh %}
+    <div class="zh" lang="zh">{{ project.subtitle_zh }}</div>
+    {% endif %}
+    {% if project.summary %}
+    <p style="margin-top: 18px; color: var(--second);" lang="zh">{{ project.summary }}</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if project.demo_slug %}
+<section class="sandbox-shell">
+  <div class="sandbox-bar row mono">
+    <span>SANDBOX SLOT · /demos/{{ project.demo_slug }}/</span>
+    <div class="sandbox-actions">
+      <button type="button" data-sandbox-full>Fullscreen</button>
+      <a data-sandbox-standalone href="{{ base_prefix }}/demos/{{ project.demo_slug }}/index.html" target="_blank" rel="noopener">Open Standalone ↗</a>
+    </div>
+  </div>
+  <iframe title="{{ project.title }} Interactive Sandbox"
+          src="{{ base_prefix }}/demos/{{ project.demo_slug }}/index.html"
+          loading="lazy"
+          allowfullscreen></iframe>
+</section>
+{% endif %}
+
+<div class="grid page" style="border-top: var(--rule); padding-top: 40px;">
+  <aside>
+    <small>Notes &amp; Architecture</small>
+    {% if project.toc %}
+    <div style="display: grid; gap: 10px; margin-top: 16px;">
+      {% for item in project.toc %}
+      <a class="mono" href="#{{ item.id }}">{{ "%02d" | format(loop.index) }}　{{ item.title }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </aside>
+  <article class="prose">
+    {{ project.body_html | safe }}
+  </article>
+</div>
+{% endblock %}

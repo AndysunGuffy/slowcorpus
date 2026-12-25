@@ -1,0 +1,43 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<section class="grid page">
+  <small>About / 个人简介</small>
+  <div class="prose">
+    <h1>{{ content.profile.author_name }}</h1>
+    {{ content.profile.about_html | safe }}
+
+    <div class="pillars" style="margin-top: 44px;">
+      {% for p in content.profile.research_pillars %}
+      <div class="pillar">
+        <span class="mono">{{ "%02d" | format(loop.index) }}</span>
+        <strong>{{ p.title }}</strong>
+        <span lang="zh">{{ p.summary }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="grid page" style="border-top: var(--rule); padding-top: 44px;">
+  <div>
+    <h2>Colophon</h2>
+    <small style="display: block; margin-top: 8px;">Automated Reading Pipeline</small>
+  </div>
+  <div>
+    {% for step in content.profile.colophon_steps %}
+    <div class="step">
+      <span class="mono">{{ "%02d" | format(loop.index) }}</span>{{ step }}{% if not loop.last %} ↓{% endif %}
+    </div>
+    {% endfor %}
+
+    {% if content.profile.links %}
+    <div class="tabs" style="margin-top: 32px;">
+      {% for lk in content.profile.links %}
+      <a class="link" href="{{ lk.url }}" target="_blank" rel="noopener">{{ lk.label }} ↗</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -13,6 +13,8 @@ if [ ! -x "$ROOT/.venv/bin/corpus" ]; then
     python3 -m venv "$ROOT/.venv"
     "$ROOT/.venv/bin/pip" install --upgrade pip -q
     "$ROOT/.venv/bin/pip" install -e "$ROOT" -q
+elif ! "$ROOT/.venv/bin/python" -c "import markdown, jinja2" 2>/dev/null; then
+    "$ROOT/.venv/bin/pip" install -e "$ROOT" -q
 fi
 
 # Ensure LXGW WenKai CJK font is available on Linux VM so Typst renders Chinese razor-sharp
@@ -43,7 +45,14 @@ if [ -z "$(git config user.email || true)" ]; then
 fi
 
 echo "==> Committing new corpus articles & Obsidian vault to main..."
-git add corpus_vault/ data/articles/ data/seen_urls.txt data/runner_ups_ledger.json
+git add \
+    "corpus_vault/00_工作台总控/00_语料库总入口_MOC.md" \
+    "corpus_vault/01_Inbox_每日投递与待审" \
+    "corpus_vault/02_精选双语语料库" \
+    "corpus_vault/03_知乎专栏草稿" \
+    "corpus_vault/04_核心术语与表达库" \
+    "corpus_vault/99_模板与PDF归档" \
+    data/articles/ data/seen_urls.txt data/runner_ups_ledger.json
 if ! git diff --cached --quiet; then
     git commit -m "chore(daily): Grok Bot Cloud VM daily corpus update ($(date +%Y-%m-%d))"
     git push origin main

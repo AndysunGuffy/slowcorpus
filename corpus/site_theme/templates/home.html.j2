@@ -1,0 +1,98 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<section class="grid hero">
+  <aside>
+    <div class="mono cap">
+      {{ content.profile.hero_eyebrow }}<br>
+      <span style="color: var(--mute)">{{ content.profile.hero_domain }}</span>
+    </div>
+    {{ contour_svg | safe }}
+  </aside>
+  <div>
+    <h1>
+      {{ content.profile.hero_headline_en }}<br>
+      <i>{{ content.profile.hero_headline_italic }}</i> {{ content.profile.hero_headline_tail }}
+    </h1>
+    <div class="zh" lang="zh">{{ content.profile.hero_subtitle_zh }}</div>
+
+    <div class="pillars">
+      {% for p in content.profile.research_pillars %}
+      <div class="pillar">
+        <span class="mono">{{ "%02d" | format(loop.index) }}</span>
+        <strong>{{ p.title }}</strong>
+        <span lang="zh">{{ p.summary }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if content.has_lab %}
+<div class="section row">
+  <h2>Selected Lab Experiments</h2>
+  <div class="mono"><a href="{{ base_prefix }}/lab/">View all Lab →</a></div>
+</div>
+{% for proj in content.projects[:4] %}
+<a class="spec" href="{{ base_prefix }}/lab/{{ proj.slug }}/">
+  <span class="mono">{{ proj.date.replace('-', '.') if proj.date else ("%02d" | format(loop.index)) }}{% if proj.is_draft %}<span class="draft-tag">DRAFT</span>{% endif %}</span>
+  <div>
+    <strong>{{ proj.title }}</strong>
+    {% if proj.subtitle_zh or proj.summary %}
+    <span class="spec-sub" lang="zh">{{ proj.subtitle_zh or proj.summary }}</span>
+    {% endif %}
+  </div>
+  <span class="arrow">↗</span>
+</a>
+{% endfor %}
+{% endif %}
+
+<div class="section row">
+  <h2>Latest Corpus Dispatches</h2>
+  <div class="mono"><a href="{{ base_prefix }}/corpus/">View all Corpus ({{ stats.total }}) →</a></div>
+</div>
+
+{% for group in home_groups %}
+<section class="grid issue {{ 'lead' if loop.first else '' }}">
+  <aside>
+    <time>{{ group.date_display }}</time>
+    <small>{{ "Latest issue" if loop.first else "Archive" }}</small>
+  </aside>
+  <div class="entries">
+    {% for art in group.articles %}
+    <a class="entry" href="{{ base_prefix }}/corpus/{{ art.article_id }}/">
+      <small>{{ art.track_editorial }}</small>
+      <span class="arrow">↗</span>
+      <h3>{{ art.title_orig }}</h3>
+      <span class="cn" lang="zh">{{ art.title_zh }}</span>
+      <span>{{ art.author_name }}{% if art.source_platform %} · {{ art.source_platform }}{% endif %}</span>
+      <span class="mono">{{ art.meta_line }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<section class="issue">
+  <p class="mono">No corpus dispatches archived yet.</p>
+</section>
+{% endfor %}
+
+{% if content.has_notes %}
+<div class="section row">
+  <h2>Recent Research Notes</h2>
+  <div class="mono"><a href="{{ base_prefix }}/notes/">View all Notes →</a></div>
+</div>
+{% for note in content.notes[:4] %}
+<a class="spec" href="{{ base_prefix }}/notes/{{ note.slug }}/">
+  <span class="mono">{{ note.date.replace('-', '.') if note.date else "NOTE" }}{% if note.is_draft %}<span class="draft-tag">DRAFT</span>{% endif %}</span>
+  <div>
+    <strong>{{ note.title }}</strong>
+    {% if note.summary %}
+    <span class="spec-sub" lang="zh">{{ note.summary }}</span>
+    {% endif %}
+  </div>
+  <span class="arrow">↗</span>
+</a>
+{% endfor %}
+{% endif %}
+{% endblock %}

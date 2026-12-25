@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<div class="grid page">
+  <small>Experiments &amp; Systems<br>{{ content.projects | length }} entries</small>
+  <div>
+    <h1>Lab</h1>
+    <div class="zh" lang="zh">独立研究原型与交互实验展厅</div>
+  </div>
+</div>
+
+<div style="border-top: var(--rule);">
+  {% for proj in content.projects %}
+  <a class="spec" href="{{ base_prefix }}/lab/{{ proj.slug }}/">
+    <span class="mono">
+      {{ proj.date.replace('-', '.') if proj.date else ("%02d" | format(loop.index)) }}
+      {% if proj.is_draft %}<span class="draft-tag">DRAFT</span>{% endif %}
+    </span>
+    <div>
+      <strong>{{ proj.title }}</strong>
+      {% if proj.subtitle_zh or proj.summary %}
+      <span class="spec-sub" lang="zh">{{ proj.subtitle_zh or proj.summary }}</span>
+      {% endif %}
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

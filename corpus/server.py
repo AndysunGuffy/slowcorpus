@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -27,9 +25,10 @@ class AddUrlRequest(BaseModel):
 def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or load_settings()
     store = CorpusStore(cfg)
-    dist_dir = build_static_site(cfg, store)
+    # Build dev preview with drafts visible into isolated .site_dev_dist/ (never pollutes prod site_dist/)
+    dist_dir = build_static_site(cfg, store, out_dir=cfg.site_dev_dist_dir, include_drafts=True)
 
-    app = FastAPI(title=cfg.site_title, version="0.1.0")
+    app = FastAPI(title=cfg.site_title, version="0.2.0")
 
     @app.get("/api/status")
     def api_status() -> dict:
@@ -40,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "total_articles": len(rows),
             "pending_rm2": sum(1 for r in rows if r["rm2_status"] != "synced"),
             "vault_path": str(cfg.vault_dir),
+            "include_drafts": True,
         }
 
     @app.post("/api/add")
@@ -57,6 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 author_name=req.author_name,
                 sync_rm2=req.sync_rm2,
             )
+            build_static_site(cfg, store, out_dir=cfg.site_dev_dist_dir, include_drafts=True)
             return {
                 "ok": True,
                 "article_id": art.article_id,
@@ -70,7 +71,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/sync-rm2")
     def api_sync_rm2(force: bool = False) -> dict:
         report = sync_pending_to_rm2(cfg, store, force=force)
-        build_static_site(cfg, store)
+        build_static_site(cfg, store, out_dir=cfg.site_dev_dist_dir, include_drafts=True)
         return {
             "ok": True,
             "online": report.online,
@@ -85,6 +86,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.post("/api/ingest")
     def api_ingest() -> dict:
         res = run_daily_ingest(cfg, store, sync_rm2=True)
+        build_static_site(cfg, store, out_dir=cfg.site_dev_dist_dir, include_drafts=True)
         rep = res.get("rm2_report")
         return {
             "ok": True,
@@ -92,10 +94,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "skipped_urls": res["skipped_urls"],
             "rm2_online": rep.online if rep else False,
         }
-
-    @app.get("/")
-    def root_index() -> FileResponse:
-        return FileResponse(dist_dir / "index.html")
 
     app.mount("/", StaticFiles(directory=str(dist_dir), html=True), name="static")
     return app

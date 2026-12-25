@@ -86,6 +86,22 @@ class Settings(BaseSettings):
         return self.vault_dir / "04_核心术语与表达库"
 
     @property
+    def lab_dir(self) -> Path:
+        return self.vault_dir / "05_项目实验室_Lab"
+
+    @property
+    def notes_dir(self) -> Path:
+        return self.vault_dir / "06_原创手记_Notes"
+
+    @property
+    def site_profile_path(self) -> Path:
+        return self.moc_dir / "site_profile.md"
+
+    @property
+    def demos_dir(self) -> Path:
+        return self.root_dir / "demos"
+
+    @property
     def archive_dir(self) -> Path:
         return self.vault_dir / "99_模板与PDF归档"
 
@@ -96,6 +112,10 @@ class Settings(BaseSettings):
     @property
     def site_dist_dir(self) -> Path:
         return self.root_dir / "site_dist"
+
+    @property
+    def site_dev_dist_dir(self) -> Path:
+        return self.root_dir / ".site_dev_dist"
 
     @property
     def font_path(self) -> Path:

@@ -1,0 +1,201 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<div id="controls" class="row">
+  <a href="{{ base_prefix }}/corpus/">← Corpus</a>
+  <div class="tabs" role="group" aria-label="Bilingual reading modes">
+    <button type="button" data-mode="0" aria-pressed="true">左右双栏</button>
+    <button type="button" data-mode="1" aria-pressed="false">上下对照</button>
+    <button type="button" data-mode="2" aria-pressed="false">纯原文</button>
+    <button type="button" data-mode="3" aria-pressed="false">纯中文</button>
+  </div>
+  <button id="exportBtn" type="button">Export ↗</button>
+</div>
+
+<div class="grid reading">
+  <aside class="reading-toc" aria-label="Table of contents">
+    <small>Contents</small>
+    {% for sec in sections %}
+    <button type="button" data-jump="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+      {{ "%02d" | format(loop.index) }}　{{ sec.toc_label }}
+    </button>
+    {% endfor %}
+    {% if article.key_terms %}
+    <button type="button" data-jump="{{ sections | length }}" aria-pressed="false">
+      {{ "%02d" | format((sections | length) + 1) }}　Key Terms Lexicon
+    </button>
+    {% endif %}
+  </aside>
+
+  <article id="essay" class="m0">
+    <small>{{ article.edition_date.replace('-', '.') }}　/　{{ track_editorial }}</small>
+    <h1>{{ article.title_orig }}</h1>
+    {% if article.title_zh and article.title_zh != article.title_orig %}
+    <div class="zh" lang="zh">{{ article.title_zh }}</div>
+    {% endif %}
+
+    <p class="mono essay-meta">
+      {{ article.author_name }}{% if article.source_platform %} · {{ article.source_platform }}{% endif %}
+      · {{ article.source_lang | upper }} ↔ ZH · {{ "{:,}".format(article.word_count) }} words · {{ article.reading_minutes }} min
+      · <a class="link" href="{{ article.canonical_url }}" target="_blank" rel="noopener">Original essay ↗</a>
+    </p>
+
+    {% if article.why_selected_zh or article.tldr_zh %}
+    <div class="editorial-brief">
+      <small>Editorial Brief · 精读导言</small>
+      {% if article.why_selected_zh %}
+      <p lang="zh">{{ article.why_selected_zh }}</p>
+      {% endif %}
+      {% if article.tldr_zh %}
+      <ul lang="zh">
+        {% for pt in article.tldr_zh %}
+        <li>{{ pt }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% for sec in sections %}
+    <section id="s{{ loop.index0 }}" data-sec="{{ loop.index0 }}" class="essay-sec {{ 'lead-sec' if sec.is_lead else '' }}">
+      {% if sec.heading %}
+      <small>{{ "%02d" | format(loop.index) }}</small>
+      <div class="pair pair-heading">
+        {% if (sec.heading.level or 2) >= 3 %}
+        <h3>{{ sec.heading.orig }}</h3>
+        <h3 lang="zh">{{ sec.heading.zh or sec.heading.orig }}</h3>
+        {% else %}
+        <h2>{{ sec.heading.orig }}</h2>
+        <h2 lang="zh">{{ sec.heading.zh or sec.heading.orig }}</h2>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      {% for blk in sec.blocks %}
+        {% if blk.type == "image" %}
+        <figure class="editorial-figure">
+          {% if blk.image_web_url %}
+          <img src="{{ blk.image_web_url }}" alt="{{ blk.orig }}" loading="lazy">
+          {% elif blk.image_url %}
+          <img src="{{ blk.image_url }}" alt="{{ blk.orig }}" loading="lazy">
+          {% endif %}
+          {% if blk.orig or blk.zh %}
+          <figcaption>
+            Figure {{ "%02d" | format(blk.fig_num) }} — {{ blk.orig }}{% if blk.zh and blk.zh != blk.orig %} / <span lang="zh">{{ blk.zh }}</span>{% endif %}
+          </figcaption>
+          {% endif %}
+        </figure>
+        {% elif blk.type == "code" %}
+        <div class="block-code">
+          <pre><code>{{ blk.orig }}</code></pre>
+          {% if blk.zh and blk.zh != blk.orig %}
+          <div class="code-note" lang="zh">{{ blk.zh }}</div>
+          {% endif %}
+        </div>
+        {% elif blk.type == "quote" %}
+        <div class="pair pair-quote {{ 'pair-highlight' if blk.is_highlight else '' }}" tabindex="0">
+          <blockquote>{{ blk.orig }}</blockquote>
+          <blockquote lang="zh">{{ blk.zh or blk.orig }}</blockquote>
+        </div>
+        {% elif blk.type == "list_item" %}
+        <div class="pair pair-list {{ 'pair-highlight' if blk.is_highlight else '' }}" tabindex="0">
+          <p>{{ blk.orig }}</p>
+          <p lang="zh">{{ blk.zh or blk.orig }}</p>
+        </div>
+        {% elif blk.type == "heading" %}
+        <div class="pair pair-heading">
+          <h3>{{ blk.orig }}</h3>
+          <h3 lang="zh">{{ blk.zh or blk.orig }}</h3>
+        </div>
+        {% else %}
+        <div class="pair {{ 'pair-highlight' if blk.is_highlight else '' }}" tabindex="0">
+          <p>{{ blk.orig }}</p>
+          <p lang="zh">{{ blk.zh or blk.orig }}</p>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </section>
+    {% endfor %}
+
+    {% if article.key_terms %}
+    <section id="s{{ sections | length }}" data-sec="{{ sections | length }}" class="essay-sec">
+      <small>{{ "%02d" | format((sections | length) + 1) }}</small>
+      <div class="pair pair-heading">
+        <h2>Key Terms &amp; Bilingual Lexicon</h2>
+        <h2 lang="zh">核心术语与双语词表</h2>
+      </div>
+      {% for kt in article.key_terms %}
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">{{ kt.term_orig }}</span>
+          <span class="lexicon-zh" lang="zh">{{ kt.term_zh }}</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          {{ kt.explanation_zh }}
+          {% if kt.example_orig %}
+          <span class="lexicon-ex" lang="en">“{{ kt.example_orig }}”</span>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </article>
+</div>
+
+<dialog id="exportDialog" aria-labelledby="exportDialogTitle">
+  <div class="row">
+    <h2 id="exportDialogTitle">Export</h2>
+    <button id="closeExport" type="button">Close ×</button>
+  </div>
+  <p class="mono">Dual-edition Typst PDFs &amp; Zhihu Column rich-text composer.</p>
+
+  {% if pdf_rm2_href %}
+  <a class="edition" href="{{ pdf_rm2_href }}" target="_blank" rel="noopener">
+    <span>reMarkable 2 E-Ink Edition (157 × 209 mm Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+  {% else %}
+  <button class="edition" type="button" data-print-fallback="ink">
+    <span>reMarkable 2 E-Ink Edition (157 × 209 mm Print)</span>
+    <span class="mono">Print ↗</span>
+  </button>
+  {% endif %}
+
+  {% if pdf_a4_href %}
+  <a class="edition" href="{{ pdf_a4_href }}" target="_blank" rel="noopener">
+    <span>Desktop A4 Dual-Column Edition (Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+  {% else %}
+  <button class="edition" type="button" data-print-fallback="a4">
+    <span>Desktop A4 Dual-Column Edition (Print)</span>
+    <span class="mono">Print ↗</span>
+  </button>
+  {% endif %}
+
+  <details class="zhihu-box" open>
+    <summary>Zhihu Column Rich-Text Composer · 知乎专栏精读稿</summary>
+    {% if zhihu_titles %}
+    <p class="mono" style="margin: 14px 0 6px;">Choose or refine title:</p>
+    {% for t in zhihu_titles %}
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="{{ t }}" {{ 'checked' if loop.first else '' }}>{{ t }}
+    </label>
+    {% endfor %}
+    {% endif %}
+    <div style="margin: 14px 0;">
+      <input id="zhihuTitleInput" type="text" style="width: 100%;" value="{{ zhihu_default_title }}">
+    </div>
+    <div class="row" style="justify-content: flex-start; gap: 16px; margin: 12px 0;">
+      <button id="btnCopyZhihuRich" class="action-btn" type="button">Copy Rich Text</button>
+      <button id="btnDownloadZhihuMd" class="action-btn secondary" type="button">Download .md</button>
+      <a class="mono link" href="https://zhuanlan.zhihu.com/write" target="_blank" rel="noopener">Open Zhihu ↗</a>
+    </div>
+    <p id="zhihuCopyStatus" class="mono" role="status" style="margin: 8px 0;"></p>
+    <div id="zhihuPreview" lang="zh"></div>
+  </details>
+</dialog>
+
+<script id="zhihuData" type="application/json">{{ zhihu_json | safe }}</script>
+{% endblock %}

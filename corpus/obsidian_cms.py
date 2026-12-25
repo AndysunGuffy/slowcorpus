@@ -79,6 +79,74 @@ needs_fulltext_fetch: true
 > 在上方 YAML 属性中填写 `canonical_url`（以及 `track: ai` 或 `cogsci`），保存至 `01_Inbox_每日投递与待审/` 后运行 `corpus ingest` 即可自动抓取全文、精译、生成双版 PDF 与知乎专栏稿并排入 rM2 同步队列。
 """
 
+DEFAULT_SITE_PROFILE_MD = """---
+type: site_profile
+brand_title: "Andy Sun · SlowCorpus"
+author_name: "Andy Sun"
+hero_eyebrow: "Research Index"
+hero_domain: "Slowcorpus.com"
+hero_headline_en: "Independent Research &"
+hero_headline_italic: "Slow-Thinking"
+hero_headline_tail: "Lab"
+hero_subtitle_zh: "独立研究与慢思考实验室"
+research_pillars:
+  - title: "AI Agents & Engineering"
+    summary: "长程自主智能体、工具编排与工程化可靠性"
+  - title: "Cognition & Learning Science"
+    summary: "知识表征、慢思考媒介与高信噪比学习系统"
+  - title: "Human-AI Synergy & Interaction"
+    summary: "专注新技术、新体验、新交互的人机协同"
+colophon_steps:
+  - "Cloud Agent 09:00"
+  - "Obsidian Vault"
+  - "Typst Dual PDF"
+  - "reMarkable 2 XOVI Sync"
+links:
+  - label: "GitHub @AndysunGuffy"
+    url: "https://github.com/AndysunGuffy"
+  - label: "Zhihu Column"
+    url: "https://www.zhihu.com"
+---
+
+I run SlowCorpus, an independent research studio exploring how people think, learn, and create alongside machines—spanning autonomous agent engineering, cognitive and learning sciences, and new interaction paradigms for human-AI synergy.
+
+我关注人与机器如何共同思考与创造。SlowCorpus 是一个独立研究与慢思考实验室，持续沉淀高质量双语精读、探索 AI 智能体与认知科学，并专注新技术、新体验、新交互下的人机协同。
+"""
+
+LAB_PROJECT_TEMPLATE = """---
+type: lab_project
+status: draft
+slug: "my-experiment"
+title: "Experiment Title"
+subtitle_zh: "实验副标题"
+summary: "一句话说明这个实验想验证的核心问题。"
+date: "{{date}}"
+featured: false
+tags: []
+demo_path: ""
+repo_url: ""
+---
+
+## 01 / Motivation
+
+在这里写下实验动机、架构取舍与验证记录。当准备公开时，将上方 `status` 从 `draft` 改为 `published` 即可自动上线 `/lab/` 与对应 `/demos/<slug>/` 沙盒。
+"""
+
+ORIGINAL_NOTE_TEMPLATE = """---
+type: note
+status: draft
+slug: "my-note"
+title: "Note Title"
+summary: "一句话概括这篇思考手记的核心论点。"
+date: "{{date}}"
+tags: []
+---
+
+## 笔记正文
+
+在这里记录原创研发手记或阅读反思。当准备公开时，将上方 `status` 改为 `published` 即可自动上线 `/notes/`。
+"""
+
 USER_NOTES_HEADER = "## 我的精读批注"
 DEFAULT_USER_NOTES = f"""{USER_NOTES_HEADER}
 
@@ -96,6 +164,9 @@ def init_obsidian_vault(settings: Settings) -> Path:
         settings.curated_dir,
         settings.zhihu_dir,
         settings.glossary_dir,
+        settings.lab_dir,
+        settings.notes_dir,
+        settings.demos_dir,
         settings.archive_dir / "模板",
         settings.vault_pdf_dir,
     ):
@@ -115,6 +186,24 @@ def init_obsidian_vault(settings: Settings) -> Path:
     tpl_path = settings.archive_dir / "模板" / "手动投递文章卡片模板.md"
     if not tpl_path.exists():
         tpl_path.write_text(MANUAL_INBOX_TEMPLATE, encoding="utf-8")
+
+    lab_tpl = settings.archive_dir / "模板" / "新建Lab实验项目模板.md"
+    if not lab_tpl.exists():
+        lab_tpl.write_text(LAB_PROJECT_TEMPLATE, encoding="utf-8")
+
+    note_tpl = settings.archive_dir / "模板" / "新建原创手记模板.md"
+    if not note_tpl.exists():
+        note_tpl.write_text(ORIGINAL_NOTE_TEMPLATE, encoding="utf-8")
+
+    if not settings.site_profile_path.exists():
+        settings.site_profile_path.write_text(DEFAULT_SITE_PROFILE_MD, encoding="utf-8")
+
+    gitkeep = settings.demos_dir / ".gitkeep"
+    if not gitkeep.exists():
+        gitkeep.write_text(
+            "# Static sandbox slot directory (/demos/<slug>/).\n",
+            encoding="utf-8",
+        )
 
     return vault
 

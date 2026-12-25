@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<article class="grid page">
+  <aside>
+    <small><a href="{{ base_prefix }}/notes/">← Notes</a></small>
+    {% if note.date %}
+    <time style="margin-top: 12px;">{{ note.date.replace('-', '.') }}</time>
+    {% endif %}
+    {% if note.is_draft %}
+    <div style="margin-top: 8px;"><span class="draft-tag" style="margin-left: 0;">DRAFT PREVIEW</span></div>
+    {% endif %}
+    {% if note.toc %}
+    <div style="display: grid; gap: 10px; margin-top: 24px;">
+      {% for item in note.toc %}
+      <a class="mono" href="#{{ item.id }}">{{ "%02d" | format(loop.index) }}　{{ item.title }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </aside>
+  <div class="prose">
+    <h1>{{ note.title }}</h1>
+    {% if note.summary %}
+    <p style="color: var(--second);" lang="zh">{{ note.summary }}</p>
+    {% endif %}
+    <div style="border-top: var(--thin); margin-top: 24px; padding-top: 20px;">
+      {{ note.body_html | safe }}
+    </div>
+  </div>
+</article>
+{% endblock %}

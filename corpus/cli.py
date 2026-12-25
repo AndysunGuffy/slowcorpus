@@ -50,6 +50,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_build = sub.add_parser("build-site", help="Export static site_dist/ for Cloudflare Pages or GitHub Pages")
     p_build.add_argument("--out", type=Path, default=None, help="Output directory (default: site_dist)")
+    p_build.add_argument("--include-drafts", action="store_true", help="Include draft Lab projects and Notes in output")
 
     p_serve = sub.add_parser("serve", help="Run local live Web Reader station")
     p_serve.add_argument("--host", default="127.0.0.1")
@@ -136,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "build-site":
-        out = build_static_site(settings, store, out_dir=args.out)
+        out = build_static_site(settings, store, out_dir=args.out, include_drafts=args.include_drafts)
         print(f"Static site built at: {out}")
         return 0
 

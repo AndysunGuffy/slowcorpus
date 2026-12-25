@@ -1,0 +1,86 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<div class="grid page">
+  <small>Daily dispatches<br>EN ↔ ZH · {{ stats.total }} essays</small>
+  <div>
+    <h1>Corpus</h1>
+    <div class="zh" lang="zh">每日海外慢思考双语精读归档</div>
+  </div>
+</div>
+
+<div class="row tools">
+  <div class="tabs" role="tablist" aria-label="Filter by track">
+    <button type="button" data-track-btn="all" aria-pressed="true">All ({{ stats.total }})</button>
+    <button type="button" data-track-btn="ai" aria-pressed="false">AI &amp; Systems ({{ stats.ai }})</button>
+    <button type="button" data-track-btn="cogsci" aria-pressed="false">Cognition &amp; Interfaces ({{ stats.cogsci }})</button>
+  </div>
+  <label class="mono">
+    Search
+    <input id="corpusSearch" type="search" placeholder="Filter title, author, or thesis...">
+  </label>
+</div>
+
+<div id="corpusResults">
+  {% for group in all_groups %}
+  <section class="grid issue">
+    <aside>
+      <time>{{ group.date_display }}</time>
+      <small>{{ "Latest issue" if loop.first else "Archive" }}</small>
+    </aside>
+    <div class="entries">
+      {% for art in group.articles %}
+      <a class="entry"
+         href="{{ base_prefix }}/corpus/{{ art.article_id }}/"
+         data-track="{{ art.track }}"
+         data-search="{{ art.search_blob }}">
+        <small>{{ art.track_editorial }}</small>
+        <span class="arrow">↗</span>
+        <h3>{{ art.title_orig }}</h3>
+        <span class="cn" lang="zh">{{ art.title_zh }}</span>
+        {% if art.why_selected_zh %}
+        <span class="why" lang="zh">{{ art.why_selected_zh }}</span>
+        {% endif %}
+        <span>{{ art.author_name }}{% if art.source_platform %} · {{ art.source_platform }}{% endif %}</span>
+        <span class="mono">{{ art.meta_line }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<p id="corpusEmpty" class="mono" hidden>
+  No matching dispatches. <button id="resetFilters" class="link" type="button">Clear filters</button>
+</p>
+
+{% if runner_ups %}
+<details>
+  <summary>Runner-ups Ledger · 当日高分备查池 ({{ runner_ups | length }})</summary>
+  {% for ru in runner_ups %}
+  <div class="runner-item">
+    <span class="mono">{{ ru.edition_date.replace('-', '.') }} · {{ "AI" if ru.track == "ai" else "COG" }}</span>
+    <div>
+      <a class="link" href="{{ ru.canonical_url }}" target="_blank" rel="noopener">{{ ru.title }} ↗</a>
+      <span class="mono"> · {{ ru.author_name }}</span>
+      {% if ru.reason_short_zh %}
+      <span class="runner-reason" lang="zh">{{ ru.reason_short_zh }}</span>
+      {% endif %}
+    </div>
+    <div>
+      {% if ru.ingested_article_id %}
+      <a class="mono link" href="{{ base_prefix }}/corpus/{{ ru.ingested_article_id }}/">Read essay →</a>
+      {% else %}
+      <button type="button"
+              class="mono link"
+              data-promote-url="{{ ru.canonical_url }}"
+              data-promote-track="{{ ru.track }}"
+              data-promote-why="{{ ru.reason_short_zh }}"
+              hidden>Ingest now +</button>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</details>
+{% endif %}
+{% endblock %}

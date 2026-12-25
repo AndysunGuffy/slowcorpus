@@ -1,0 +1,29 @@
+{% extends "base.html.j2" %}
+
+{% block main %}
+<div class="grid page">
+  <small>Original Essays<br>{{ content.notes | length }} entries</small>
+  <div>
+    <h1>Notes</h1>
+    <div class="zh" lang="zh">原创研发手记与慢思考随笔</div>
+  </div>
+</div>
+
+<div style="border-top: var(--rule);">
+  {% for note in content.notes %}
+  <a class="spec" href="{{ base_prefix }}/notes/{{ note.slug }}/">
+    <span class="mono">
+      {{ note.date.replace('-', '.') if note.date else "NOTE" }}
+      {% if note.is_draft %}<span class="draft-tag">DRAFT</span>{% endif %}
+    </span>
+    <div>
+      <strong>{{ note.title }}</strong>
+      {% if note.summary %}
+      <span class="spec-sub" lang="zh">{{ note.summary }}</span>
+      {% endif %}
+    </div>
+    <span class="arrow">↗</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

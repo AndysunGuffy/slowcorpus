@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN" data-base="{{ base_prefix }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ page_description }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:type" content="{{ og_type | default('website') }}">
+  {% if canonical_page_url %}<meta property="og:url" content="{{ canonical_page_url }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="{{ base_prefix }}/styles.css?v={{ build_ver }}">
+</head>
+<body>
+  <div id="localStudioBar" class="local-bar" hidden>
+    <div class="wrap row">
+      <span id="localStudioStatus">LOCAL STUDIO</span>
+      {% if content.include_drafts %}<span>DRAFTS VISIBLE</span>{% endif %}
+      <span class="push"></span>
+      <button id="btnOpenIngest" type="button">+ Ingest URL</button>
+      <button id="btnSyncRm2" type="button">Sync rM2</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    {% if not hide_masthead %}
+    <header class="masthead row">
+      <a class="brand" href="{{ base_prefix }}/">{{ content.profile.author_name }} · <i>SlowCorpus</i></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="{{ base_prefix }}/" class="{{ 'active' if nav_active == 'home' else '' }}">Index</a>
+        {% if content.has_lab %}
+        <a href="{{ base_prefix }}/lab/" class="{{ 'active' if nav_active == 'lab' else '' }}">Lab</a>
+        {% endif %}
+        <a href="{{ base_prefix }}/corpus/" class="{{ 'active' if nav_active == 'corpus' else '' }}">Corpus</a>
+        {% if content.has_notes %}
+        <a href="{{ base_prefix }}/notes/" class="{{ 'active' if nav_active == 'notes' else '' }}">Notes</a>
+        {% endif %}
+        <a href="{{ base_prefix }}/about/" class="{{ 'active' if nav_active == 'about' else '' }}">About</a>
+      </nav>
+    </header>
+    {% endif %}
+
+    <main>
+      {% block main %}{% endblock %}
+    </main>
+
+    {% if not hide_footer %}
+    <footer class="site-footer row mono">
+      <span>{{ content.profile.brand_title }}</span>
+      <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top ↑</button>
+    </footer>
+    {% endif %}
+  </div>
+
+  <dialog id="ingestDialog" aria-labelledby="ingestDialogTitle">
+    <div class="row">
+      <h2 id="ingestDialogTitle">Ingest Overseas Essay</h2>
+      <button id="btnCloseIngest" type="button">Close ×</button>
+    </div>
+    <p class="mono">Local live station · fetch, translate, compile dual Typst PDFs &amp; queue rM2 sync.</p>
+    <form id="ingestForm" class="form-stack">
+      <label class="form-field">
+        <small>Canonical URL</small>
+        <input id="ingestUrl" type="url" required placeholder="https://...">
+      </label>
+      <label class="form-field">
+        <small>Research Track</small>
+        <select id="ingestTrack" class="field-select">
+          <option value="ai">AI &amp; Systems</option>
+          <option value="cogsci">Cognition &amp; Interfaces</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <small>Curator Note (Optional)</small>
+        <input id="ingestWhy" type="text" placeholder="入选理由或精读聚焦点…">
+      </label>
+      <div class="row" style="justify-content: flex-start; margin-top: 8px;">
+        <button id="btnSubmitIngest" class="action-btn" type="submit">Ingest &amp; Build</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+  <script defer src="{{ base_prefix }}/app.js?v={{ build_ver }}"></script>
+</body>
+</html>

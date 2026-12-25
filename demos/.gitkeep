@@ -1,0 +1,2 @@
+# Static sandbox slot directory (/demos/<slug>/).
+# Only subdirectories referenced by a published Lab project (or in local dev mode) are copied to the site build.
