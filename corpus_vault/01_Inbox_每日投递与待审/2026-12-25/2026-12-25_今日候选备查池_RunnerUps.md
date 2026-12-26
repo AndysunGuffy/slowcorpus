@@ -12,7 +12,6 @@ tags:
 ## AI · 大模型 · Agent 与软件工程
 
 - [ ] **[AI]** [Testing for coding agents](https://x.com/addyosmani/status/2133821323004760171) — Addy Osmani (@addyosmani) · *X Article (via X)*：约 2,510 词的编码智能体测试长文，书签约 6,207，讨论如何用自动校验让智能体自我纠正。 <!-- runner_up_url: https://x.com/addyosmani/status/2133821323004760171 | track: ai | title: Testing for coding agents | author: Addy Osmani | source: X Article (via X) -->
-- [ ] **[AI]** [Getting the most out of Opus 5.6](https://x.com/addyosmani/status/2135271682311168394) — Addy Osmani (@addyosmani) · *X Article (via X)*：约 5,814 词，书签约 6,123、书签赞比约 1.95，讲如何把 Opus 5.6 用在视觉、三维和更精细的操作上。 <!-- runner_up_url: https://x.com/addyosmani/status/2135271682311168394 | track: ai | title: Getting the most out of Opus 5.6 | author: Addy Osmani | source: X Article (via X) -->
 
 ## 认知科学 · 教育科技 · 硬件交互
 
