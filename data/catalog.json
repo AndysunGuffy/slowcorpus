@@ -2,15 +2,93 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-25T14:34:02+08:00",
+  "generated_at": "2026-12-26T09:08:35+08:00",
   "stats": {
-    "total": 8,
-    "ai": 4,
-    "cogsci": 4,
-    "rm2_synced": 8,
-    "rm2_pending": 0
+    "total": 10,
+    "ai": 5,
+    "cogsci": 5,
+    "rm2_synced": 0,
+    "rm2_pending": 10
   },
   "articles": [
+    {
+      "article_id": "20261226-cogsci-product-design-in-2027-8b77fa",
+      "edition_date": "2026-12-26",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
+      "title_orig": "Product Design in 2027",
+      "title_zh": "2027 年的产品设计",
+      "source_platform": "X Article (via X)",
+      "author_name": "Tom Scott",
+      "author_handle": "@tomscottv",
+      "original_url": "https://x.com/tomscottv/status/2135301105294692616",
+      "canonical_url": "https://x.com/tomscottv/status/2135301105294692616",
+      "published_at": "2026-12-22",
+      "source_lang": "en",
+      "word_count": 2433,
+      "reading_minutes": 11,
+      "fig_count": 9,
+      "meta_line": "2,433 words · 11 min · 9 Figures · EN ↔ ZH",
+      "search_blob": "Product Design in 2027 2027 年的产品设计 Tom Scott X Article (via X) 过去 24 小时没有口碑足够高的认知、学习或交互设计达标长文，故放宽到 7 天。这篇访谈约 2,433 词，1,416 书签、549 赞，讨论设计师对结果负责后，产品设计手艺、协作与交互工作如何变化。 Cognition & Interfaces",
+      "engagement": {
+        "likes": 549,
+        "bookmarks": 1416,
+        "reposts": 69
+      },
+      "why_selected_zh": "过去 24 小时没有口碑足够高的认知、学习或交互设计达标长文，故放宽到 7 天。这篇访谈约 2,433 词，1,416 书签、549 赞，讨论设计师对结果负责后，产品设计手艺、协作与交互工作如何变化。",
+      "tldr_zh": [
+        "设计师正从交付功能转向对结果负责：最强的个人贡献者更像直接负责人，用手艺塑造意图、推动进展，并对最终发布的东西承担责任。",
+        "纯粹执行、孤立技能和单靠构思正在贬值；手艺、端到端所有权和系统思维更值钱。有想法不等于取得进展，执行变便宜之后，质量差距反而可能扩大。",
+        "AI 提高的是产能和预期，并不一定把时间还给人。设计师要学会指导 AI、守住视觉判断，并在构建与方向之间分配时间，而不是把所有执行都揽下来。"
+      ],
+      "key_terms_count": 7,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261226-cogsci-product-design-in-2027-8b77fa-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261226-cogsci-product-design-in-2027-8b77fa-a4.pdf",
+      "detail_url": "./data/articles/20261226-cogsci-product-design-in-2027-8b77fa.json",
+      "reader_url": "./corpus/20261226-cogsci-product-design-in-2027-8b77fa/"
+    },
+    {
+      "article_id": "20261226-ai-designing-an-agent-you-can-evalu-aed8f6",
+      "edition_date": "2026-12-26",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "track_editorial": "AI & Systems",
+      "title_orig": "Designing an Agent You Can Evaluate: Architecture, Eval Levels, Stability, and Guardrails",
+      "title_zh": "设计一个可评测的智能体：架构、评测层级、稳定性与护栏",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sergii Makarevych",
+      "author_handle": "@sermakarevich",
+      "original_url": "https://x.com/sermakarevich/status/2136348398689403284",
+      "canonical_url": "https://x.com/sermakarevich/status/2136348398689403284",
+      "published_at": "2026-12-25",
+      "source_lang": "en",
+      "word_count": 1573,
+      "reading_minutes": 7,
+      "fig_count": 0,
+      "meta_line": "1,573 words · 7 min · EN ↔ ZH",
+      "search_blob": "Designing an Agent You Can Evaluate: Architecture, Eval Levels, Stability, and Guardrails 设计一个可评测的智能体：架构、评测层级、稳定性与护栏 Sergii Makarevych X Article (via X) 过去 24 小时内口碑最高的达标 AI 长文：约 1,573 词，490 书签、271 赞，是关于多层次智能体评测、稳定性指标与运行时护栏的实践设计，不是新闻或发布帖。 AI & Systems",
+      "engagement": {
+        "likes": 271,
+        "bookmarks": 490,
+        "reposts": 38
+      },
+      "why_selected_zh": "过去 24 小时内口碑最高的达标 AI 长文：约 1,573 词，490 书签、271 赞，是关于多层次智能体评测、稳定性指标与运行时护栏的实践设计，不是新闻或发布帖。",
+      "tldr_zh": [
+        "要评测智能体的每一种失败，就不能只把它当黑箱：可注入模型、按次运行的工具与副作用账本、版本化提示词加单步 call_model、max_steps 加完整轨迹，这四个接缝让失败可以被定位。",
+        "五个评测层级在范围、成本与隔离之间取舍，三类评分器分别检查实际状态、到达答案的路径，以及开放式质量；层级应匹配要回答的问题。",
+        "单次通过只说明用例能成功一次。重复运行并用 pass@k、pass^k、不稳定率和工具序列一致性衡量稳定性，再用代码中的运行时护栏和负向对照分别验证护栏与评分器。"
+      ],
+      "key_terms_count": 7,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261226-ai-designing-an-agent-you-can-evalu-aed8f6-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261226-ai-designing-an-agent-you-can-evalu-aed8f6-a4.pdf",
+      "detail_url": "./data/articles/20261226-ai-designing-an-agent-you-can-evalu-aed8f6.json",
+      "reader_url": "./corpus/20261226-ai-designing-an-agent-you-can-evalu-aed8f6/"
+    },
     {
       "article_id": "20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d",
       "edition_date": "2026-12-25",
@@ -44,7 +122,7 @@
         "文章给出一日学习流程：早晨先尝试，白天短回合练习，晚上做关闭标签页测试，再靠睡眠巩固，并用每周循环重复。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-a4.pdf",
       "detail_url": "./data/articles/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d.json",
@@ -83,7 +161,7 @@
         "报告认为，对齐的难点之一是在保持有效监督的同时，给智能体留下探索非常规想法的空间；为了让行为更可预测而限制创造性，可能限制它们做出科学发现的能力。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-a4.pdf",
       "detail_url": "./data/articles/20261225-ai-a-sonnet-for-another-machine-11af01.json",
@@ -122,7 +200,7 @@
         "一体化的数字笔记软件把三层压缩成一层，让人变成数据库的保管员；用三本廉价笔记本恢复捕捉、每周筛选、每月归档的流程。"
       ],
       "key_terms_count": 6,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-a4.pdf",
       "detail_url": "./data/articles/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb.json",
@@ -161,7 +239,7 @@
         "瓶颈从写代码转向说清楚要构建什么；作者据此定义「软件奇点」：软件变得比规划它更快的那个时刻。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-a4.pdf",
       "detail_url": "./data/articles/20261224-ai-we-are-entering-the-software-sin-e5f811.json",
@@ -196,7 +274,7 @@
         "未来文本可像冥想课一样按会话展开，并用演化中的提示支持理解与迁移，而不只是背事实。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-timeful-texts-4ef87e.json",
@@ -231,7 +309,7 @@
         "非开发者采用增速超过开发者；智能体降低跨任务边界成本，扩展个体可完成的工作集合。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-how-agents-are-transforming-work-2b6976.json",
@@ -270,7 +348,7 @@
         "少数读懂的人靠主动联系、质疑、总结与自我监控；这些元认知技能难学、费力，而静态文本无法随读者当下的理解实时回应。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json",
@@ -309,7 +387,7 @@
         "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "synced",
+      "rm2_status": "pending",
       "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json",
@@ -317,6 +395,74 @@
     }
   ],
   "runner_ups": [
+    {
+      "edition_date": "2026-12-26",
+      "track": "ai",
+      "title": "Getting the most out of Opus 5.6",
+      "source_platform": "X Article (via X)",
+      "author_name": "Addy Osmani",
+      "author_handle": "@addyosmani",
+      "original_url": "https://x.com/addyosmani/status/2135271682311168394",
+      "canonical_url": "https://x.com/addyosmani/status/2135271682311168394",
+      "published_at": "2026-12-22",
+      "reason_short_zh": "这是一篇约 5,814 词、书签极高的实用长指南，但落在偏好的 24 小时窗口之外，且部分读起来像模型使用指南，因此作为备选而非今日 AI 胜出篇。",
+      "engagement": {
+        "likes": 3161,
+        "bookmarks": 6144
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-26",
+      "track": "ai",
+      "title": "What an AI \"Harness\" Actually Is (Beyond the YouTube Theory)",
+      "source_platform": "X Article (via X)",
+      "author_name": "Nakshatra",
+      "author_handle": "@nakshatraavijay",
+      "original_url": "https://x.com/nakshatraavijay/status/2136358297531986344",
+      "canonical_url": "https://x.com/nakshatraavijay/status/2136358297531986344",
+      "published_at": "2026-12-25",
+      "reason_short_zh": "过去 24 小时内约 6,415 词，讨论框架工程中的循环、上下文、工具契约、隔离与恢复，但互动远低于胜出篇。",
+      "engagement": {
+        "likes": 35,
+        "bookmarks": 29
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-26",
+      "track": "cogsci",
+      "title": "how I work through ideas without many skills",
+      "source_platform": "X Article (via X)",
+      "author_name": "aadilpickle",
+      "author_handle": "@aadilpickle",
+      "original_url": "https://x.com/aadilpickle/status/2136346706320953825",
+      "canonical_url": "https://x.com/aadilpickle/status/2136346706320953825",
+      "published_at": "2026-12-25",
+      "reason_short_zh": "过去 24 小时内约 1,823 词的文章，讨论想法如何形成并被推进，与思维工具相关，但互动一般。",
+      "engagement": {
+        "likes": 42,
+        "bookmarks": 29
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-26",
+      "track": "cogsci",
+      "title": "Why Systems Thinking Is Becoming Harder for Engineers as Technology Becomes More Complex",
+      "source_platform": "X Article (via X)",
+      "author_name": "Chad Wallace",
+      "author_handle": "@siliconcodesign",
+      "original_url": "https://x.com/siliconcodesign/status/2134399142139236399",
+      "canonical_url": "https://x.com/siliconcodesign/status/2134399142139236399",
+      "published_at": "2026-12-19",
+      "reason_short_zh": "约 1,543 词，讨论随着工程角色变窄，系统思维和跨领域意识为何更难培养。",
+      "engagement": {
+        "likes": 24,
+        "bookmarks": 30
+      },
+      "ingested_article_id": null
+    },
     {
       "edition_date": "2026-12-25",
       "track": "ai",
@@ -368,24 +514,6 @@
         "likes": 2611,
         "bookmarks": 2621,
         "reposts": 225
-      },
-      "ingested_article_id": null
-    },
-    {
-      "edition_date": "2026-12-25",
-      "track": "ai",
-      "title": "Getting the most out of Opus 5.6",
-      "source_platform": "X Article (via X)",
-      "author_name": "Addy Osmani",
-      "author_handle": "@addyosmani",
-      "original_url": "https://x.com/addyosmani/status/2135271682311168394",
-      "canonical_url": "https://x.com/addyosmani/status/2135271682311168394",
-      "published_at": "2026-12-22",
-      "reason_short_zh": "约 5,814 词，书签约 6,123、书签赞比约 1.95，讲如何把 Opus 5.6 用在视觉、三维和更精细的操作上。",
-      "engagement": {
-        "likes": 3142,
-        "bookmarks": 6123,
-        "reposts": 248
       },
       "ingested_article_id": null
     },
