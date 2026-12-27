@@ -1,5 +1,77 @@
 [
   {
+    "edition_date": "2026-12-27",
+    "track": "cogsci",
+    "title": "how I work through ideas without many skills",
+    "source_platform": "X Article (via X)",
+    "author_name": "aadilpickle",
+    "author_handle": "@aadilpickle",
+    "original_url": "https://x.com/aadilpickle/status/2136346706320953825",
+    "canonical_url": "https://x.com/aadilpickle/status/2136346706320953825",
+    "published_at": "2026-12-25",
+    "reason_short_zh": "约 1,823 词，讨论想法如何形成并被推进，与思维工具相关；仍未进入已读清单，但互动一般，且不在今天的 24 小时窗口内。",
+    "engagement": {
+      "likes": 52,
+      "bookmarks": 35,
+      "reposts": 2
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-27",
+    "track": "ai",
+    "title": "The Hedonic Treadmill of Agentic Memory",
+    "source_platform": "X Article (via X)",
+    "author_name": "Parth",
+    "author_handle": "@parthmig",
+    "original_url": "https://x.com/parthmig/status/2136893737414295684",
+    "canonical_url": "https://x.com/parthmig/status/2136893737414295684",
+    "published_at": "2026-12-26",
+    "reason_short_zh": "过去 24 小时内约 1,589 词，讨论智能体记忆为何不断变成新基线，以及如何判断今天什么会在以后重要，但互动低于胜出篇。",
+    "engagement": {
+      "likes": 16,
+      "bookmarks": 34,
+      "reposts": 2
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-27",
+    "track": "ai",
+    "title": "Day 48 : Why Serving an LLM Is a Memory Problem: How Transformer Inference Actually Works, Explained",
+    "source_platform": "X Article (via X)",
+    "author_name": "Naina Chaturvedi",
+    "author_handle": "@NainaC5",
+    "original_url": "https://x.com/NainaC5/status/2136825803044495416",
+    "canonical_url": "https://x.com/NainaC5/status/2136825803044495416",
+    "published_at": "2026-12-26",
+    "reason_short_zh": "过去 24 小时内约 7,844 词的推理与服务讲解，覆盖预填充、解码、KV 缓存和显存瓶颈，但书签少于胜出篇，也偏系列教程。",
+    "engagement": {
+      "likes": 55,
+      "bookmarks": 46,
+      "reposts": 4
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-27",
+    "track": "cogsci",
+    "title": "21 Productivity Hacks I’ve Picked Up Over the Years",
+    "source_platform": "X Article (via X)",
+    "author_name": "Rahul Chowdhury",
+    "author_handle": "@chowdhuryrahul",
+    "original_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
+    "canonical_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
+    "published_at": "2026-12-26",
+    "reason_short_zh": "过去 24 小时内约 1,421 词，整理多年积累的 21 条效率方法，贴近思维工具与工作方式，但偏清单，深度和书签都不及胜出篇。",
+    "engagement": {
+      "likes": 55,
+      "bookmarks": 89,
+      "reposts": 3
+    },
+    "ingested_article_id": null
+  },
+  {
     "edition_date": "2026-12-26",
     "track": "ai",
     "title": "Getting the most out of Opus 5.6",
@@ -29,23 +101,6 @@
     "reason_short_zh": "过去 24 小时内约 6,415 词，讨论框架工程中的循环、上下文、工具契约、隔离与恢复，但互动远低于胜出篇。",
     "engagement": {
       "likes": 35,
-      "bookmarks": 29
-    },
-    "ingested_article_id": null
-  },
-  {
-    "edition_date": "2026-12-26",
-    "track": "cogsci",
-    "title": "how I work through ideas without many skills",
-    "source_platform": "X Article (via X)",
-    "author_name": "aadilpickle",
-    "author_handle": "@aadilpickle",
-    "original_url": "https://x.com/aadilpickle/status/2136346706320953825",
-    "canonical_url": "https://x.com/aadilpickle/status/2136346706320953825",
-    "published_at": "2026-12-25",
-    "reason_short_zh": "过去 24 小时内约 1,823 词的文章，讨论想法如何形成并被推进，与思维工具相关，但互动一般。",
-    "engagement": {
-      "likes": 42,
       "bookmarks": 29
     },
     "ingested_article_id": null

@@ -9,10 +9,10 @@ tags:
 # 00 · InkCorpus 海外高质量双语语料库总控台 (MOC)
 
 > [!summary] 语料库实时状态
-> - **已入库精读长文**：**10** 篇（AI / Agent 工程 `5` 篇 ｜ 认知 / 教育 / 硬件交互 `5` 篇）
-> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `10` 篇
-> - **沉淀术语与地道表达**：**60** 条 → [[00_术语总索引]]
-> - **落选高分候选池**：共 `14` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
+> - **已入库精读长文**：**12** 篇（AI / Agent 工程 `6` 篇 ｜ 认知 / 教育 / 硬件交互 `6` 篇）
+> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `12` 篇
+> - **沉淀术语与地道表达**：**73** 条 → [[00_术语总索引]]
+> - **落选高分候选池**：共 `17` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
 
 ## 常用本地命令
 
@@ -27,6 +27,8 @@ corpus build-site      # 导出纯静态站点到 site_dist/（用于 Cloudflare
 
 | 日期 | 赛道 | 双语精读笔记 | 知乎专栏稿 | rM2 PDF | rM2 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-27 | 认知 | [[2026-12-27_认知_from-design-systems-to-design-intell]] | [[2026-12-27_认知_from-design-systems-to-design-intell_知乎稿]] | [[20261227-cogsci-from-design-systems-to-design-in-63c65c-rm2.pdf]] | ⏳ 待同步 |
+| 2026-12-27 | AI | [[2026-12-27_AI_the-whole-design-of-a-persistent-age]] | [[2026-12-27_AI_the-whole-design-of-a-persistent-age_知乎稿]] | [[20261227-ai-the-whole-design-of-a-persistent-0bde6d-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-26 | 认知 | [[2026-12-26_认知_product-design-in-2027]] | [[2026-12-26_认知_product-design-in-2027_知乎稿]] | [[20261226-cogsci-product-design-in-2027-8b77fa-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-26 | AI | [[2026-12-26_AI_designing-an-agent-you-can-evaluate]] | [[2026-12-26_AI_designing-an-agent-you-can-evaluate_知乎稿]] | [[20261226-ai-designing-an-agent-you-can-evalu-aed8f6-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-25 | 认知 | [[2026-12-25_认知_how-to-learn-anything-with-ai-in-1-d]] | [[2026-12-25_认知_how-to-learn-anything-with-ai-in-1-d_知乎稿]] | [[20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-rm2.pdf]] | ⏳ 待同步 |

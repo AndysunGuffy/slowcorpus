@@ -16,5 +16,4 @@ tags:
 
 ## 认知科学 · 教育科技 · 硬件交互
 
-- [ ] **[认知]** [how I work through ideas without many skills](https://x.com/aadilpickle/status/2136346706320953825) — aadilpickle (@aadilpickle) · *X Article (via X)*：过去 24 小时内约 1,823 词的文章，讨论想法如何形成并被推进，与思维工具相关，但互动一般。 <!-- runner_up_url: https://x.com/aadilpickle/status/2136346706320953825 | track: cogsci | title: how I work through ideas without many skills | author: aadilpickle | source: X Article (via X) -->
 - [ ] **[认知]** [Why Systems Thinking Is Becoming Harder for Engineers as Technology Becomes More Complex](https://x.com/siliconcodesign/status/2134399142139236399) — Chad Wallace (@siliconcodesign) · *X Article (via X)*：约 1,543 词，讨论随着工程角色变窄，系统思维和跨领域意识为何更难培养。 <!-- runner_up_url: https://x.com/siliconcodesign/status/2134399142139236399 | track: cogsci | title: Why Systems Thinking Is Becoming Harder for Engineers as Technology Becomes More Complex | author: Chad Wallace | source: X Article (via X) -->
