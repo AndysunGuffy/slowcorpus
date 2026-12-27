@@ -2,15 +2,93 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-26T09:08:35+08:00",
+  "generated_at": "2026-12-27T09:14:34+08:00",
   "stats": {
-    "total": 10,
-    "ai": 5,
-    "cogsci": 5,
+    "total": 12,
+    "ai": 6,
+    "cogsci": 6,
     "rm2_synced": 0,
-    "rm2_pending": 10
+    "rm2_pending": 12
   },
   "articles": [
+    {
+      "article_id": "20261227-cogsci-from-design-systems-to-design-in-63c65c",
+      "edition_date": "2026-12-27",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
+      "title_orig": "From design systems to design intelligence",
+      "title_zh": "从设计系统到设计智能",
+      "source_platform": "X Article (via X)",
+      "author_name": "Doğacan Ege Altunsu",
+      "author_handle": "@dealtunsu",
+      "original_url": "https://x.com/dealtunsu/status/2136817183200002149",
+      "canonical_url": "https://x.com/dealtunsu/status/2136817183200002149",
+      "published_at": "2026-12-26",
+      "source_lang": "en",
+      "word_count": 1469,
+      "reading_minutes": 7,
+      "fig_count": 2,
+      "meta_line": "1,469 words · 7 min · 2 Figures · EN ↔ ZH",
+      "search_blob": "From design systems to design intelligence 从设计系统到设计智能 Doğacan Ege Altunsu X Article (via X) 过去24小时内口碑最高的设计与思维工具达标长文：约1,469词，424书签、200赞，讨论设计系统如何延伸为可复用的设计判断，而不是工具发布或营销盘点。 Cognition & Interfaces",
+      "engagement": {
+        "likes": 200,
+        "bookmarks": 424,
+        "reposts": 9
+      },
+      "why_selected_zh": "过去24小时内口碑最高的设计与思维工具达标长文：约1,469词，424书签、200赞，讨论设计系统如何延伸为可复用的设计判断，而不是工具发布或营销盘点。",
+      "tldr_zh": [
+        "关于 AI 与设计的讨论多集中在生成界面和写代码，但这只约占工作的 5%。更大的机会在另外 95%：理解问题、挑战假设，并决定什么值得做、什么该舍弃。",
+        "设计智能把设计系统延伸为六项可协作的技能：研究综合、需求评审、产品思考、设计系统、写作和品牌。前三项承担界面出现之前的大部分思考。",
+        "构建技能类似构建产品：要有职责、参考、模板、示例和评测。测试 AI 常常暴露团队自己文档和判断中的不一致；软件越便宜，知道该做什么就越值钱。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261227-cogsci-from-design-systems-to-design-in-63c65c-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261227-cogsci-from-design-systems-to-design-in-63c65c-a4.pdf",
+      "detail_url": "./data/articles/20261227-cogsci-from-design-systems-to-design-in-63c65c.json",
+      "reader_url": "./corpus/20261227-cogsci-from-design-systems-to-design-in-63c65c/"
+    },
+    {
+      "article_id": "20261227-ai-the-whole-design-of-a-persistent-0bde6d",
+      "edition_date": "2026-12-27",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "track_editorial": "AI & Systems",
+      "title_orig": "The whole design of a persistent agent like Claude Duet, Dots or Muse",
+      "title_zh": "持久化智能体的完整设计：以 Claude Duet、Dots 或 Muse 为例",
+      "source_platform": "X Article (via X)",
+      "author_name": "Le Don",
+      "author_handle": "@LeDonTizi",
+      "original_url": "https://x.com/LeDonTizi/status/2136875705434530143",
+      "canonical_url": "https://x.com/LeDonTizi/status/2136875705434530143",
+      "published_at": "2026-12-26",
+      "source_lang": "en",
+      "word_count": 5347,
+      "reading_minutes": 24,
+      "fig_count": 39,
+      "meta_line": "5,347 words · 24 min · 39 Figures · EN ↔ ZH",
+      "search_blob": "The whole design of a persistent agent like Claude Duet, Dots or Muse 持久化智能体的完整设计：以 Claude Duet、Dots 或 Muse 为例 Le Don X Article (via X) 过去24小时内书签最高的达标AI长文：约5,347词，417书签、156赞，系统讲持久化智能体的36个机制，覆盖状态、上下文、恢复、权限与评测，不是新闻或发布稿。 AI & Systems",
+      "engagement": {
+        "likes": 156,
+        "bookmarks": 417,
+        "reposts": 7
+      },
+      "why_selected_zh": "过去24小时内书签最高的达标AI长文：约5,347词，417书签、156赞，系统讲持久化智能体的36个机制，覆盖状态、上下文、恢复、权限与评测，不是新闻或发布稿。",
+      "tldr_zh": [
+        "持久化智能体由模型、框架和运行时组成。模型无状态，因此状态必须放在进程之外：只追加日志、原子替换的状态文件，以及短运行而不是长期守护进程。",
+        "可靠性来自数据库和分布式系统里的老机制：启动时恢复、把模型输出当作不可信输入、幂等效果、收件箱与发件箱，以及用故障注入验证崩溃测试本身。",
+        "自主性要有事先写好的边界：目标写成可判定的谓词，检测由确定性代码完成，无人值守运行有滑动窗口预算，批准与内容绑定，自主权只按预先定义的发布标准授予。"
+      ],
+      "key_terms_count": 7,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261227-ai-the-whole-design-of-a-persistent-0bde6d-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261227-ai-the-whole-design-of-a-persistent-0bde6d-a4.pdf",
+      "detail_url": "./data/articles/20261227-ai-the-whole-design-of-a-persistent-0bde6d.json",
+      "reader_url": "./corpus/20261227-ai-the-whole-design-of-a-persistent-0bde6d/"
+    },
     {
       "article_id": "20261226-cogsci-product-design-in-2027-8b77fa",
       "edition_date": "2026-12-26",
@@ -396,6 +474,78 @@
   ],
   "runner_ups": [
     {
+      "edition_date": "2026-12-27",
+      "track": "cogsci",
+      "title": "how I work through ideas without many skills",
+      "source_platform": "X Article (via X)",
+      "author_name": "aadilpickle",
+      "author_handle": "@aadilpickle",
+      "original_url": "https://x.com/aadilpickle/status/2136346706320953825",
+      "canonical_url": "https://x.com/aadilpickle/status/2136346706320953825",
+      "published_at": "2026-12-25",
+      "reason_short_zh": "约 1,823 词，讨论想法如何形成并被推进，与思维工具相关；仍未进入已读清单，但互动一般，且不在今天的 24 小时窗口内。",
+      "engagement": {
+        "likes": 52,
+        "bookmarks": 35,
+        "reposts": 2
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-27",
+      "track": "ai",
+      "title": "The Hedonic Treadmill of Agentic Memory",
+      "source_platform": "X Article (via X)",
+      "author_name": "Parth",
+      "author_handle": "@parthmig",
+      "original_url": "https://x.com/parthmig/status/2136893737414295684",
+      "canonical_url": "https://x.com/parthmig/status/2136893737414295684",
+      "published_at": "2026-12-26",
+      "reason_short_zh": "过去 24 小时内约 1,589 词，讨论智能体记忆为何不断变成新基线，以及如何判断今天什么会在以后重要，但互动低于胜出篇。",
+      "engagement": {
+        "likes": 16,
+        "bookmarks": 34,
+        "reposts": 2
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-27",
+      "track": "ai",
+      "title": "Day 48 : Why Serving an LLM Is a Memory Problem: How Transformer Inference Actually Works, Explained",
+      "source_platform": "X Article (via X)",
+      "author_name": "Naina Chaturvedi",
+      "author_handle": "@NainaC5",
+      "original_url": "https://x.com/NainaC5/status/2136825803044495416",
+      "canonical_url": "https://x.com/NainaC5/status/2136825803044495416",
+      "published_at": "2026-12-26",
+      "reason_short_zh": "过去 24 小时内约 7,844 词的推理与服务讲解，覆盖预填充、解码、KV 缓存和显存瓶颈，但书签少于胜出篇，也偏系列教程。",
+      "engagement": {
+        "likes": 55,
+        "bookmarks": 46,
+        "reposts": 4
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-27",
+      "track": "cogsci",
+      "title": "21 Productivity Hacks I’ve Picked Up Over the Years",
+      "source_platform": "X Article (via X)",
+      "author_name": "Rahul Chowdhury",
+      "author_handle": "@chowdhuryrahul",
+      "original_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
+      "canonical_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
+      "published_at": "2026-12-26",
+      "reason_short_zh": "过去 24 小时内约 1,421 词，整理多年积累的 21 条效率方法，贴近思维工具与工作方式，但偏清单，深度和书签都不及胜出篇。",
+      "engagement": {
+        "likes": 55,
+        "bookmarks": 89,
+        "reposts": 3
+      },
+      "ingested_article_id": null
+    },
+    {
       "edition_date": "2026-12-26",
       "track": "ai",
       "title": "Getting the most out of Opus 5.6",
@@ -425,23 +575,6 @@
       "reason_short_zh": "过去 24 小时内约 6,415 词，讨论框架工程中的循环、上下文、工具契约、隔离与恢复，但互动远低于胜出篇。",
       "engagement": {
         "likes": 35,
-        "bookmarks": 29
-      },
-      "ingested_article_id": null
-    },
-    {
-      "edition_date": "2026-12-26",
-      "track": "cogsci",
-      "title": "how I work through ideas without many skills",
-      "source_platform": "X Article (via X)",
-      "author_name": "aadilpickle",
-      "author_handle": "@aadilpickle",
-      "original_url": "https://x.com/aadilpickle/status/2136346706320953825",
-      "canonical_url": "https://x.com/aadilpickle/status/2136346706320953825",
-      "published_at": "2026-12-25",
-      "reason_short_zh": "过去 24 小时内约 1,823 词的文章，讨论想法如何形成并被推进，与思维工具相关，但互动一般。",
-      "engagement": {
-        "likes": 42,
         "bookmarks": 29
       },
       "ingested_article_id": null
