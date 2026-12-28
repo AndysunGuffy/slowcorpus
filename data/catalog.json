@@ -2,15 +2,93 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-27T09:16:09+08:00",
+  "generated_at": "2026-12-28T09:14:32+08:00",
   "stats": {
-    "total": 12,
-    "ai": 6,
-    "cogsci": 6,
+    "total": 14,
+    "ai": 7,
+    "cogsci": 7,
     "rm2_synced": 0,
-    "rm2_pending": 12
+    "rm2_pending": 14
   },
   "articles": [
+    {
+      "article_id": "20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc",
+      "edition_date": "2026-12-28",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
+      "title_orig": "This is the way to create a second brain that is ACCURATE",
+      "title_zh": "这样做，才能建立一个准确的第二大脑",
+      "source_platform": "X Article (via X)",
+      "author_name": "Malik Chohra",
+      "author_handle": "@malik_chohra",
+      "original_url": "https://x.com/malik_chohra/status/2137115587021029671",
+      "canonical_url": "https://x.com/malik_chohra/status/2137115587021029671",
+      "published_at": "2026-12-27",
+      "source_lang": "en",
+      "word_count": 1593,
+      "reading_minutes": 7,
+      "fig_count": 2,
+      "meta_line": "1,593 words · 7 min · 2 Figures · EN ↔ ZH",
+      "search_blob": "This is the way to create a second brain that is ACCURATE 这样做，才能建立一个准确的第二大脑 Malik Chohra X Article (via X) 过去24小时内达标的思维工具长文：约1,600词正文加完整提示词，讲如何用PARA与LLM Wiki让第二大脑可核对、可维护，贴近知识工作流，不是短资讯。 Cognition & Interfaces",
+      "engagement": {
+        "likes": 8,
+        "bookmarks": 23,
+        "reposts": 1
+      },
+      "why_selected_zh": "过去24小时内达标的思维工具长文：约1,600词正文加完整提示词，讲如何用PARA与LLM Wiki让第二大脑可核对、可维护，贴近知识工作流，不是短资讯。",
+      "tldr_zh": [
+        "第二大脑容易死在归档本身：PARA 解决笔记放哪里，LLM Wiki 让 AI 负责阅读来源并维护主题页，人负责阅读、核对和决定。",
+        "准确依赖可检查的规则：规则文件要短，每个事实只有一个归属处，原文不改，摘要链接到来源，删除改为归档，并定期检查矛盾和失效链接。",
+        "作者用一条提示词在空文件夹中实测两次。第二次把未说明的开课年份自行补上，因此设置后仍需人工读一遍事实笔记。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc-a4.pdf",
+      "detail_url": "./data/articles/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc.json",
+      "reader_url": "./corpus/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc/"
+    },
+    {
+      "article_id": "20261228-ai-endings-and-beginnings-eff5df",
+      "edition_date": "2026-12-28",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "track_editorial": "AI & Systems",
+      "title_orig": "Endings and Beginnings",
+      "title_zh": "终结与开端",
+      "source_platform": "Blog (via X)",
+      "author_name": "Armin Ronacher",
+      "author_handle": "@mitsuhiko",
+      "original_url": "https://x.com/mitsuhiko/status/2137142424019615982",
+      "canonical_url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings",
+      "published_at": "2026-12-27",
+      "source_lang": "en",
+      "word_count": 2459,
+      "reading_minutes": 11,
+      "fig_count": 0,
+      "meta_line": "2,459 words · 11 min · EN ↔ ZH",
+      "search_blob": "Endings and Beginnings 终结与开端 Armin Ronacher Blog (via X) 过去24小时内书签最高的达标AI长文：Armin Ronacher年终长文约2,500词，1,453书签、1,506赞，讨论智能体工程如何改变软件、开源与人的位置，不是新闻或发布稿。 AI & Systems",
+      "engagement": {
+        "likes": 1506,
+        "bookmarks": 1453,
+        "reposts": 181
+      },
+      "why_selected_zh": "过去24小时内书签最高的达标AI长文：Armin Ronacher年终长文约2,500词，1,453书签、1,506赞，讨论智能体工程如何改变软件、开源与人的位置，不是新闻或发布稿。",
+      "tldr_zh": [
+        "瓶颈已经从“人类写得慢”转到验证系统和迭代环境太慢。面向智能体的语言和工具正在变得人类难读，并会把不愿使用智能体的人排除在外。",
+        "软件可以被智能体快速克隆并做得更好，作品数量暴增后，单件作品很难再靠投入的人力来衡量价值。与其哀悼旧方法，不如承认变化并参与引导。",
+        "开源社区若只退出讨论，就会失去塑造未来的机会。模型的权力不应只由少数私营公司决定，下一代已经在这项技术中长大，需要有经验的人参与对话。"
+      ],
+      "key_terms_count": 8,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261228-ai-endings-and-beginnings-eff5df-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261228-ai-endings-and-beginnings-eff5df-a4.pdf",
+      "detail_url": "./data/articles/20261228-ai-endings-and-beginnings-eff5df.json",
+      "reader_url": "./corpus/20261228-ai-endings-and-beginnings-eff5df/"
+    },
     {
       "article_id": "20261227-cogsci-from-design-systems-to-design-in-63c65c",
       "edition_date": "2026-12-27",
@@ -474,6 +552,78 @@
   ],
   "runner_ups": [
     {
+      "edition_date": "2026-12-28",
+      "track": "ai",
+      "title": "The Hedonic Treadmill of Agentic Memory",
+      "source_platform": "X Article (via X)",
+      "author_name": "Parth",
+      "author_handle": "@parthmig",
+      "original_url": "https://x.com/parthmig/status/2136893737414295684",
+      "canonical_url": "https://x.com/parthmig/status/2136893737414295684",
+      "published_at": "2026-12-26",
+      "reason_short_zh": "约 1,588 词，讨论智能体记忆为何不断变成新基线；当前 129 书签、71 赞，但仍低于今日胜出篇，且发布于 12 月 26 日，不在过去 24 小时内。",
+      "engagement": {
+        "likes": 71,
+        "bookmarks": 129,
+        "reposts": 10
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-28",
+      "track": "cogsci",
+      "title": "21 Productivity Hacks I’ve Picked Up Over the Years",
+      "source_platform": "X Article (via X)",
+      "author_name": "Rahul Chowdhury",
+      "author_handle": "@chowdhuryrahul",
+      "original_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
+      "canonical_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
+      "published_at": "2026-12-26",
+      "reason_short_zh": "约 1,421 词，整理多年积累的效率方法，当前 135 书签、76 赞，贴近工作方式，但偏清单，且发布于 12 月 26 日，不在过去 24 小时内。",
+      "engagement": {
+        "likes": 76,
+        "bookmarks": 135,
+        "reposts": 5
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-28",
+      "track": "ai",
+      "title": "How to Build a Self-Verifying Claude Code Harness for Autonomous PRs (2027 Playbook)",
+      "source_platform": "X Article (via X)",
+      "author_name": "Prayag",
+      "author_handle": "@Prayag12B",
+      "original_url": "https://x.com/Prayag12B/status/2137219620025303438",
+      "canonical_url": "https://x.com/Prayag12B/status/2137219620025303438",
+      "published_at": "2026-12-27",
+      "reason_short_zh": "过去 24 小时内约 1,602 词，讲如何用可自验证的 Claude Code 框架约束自主 PR，但 61 书签、30 赞，明显低于胜出篇，且偏操作手册。",
+      "engagement": {
+        "likes": 30,
+        "bookmarks": 61,
+        "reposts": 3
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-28",
+      "track": "cogsci",
+      "title": "A Prediction: Teacher Early-Retirement Buyouts Are Coming—and AI Will Push Them Over the Edge",
+      "source_platform": "X Article (via X)",
+      "author_name": "Forbidden Teacher Thoughts",
+      "author_handle": "@TeachersUnsaid",
+      "original_url": "https://x.com/TeachersUnsaid/status/2137193944685441184",
+      "canonical_url": "https://x.com/TeachersUnsaid/status/2137193944685441184",
+      "published_at": "2026-12-27",
+      "reason_short_zh": "过去 24 小时内约 1,390 词，从教师视角讨论 AI、入学人数下降与提前退休买断，属于教育议题，但更偏政策预测，65 书签、115 赞。",
+      "engagement": {
+        "likes": 115,
+        "bookmarks": 65,
+        "reposts": 22
+      },
+      "ingested_article_id": null
+    },
+    {
       "edition_date": "2026-12-27",
       "track": "cogsci",
       "title": "how I work through ideas without many skills",
@@ -494,24 +644,6 @@
     {
       "edition_date": "2026-12-27",
       "track": "ai",
-      "title": "The Hedonic Treadmill of Agentic Memory",
-      "source_platform": "X Article (via X)",
-      "author_name": "Parth",
-      "author_handle": "@parthmig",
-      "original_url": "https://x.com/parthmig/status/2136893737414295684",
-      "canonical_url": "https://x.com/parthmig/status/2136893737414295684",
-      "published_at": "2026-12-26",
-      "reason_short_zh": "过去 24 小时内约 1,589 词，讨论智能体记忆为何不断变成新基线，以及如何判断今天什么会在以后重要，但互动低于胜出篇。",
-      "engagement": {
-        "likes": 16,
-        "bookmarks": 34,
-        "reposts": 2
-      },
-      "ingested_article_id": null
-    },
-    {
-      "edition_date": "2026-12-27",
-      "track": "ai",
       "title": "Day 48 : Why Serving an LLM Is a Memory Problem: How Transformer Inference Actually Works, Explained",
       "source_platform": "X Article (via X)",
       "author_name": "Naina Chaturvedi",
@@ -524,24 +656,6 @@
         "likes": 55,
         "bookmarks": 46,
         "reposts": 4
-      },
-      "ingested_article_id": null
-    },
-    {
-      "edition_date": "2026-12-27",
-      "track": "cogsci",
-      "title": "21 Productivity Hacks I’ve Picked Up Over the Years",
-      "source_platform": "X Article (via X)",
-      "author_name": "Rahul Chowdhury",
-      "author_handle": "@chowdhuryrahul",
-      "original_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
-      "canonical_url": "https://x.com/chowdhuryrahul/status/2136831562649940164",
-      "published_at": "2026-12-26",
-      "reason_short_zh": "过去 24 小时内约 1,421 词，整理多年积累的 21 条效率方法，贴近思维工具与工作方式，但偏清单，深度和书签都不及胜出篇。",
-      "engagement": {
-        "likes": 55,
-        "bookmarks": 89,
-        "reposts": 3
       },
       "ingested_article_id": null
     },
