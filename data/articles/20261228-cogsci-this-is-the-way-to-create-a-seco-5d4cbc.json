@@ -874,7 +874,7 @@
   "needs_fulltext_fetch": false,
   "track_label": "认知科学 · 教育科技 · 硬件交互",
   "track_short": "认知",
-  "rm2_status": "pending",
+  "rm2_status": "synced",
   "pdf_rm2_url": "./pdfs/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc-rm2.pdf",
   "pdf_a4_url": "./pdfs/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc-a4.pdf"
 }

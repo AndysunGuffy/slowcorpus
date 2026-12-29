@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://slowcorpus.com/corpus/20261223-ai-building-effective-ai-agents-7d24e5/">  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="../../styles.css?v=1798506798">
+  <link rel="stylesheet" href="../../styles.css?v=1798515384">
 </head>
 <body>
   <div id="localStudioBar" class="local-bar" hidden>
@@ -205,7 +205,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_001.png" alt="The augmented LLM" loading="lazy">
           <figcaption>
-            Figure 01 — The augmented LLM / <span lang="zh">增强型大语言模型 (Augmented LLM)</span>          </figcaption>
+            Figure 01 — <span class="cap-en has-zh">The augmented LLM</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">增强型大语言模型 (Augmented LLM)</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>We recommend focusing on two key aspects of the implementation: tailoring these capabilities to your specific use case and ensuring they provide an easy, well-documented interface for your LLM. While there are many ways to implement these augmentations, one approach is through our recently released Model Context Protocol, which allows developers to integrate with a growing ecosystem of third-party tools with a simple client implementation.</p>
@@ -226,7 +226,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_002.png" alt="The prompt chaining workflow" loading="lazy">
           <figcaption>
-            Figure 02 — The prompt chaining workflow / <span lang="zh">提示链工作流 (Prompt Chaining)</span>          </figcaption>
+            Figure 02 — <span class="cap-en has-zh">The prompt chaining workflow</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">提示链工作流 (Prompt Chaining)</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>When to use this workflow: This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks. The main goal is to trade off latency for higher accuracy, by making each LLM call an easier task.</p>
@@ -255,7 +255,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_003.png" alt="The routing workflow" loading="lazy">
           <figcaption>
-            Figure 03 — The routing workflow / <span lang="zh">路由工作流 (Routing)</span>          </figcaption>
+            Figure 03 — <span class="cap-en has-zh">The routing workflow</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">路由工作流 (Routing)</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>When to use this workflow: Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.</p>
@@ -292,7 +292,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_004.png" alt="The parallelization workflow" loading="lazy">
           <figcaption>
-            Figure 04 — The parallelization workflow / <span lang="zh">并行化工作流 (Parallelization)</span>          </figcaption>
+            Figure 04 — <span class="cap-en has-zh">The parallelization workflow</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">并行化工作流 (Parallelization)</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>When to use this workflow: Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed for higher confidence results. For complex tasks with multiple considerations, LLMs generally perform better when each consideration is handled by a separate LLM call, allowing focused attention on each specific aspect.</p>
@@ -337,7 +337,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_005.png" alt="The orchestrator-workers workflow" loading="lazy">
           <figcaption>
-            Figure 05 — The orchestrator-workers workflow / <span lang="zh">编排器–工作者工作流 (Orchestrator-Workers)</span>          </figcaption>
+            Figure 05 — <span class="cap-en has-zh">The orchestrator-workers workflow</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">编排器–工作者工作流 (Orchestrator-Workers)</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>When to use this workflow: This workflow is well-suited for complex tasks where you can’t predict the subtasks needed (in coding, for example, the number of files that need to be changed and the nature of the change in each file likely depend on the task). Whereas it’s topographically similar, the key difference from parallelization is its flexibility—subtasks aren&#39;t pre-defined, but determined by the orchestrator based on the specific input.</p>
@@ -366,7 +366,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_006.png" alt="The evaluator-optimizer workflow" loading="lazy">
           <figcaption>
-            Figure 06 — The evaluator-optimizer workflow / <span lang="zh">评估器–优化器工作流 (Evaluator-Optimizer)</span>          </figcaption>
+            Figure 06 — <span class="cap-en has-zh">The evaluator-optimizer workflow</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">评估器–优化器工作流 (Evaluator-Optimizer)</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>When to use this workflow: This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value. The two signs of good fit are, first, that LLM responses can be demonstrably improved when a human articulates their feedback; and second, that the LLM can provide such feedback. This is analogous to the iterative writing process a human writer might go through when producing a polished document.</p>
@@ -391,7 +391,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_007.png" alt="Autonomous agent" loading="lazy">
           <figcaption>
-            Figure 07 — Autonomous agent / <span lang="zh">自主智能体 (Autonomous Agent)</span>          </figcaption>
+            Figure 07 — <span class="cap-en has-zh">Autonomous agent</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">自主智能体 (Autonomous Agent)</span>          </figcaption>
         </figure>
         <div class="pair pair-highlight" tabindex="0">
           <p>Agents are emerging in production as LLMs mature in key capabilities—understanding complex inputs, engaging in reasoning and planning, using tools reliably, and recovering from errors. Agents begin their work with either a command from, or interactive discussion with, the human user. Once the task is clear, agents plan and operate independently, potentially returning to the human for further information or judgement. During execution, it&#39;s crucial for the agents to gain “ground truth” from the environment at each step (such as tool call results or code execution) to assess its progress. Agents can then pause for human feedback at checkpoints or when encountering blockers. The task often terminates upon completion, but it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control.</p>
@@ -428,7 +428,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261223-ai-building-effective-ai-agents-7d24e5/fig_008.png" alt="High-level flow of a coding agent" loading="lazy">
           <figcaption>
-            Figure 08 — High-level flow of a coding agent / <span lang="zh">编程智能体的高层流程</span>          </figcaption>
+            Figure 08 — <span class="cap-en has-zh">High-level flow of a coding agent</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">编程智能体的高层流程</span>          </figcaption>
         </figure>
     </section>
     <section id="s5" data-sec="5" class="essay-sec ">
@@ -770,6 +770,6 @@
   </dialog>
 
   <div id="toast" role="status" hidden></div>
-  <script defer src="../../app.js?v=1798506798"></script>
+  <script defer src="../../app.js?v=1798515384"></script>
 </body>
 </html>

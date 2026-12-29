@@ -2,13 +2,13 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-29T09:13:18+08:00",
+  "generated_at": "2026-12-29T11:36:25+08:00",
   "stats": {
     "total": 16,
     "ai": 8,
     "cogsci": 8,
-    "rm2_synced": 0,
-    "rm2_pending": 16
+    "rm2_synced": 16,
+    "rm2_pending": 0
   },
   "articles": [
     {
@@ -44,7 +44,7 @@
         "圆角宜接近超椭圆和同心圆角；动效借鉴水滴的按压反馈、拖动拉伸、流动性与表面张力，让界面过渡时仍像同一块玻璃。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1-a4.pdf",
       "detail_url": "./data/articles/20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1.json",
@@ -83,7 +83,7 @@
         "推测解码不节省计算，而是节省读取权重的次数：廉价草稿模型猜 k 个 token，目标模型一次传播验证，在小批量、草稿便宜且常与目标一致时提速，输出分布与目标模型相同。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261229-ai-kv-cache-internals-pagedattentio-d4e2c6-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261229-ai-kv-cache-internals-pagedattentio-d4e2c6-a4.pdf",
       "detail_url": "./data/articles/20261229-ai-kv-cache-internals-pagedattentio-d4e2c6.json",
@@ -122,7 +122,7 @@
         "作者用一条提示词在空文件夹中实测两次。第二次把未说明的开课年份自行补上，因此设置后仍需人工读一遍事实笔记。"
       ],
       "key_terms_count": 6,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc-a4.pdf",
       "detail_url": "./data/articles/20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc.json",
@@ -161,7 +161,7 @@
         "开源社区若只退出讨论，就会失去塑造未来的机会。模型的权力不应只由少数私营公司决定，下一代已经在这项技术中长大，需要有经验的人参与对话。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261228-ai-endings-and-beginnings-eff5df-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261228-ai-endings-and-beginnings-eff5df-a4.pdf",
       "detail_url": "./data/articles/20261228-ai-endings-and-beginnings-eff5df.json",
@@ -200,7 +200,7 @@
         "构建技能类似构建产品：要有职责、参考、模板、示例和评测。测试 AI 常常暴露团队自己文档和判断中的不一致；软件越便宜，知道该做什么就越值钱。"
       ],
       "key_terms_count": 6,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261227-cogsci-from-design-systems-to-design-in-63c65c-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261227-cogsci-from-design-systems-to-design-in-63c65c-a4.pdf",
       "detail_url": "./data/articles/20261227-cogsci-from-design-systems-to-design-in-63c65c.json",
@@ -239,7 +239,7 @@
         "自主性要有事先写好的边界：目标写成可判定的谓词，检测由确定性代码完成，无人值守运行有滑动窗口预算，批准与内容绑定，自主权只按预先定义的发布标准授予。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261227-ai-the-whole-design-of-a-persistent-0bde6d-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261227-ai-the-whole-design-of-a-persistent-0bde6d-a4.pdf",
       "detail_url": "./data/articles/20261227-ai-the-whole-design-of-a-persistent-0bde6d.json",
@@ -278,7 +278,7 @@
         "AI 提高的是产能和预期，并不一定把时间还给人。设计师要学会指导 AI、守住视觉判断，并在构建与方向之间分配时间，而不是把所有执行都揽下来。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261226-cogsci-product-design-in-2027-8b77fa-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261226-cogsci-product-design-in-2027-8b77fa-a4.pdf",
       "detail_url": "./data/articles/20261226-cogsci-product-design-in-2027-8b77fa.json",
@@ -317,7 +317,7 @@
         "单次通过只说明用例能成功一次。重复运行并用 pass@k、pass^k、不稳定率和工具序列一致性衡量稳定性，再用代码中的运行时护栏和负向对照分别验证护栏与评分器。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261226-ai-designing-an-agent-you-can-evalu-aed8f6-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261226-ai-designing-an-agent-you-can-evalu-aed8f6-a4.pdf",
       "detail_url": "./data/articles/20261226-ai-designing-an-agent-you-can-evalu-aed8f6.json",
@@ -356,7 +356,7 @@
         "文章给出一日学习流程：早晨先尝试，白天短回合练习，晚上做关闭标签页测试，再靠睡眠巩固，并用每周循环重复。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d-a4.pdf",
       "detail_url": "./data/articles/20261225-cogsci-how-to-learn-anything-with-ai-in-60b77d.json",
@@ -395,7 +395,7 @@
         "报告认为，对齐的难点之一是在保持有效监督的同时，给智能体留下探索非常规想法的空间；为了让行为更可预测而限制创造性，可能限制它们做出科学发现的能力。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261225-ai-a-sonnet-for-another-machine-11af01-a4.pdf",
       "detail_url": "./data/articles/20261225-ai-a-sonnet-for-another-machine-11af01.json",
@@ -434,7 +434,7 @@
         "一体化的数字笔记软件把三层压缩成一层，让人变成数据库的保管员；用三本廉价笔记本恢复捕捉、每周筛选、每月归档的流程。"
       ],
       "key_terms_count": 6,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-a4.pdf",
       "detail_url": "./data/articles/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb.json",
@@ -473,7 +473,7 @@
         "瓶颈从写代码转向说清楚要构建什么；作者据此定义「软件奇点」：软件变得比规划它更快的那个时刻。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261224-ai-we-are-entering-the-software-sin-e5f811-a4.pdf",
       "detail_url": "./data/articles/20261224-ai-we-are-entering-the-software-sin-e5f811.json",
@@ -508,7 +508,7 @@
         "未来文本可像冥想课一样按会话展开，并用演化中的提示支持理解与迁移，而不只是背事实。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-timeful-texts-4ef87e-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-timeful-texts-4ef87e.json",
@@ -543,7 +543,7 @@
         "非开发者采用增速超过开发者；智能体降低跨任务边界成本，扩展个体可完成的工作集合。"
       ],
       "key_terms_count": 5,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-how-agents-are-transforming-work-2b6976-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-how-agents-are-transforming-work-2b6976.json",
@@ -582,7 +582,7 @@
         "少数读懂的人靠主动联系、质疑、总结与自我监控；这些元认知技能难学、费力，而静态文本无法随读者当下的理解实时回应。"
       ],
       "key_terms_count": 7,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-cogsci-why-books-don-t-work-8322e0-a4.pdf",
       "detail_url": "./data/articles/20261223-cogsci-why-books-don-t-work-8322e0.json",
@@ -621,7 +621,7 @@
         "生产中常见提示链、路由、并行化、编排者-工作者、评估者-优化者五种模式；落地应保持设计简单、显式展示规划，并精心打磨工具文档这一Agent-计算机接口。"
       ],
       "key_terms_count": 8,
-      "rm2_status": "pending",
+      "rm2_status": "synced",
       "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
       "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf",
       "detail_url": "./data/articles/20261223-ai-building-effective-ai-agents-7d24e5.json",

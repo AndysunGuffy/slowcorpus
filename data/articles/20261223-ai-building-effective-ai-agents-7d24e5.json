@@ -1607,7 +1607,7 @@
   "needs_fulltext_fetch": false,
   "track_label": "AI · 大模型 · Agent 与软件工程",
   "track_short": "AI",
-  "rm2_status": "pending",
+  "rm2_status": "synced",
   "pdf_rm2_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-rm2.pdf",
   "pdf_a4_url": "./pdfs/20261223-ai-building-effective-ai-agents-7d24e5-a4.pdf"
 }

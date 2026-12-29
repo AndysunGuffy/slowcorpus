@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://slowcorpus.com/corpus/20261227-ai-the-whole-design-of-a-persistent-0bde6d/">  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="../../styles.css?v=1798506798">
+  <link rel="stylesheet" href="../../styles.css?v=1798515384">
 </head>
 <body>
   <div id="localStudioBar" class="local-bar" hidden>
@@ -142,7 +142,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_001.png" alt="Animated drawing, final frame: an isometric view of the agent’s surroundings, labeled You, The clock, Thread, Second reader, Your phone, The shop’s files, and The state file. Caption: “07:40: your yes.”" loading="lazy">
           <figcaption>
-            Figure 01 — Animated drawing, final frame: an isometric view of the agent’s surroundings, labeled You, The clock, Thread, Second reader, Your phone, The shop’s files, and The state file. Caption: “07:40: your yes.” / <span lang="zh">动画图，最后一帧：智能体周围环境的等距视图，标注为 You、The clock、Thread、Second reader、Your phone、The shop’s files 和 The state file。图注：“07:40: your yes.”</span>          </figcaption>
+            Figure 01 — <span class="cap-en has-zh">Animated drawing, final frame: an isometric view of the agent’s surroundings, labeled You, The clock, Thread, Second reader, Your phone, The shop’s files, and The state file. Caption: “07:40: your yes.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：智能体周围环境的等距视图，标注为 You、The clock、Thread、Second reader、Your phone、The shop’s files 和 The state file。图注：“07:40: your yes.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>A message starts a run: append it to the log, build the context, call the model, validate the output, commit the effects, exit. A timer starts a different run: deterministic code evaluates each goal against the facts. A model is called only when a goal is false, inside a budget, and it can only produce a proposal. A person approves the proposal later, in a third run.</p>
@@ -175,7 +175,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_002.png" alt="Animated drawing, final frame: stacked blocks around the state file, labeled Found the old question, Thursday, and Gets both questions. Caption: “Save first, Thursday.”" loading="lazy">
           <figcaption>
-            Figure 02 — Animated drawing, final frame: stacked blocks around the state file, labeled Found the old question, Thursday, and Gets both questions. Caption: “Save first, Thursday.” / <span lang="zh">动画图，最后一帧：状态文件周围的堆叠方块，标注为 Found the old question、Thursday 和 Gets both questions。图注：“Save first, Thursday.”</span>          </figcaption>
+            Figure 02 — <span class="cap-en has-zh">Animated drawing, final frame: stacked blocks around the state file, labeled Found the old question, Thursday, and Gets both questions. Caption: “Save first, Thursday.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：状态文件周围的堆叠方块，标注为 Found the old question、Thursday 和 Gets both questions。图注：“Save first, Thursday.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Keep an append-only log on disk. Append the user’s message before the model call, and the reply after it. At the next start, rebuild the context from the log. The order matters: if the process dies during the call, the question is still there, and the next run can see that it has no answer.</p>
@@ -200,7 +200,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_003.png" alt="Animated drawing, final frame: You, The clock: 02:15, The program starts again, goals, and The state file. Caption: “02:15, the clock starts a run.”" loading="lazy">
           <figcaption>
-            Figure 03 — Animated drawing, final frame: You, The clock: 02:15, The program starts again, goals, and The state file. Caption: “02:15, the clock starts a run.” / <span lang="zh">动画图，最后一帧：You、The clock: 02:15、The program starts again、goals 和 The state file。图注：“02:15, the clock starts a run.”</span>          </figcaption>
+            Figure 03 — <span class="cap-en has-zh">Animated drawing, final frame: You, The clock: 02:15, The program starts again, goals, and The state file. Caption: “02:15, the clock starts a run.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：You、The clock: 02:15、The program starts again、goals 和 The state file。图注：“02:15, the clock starts a run.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Model the agent as a function from (state, event) to (new state, effects). Each run loads the state, handles one event, commits and exits. The operating system’s scheduler starts the next run. “Always on” becomes a property of the state and the schedule, and not of a process.</p>
@@ -225,7 +225,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_004.png" alt="Animated drawing, final frame: The state file containing the log, notes, rules and goals, beside The context and The proposal. Caption: “The proposal: wait longer.”" loading="lazy">
           <figcaption>
-            Figure 04 — Animated drawing, final frame: The state file containing the log, notes, rules and goals, beside The context and The proposal. Caption: “The proposal: wait longer.” / <span lang="zh">动画图，最后一帧：包含日志、笔记、规则和目标的 The state file，旁边是 The context 和 The proposal。图注：“The proposal: wait longer.”</span>          </figcaption>
+            Figure 04 — <span class="cap-en has-zh">Animated drawing, final frame: The state file containing the log, notes, rules and goals, beside The context and The proposal. Caption: “The proposal: wait longer.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：包含日志、笔记、规则和目标的 The state file，旁边是 The context 和 The proposal。图注：“The proposal: wait longer.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Separate two operations: the write path, which decides what to keep, and the read path, which decides what enters the context. A standing rule needs an unconditional read path: it is injected in every run that calls the model. Test the read path directly, by asserting that the rule is in the assembled context.</p>
@@ -250,7 +250,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_005.png" alt="Animated drawing, final frame: goals, rules and The clock, 02:15, with the note “What is still to do?” Caption: “The work for later.”" loading="lazy">
           <figcaption>
-            Figure 05 — Animated drawing, final frame: goals, rules and The clock, 02:15, with the note “What is still to do?” Caption: “The work for later.” / <span lang="zh">动画图，最后一帧：goals、rules 和 The clock, 02:15，并有“What is still to do?”的标注。图注：“The work for later.”</span>          </figcaption>
+            Figure 05 — <span class="cap-en has-zh">Animated drawing, final frame: goals, rules and The clock, 02:15, with the note “What is still to do?” Caption: “The work for later.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：goals、rules 和 The clock, 02:15，并有“What is still to do?”的标注。图注：“The work for later.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Use four stores. Episodic: the log, append-only, searched on demand. Semantic: notes, small, always loaded. Procedural: instructions and skills, written by a person, loaded when they match. Prospective: goals, evaluated by code on a schedule. When the agent makes a mistake, this split tells you which path to repair.</p>
@@ -267,7 +267,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_006.png" alt="Figure 1. Where a new sentence goes. The filled boxes are in the state file. The flow asks “First: does the project say it?”, “What happened?”, “What is always true?”, “How do I work here?” and “What is still to do?”, leading to the log, a note, the method you write, or a goal." loading="lazy">
           <figcaption>
-            Figure 06 — Figure 1. Where a new sentence goes. The filled boxes are in the state file. The flow asks “First: does the project say it?”, “What happened?”, “What is always true?”, “How do I work here?” and “What is still to do?”, leading to the log, a note, the method you write, or a goal. / <span lang="zh">图 1。一句新的话该放到哪里。实心框位于状态文件中。流程依次询问“First: does the project say it?”、“What happened?”、“What is always true?”、“How do I work here?”和“What is still to do?”，分别通向日志、一条笔记、你写下的方法，或一个目标。</span>          </figcaption>
+            Figure 06 — <span class="cap-en has-zh">Figure 1. Where a new sentence goes. The filled boxes are in the state file. The flow asks “First: does the project say it?”, “What happened?”, “What is always true?”, “How do I work here?” and “What is still to do?”, leading to the log, a note, the method you write, or a goal.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">图 1。一句新的话该放到哪里。实心框位于状态文件中。流程依次询问“First: does the project say it?”、“What happened?”、“What is always true?”、“How do I work here?”和“What is still to do?”，分别通向日志、一条笔记、你写下的方法，或一个目标。</span>          </figcaption>
         </figure>
         <div class="pair pair-heading">
           <h3>The context as a budget</h3>
@@ -280,7 +280,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_007.png" alt="Animated drawing, final frame: stacks of blocks labeled The model’s attention, Never restart payments, and The context window. Caption: “Take out what this night doesn’t need.”" loading="lazy">
           <figcaption>
-            Figure 07 — Animated drawing, final frame: stacks of blocks labeled The model’s attention, Never restart payments, and The context window. Caption: “Take out what this night doesn’t need.” / <span lang="zh">动画图，最后一帧：标有 The model’s attention、Never restart payments 和 The context window 的方块堆。图注：“Take out what this night doesn’t need.”</span>          </figcaption>
+            Figure 07 — <span class="cap-en has-zh">Animated drawing, final frame: stacks of blocks labeled The model’s attention, Never restart payments, and The context window. Caption: “Take out what this night doesn’t need.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 The model’s attention、Never restart payments 和 The context window 的方块堆。图注：“Take out what this night doesn’t need.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Treat tokens as a budget with priorities: instructions and rules first, then the current goal, recent turns, and retrieved passages. Give each class a maximum size. Keep the stable part at the beginning, so that the prompt cache can reuse it. Measure the task with and without each class, because more context can lower the score.</p>
@@ -305,7 +305,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_008.png" alt="Animated drawing, final frame: the runtime, the harness and The state file, with The clock: 02:15. Caption: “Switch the computer off.”" loading="lazy">
           <figcaption>
-            Figure 08 — Animated drawing, final frame: the runtime, the harness and The state file, with The clock: 02:15. Caption: “Switch the computer off.” / <span lang="zh">动画图，最后一帧：运行时、框架和 The state file，以及 The clock: 02:15。图注：“Switch the computer off.”</span>          </figcaption>
+            Figure 08 — <span class="cap-en has-zh">Animated drawing, final frame: the runtime, the harness and The state file, with The clock: 02:15. Caption: “Switch the computer off.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：运行时、框架和 The state file，以及 The clock: 02:15。图注：“Switch the computer off.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Check the layers from the bottom. Runtime: is there a record that the run started? Harness, before the call: does the saved context contain what was needed? Model: given that context, was the output correct? Harness, after the call: was a correct output parsed, permitted and committed? This works only if each layer leaves evidence, so log the start, the context, the raw output and the decision.</p>
@@ -322,7 +322,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_009.png" alt="Figure 2. Start at the top. The first filled boxe that you reach is the part to look at first. 1. Did the run take place? If no, the runtime. 2. Did the model get what it needed? If no, the harness, before the call. 3. Was any harm done? If yes, the harness, after the call. If no, the model." loading="lazy">
           <figcaption>
-            Figure 09 — Figure 2. Start at the top. The first filled boxe that you reach is the part to look at first. 1. Did the run take place? If no, the runtime. 2. Did the model get what it needed? If no, the harness, before the call. 3. Was any harm done? If yes, the harness, after the call. If no, the model. / <span lang="zh">图 2。从顶部开始。你到达的第一个实心框，就是应当首先查看的部分。1. 运行是否发生？如果没有，看运行时。2. 模型是否得到了所需内容？如果没有，看调用之前的框架。3. 是否造成了损害？如果是，看调用之后的框架。如果没有，看模型。</span>          </figcaption>
+            Figure 09 — <span class="cap-en has-zh">Figure 2. Start at the top. The first filled boxe that you reach is the part to look at first. 1. Did the run take place? If no, the runtime. 2. Did the model get what it needed? If no, the harness, before the call. 3. Was any harm done? If yes, the harness, after the call. If no, the model.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">图 2。从顶部开始。你到达的第一个实心框，就是应当首先查看的部分。1. 运行是否发生？如果没有，看运行时。2. 模型是否得到了所需内容？如果没有，看调用之前的框架。3. 是否造成了损害？如果是，看调用之后的框架。如果没有，看模型。</span>          </figcaption>
         </figure>
     </section>
     <section id="s3" data-sec="3" class="essay-sec ">
@@ -343,7 +343,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_010.png" alt="Animated drawing, final frame: files labeled Over the file and Beside the file, with the note “Still whole”. Caption: “The next run.”" loading="lazy">
           <figcaption>
-            Figure 10 — Animated drawing, final frame: files labeled Over the file and Beside the file, with the note “Still whole”. Caption: “The next run.” / <span lang="zh">动画图，最后一帧：标有 Over the file 和 Beside the file 的文件，并注明“Still whole”。图注：“The next run.”</span>          </figcaption>
+            Figure 10 — <span class="cap-en has-zh">Animated drawing, final frame: files labeled Over the file and Beside the file, with the note “Still whole”. Caption: “The next run.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 Over the file 和 Beside the file 的文件，并注明“Still whole”。图注：“The next run.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Write the new version to a temporary file in the same directory. Flush it to the disk with fsync. Rename it over the old name, which POSIX defines as atomic. Then flush the directory, so that the rename itself is durable. On macOS, fsync alone does not force the drive to empty its cache; F_FULLFSYNC does.</p>
@@ -368,7 +368,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_011.png" alt="Animated drawing, final frame: stacked versions of the state file beside folders. Caption: “Export saves its older copy.”" loading="lazy">
           <figcaption>
-            Figure 11 — Animated drawing, final frame: stacked versions of the state file beside folders. Caption: “Export saves its older copy.” / <span lang="zh">动画图，最后一帧：状态文件的多个堆叠版本，旁边是文件夹。图注：“Export saves its older copy.”</span>          </figcaption>
+            Figure 11 — <span class="cap-en has-zh">Animated drawing, final frame: stacked versions of the state file beside folders. Caption: “Export saves its older copy.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：状态文件的多个堆叠版本，旁边是文件夹。图注：“Export saves its older copy.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Atomic writes do not solve this, because the race is between the read and the write. Take an exclusive advisory lock, read the file again under the lock, modify, replace, release. The kernel releases a flock when the last descriptor is closed, also after a kill. Never hold it during a model call, which can last minutes. With several locks, always take them in the same order.</p>
@@ -401,7 +401,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_012.png" alt="Animated drawing, final frame: stacks labeled Claude Code and Codex, with Its session. Caption: “The answer.”" loading="lazy">
           <figcaption>
-            Figure 12 — Animated drawing, final frame: stacks labeled Claude Code and Codex, with Its session. Caption: “The answer.” / <span lang="zh">动画图，最后一帧：标有 Claude Code 和 Codex 的堆叠，以及 Its session。图注：“The answer.”</span>          </figcaption>
+            Figure 12 — <span class="cap-en has-zh">Animated drawing, final frame: stacks labeled Claude Code and Codex, with Its session. Caption: “The answer.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 Claude Code 和 Codex 的堆叠，以及 Its session。图注：“The answer.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Make the harness the owner of a neutral transcript: role, author, time, content. Put each tool behind a port, with one adapter that translates the transcript, starts the tool and parses its output. The adapter is also where capabilities differ, for example permissions or structured output. Portability of the format does not give equal behavior, so run your evaluation again after each change of model.</p>
@@ -426,7 +426,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_013.png" alt="Animated drawing, final frame: The log as a row of numbered blocks, beside The session of Claude Code and The session of Codex. Caption: “Another reader.”" loading="lazy">
           <figcaption>
-            Figure 13 — Animated drawing, final frame: The log as a row of numbered blocks, beside The session of Claude Code and The session of Codex. Caption: “Another reader.” / <span lang="zh">动画图，最后一帧：由编号方块排成的 The log，旁边是 The session of Claude Code 和 The session of Codex。图注：“Another reader.”</span>          </figcaption>
+            Figure 13 — <span class="cap-en has-zh">Animated drawing, final frame: The log as a row of numbered blocks, beside The session of Claude Code and The session of Codex. Caption: “Another reader.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：由编号方块排成的 The log，旁边是 The session of Claude Code 和 The session of Codex。图注：“Another reader.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Store one offset for each session: the position up to which it has read the log. Read the end position E before the call, send the lines between the offset and E, and commit E after a successful answer. If you read the end after the call, a line that arrived meanwhile is skipped for ever. If the process dies before the commit, the lines are sent again: this is at-least-once delivery.</p>
@@ -451,7 +451,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_014.png" alt="Animated drawing, final frame: Your state file as a tall stack of dated entries, beside The tool’s folder. Caption: “Your next message.”" loading="lazy">
           <figcaption>
-            Figure 14 — Animated drawing, final frame: Your state file as a tall stack of dated entries, beside The tool’s folder. Caption: “Your next message.” / <span lang="zh">动画图，最后一帧：由带日期条目堆成的高塔 Your state file，旁边是 The tool’s folder。图注：“Your next message.”</span>          </figcaption>
+            Figure 14 — <span class="cap-en has-zh">Animated drawing, final frame: Your state file as a tall stack of dated entries, beside The tool’s folder. Caption: “Your next message.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：由带日期条目堆成的高塔 Your state file，旁边是 The tool’s folder。图注：“Your next message.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Treat the session as a materialized view of the log. When resuming fails with “not found”, create a new session, replay the summary and the recent lines into it, store the new identifier, and retry once. Limit it to one retry, and only for this error: replaying after any error hides real faults and can repeat effects.</p>
@@ -476,7 +476,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_015.png" alt="Animated drawing, final frame: The log beside The session, with a note marked “use it”. Caption: “2 December again (imagined).”" loading="lazy">
           <figcaption>
-            Figure 15 — Animated drawing, final frame: The log beside The session, with a note marked “use it”. Caption: “2 December again (imagined).” / <span lang="zh">动画图，最后一帧：The log 旁边是 The session，一条笔记标着“use it”。图注：“2 December again (imagined).”</span>          </figcaption>
+            Figure 15 — <span class="cap-en has-zh">Animated drawing, final frame: The log beside The session, with a note marked “use it”. Caption: “2 December again (imagined).”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：The log 旁边是 The session，一条笔记标着“use it”。图注：“2 December again (imagined).”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Before compaction, extract structured records: the decision, the reason, what was tried, and what was observed. Append them to the log as first-class entries. Then summarize the rest, and keep a pointer from the summary to the original lines. Build each summary from the originals and not from the previous summary, because errors add up.</p>
@@ -501,7 +501,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_016.png" alt="Animated drawing, final frame: notes and rules laid out as tiles, including “No, by post” and “10 Dec”. Caption: “The model chooses.”" loading="lazy">
           <figcaption>
-            Figure 16 — Animated drawing, final frame: notes and rules laid out as tiles, including “No, by post” and “10 Dec”. Caption: “The model chooses.” / <span lang="zh">动画图，最后一帧：笔记和规则像瓷砖一样铺开，其中包括“No, by post”和“10 Dec”。图注：“The model chooses.”</span>          </figcaption>
+            Figure 16 — <span class="cap-en has-zh">Animated drawing, final frame: notes and rules laid out as tiles, including “No, by post” and “10 Dec”. Caption: “The model chooses.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：笔记和规则像瓷砖一样铺开，其中包括“No, by post”和“10 Dec”。图注：“The model chooses.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Run both and merge the rankings, then let the model read the original lines around each hit. Two failures remain. A stale fact can rank above its correction, so return dates and prefer the latest. And nobody may search at all: the model must know that there is a log, and when to look. Measure recall separately from the quality of the answer.</p>
@@ -526,7 +526,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_017.png" alt="Animated drawing, final frame: The folder, Opened pages, and What the model receives. Caption: “A draft that follows the page.”" loading="lazy">
           <figcaption>
-            Figure 17 — Animated drawing, final frame: The folder, Opened pages, and What the model receives. Caption: “A draft that follows the page.” / <span lang="zh">动画图，最后一帧：The folder、Opened 页面，以及 What the model receives。图注：“A draft that follows the page.”</span>          </figcaption>
+            Figure 17 — <span class="cap-en has-zh">Animated drawing, final frame: The folder, Opened pages, and What the model receives. Caption: “A draft that follows the page.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：The folder、Opened 页面，以及 What the model receives。图注：“A draft that follows the page.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Load only an index: one name and one description for each skill. The model requests the full page when the description matches the task. The description therefore works as a classifier, and should state the trigger and not the topic. Evaluate it like one: a set of requests that should open the page, a set that should not, then precision and recall.</p>
@@ -559,7 +559,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_018.png" alt="Animated drawing, final frame: the state file Before the save, During the work and After the save. Caption: “The power goes out.”" loading="lazy">
           <figcaption>
-            Figure 18 — Animated drawing, final frame: the state file Before the save, During the work and After the save. Caption: “The power goes out.” / <span lang="zh">动画图，最后一帧：保存前、工作中和保存后的状态文件。图注：“The power goes out.”</span>          </figcaption>
+            Figure 18 — <span class="cap-en has-zh">Animated drawing, final frame: the state file Before the save, During the work and After the save. Caption: “The power goes out.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：保存前、工作中和保存后的状态文件。图注：“The power goes out.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Put recovery in the start path. Each run begins with a scan for incomplete work: a question without an answer, a request without a mark, a worker without a result. For each case, define one action: retry if it is safe, close it with a reason, or ask the person. Since every start executes this code, it is also tested every day.</p>
@@ -584,7 +584,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_019.png" alt="Animated drawing, final frame: The log with dated entries, beside folders and meaning. Caption: “Now the harness acts.”" loading="lazy">
           <figcaption>
-            Figure 19 — Animated drawing, final frame: The log with dated entries, beside folders and meaning. Caption: “Now the harness acts.” / <span lang="zh">动画图，最后一帧：带日期条目的 The log，旁边是文件夹和 meaning。图注：“Now the harness acts.”</span>          </figcaption>
+            Figure 19 — <span class="cap-en has-zh">Animated drawing, final frame: The log with dated entries, beside folders and meaning. Caption: “Now the harness acts.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：带日期条目的 The log，旁边是文件夹和 meaning。图注：“Now the harness acts.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Actions exist only as structured requests. Validate them in three stages. Syntax: does it match the schema? Authority: may this caller request this action here? Semantics: does it agree with the current state? A schema guarantees only the first one, and a model can fill a required field with an invented value. Return each rejection to the model with its reason, and show it to the user.</p>
@@ -609,7 +609,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_020.png" alt="Animated drawing, final frame: The next start beside The state file, with marks and numbered entries. Caption: “Then it finds 560-2.”" loading="lazy">
           <figcaption>
-            Figure 20 — Animated drawing, final frame: The next start beside The state file, with marks and numbered entries. Caption: “Then it finds 560-2.” / <span lang="zh">动画图，最后一帧：The next start 旁边是 The state file，带有标记和编号条目。图注：“Then it finds 560-2.”</span>          </figcaption>
+            Figure 20 — <span class="cap-en has-zh">Animated drawing, final frame: The next start beside The state file, with marks and numbered entries. Caption: “Then it finds 560-2.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：The next start 旁边是 The state file，带有标记和编号条目。图注：“Then it finds 560-2.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Give each request a key that is the same at each attempt, for example its position in the log. For effects inside the state file, commit the effect and the key in the same atomic replacement, and the gap disappears. For external effects, no such joint commit exists. Send the key to the other system, and rely on its deduplication.</p>
@@ -634,7 +634,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_021.png" alt="Animated drawing, final frame: blocks labeled notice 4812 and inbox, with One line and Crossed off. Caption: “The harness confirms again.”" loading="lazy">
           <figcaption>
-            Figure 21 — Animated drawing, final frame: blocks labeled notice 4812 and inbox, with One line and Crossed off. Caption: “The harness confirms again.” / <span lang="zh">动画图，最后一帧：标有 notice 4812 和 inbox 的方块，以及 One line 和 Crossed off。图注：“The harness confirms again.”</span>          </figcaption>
+            Figure 21 — <span class="cap-en has-zh">Animated drawing, final frame: blocks labeled notice 4812 and inbox, with One line and Crossed off. Caption: “The harness confirms again.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 notice 4812 和 inbox 的方块，以及 One line 和 Crossed off。图注：“The harness confirms again.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Incoming: store the event with its identifier, then confirm, then process it, and ignore identifiers that you have seen. Outgoing: commit the intention to an outbox, send it with a stable key, then record the result. After a timeout, the state is “unknown” and not “failed”. Query the other system, or retry with the same key while that key is still valid.</p>
@@ -651,7 +651,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_022.png" alt="Figure 3. What to do without an answer. The filled boxes are the three ways out. Does the receiver still recognize the number? If yes, send again, same number. If no, can you look at what it has? If yes, look, and send only what is missing. If no, ask a person." loading="lazy">
           <figcaption>
-            Figure 22 — Figure 3. What to do without an answer. The filled boxes are the three ways out. Does the receiver still recognize the number? If yes, send again, same number. If no, can you look at what it has? If yes, look, and send only what is missing. If no, ask a person. / <span lang="zh">图 3。没有收到回答时该怎么办。实心框是三种出路。接收方是否仍然认得这个编号？如果是，再次发送，使用相同编号。如果否，你能否查看它已有的内容？如果是，去查看，并且只发送缺失的部分。如果否，询问一个人。</span>          </figcaption>
+            Figure 22 — <span class="cap-en has-zh">Figure 3. What to do without an answer. The filled boxes are the three ways out. Does the receiver still recognize the number? If yes, send again, same number. If no, can you look at what it has? If yes, look, and send only what is missing. If no, ask a person.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">图 3。没有收到回答时该怎么办。实心框是三种出路。接收方是否仍然认得这个编号？如果是，再次发送，使用相同编号。如果否，你能否查看它已有的内容？如果是，去查看，并且只发送缺失的部分。如果否，询问一个人。</span>          </figcaption>
         </figure>
         <div class="pair pair-heading">
           <h3>Fault injection</h3>
@@ -664,7 +664,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_023.png" alt="Animated drawing, final frame: blocks labeled request, proposal, stop file, test, Killed, Counts 2: red and Ended. Caption: “The oracle counts.”" loading="lazy">
           <figcaption>
-            Figure 23 — Animated drawing, final frame: blocks labeled request, proposal, stop file, test, Killed, Counts 2: red and Ended. Caption: “The oracle counts.” / <span lang="zh">动画图，最后一帧：标有 request、proposal、stop file、test、Killed、Counts 2: red 和 Ended 的方块。图注：“The oracle counts.”</span>          </figcaption>
+            Figure 23 — <span class="cap-en has-zh">Animated drawing, final frame: blocks labeled request, proposal, stop file, test, Killed, Counts 2: red and Ended. Caption: “The oracle counts.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 request、proposal、stop file、test、Killed、Counts 2: red 和 Ended 的方块。图注：“The oracle counts.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Start the harness as a separate process and send SIGKILL at each point between two durable writes. Start it again, and let an independent oracle check the invariants on the disk: nothing lost, nothing twice, no partial file. Then validate the test itself by mutation: remove the lock or the mark, and check that the test fails. SIGKILL does not simulate a power failure, because the page cache survives.</p>
@@ -697,7 +697,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_024.png" alt="Animated drawing, final frame: You at a laptop, The tickets, Stock, Search, Invoice, The log, and 3 places. Caption: “The free place.”" loading="lazy">
           <figcaption>
-            Figure 24 — Animated drawing, final frame: You at a laptop, The tickets, Stock, Search, Invoice, The log, and 3 places. Caption: “The free place.” / <span lang="zh">动画图，最后一帧：坐在笔记本电脑前的 You、The tickets、Stock、Search、Invoice、The log，以及 3 places。图注：“The free place.”</span>          </figcaption>
+            Figure 24 — <span class="cap-en has-zh">Animated drawing, final frame: You at a laptop, The tickets, Stock, Search, Invoice, The log, and 3 places. Caption: “The free place.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：坐在笔记本电脑前的 You、The tickets、Stock、Search、Invoice、The log，以及 3 places。图注：“The free place.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Write a ticket to the state, then start a detached worker process with its own context. The conversation continues. Only a compact report returns to the main log. Limit concurrency, because rate limits and cost are shared, and queue what exceeds the limit. Parallel workers suit independent reading. They are a poor fit for edits that depend on each other.</p>
@@ -722,7 +722,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_025.png" alt="Animated drawing, final frame: two blocks labeled complete and incomplete, with This Wednesday and After a good night. Caption: “What is left for you.”" loading="lazy">
           <figcaption>
-            Figure 25 — Animated drawing, final frame: two blocks labeled complete and incomplete, with This Wednesday and After a good night. Caption: “What is left for you.” / <span lang="zh">动画图，最后一帧：标有 complete 和 incomplete 的两个方块，以及 This Wednesday 和 After a good night。图注：“What is left for you.”</span>          </figcaption>
+            Figure 25 — <span class="cap-en has-zh">Animated drawing, final frame: two blocks labeled complete and incomplete, with This Wednesday and After a good night. Caption: “What is left for you.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 complete 和 incomplete 的两个方块，以及 This Wednesday 和 After a good night。图注：“What is left for you.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Compute the evidence outside the model. The harness records the tool events: which files were opened, which ranges, with which errors. Compare that set with the set that the task required. If the difference is not empty, mark the report as incomplete, whatever it says. This proves access, and not understanding. Checking the conclusion still needs a second reader or a test.</p>
@@ -747,7 +747,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_026.png" alt="Animated drawing, final frame: workers labeled Running, Photo, Parcel and Refund, with states Alive, Dead, About to end and Ended. Caption: “Parcel and Refund: “done”.”" loading="lazy">
           <figcaption>
-            Figure 26 — Animated drawing, final frame: workers labeled Running, Photo, Parcel and Refund, with states Alive, Dead, About to end and Ended. Caption: “Parcel and Refund: “done”.” / <span lang="zh">动画图，最后一帧：标有 Running、Photo、Parcel 和 Refund 的工作进程，状态为 Alive、Dead、About to end 和 Ended。图注：“Parcel and Refund: “done”.”</span>          </figcaption>
+            Figure 26 — <span class="cap-en has-zh">Animated drawing, final frame: workers labeled Running, Photo, Parcel and Refund, with states Alive, Dead, About to end and Ended. Caption: “Parcel and Refund: “done”.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 Running、Photo、Parcel 和 Refund 的工作进程，状态为 Alive、Dead、About to end 和 Ended。图注：“Parcel and Refund: “done”.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Each worker holds an exclusive lock for its whole life. The kernel releases it when the process ends, for any reason. A supervisor tries to take the lock: if it succeeds while the status says “running”, the worker is dead. Child processes can inherit the lock, so close it in them. A lock proves that the process exists, and not that it makes progress. For a worker that hangs, add a heartbeat or a time limit.</p>
@@ -780,7 +780,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_027.png" alt="Animated drawing, final frame: The model, Card 1: applied, The harness, The settings, and the note “Your yes to card 1: used”. Caption: “The door is shut again.”" loading="lazy">
           <figcaption>
-            Figure 27 — Animated drawing, final frame: The model, Card 1: applied, The harness, The settings, and the note “Your yes to card 1: used”. Caption: “The door is shut again.” / <span lang="zh">动画图，最后一帧：The model、Card 1: applied、The harness、The settings，以及标注“Your yes to card 1: used”。图注：“The door is shut again.”</span>          </figcaption>
+            Figure 27 — <span class="cap-en has-zh">Animated drawing, final frame: The model, Card 1: applied, The harness, The settings, and the note “Your yes to card 1: used”. Caption: “The door is shut again.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：The model、Card 1: applied、The harness、The settings，以及标注“Your yes to card 1: used”。图注：“The door is shut again.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Represent each change as an immutable proposal: target, expected current content, new content. The approval refers to its identifier and can be used once. Before writing, compare the target with the expected content and reject on any difference. This narrows the gap between check and use (TOCTOU), and an exclusive lock narrows it further among cooperating programs.</p>
@@ -805,7 +805,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_028.png" alt="Animated drawing, final frame: stacked layers labeled photos, shop, work and shared, with dates.txt and a lock marked outside. Caption: “shared, then dates.txt.”" loading="lazy">
           <figcaption>
-            Figure 28 — Animated drawing, final frame: stacked layers labeled photos, shop, work and shared, with dates.txt and a lock marked outside. Caption: “shared, then dates.txt.” / <span lang="zh">动画图，最后一帧：标有 photos、shop、work 和 shared 的堆叠层，以及 dates.txt 和一个标为 outside 的锁。图注：“shared, then dates.txt.”</span>          </figcaption>
+            Figure 28 — <span class="cap-en has-zh">Animated drawing, final frame: stacked layers labeled photos, shop, work and shared, with dates.txt and a lock marked outside. Caption: “shared, then dates.txt.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 photos、shop、work 和 shared 的堆叠层，以及 dates.txt 和一个标为 outside 的锁。图注：“shared, then dates.txt.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Resolve the path to its canonical form, following each link, and only then compare it with the canonical root, segment by segment. For a new file, resolve the parent directory. Repeat the check just before the write. On Linux, openat2 with RESOLVE_BENEATH lets the kernel enforce it. A list of permitted files is stronger than a permitted folder.</p>
@@ -830,7 +830,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_029.png" alt="Animated drawing, final frame: The import’s log, thread, model, harness and notes, with Later runs. Caption: “Every run receives it.”" loading="lazy">
           <figcaption>
-            Figure 29 — Animated drawing, final frame: The import’s log, thread, model, harness and notes, with Later runs. Caption: “Every run receives it.” / <span lang="zh">动画图，最后一帧：The import’s log、thread、model、harness 和 notes，以及 Later runs。图注：“Every run receives it.”</span>          </figcaption>
+            Figure 29 — <span class="cap-en has-zh">Animated drawing, final frame: The import’s log, thread, model, harness and notes, with Later runs. Caption: “Every run receives it.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：The import’s log、thread、model、harness 和 notes，以及 Later runs。图注：“Every run receives it.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Track provenance. A durable note must cite a passage, and code verifies that this passage occurs in a message that the user wrote. Text from files, web pages or tool results can inform an answer, and cannot create a rule. Detection by a model is not enough: adaptive attacks passed most of the 12 defenses tested, with success rates above 90 percent.</p>
@@ -855,7 +855,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_030.png" alt="Animated drawing, final frame: keychain, the log, harness, model and payments, with Your computer and Outside the shop. Caption: “The model and the log get the result.”" loading="lazy">
           <figcaption>
-            Figure 30 — Animated drawing, final frame: keychain, the log, harness, model and payments, with Your computer and Outside the shop. Caption: “The model and the log get the result.” / <span lang="zh">动画图，最后一帧：keychain、日志、harness、model 和 payments，以及 Your computer 和 Outside the shop。图注：“The model and the log get the result.”</span>          </figcaption>
+            Figure 30 — <span class="cap-en has-zh">Animated drawing, final frame: keychain, the log, harness, model and payments, with Your computer and Outside the shop. Caption: “The model and the log get the result.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：keychain、日志、harness、model 和 payments，以及 Your computer 和 Outside the shop。图注：“The model and the log get the result.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Expose named operations with typed parameters. The harness maps the name to a request, reads the key from the keychain at that moment, sends the request to a fixed host, and removes secrets from the response and from the errors. Give each operation the narrowest scope: read-only by default, with writes behind an approval. The model can still misuse an operation that it is allowed to call, so the scope matters more than the secrecy.</p>
@@ -888,7 +888,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_031.png" alt="Animated drawing, final frame: The goal as a stack labeled condition, proof, orders in a file, due, ending, and when I say so, beside The goal is true and The goal is false. Caption: “Code tries it on two old nights.”" loading="lazy">
           <figcaption>
-            Figure 31 — Animated drawing, final frame: The goal as a stack labeled condition, proof, orders in a file, due, ending, and when I say so, beside The goal is true and The goal is false. Caption: “Code tries it on two old nights.” / <span lang="zh">动画图，最后一帧：The goal 是一个堆叠，标注 condition、proof、orders in a file、due、ending 和 when I say so，旁边是 The goal is true 和 The goal is false。图注：“Code tries it on two old nights.”</span>          </figcaption>
+            Figure 31 — <span class="cap-en has-zh">Animated drawing, final frame: The goal as a stack labeled condition, proof, orders in a file, due, ending, and when I say so, beside The goal is true and The goal is false. Caption: “Code tries it on two old nights.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：The goal 是一个堆叠，标注 condition、proof、orders in a file、due、ending 和 when I say so，旁边是 The goal is true 和 The goal is false。图注：“Code tries it on two old nights.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Write the goal as a predicate over observable facts, with four fields: the condition, the evidence that proves it, the time when that evidence is due, and an expiry. Test the predicate on historical data that contains at least one known failure and one known success. A condition that is easy to measure can differ from what you want, and an optimizer will find the difference.</p>
@@ -913,7 +913,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_032.png" alt="Animated drawing, final frame: The clock: 02:21, harness, report, The state file and The export’s log, with Wake-ups: 1 and Looks by code: 154. Caption: “02:21: the report.”" loading="lazy">
           <figcaption>
-            Figure 32 — Animated drawing, final frame: The clock: 02:21, harness, report, The state file and The export’s log, with Wake-ups: 1 and Looks by code: 154. Caption: “02:21: the report.” / <span lang="zh">动画图，最后一帧：The clock: 02:21、harness、report、The state file 和 The export’s log，以及 Wake-ups: 1 和 Looks by code: 154。图注：“02:21: the report.”</span>          </figcaption>
+            Figure 32 — <span class="cap-en has-zh">Animated drawing, final frame: The clock: 02:21, harness, report, The state file and The export’s log, with Wake-ups: 1 and Looks by code: 154. Caption: “02:21: the report.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：The clock: 02:21、harness、report、The state file 和 The export’s log，以及 Wake-ups: 1 和 Looks by code: 154。图注：“02:21: the report.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Split detection from diagnosis. The scheduler starts code that evaluates each predicate at no token cost. Only a transition from true to false calls a model, with the evidence attached. Store the identity of the failure, so that the same incident does not start a new run at each interval.</p>
@@ -938,7 +938,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_033.png" alt="Animated drawing, final frame: a timeline of export, proof, good, failed and messages, marked Message at 03:00. Caption: “Wednesday at 03:00.”" loading="lazy">
           <figcaption>
-            Figure 33 — Animated drawing, final frame: a timeline of export, proof, good, failed and messages, marked Message at 03:00. Caption: “Wednesday at 03:00.” / <span lang="zh">动画图，最后一帧：由 export、proof、good、failed 和 messages 组成的时间线，标有 Message at 03:00。图注：“Wednesday at 03:00.”</span>          </figcaption>
+            Figure 33 — <span class="cap-en has-zh">Animated drawing, final frame: a timeline of export, proof, good, failed and messages, marked Message at 03:00. Caption: “Wednesday at 03:00.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：由 export、proof、good、failed 和 messages 组成的时间线，标有 Message at 03:00。图注：“Wednesday at 03:00.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Require positive evidence with a deadline: an artifact with the right date and a plausible size. The state is then one of three: satisfied, pending until the deadline plus a grace period, or failed. The monitor needs the same treatment. It sends a signal to an external service at each run, and that service raises an alarm when the signal stops.</p>
@@ -963,7 +963,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_034.png" alt="Animated drawing, final frame: Friday and Saturday along a timeline, with midnight, the last 24 hours and The count. Caption: “Saturday, 23:45.”" loading="lazy">
           <figcaption>
-            Figure 34 — Animated drawing, final frame: Friday and Saturday along a timeline, with midnight, the last 24 hours and The count. Caption: “Saturday, 23:45.” / <span lang="zh">动画图，最后一帧：时间线上的 Friday 和 Saturday，以及 midnight、the last 24 hours 和 The count。图注：“Saturday, 23:45.”</span>          </figcaption>
+            Figure 34 — <span class="cap-en has-zh">Animated drawing, final frame: Friday and Saturday along a timeline, with midnight, the last 24 hours and The count. Caption: “Saturday, 23:45.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：时间线上的 Friday 和 Saturday，以及 midnight、the last 24 hours 和 The count。图注：“Saturday, 23:45.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Limit the number of unattended runs with a sliding window over the last 24 hours. A fixed counter that resets at midnight admits up to twice the limit around the reset. Reserve the budget in the same atomic write that creates the run, or two processes can both pass the check. Record each refusal. Add a cost limit for each run, because a count does not bound the price.</p>
@@ -988,7 +988,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_035.png" alt="Animated drawing, final frame: notes labeled The accountant, Lumen and Payments, with dates and Until 18 Nov. Caption: “Then a card with your sentence.”" loading="lazy">
           <figcaption>
-            Figure 35 — Animated drawing, final frame: notes labeled The accountant, Lumen and Payments, with dates and Until 18 Nov. Caption: “Then a card with your sentence.” / <span lang="zh">动画图，最后一帧：标有 The accountant、Lumen 和 Payments 的笔记，带有日期和 Until 18 Nov。图注：“Then a card with your sentence.”</span>          </figcaption>
+            Figure 35 — <span class="cap-en has-zh">Animated drawing, final frame: notes labeled The accountant, Lumen and Payments, with dates and Until 18 Nov. Caption: “Then a card with your sentence.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：标有 The accountant、Lumen 和 Payments 的笔记，带有日期和 Until 18 Nov。图注：“Then a card with your sentence.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Run a periodic job over the whole memory. It detects expiry, duplication and conflict, and it proposes merges, each with the identifiers of its sources. A person accepts or rejects each one. Replaced notes are marked and kept, so that each change can be reversed. Automatic rewriting is risky, because each pass is another lossy compression.</p>
@@ -1013,7 +1013,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_036.png" alt="Animated drawing, final frame: harness, A new note, 2 new rules, yes, and Proposes, with Never and Alone. Caption: “But it takes a protection away.”" loading="lazy">
           <figcaption>
-            Figure 36 — Animated drawing, final frame: harness, A new note, 2 new rules, yes, and Proposes, with Never and Alone. Caption: “But it takes a protection away.” / <span lang="zh">动画图，最后一帧：harness、A new note、2 new rules、yes 和 Proposes，以及 Never 和 Alone。图注：“But it takes a protection away.”</span>          </figcaption>
+            Figure 36 — <span class="cap-en has-zh">Animated drawing, final frame: harness, A new note, 2 new rules, yes, and Proposes, with Never and Alone. Caption: “But it takes a protection away.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：harness、A new note、2 new rules、yes 和 Proposes，以及 Never 和 Alone。图注：“But it takes a protection away.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Define action classes in code, and not in the prompt: allowed (read, compute, draft), approval required (write, send, spend), forbidden. Unknown actions belong to the strictest class. Make the policy monotonic: the agent may propose more monitoring or a tighter limit, and may never propose to loosen its own limits. Give interruptions a budget too.</p>
@@ -1046,7 +1046,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_037.png" alt="Animated drawing, final frame: Your phone and A stranger’s phone connected through The private network to The shop’s computer, with web and page. Caption: “In a private network.”" loading="lazy">
           <figcaption>
-            Figure 37 — Animated drawing, final frame: Your phone and A stranger’s phone connected through The private network to The shop’s computer, with web and page. Caption: “In a private network.” / <span lang="zh">动画图，最后一帧：Your phone 和 A stranger’s phone 通过 The private network 连接到 The shop’s computer，并有 web 和 page。图注：“In a private network.”</span>          </figcaption>
+            Figure 37 — <span class="cap-en has-zh">Animated drawing, final frame: Your phone and A stranger’s phone connected through The private network to The shop’s computer, with web and page. Caption: “In a private network.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：Your phone 和 A stranger’s phone 通过 The private network 连接到 The shop’s computer，并有 web 和 page。图注：“In a private network.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>Use three independent checks. Reachability: a private overlay network, with no public port. Identity: the network or a login authenticates the user, and not only the device. Intent: reject cross-site requests by checking Origin or Sec-Fetch-Site, require a single-use token, and forbid framing against clickjacking. Give the remote channel fewer rights than the local one, because a phone can be lost.</p>
@@ -1071,7 +1071,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_038.png" alt="Animated drawing, final frame: dated stacks for 1 February and 9 November, with rule, method, export and restart, and the notes The rule is missing and The model’s mistake. Caption: “1 February: the report.”" loading="lazy">
           <figcaption>
-            Figure 38 — Animated drawing, final frame: dated stacks for 1 February and 9 November, with rule, method, export and restart, and the notes The rule is missing and The model’s mistake. Caption: “1 February: the report.” / <span lang="zh">动画图，最后一帧：1 February 和 9 November 的带日期堆叠，包含 rule、method、export 和 restart，并标注 The rule is missing 和 The model’s mistake。图注：“1 February: the report.”</span>          </figcaption>
+            Figure 38 — <span class="cap-en has-zh">Animated drawing, final frame: dated stacks for 1 February and 9 November, with rule, method, export and restart, and the notes The rule is missing and The model’s mistake. Caption: “1 February: the report.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：1 February 和 9 November 的带日期堆叠，包含 rule、method、export 和 restart，并标注 The rule is missing 和 The model’s mistake。图注：“1 February: the report.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>A trace records one run as nested steps with inputs, outputs, latency and cost, and it locates the first wrong step. An evaluation runs a fixed set of cases several times and compares distributions. Grade with code where possible. If a model grades, validate it against human labels. Turn each production failure into a case, and keep some cases aside to detect overfitting.</p>
@@ -1096,7 +1096,7 @@
         <figure class="editorial-figure">
           <img src="../../images/20261227-ai-the-whole-design-of-a-persistent-0bde6d/fig_039.png" alt="Animated drawing, final frame: an empty outlined stack beside a tall bar, labeled Good nights: 0 and Still possible: 100%. Caption: “The agent changes.”" loading="lazy">
           <figcaption>
-            Figure 39 — Animated drawing, final frame: an empty outlined stack beside a tall bar, labeled Good nights: 0 and Still possible: 100%. Caption: “The agent changes.” / <span lang="zh">动画图，最后一帧：一个空的轮廓堆叠旁边是一根高柱，标注 Good nights: 0 和 Still possible: 100%。图注：“The agent changes.”</span>          </figcaption>
+            Figure 39 — <span class="cap-en has-zh">Animated drawing, final frame: an empty outlined stack beside a tall bar, labeled Good nights: 0 and Still possible: 100%. Caption: “The agent changes.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">动画图，最后一帧：一个空的轮廓堆叠旁边是一根高柱，标注 Good nights: 0 和 Still possible: 100%。图注：“The agent changes.”</span>          </figcaption>
         </figure>
         <div class="pair " tabindex="0">
           <p>With zero failures in n independent runs, the upper limit of the 95 percent confidence interval is about 3/n. Thirty clean nights still allow a failure rate of 10 percent. Three hundred allow 1 percent. The bound applies only to the configuration that was tested, so a new model, prompt or tool resets n. Define the threshold, the permitted actions and the stop switch before the trial begins.</p>
@@ -1336,6 +1336,6 @@
   </dialog>
 
   <div id="toast" role="status" hidden></div>
-  <script defer src="../../app.js?v=1798506798"></script>
+  <script defer src="../../app.js?v=1798515384"></script>
 </body>
 </html>
