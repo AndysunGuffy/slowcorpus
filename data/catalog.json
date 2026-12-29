@@ -2,15 +2,93 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-28T09:14:32+08:00",
+  "generated_at": "2026-12-29T09:13:18+08:00",
   "stats": {
-    "total": 14,
-    "ai": 7,
-    "cogsci": 7,
+    "total": 16,
+    "ai": 8,
+    "cogsci": 8,
     "rm2_synced": 0,
-    "rm2_pending": 14
+    "rm2_pending": 16
   },
   "articles": [
+    {
+      "article_id": "20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1",
+      "edition_date": "2026-12-29",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
+      "title_orig": "How to Use AI to Design a Liquid Glass UI That Doesn’t Look Like AI Slop",
+      "title_zh": "如何用 AI 设计出不像 AI 劣质品的液态玻璃 UI",
+      "source_platform": "X Article (via X)",
+      "author_name": "Douasa",
+      "author_handle": "@double_asa",
+      "original_url": "https://x.com/double_asa/status/2137569493551296690",
+      "canonical_url": "https://x.com/double_asa/status/2137569493551296690",
+      "published_at": "2026-12-28",
+      "source_lang": "en",
+      "word_count": 3104,
+      "reading_minutes": 14,
+      "fig_count": 16,
+      "meta_line": "3,104 words · 14 min · 16 Figures · EN ↔ ZH",
+      "search_blob": "How to Use AI to Design a Liquid Glass UI That Doesn’t Look Like AI Slop 如何用 AI 设计出不像 AI 劣质品的液态玻璃 UI Douasa X Article (via X) 过去24小时内书签最高的交互设计长文之一：约 3,000 词，用桌面玻璃、水滴和冰块等日常意象讲清液态玻璃界面的布局、层级、圆角与动效，562 书签、239 赞，不是教程盘点。 Cognition & Interfaces",
+      "engagement": {
+        "likes": 239,
+        "bookmarks": 562,
+        "reposts": 14
+      },
+      "why_selected_zh": "过去24小时内书签最高的交互设计长文之一：约 3,000 词，用桌面玻璃、水滴和冰块等日常意象讲清液态玻璃界面的布局、层级、圆角与动效，562 书签、239 赞，不是教程盘点。",
+      "tldr_zh": [
+        "液态玻璃是一种拟物化：玻璃对应透镜效应带来的厚度与通透，液态对应交互时像水滴一样的形变；单个组件好看，不等于整体协调。",
+        "有深度感的界面先要变平：内容放在同一平面，靠网格、对齐、字号和间距分组；独立移动或可点击的元素才需要自己的一块玻璃，浮层上的文字和图标要考虑视觉重量与着色以保证易读。",
+        "圆角宜接近超椭圆和同心圆角；动效借鉴水滴的按压反馈、拖动拉伸、流动性与表面张力，让界面过渡时仍像同一块玻璃。"
+      ],
+      "key_terms_count": 7,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1-a4.pdf",
+      "detail_url": "./data/articles/20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1.json",
+      "reader_url": "./corpus/20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1/"
+    },
+    {
+      "article_id": "20261229-ai-kv-cache-internals-pagedattentio-d4e2c6",
+      "edition_date": "2026-12-29",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "track_editorial": "AI & Systems",
+      "title_orig": "KV cache internals: PagedAttention, RadixAttention, speculative decoding",
+      "title_zh": "KV 缓存内幕：PagedAttention、RadixAttention 与推测解码",
+      "source_platform": "Blog (via X)",
+      "author_name": "Xuewen Yang",
+      "author_handle": null,
+      "original_url": "https://x.com/adityachawla700/status/2137570682435416559",
+      "canonical_url": "https://xuewyang.github.io/posts/kv",
+      "published_at": "2026-11-09",
+      "source_lang": "en",
+      "word_count": 5090,
+      "reading_minutes": 23,
+      "fig_count": 2,
+      "meta_line": "5,090 words · 23 min · 2 Figures · EN ↔ ZH",
+      "search_blob": "KV cache internals: PagedAttention, RadixAttention, speculative decoding KV 缓存内幕：PagedAttention、RadixAttention 与推测解码 Xuewen Yang Blog (via X) 过去24小时内在 X 上获高收藏的推理工程长文：约 8,000 词，从 KV 缓存讲到 PagedAttention 与推测解码，分享帖 490 书签、340 赞，非新闻或盘点。 AI & Systems",
+      "engagement": {
+        "likes": 340,
+        "bookmarks": 490,
+        "reposts": 44
+      },
+      "why_selected_zh": "过去24小时内在 X 上获高收藏的推理工程长文：约 8,000 词，从 KV 缓存讲到 PagedAttention 与推测解码，分享帖 490 书签、340 赞，非新闻或盘点。",
+      "tldr_zh": [
+        "解码受内存带宽限制：每一步都要读取全部权重和整个 KV 缓存，因此推理引擎的核心工作是管理 KV 缓存的大小、归属与浪费。",
+        "连续批处理让完成的序列立即离开、等待的请求随时加入；PagedAttention 用固定大小的块和块表消除碎片并支持共享，SGLang 的 RadixAttention 则把已完成请求的 KV 保留在前缀树中跨请求复用。",
+        "推测解码不节省计算，而是节省读取权重的次数：廉价草稿模型猜 k 个 token，目标模型一次传播验证，在小批量、草稿便宜且常与目标一致时提速，输出分布与目标模型相同。"
+      ],
+      "key_terms_count": 8,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261229-ai-kv-cache-internals-pagedattentio-d4e2c6-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261229-ai-kv-cache-internals-pagedattentio-d4e2c6-a4.pdf",
+      "detail_url": "./data/articles/20261229-ai-kv-cache-internals-pagedattentio-d4e2c6.json",
+      "reader_url": "./corpus/20261229-ai-kv-cache-internals-pagedattentio-d4e2c6/"
+    },
     {
       "article_id": "20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc",
       "edition_date": "2026-12-28",
@@ -551,6 +629,78 @@
     }
   ],
   "runner_ups": [
+    {
+      "edition_date": "2026-12-29",
+      "track": "ai",
+      "title": "WTF is T3?",
+      "source_platform": "X Article (via X)",
+      "author_name": "BREAD",
+      "author_handle": "@bread_",
+      "original_url": "https://x.com/bread_/status/2137574678013337684",
+      "canonical_url": "https://x.com/bread_/status/2137574678013337684",
+      "published_at": "2026-12-28",
+      "reason_short_zh": "过去 24 小时内约 1,900 词，区分模型、harness 与编排层，讲多智能体、worktree 与多机协作，570 书签、322 赞；但偏 T3 产品说明与个人配置清单，工程深度和重读价值不及 KV 缓存长文。",
+      "engagement": {
+        "likes": 322,
+        "bookmarks": 570,
+        "reposts": 17
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-29",
+      "track": "ai",
+      "title": "The Industrialization of Intelligence",
+      "source_platform": "X Article (via X)",
+      "author_name": "Abhishek Kumar",
+      "author_handle": "@abhishekpec",
+      "original_url": "https://x.com/abhishekpec/status/2137405199379480999",
+      "canonical_url": "https://x.com/abhishekpec/status/2137405199379480999",
+      "published_at": "2026-12-28",
+      "reason_short_zh": "过去 24 小时内约 4,500 词，从能源、资本与产业视角讨论智能的工业化及 2027 年的五个预测，273 书签、170 赞；但偏宏观产业与经济分析，不是软件工程实战。",
+      "engagement": {
+        "likes": 170,
+        "bookmarks": 273,
+        "reposts": 39
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-29",
+      "track": "cogsci",
+      "title": "This Is How I'd Learn All of Computer Science From Zero",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sriram",
+      "author_handle": "@aisolram",
+      "original_url": "https://x.com/aisolram/status/2137493815686783338",
+      "canonical_url": "https://x.com/aisolram/status/2137493815686783338",
+      "published_at": "2026-12-28",
+      "reason_short_zh": "过去 24 小时内约 3,700 词，给出从零自学计算机科学的顺序与学习方法，并说明 AI 时代为何仍需理解底层，119 书签、68 赞；学习路径价值高，但收藏量低于胜出篇。",
+      "engagement": {
+        "likes": 68,
+        "bookmarks": 119,
+        "reposts": 10
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-29",
+      "track": "cogsci",
+      "title": "Proof of Concept in 2026",
+      "source_platform": "X Article (via X)",
+      "author_name": "David Hoang",
+      "author_handle": "@davidhoang",
+      "original_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "published_at": "2026-12-28",
+      "reason_short_zh": "过去 24 小时内约 1,850 词，设计师 David Hoang 回顾 2026 年个人智能体、产品发现与设计角色的变化，53 书签、46 赞；偏年度回顾与往期导读，深度不及胜出篇。",
+      "engagement": {
+        "likes": 46,
+        "bookmarks": 53,
+        "reposts": 3
+      },
+      "ingested_article_id": null
+    },
     {
       "edition_date": "2026-12-28",
       "track": "ai",
