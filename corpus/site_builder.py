@@ -13,6 +13,7 @@ from corpus.config import Settings
 from corpus.content_loader import SiteContentBundle, load_site_content
 from corpus.schema import BilingualArticle, TRACK_META, utc_now_iso
 from corpus.storage import CorpusStore
+from corpus.tables import build_bilingual_table_view, is_markdown_table
 
 
 SITE_THEME_DIR = Path(__file__).resolve().parent / "site_theme"
@@ -124,6 +125,11 @@ def _group_article_sections(art: BilingualArticle, copied_imgs: set[str]) -> lis
             sections.append(current)
 
         item = blk.model_dump(mode="json")
+        if blk.type == "table" or (blk.type in ("code", "paragraph") and is_markdown_table(blk.orig)):
+            tbl_view = build_bilingual_table_view(blk.orig, blk.zh)
+            if tbl_view is not None:
+                item["type"] = "table"
+                item["table_view"] = tbl_view
         if blk.type == "image":
             fig_counter += 1
             item["fig_num"] = fig_counter

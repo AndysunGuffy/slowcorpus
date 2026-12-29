@@ -60,18 +60,11 @@ tags:
 - 值（value）：如果被匹配，这个 token 传递出去什么。
 各阶段之间变化的是：你需要哪些 token 的查询：
 
-```
-| Phase | Queries | Keys and values |
-|---|---|---|
-| Training | every token | every token (causal mask) |
-| Prefill | every prompt token | every prompt token (causal mask); written to the cache |
-| Decode | only the newest token | every earlier token, read from the cache, plus the newest token’s own |
-```
-*| 阶段 | 查询 | 键和值 |
+| 阶段 | 查询 | 键和值 |
 |---|---|---|
 | 训练 | 每个 token | 每个 token（因果掩码） |
 | 预填充 | 每个提示词 token | 每个提示词 token（因果掩码）；写入缓存 |
-| 解码 | 只有最新的 token | 每个先前的 token（从缓存读取），加上最新 token 自身的 |*
+| 解码 | 只有最新的 token | 每个先前的 token（从缓存读取），加上最新 token 自身的 |
 
 因此，“查询就是新 token”在解码阶段是成立的。在训练和预填充阶段，每个 token 同时是查询、键和值。
 
@@ -483,19 +476,7 @@ k_pool 和 v_pool 是存放每个请求 KV 缓存的 GPU 内存，在任何请�
 
 把它想象成一个仓储仓库：
 
-```
-| Code | Warehouse |
-|---|---|
-| k_pool, v_pool | two identical buildings of lockers; locker 7 in the K building and locker 7 in the V building always belong to the same customer |
-| a block (NUM_BLOCKS = 10) | one locker; 10 per building, built on opening day |
-| BLOCK = 4 | each locker has 4 shelves, one token’s box per shelf |
-| a token’s K and V | two boxes: the key box in the K building, the value box in the V building, same locker, same shelf |
-| free | the front desk’s list of empty lockers |
-| Seq | a customer (one request) |
-| s.blocks (block table) | the customer’s ticket, listing their lockers in order: “1st locker #2, 2nd locker #7” |
-| s.n_cached | how many boxes the customer has stored so far |
-```
-*| 代码 | 仓库 |
+| 代码 | 仓库 |
 |---|---|
 | k_pool, v_pool | 两栋相同的储物柜楼；K 楼的 7 号柜和 V 楼的 7 号柜始终属于同一位顾客 |
 | 一个块（NUM_BLOCKS = 10） | 一个储物柜；每栋楼 10 个，开业当天就建好 |
@@ -504,7 +485,7 @@ k_pool 和 v_pool 是存放每个请求 KV 缓存的 GPU 内存，在任何请�
 | free | 前台记录的空储物柜列表 |
 | Seq | 一位顾客（一个请求） |
 | s.blocks（块表） | 顾客的票据，按顺序列出他的储物柜：“第 1 个柜子 #2，第 2 个柜子 #7” |
-| s.n_cached | 顾客到目前为止存放了多少个盒子 |*
+| s.n_cached | 顾客到目前为止存放了多少个盒子 |
 
 票据是关键思想。一位顾客的储物柜可以在任何位置（先 #2 再 #7，并不相邻）；票据按顺序记录它们，因此顾客只需要想“我的第 1 个柜子、我的第 2 个柜子”。
 
@@ -602,20 +583,12 @@ RadixAttention。vLLM 最初的设计会释放已完成请求的块。SGLang 则
 
 重叠调度器。CPU 在 GPU 运行当前批次时准备下一个批次，因此调度开销从步骤耗时中消失了。
 
-```
 |  | vLLM | SGLang |
-|---|---|---|
-| Memory | PagedAttention, 16-token blocks | paged pool, 1-token pages by default |
-| Prefix reuse | automatic prefix caching: each full block is hashed by its tokens and its parent’s hash; only full blocks are reused | radix tree over tokens; any prefix length; reuse across requests is the core design |
-| Scheduling | first come, first served (priorities optional) | first come, first served by default; --schedule-policy lpm picks the longest cached prefix first |
-| Origin | serving engine | structured LLM programs plus a runtime |
-```
-*|  | vLLM | SGLang |
 |---|---|---|
 | 内存 | PagedAttention，16-token 块 | 分页池，默认 1-token 页 |
 | 前缀复用 | 自动前缀缓存：每个完整块按其 token 及其父块的哈希进行哈希；只有完整块会被复用 | 基于 token 的基数树；任意前缀长度；跨请求复用是核心设计 |
 | 调度 | 先来先服务（可选优先级） | 默认先来先服务；--schedule-policy lpm 优先选择已缓存前缀最长的请求 |
-| 起源 | 服务引擎 | 结构化 LLM 程序加一个运行时 |*
+| 起源 | 服务引擎 | 结构化 LLM 程序加一个运行时 |
 
 差距已经缩小：vLLM 的前缀缓存在其当前引擎中默认开启，而且两者现在使用相同的语法库和注意力内核。当许多请求共享前缀时，SGLang 仍然往往更胜一筹：智能体、多轮对话、少样本提示词、树搜索，以及 GRPO 中每个提示词的 n 个采样，这也是 slime 等 RL 框架用它来生成采样轨迹的原因之一。verl 同时支持两种引擎。
 
@@ -640,20 +613,12 @@ root
 
 并且有四个请求在等待，到达顺序如下：
 
-```
-| Request | Prompt | Length | Match length (already cached) |
-|---|---|---|---|
-| r1 | new system prompt B + question | 900 | 0 |
-| r2 | A + new question | 540 | 500 (A) |
-| r3 | A + few-shot + new question | 830 | 800 (A + few-shot) |
-| r4 | short new prompt | 20 | 0 |
-```
-*| 请求 | 提示词 | 长度 | 匹配长度（已缓存） |
+| 请求 | 提示词 | 长度 | 匹配长度（已缓存） |
 |---|---|---|---|
 | r1 | 新系统提示词 B + 问题 | 900 | 0 |
 | r2 | A + 新问题 | 540 | 500（A） |
 | r3 | A + 少样本示例 + 新问题 | 830 | 800（A + 少样本示例） |
-| r4 | 简短的新提示词 | 20 | 0 |*
+| r4 | 简短的新提示词 | 20 | 0 |
 
 按匹配长度排序：r3（800）、r2（500）、r1（0）、r4（0），并列时按到达顺序。r1 是最长的提示词，却排在第三，因为它没有任何部分被缓存。r3 被接纳时会发生什么：
 
@@ -904,20 +869,12 @@ same output as the big model alone: True | 16 tokens in 5 big-model passes inste
 
 在 H200 上以 BF16 运行 8B 模型的一个解码步骤，批大小为 1：
 
-```
-|  | 1 token (normal decode) | 5 tokens (verify pass) |
-|---|---|---|
-| Read the weights (16 GB at 4.8 TB/s) | 3.3 ms | 3.3 ms, read once and used for all 5 tokens |
-| Read the KV cache (1K tokens) | 0.03 ms | 0.03 ms, all 5 queries share one read |
-| Compute (2 × 8B FLOPs per token, at ~989 TFLOP/s) | 0.02 ms | 0.08 ms |
-| Total (real kernels) | ~4.0 ms | ~4.1 ms |
-```
-*|  | 1 个 token（普通解码） | 5 个 token（验证传播） |
+|  | 1 个 token（普通解码） | 5 个 token（验证传播） |
 |---|---|---|
 | 读取权重（16 GB，4.8 TB/s） | 3.3 ms | 3.3 ms，读取一次，供全部 5 个 token 使用 |
 | 读取 KV 缓存（1K token） | 0.03 ms | 0.03 ms，全部 5 个查询共享一次读取 |
 | 计算（每个 token 2 × 8B FLOPs，约 989 TFLOP/s） | 0.02 ms | 0.08 ms |
-| 总计（真实内核） | 约 4.0 ms | 约 4.1 ms |*
+| 总计（真实内核） | 约 4.0 ms | 约 4.1 ms |
 
 算术运算不到这一步的 2%；GPU 在这一步中一直在等待权重到来。一旦某个权重被加载，用它乘以 5 个 token 而不是 1 个几乎是免费的，推测解码利用的正是这部分闲置能力。
 
@@ -932,20 +889,12 @@ speculative:   |d|d|d|d|  V  |d|d|d|d|  V  | …  36 rounds × (4 × 0.8 + 4.1) 
 *target only:   |T|T|T|T|T|T|T|T|T|T| …        100 passes × 4.0 ms               = 400 ms
 speculative:   |d|d|d|d|  V  |d|d|d|d|  V  | …  36 rounds × (4 × 0.8 + 4.1) ms   = 264 ms   ≈ 1.5× faster*
 
-```
-|  | Target only | Speculative | Change |
-|---|---|---|---|
-| Target passes | 100 | 36 | −64% |
-| Weight bytes read | 100 × 16 GB = 1.6 TB | 36 × 16 GB + 144 draft steps × 2.5 GB = 0.94 TB | −41% |
-| Target FLOPs | 100 × 16 GFLOP = 1.6 TFLOP | 36 × 5 tokens × 16 GFLOP = 2.9 TFLOP | +80% (rejected guesses are computed, then discarded) |
-| Time | 400 ms | 264 ms | −34% |
-```
-*|  | 仅目标模型 | 推测解码 | 变化 |
+|  | 仅目标模型 | 推测解码 | 变化 |
 |---|---|---|---|
 | 目标模型传播次数 | 100 | 36 | −64% |
 | 读取的权重字节数 | 100 × 16 GB = 1.6 TB | 36 × 16 GB + 144 个草稿步骤 × 2.5 GB = 0.94 TB | −41% |
 | 目标模型 FLOPs | 100 × 16 GFLOP = 1.6 TFLOP | 36 × 5 tokens × 16 GFLOP = 2.9 TFLOP | +80%（被拒绝的猜测被计算后又被丢弃） |
-| 时间 | 400 ms | 264 ms | −34% |*
+| 时间 | 400 ms | 264 ms | −34% |
 
 目标模型多做了 80% 的算术运算，但在 H200 上，2.9 TFLOP 大约只需 3 ms，而总时间是 264 ms。全部节省都来自把 16 GB 权重读取 36 次，而不是 100 次。
 
@@ -958,20 +907,12 @@ c = draft step time ÷ target step time        (a verify pass ≈ 1 target step)
 *speedup = expected tokens per round / (k × c + 1)
 c = draft step time ÷ target step time        (a verify pass ≈ 1 target step)*
 
-```
-| Case | c | α | Speedup |
-|---|---|---|---|
-| 8B target, 1B draft (above) | 0.2 | 0.7 | 2.77 / 1.8 ≈ 1.5× |
-| 70B target on 4 GPUs (~10 ms per step), 1B draft | 0.08 | 0.7 | 2.77 / 1.32 ≈ 2.1× |
-| Same 70B, a draft that agrees more often | 0.08 | 0.85 | 3.71 / 1.32 ≈ 2.8× |
-| A poor draft | 0.2 | 0.3 | 1.42 / 1.8 ≈ 0.8×, slower |
-```
-*| 情形 | c | α | 加速比 |
+| 情形 | c | α | 加速比 |
 |---|---|---|---|
 | 8B 目标模型，1B 草稿模型（上文） | 0.2 | 0.7 | 2.77 / 1.8 ≈ 1.5× |
 | 4 张 GPU 上的 70B 目标模型（每步约 10 ms），1B 草稿模型 | 0.08 | 0.7 | 2.77 / 1.32 ≈ 2.1× |
 | 同样的 70B，但草稿模型更常与之吻合 | 0.08 | 0.85 | 3.71 / 1.32 ≈ 2.8× |
-| 较差的草稿模型 | 0.2 | 0.3 | 1.42 / 1.8 ≈ 0.8×，更慢 |*
+| 较差的草稿模型 | 0.2 | 0.3 | 1.42 / 1.8 ≈ 0.8×，更慢 |
 
 三个条件：
 
@@ -1000,22 +941,7 @@ c = draft step time ÷ target step time        (a verify pass ≈ 1 target step)
 - RL 后训练：采样轨迹引擎与训练器共享 GPU，因此它们的 KV 内存会与训练内存竞争。框架会在每个训练步骤之前释放 KV 缓存（以及推理权重）。
 ## 速查表
 
-```
-| Idea | What it does | Why |
-|---|---|---|
-| KV cache | store each token’s keys and values once | decode would otherwise recompute them every step |
-| Prefill | one large matmul per layer computes K and V for all prompt tokens; fills the cache | compute-bound, one big pass |
-| Decode | one query per step against the cache | memory-bound: reads weights and the cache |
-| Batching | many sequences share one read of the weights | throughput |
-| Continuous batching | rebuild the batch every step | no slots held by finished sequences |
-| PagedAttention | fixed blocks plus block tables | no fragmentation, free sharing, more sequences fit |
-| Token budget | KV pool sized at startup | one allocation, scheduler budget, fail fast |
-| GQA, MLA, FP8 KV | smaller bytes per token | more tokens fit |
-| MLA absorption | fold W_UK into the query and W_UV into the output | decode never rebuilds full K and V |
-| Speculative decoding | a cheap draft guesses k tokens, the target checks them in one pass | several tokens per memory-bound pass, same output |
-| RadixAttention (SGLang) | keep finished requests’ KV in a prefix tree | reuse across requests with shared prefixes |
-```
-*| 思路 | 作用 | 原因 |
+| 思路 | 作用 | 原因 |
 |---|---|---|
 | KV 缓存 | 每个 token 的键和值只存储一次 | 否则解码每一步都要重新计算它们 |
 | 预填充 | 每层一次大型矩阵乘法，计算所有提示词 token 的 K 和 V；填充缓存 | 受计算限制，一次大规模传播 |
@@ -1027,7 +953,7 @@ c = draft step time ÷ target step time        (a verify pass ≈ 1 target step)
 | GQA、MLA、FP8 KV | 每个 token 的字节数更小 | 能容纳更多 token |
 | MLA 吸收 | 把 W_UK 吸收进查询，把 W_UV 吸收进输出 | 解码从不重建完整的 K 和 V |
 | 推测解码 | 廉价的草稿模型猜测 k 个 token，目标模型一次传播检查它们 | 一次受内存限制的传播产生多个 token，输出相同 |
-| RadixAttention（SGLang） | 把已完成请求的 KV 保留在前缀树中 | 在共享前缀的请求之间复用 |*
+| RadixAttention（SGLang） | 把已完成请求的 KV 保留在前缀树中 | 在共享前缀的请求之间复用 |
 
 ## 参考文献
 

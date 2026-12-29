@@ -80,11 +80,84 @@
           <img src="{{ blk.image_url }}" alt="{{ blk.orig }}" loading="lazy">
           {% endif %}
           {% if blk.orig or blk.zh %}
+          {% set has_zh_cap = (blk.zh and blk.zh != blk.orig) %}
           <figcaption>
-            Figure {{ "%02d" | format(blk.fig_num) }} — {{ blk.orig }}{% if blk.zh and blk.zh != blk.orig %} / <span lang="zh">{{ blk.zh }}</span>{% endif %}
+            Figure {{ "%02d" | format(blk.fig_num) }} — <span class="cap-en {{ 'has-zh' if has_zh_cap else '' }}">{{ blk.orig }}</span>{% if has_zh_cap %}<span class="cap-sep"> / </span><span class="cap-zh" lang="zh">{{ blk.zh }}</span>{% endif %}
           </figcaption>
           {% endif %}
         </figure>
+        {% elif blk.type == "table" and blk.table_view %}
+        <div class="editorial-table-wrap">
+          {% if blk.table_view.paired %}
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                {% for cell in blk.table_view.headers %}
+                <th style="text-align: {{ cell.align }}">
+                  <span class="cell-en {{ 'has-zh' if cell.has_zh else '' }}">{{ cell.en_html | safe }}</span>
+                  {% if cell.has_zh %}<span class="cell-zh" lang="zh">{{ cell.zh_html | safe }}</span>{% endif %}
+                </th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in blk.table_view.rows %}
+              <tr>
+                {% for cell in row %}
+                <td style="text-align: {{ cell.align }}">
+                  <span class="cell-en {{ 'has-zh' if cell.has_zh else '' }}">{{ cell.en_html | safe }}</span>
+                  {% if cell.has_zh %}<span class="cell-zh" lang="zh">{{ cell.zh_html | safe }}</span>{% endif %}
+                </td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="table-en {{ 'has-zh' if blk.table_view.has_zh else '' }}">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  {% for h in blk.table_view.en.headers %}
+                  <th style="text-align: {{ blk.table_view.en.alignments[loop.index0] }}">{{ h | safe }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in blk.table_view.en.rows %}
+                <tr>
+                  {% for c in row %}
+                  <td style="text-align: {{ blk.table_view.en.alignments[loop.index0] }}">{{ c | safe }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% if blk.table_view.zh %}
+          <div class="table-zh" lang="zh">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  {% for h in blk.table_view.zh.headers %}
+                  <th style="text-align: {{ blk.table_view.zh.alignments[loop.index0] }}">{{ h | safe }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in blk.table_view.zh.rows %}
+                <tr>
+                  {% for c in row %}
+                  <td style="text-align: {{ blk.table_view.zh.alignments[loop.index0] }}">{{ c | safe }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endif %}
+          {% endif %}
+        </div>
         {% elif blk.type == "code" %}
         <div class="block-code">
           <pre><code>{{ blk.orig }}</code></pre>

@@ -11,6 +11,7 @@ import typst
 
 from corpus.config import Settings
 from corpus.schema import BilingualArticle
+from corpus.tables import parse_markdown_table
 
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
@@ -37,6 +38,49 @@ def _font_paths(settings: Settings) -> list[str]:
     return [str(p) for p in candidates if p.exists()]
 
 
+def _pack_typst_block(b: Any, available_images: set[str]) -> dict[str, Any]:
+    t_en = parse_markdown_table(b.orig) if (b.type == "table" or b.type in ("code", "paragraph")) else None
+    is_table = t_en is not None
+    table_cols = 0
+    table_headers: list[dict[str, str]] = []
+    table_rows: list[list[dict[str, str]]] = []
+    if t_en is not None:
+        t_zh = parse_markdown_table(b.zh or "") if (b.zh or "").strip() else None
+        paired = (
+            t_zh is not None
+            and len(t_zh.headers) == len(t_en.headers)
+            and len(t_zh.rows) == len(t_en.rows)
+        )
+        table_cols = len(t_en.headers)
+        for idx, en_h in enumerate(t_en.headers):
+            zh_h = t_zh.headers[idx] if paired and t_zh is not None else ""
+            table_headers.append({"en": en_h, "zh": zh_h if zh_h != en_h else ""})
+        for r_idx, en_r in enumerate(t_en.rows):
+            zh_r = t_zh.rows[r_idx] if paired and t_zh is not None else [""] * table_cols
+            row_items = []
+            for c_idx, en_c in enumerate(en_r):
+                zh_c = zh_r[c_idx]
+                row_items.append({"en": en_c, "zh": zh_c if zh_c != en_c else ""})
+            table_rows.append(row_items)
+
+    return {
+        "id": b.id,
+        "type": "table" if is_table else b.type,
+        "is_table": is_table,
+        "table_cols": table_cols,
+        "table_headers": table_headers,
+        "table_rows": table_rows,
+        "orig": b.orig,
+        "zh": b.zh or "",
+        "image_rel": (
+            f"images/{b.image_asset}"
+            if (b.type == "image" and b.image_asset and b.image_asset in available_images)
+            else ""
+        ),
+        "image_tall": bool(b.image_tall),
+    }
+
+
 def _build_typst_payload(article: BilingualArticle, has_qr: bool, available_images: set[str]) -> dict[str, Any]:
     handle = f" ({article.author_handle})" if article.author_handle else ""
     return {
@@ -58,21 +102,7 @@ def _build_typst_payload(article: BilingualArticle, has_qr: bool, available_imag
         "why_selected_zh": article.why_selected_zh or "今日赛道严选高密度深度长文。",
         "tldr_zh": list(article.tldr_zh or []),
         "has_qr": has_qr,
-        "blocks": [
-            {
-                "id": b.id,
-                "type": b.type,
-                "orig": b.orig,
-                "zh": b.zh or "",
-                "image_rel": (
-                    f"images/{b.image_asset}"
-                    if (b.type == "image" and b.image_asset and b.image_asset in available_images)
-                    else ""
-                ),
-                "image_tall": bool(b.image_tall),
-            }
-            for b in article.blocks
-        ],
+        "blocks": [_pack_typst_block(b, available_images) for b in article.blocks],
         "key_terms": [
             {
                 "term_orig": kt.term_orig,

@@ -78,7 +78,8 @@ JSON 必须严格包含以下完整字段（由于你已直接完成全文翻译
       "blocks": [
         {"id": "h001", "type": "heading", "level": 2, "orig": "...", "zh": "..."},
         {"id": "p002", "type": "paragraph", "orig": "...", "zh": "...", "is_highlight": true},
-        {"id": "i003", "type": "image", "image_url": "https://...（若有架构图/插图请保留完整图片URL）", "orig": "Original figure caption", "zh": "中文图注"}
+        {"id": "i003", "type": "image", "image_url": "https://...（若有架构图/插图请保留完整图片URL）", "orig": "Original figure caption", "zh": "中文图注"},
+        {"id": "t004", "type": "table", "orig": "| Col 1 | Col 2 |\n|---|---|\n| Val 1 | Val 2 |", "zh": "| 列 1 | 列 2 |\n|---|---|\n| 值 1 | 值 2 |"}
       ]
     }
   ],

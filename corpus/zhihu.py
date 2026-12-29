@@ -3,6 +3,7 @@ from __future__ import annotations
 import html as html_lib
 
 from corpus.schema import BilingualArticle, ZhihuDraft
+from corpus.tables import parse_markdown_table
 
 
 def compose_zhihu_draft(
@@ -84,6 +85,29 @@ def compose_zhihu_draft(
             continue
 
         zh_text = (b.zh or b.orig).strip()
+        parsed_tbl = parse_markdown_table(b.zh or "") or parse_markdown_table(b.orig) if (
+            b.type in ("table", "code", "paragraph")
+        ) else None
+        if parsed_tbl is not None:
+            md_lines.append(zh_text if parse_markdown_table(zh_text) else b.orig)
+            md_lines.append("")
+            # Zhihu editor rejects HTML <table>; render structured bullet rows instead
+            html_parts.append("<ul>")
+            for row in parsed_tbl.rows:
+                segments: list[str] = []
+                for idx, cell in enumerate(row):
+                    if not cell:
+                        continue
+                    hdr = parsed_tbl.headers[idx] if idx < len(parsed_tbl.headers) else ""
+                    if hdr:
+                        segments.append(f"<b>{html_lib.escape(hdr)}：</b>{html_lib.escape(cell)}")
+                    else:
+                        segments.append(f"<b>{html_lib.escape(cell)}</b>")
+                if segments:
+                    html_parts.append(f"<li>{' ｜ '.join(segments)}</li>")
+            html_parts.append("</ul>")
+            continue
+
         if b.type == "heading":
             lvl = 2 if (b.level or 2) <= 2 else 3
             md_lines.append(f"{'#' * lvl} {zh_text}")

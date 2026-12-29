@@ -76,7 +76,7 @@ def utc_now_iso() -> str:
 
 class BilingualBlock(BaseModel):
     id: str
-    type: Literal["heading", "paragraph", "quote", "code", "list_item", "image"] = "paragraph"
+    type: Literal["heading", "paragraph", "quote", "code", "list_item", "image", "table"] = "paragraph"
     level: int | None = None
     code_lang: str | None = None
     orig: str

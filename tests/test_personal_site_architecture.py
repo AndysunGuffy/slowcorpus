@@ -201,3 +201,81 @@ Draft reflection body.
     assert not (prod_reverted / "lab").exists()
     assert not (prod_reverted / "demos").exists()
     assert (prod_reverted / "notes" / "index.html").exists()
+
+
+def test_bilingual_markdown_table_rendering_and_pdf_zhihu(tmp_path: Path):
+    from bs4 import BeautifulSoup
+    from corpus.pdf_renderer import render_bilingual_pdfs
+    from corpus.tables import html_table_to_markdown, is_markdown_table, parse_markdown_table
+
+    # Verify empty leading header cell preserved & ASCII timeline NOT misclassified as table
+    md_en = (
+        "|  | vLLM | SGLang |\n"
+        "|---|---|---|\n"
+        "| Memory | `PagedAttention`, 16-token blocks | paged pool |\n"
+        "| Target passes | 100 | 36 |"
+    )
+    md_zh = (
+        "|  | vLLM | SGLang |\n"
+        "|---|---|---|\n"
+        "| 内存 | `PagedAttention`，16-token 块 | 分页池 |\n"
+        "| 目标模型传播次数 | 100 | 36 |"
+    )
+    parsed = parse_markdown_table(md_en)
+    assert parsed is not None
+    assert parsed.headers == ["", "vLLM", "SGLang"]
+    assert len(parsed.rows) == 2
+    assert not is_markdown_table("target only: |T|T|T|T|  400 ms\nspeculative: |d|d|V|  264 ms")
+
+    soup = BeautifulSoup(
+        "<table><tr><th>Phase</th><th>Queries</th></tr><tr><td>Prefill</td><td>all tokens</td></tr></table>",
+        "lxml",
+    )
+    conv = html_table_to_markdown(soup.find("table"))
+    assert conv is not None and "| Phase | Queries |" in conv
+
+    settings = load_settings(root_override=tmp_path)
+    store = CorpusStore(settings)
+    art = BilingualArticle(
+        article_id="20261229-ai-table-check-abcdef",
+        edition_date="2026-12-29",
+        track="ai",
+        title_orig="KV Cache Table Check",
+        title_zh="KV 缓存表格渲染测试",
+        source_platform="Blog",
+        author_name="Author",
+        original_url="https://example.org/kv",
+        canonical_url="https://example.org/kv",
+        blocks=[
+            BilingualBlock(id="h001", type="heading", level=2, orig="Comparison", zh="对比"),
+            BilingualBlock(id="c002", type="code", orig=md_en, zh=md_zh),
+            BilingualBlock(
+                id="c003",
+                type="code",
+                orig="target only: |T|T|T|T|\nspeculative: |d|d|V|",
+                zh="target only: |T|T|T|T|\nspeculative: |d|d|V|",
+            ),
+        ],
+    )
+    done = process_and_persist_article(art, settings, store, skip_translate=True, skip_pdf=True)
+    assert done.zhihu_draft is not None
+    assert "<table" not in done.zhihu_draft.rich_html.lower()
+    assert "分页池" in done.zhihu_draft.rich_html
+
+    # Compile both Typst PDFs with native #table(...)
+    rm2_pdf, a4_pdf = render_bilingual_pdfs(done, settings, store.article_dir(done), copy_to_vault=False)
+    assert rm2_pdf.exists() and rm2_pdf.stat().st_size > 5000
+    assert a4_pdf.exists() and a4_pdf.stat().st_size > 5000
+
+    # Static HTML site renders editorial table & leaves ASCII timeline as code block
+    dist = build_static_site(settings, store, include_drafts=False)
+    reader_html = (dist / "corpus" / done.article_id / "index.html").read_text(encoding="utf-8")
+    assert reader_html.count('<table class="editorial-table">') == 1
+    assert "<code>PagedAttention</code>" in reader_html
+    assert '<span class="cell-en has-zh">Memory</span>' in reader_html
+    assert '<span class="cell-zh" lang="zh">内存</span>' in reader_html
+    # Identical numeric cell "100" must NOT be duplicated with a Chinese clone
+    assert '<span class="cell-en ">100</span>' in reader_html
+    assert "target only: |T|T|T|T|" in reader_html
+    assert "<pre><code>|  | vLLM" not in reader_html
+

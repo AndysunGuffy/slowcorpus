@@ -15,6 +15,7 @@ from bs4 import BeautifulSoup, Tag
 from corpus.config import Settings
 from corpus.diagrams import extract_nextjs_vegalite_specs
 from corpus.schema import BilingualBlock
+from corpus.tables import html_table_to_markdown, is_markdown_table
 
 
 USER_AGENT = (
@@ -114,14 +115,29 @@ def _extract_figures_in_order(html: str, base_url: str) -> list[tuple[str, Bilin
     last_anchor = ""
     fig_seq = 0
 
-    for el in root.find_all(["h1", "h2", "h3", "h4", "p", "li", "blockquote", "figure", "img", "div"]):
+    for el in root.find_all(["h1", "h2", "h3", "h4", "p", "li", "blockquote", "figure", "img", "div", "table"]):
         name = el.name.lower()
         if name in ("h1", "h2", "h3", "h4", "p", "li", "blockquote"):
-            if el.find_parent("figure"):
+            if el.find_parent(["figure", "table"]):
                 continue
             txt = _clean_text(el.get_text(" ", strip=True))
             if len(txt) >= 12:
                 last_anchor = _anchor_norm(txt)
+            continue
+
+        if name == "table":
+            if el.find_parent(["figure", "table"]):
+                continue
+            md_tbl = html_table_to_markdown(el)
+            if md_tbl and f"table://{md_tbl}" not in seen_urls:
+                seen_urls.add(f"table://{md_tbl}")
+                fig_seq += 1
+                figures.append(
+                    (
+                        last_anchor,
+                        BilingualBlock(id=f"t{fig_seq:03d}", type="table", orig=md_tbl),
+                    )
+                )
             continue
 
         if name == "div":
@@ -486,10 +502,13 @@ def _format_bibtex_block(raw: str) -> tuple[str, str] | None:
 
 
 def clean_trailing_boilerplate_blocks(blocks: list[BilingualBlock]) -> list[BilingualBlock]:
-    """Convert raw BibTeX dumps to clean academic reference quotes and strip empty orphan metadata headings."""
+    """Convert raw BibTeX dumps to clean academic reference quotes, upgrade Markdown tables, and strip empty orphan metadata headings."""
     transformed: list[BilingualBlock] = []
     for b in blocks:
         if b.type in ("code", "paragraph"):
+            if is_markdown_table(b.orig):
+                transformed.append(b.model_copy(update={"type": "table"}))
+                continue
             bib = _format_bibtex_block(b.orig)
             if bib:
                 orig_q, zh_q = bib

@@ -124,6 +124,28 @@
         ]
       ]
     ]
+  ] else if b.is_table [
+    #block(width: 100%, below: 10pt)[
+      #table(
+        columns: (1fr,) * b.table_cols,
+        stroke: (x: none, y: 0.45pt + rgb("#aaaaaa")),
+        inset: (x: 5pt, y: 5pt),
+        table.header(
+          ..b.table_headers.map(h => [
+            #text(font: font_en, size: 8.2pt, weight: "bold", fill: black)[#h.en]
+            #if h.zh != "" [
+              \ #text(font: font_zh, size: 7.8pt, weight: "bold", fill: rgb("#333333"))[#h.zh]
+            ]
+          ])
+        ),
+        ..b.table_rows.flatten().map(c => [
+          #text(font: font_en, size: 8pt, fill: black)[#c.en]
+          #if c.zh != "" [
+            \ #text(font: font_zh, size: 7.8pt, fill: rgb("#2b2b2b"))[#c.zh]
+          ]
+        ])
+      )
+    ]
   ] else if b.type == "code" [
     #block(
       width: 100%,

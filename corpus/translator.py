@@ -9,6 +9,7 @@ import httpx
 
 from corpus.config import Settings
 from corpus.schema import BilingualArticle, BilingualBlock, KeyTermItem
+from corpus.tables import is_markdown_table
 
 
 def _strip_json_fences(raw: str) -> str:
@@ -106,7 +107,8 @@ BATCH_TRANSLATE_SYSTEM_PROMPT = """你是一位顶级的科技、认知科学与
 1. **忠实原文逻辑**：不删减任何论据、案例、限定词与技术细节，保持清晰的中文长文阅读节奏。
 2. **术语规范**：核心专业术语在首次出现时保留英文原词括注，例如「上下文工程 (Context Engineering)」、「间隔重复 (Spaced Repetition)」。
 3. **标题与引用**：heading 翻译得简洁有力；quote 保持思想张力；list_item 保持条理清晰。
-4. **严格一对一返回**：只输出合法 JSON 数组：[{"id": "...", "zh": "..."}]，每个输入 id 必须完整存在，不可合并或遗漏。"""
+4. **Markdown 表格**：若输入块为 Markdown 表格（含 `|---|---|` 分隔行），译文必须严格保持完全一致的表格行数与列数，保留 `|---|` 分隔行，数值/代码标识符保持原样。
+5. **严格一对一返回**：只输出合法 JSON 数组：[{"id": "...", "zh": "..."}]，每个输入 id 必须完整存在，不可合并或遗漏。"""
 
 
 async def _translate_batch(
@@ -149,7 +151,8 @@ async def enrich_and_translate_article_async(
     translatable_blocks = [
         b
         for b in article.blocks
-        if b.type != "code" and (b.type != "image" or len(b.orig.strip()) >= 3)
+        if (b.type != "code" or is_markdown_table(b.orig))
+        and (b.type != "image" or len(b.orig.strip()) >= 3)
     ]
     untranslated = [b for b in translatable_blocks if not b.zh.strip()]
     needs_meta = (
