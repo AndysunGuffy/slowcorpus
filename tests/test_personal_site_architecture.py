@@ -144,7 +144,12 @@ Draft reflection body.
     assert not (prod_dist / "notes").exists()
     assert not (prod_dist / "demos").exists()
 
+    assert (prod_dist / "favicon.svg").exists()
+    assert (prod_dist / "favicon.ico").exists()
+    assert (prod_dist / "apple-touch-icon.png").exists()
+
     home_html = (prod_dist / "index.html").read_text(encoding="utf-8")
+    assert 'href="./favicon.svg?v=' in home_html
     assert "Andy Sun" in home_html and "SlowCorpus" in home_html
     assert "Human-AI Synergy &amp; Interaction" in home_html
     assert "专注新技术、新体验、新交互的人机协同" in home_html

@@ -9,6 +9,9 @@
   <meta property="og:description" content="{{ page_description }}">
   <meta property="og:type" content="{{ og_type | default('website') }}">
   {% if canonical_page_url %}<meta property="og:url" content="{{ canonical_page_url }}">{% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ base_prefix }}/favicon.svg?v={{ build_ver }}">
+  <link rel="icon" type="image/x-icon" href="{{ base_prefix }}/favicon.ico?v={{ build_ver }}" sizes="48x48 32x32 16x16">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ base_prefix }}/apple-touch-icon.png?v={{ build_ver }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">

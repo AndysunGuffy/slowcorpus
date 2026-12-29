@@ -34,6 +34,15 @@ CLOUDFLARE_HEADERS = """/*
 /app.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/favicon.svg
+  Cache-Control: public, max-age=3600
+
+/favicon.ico
+  Cache-Control: public, max-age=3600
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=3600
+
 /corpus/*
   Cache-Control: public, max-age=0, must-revalidate
 
@@ -213,7 +222,7 @@ def build_static_site(
     images_out.mkdir(parents=True, exist_ok=True)
 
     build_ver = str(int(time.time()))
-    for asset_name in ("styles.css", "app.js"):
+    for asset_name in ("styles.css", "app.js", "favicon.svg", "favicon.ico", "apple-touch-icon.png"):
         src = ASSETS_DIR / asset_name
         if src.exists():
             shutil.copy2(src, target / asset_name)
