@@ -1,0 +1,2132 @@
+{
+  "edition_date": "2026-12-29",
+  "winners": [
+    {
+      "track": "ai",
+      "title_orig": "KV cache internals: PagedAttention, RadixAttention, speculative decoding",
+      "title_zh": "KV 缓存内幕：PagedAttention、RadixAttention 与推测解码",
+      "source_platform": "Blog (via X)",
+      "author_name": "Xuewen Yang",
+      "author_handle": "",
+      "original_url": "https://x.com/adityachawla700/status/2137570682435416559",
+      "canonical_url": "https://xuewyang.github.io/posts/kv/",
+      "published_at": "2026-11-09",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 340,
+        "bookmarks": 490,
+        "reposts": 44
+      },
+      "why_selected_zh": "过去24小时内在 X 上获高收藏的推理工程长文：约 8,000 词，从 KV 缓存讲到 PagedAttention 与推测解码，分享帖 490 书签、340 赞，非新闻或盘点。",
+      "tldr_zh": [
+        "解码受内存带宽限制：每一步都要读取全部权重和整个 KV 缓存，因此推理引擎的核心工作是管理 KV 缓存的大小、归属与浪费。",
+        "连续批处理让完成的序列立即离开、等待的请求随时加入；PagedAttention 用固定大小的块和块表消除碎片并支持共享，SGLang 的 RadixAttention 则把已完成请求的 KV 保留在前缀树中跨请求复用。",
+        "推测解码不节省计算，而是节省读取权重的次数：廉价草稿模型猜 k 个 token，目标模型一次传播验证，在小批量、草稿便宜且常与目标一致时提速，输出分布与目标模型相同。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "KV cache",
+          "term_zh": "KV 缓存",
+          "explanation_zh": "保存每个 token 在各注意力层中的键和值，使解码时不必重复计算先前 token。",
+          "example_orig": "The trick is the KV cache"
+        },
+        {
+          "term_orig": "prefill",
+          "term_zh": "预填充",
+          "explanation_zh": "推理的第一阶段，并行处理整个提示词，一次算出所有提示词 token 的键和值并写入缓存，受计算限制。",
+          "example_orig": "inference = prefill + decode"
+        },
+        {
+          "term_orig": "decode",
+          "term_zh": "解码",
+          "explanation_zh": "推理的第二阶段，每步生成一个 token，需要读取全部权重和整个 KV 缓存，受内存带宽限制。",
+          "example_orig": "Decode is limited by memory bandwidth, not compute."
+        },
+        {
+          "term_orig": "continuous batching",
+          "term_zh": "连续批处理",
+          "explanation_zh": "每一步重新决定批次：已完成的序列立即离开，等待中的请求在下一步加入。",
+          "example_orig": "decide the batch at every step, not once per batch"
+        },
+        {
+          "term_orig": "PagedAttention",
+          "term_zh": "分页注意力（PagedAttention）",
+          "explanation_zh": "借鉴虚拟内存，把 KV 缓存分成固定大小的块，用块表把逻辑块映射到分散的物理块，减少浪费并支持共享。",
+          "example_orig": "vLLM borrowed the idea of virtual memory."
+        },
+        {
+          "term_orig": "RadixAttention",
+          "term_zh": "基数树注意力（RadixAttention）",
+          "explanation_zh": "SGLang 的机制：保留已完成请求的 KV，用基数树按 token 前缀索引，便于跨请求复用共享前缀。",
+          "example_orig": "SGLang keeps them, indexed by a radix tree"
+        },
+        {
+          "term_orig": "speculative decoding",
+          "term_zh": "推测解码",
+          "explanation_zh": "小草稿模型先猜接下来的 k 个 token，大目标模型一次传播验证，从而在一次受内存限制的传播中产出多个 token。",
+          "example_orig": "a small, fast draft model guesses the next k tokens"
+        },
+        {
+          "term_orig": "MLA absorption",
+          "term_zh": "MLA 吸收",
+          "explanation_zh": "多头潜在注意力在解码时把上投影矩阵吸收进查询和输出投影，直接在缓存的潜在向量上做注意力，无需重建完整的键和值。",
+          "example_orig": "Absorb (what real engines do in decode)."
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "Training a language model and generating text with it run the same layers, but they are different workloads. Training sees the whole sequence at once. Generation produces one token at a time, and without a trick it would redo almost all of its work at every step. The trick is the KV cache, and once you have it, most of what an inference engine like vLLM does is managing it: how big it is, who gets to use it, and how to avoid wasting it.",
+          "zh": "训练语言模型和用它生成文本，运行的是同样的层，但它们是不同的工作负载。训练一次看到整个序列。生成则一次产生一个 token，如果不借助一个技巧，它在每一步都会重做几乎全部工作。这个技巧就是 KV 缓存（KV cache）。一旦有了它，像 vLLM 这样的推理引擎所做的大部分事情就是管理它：它有多大、谁可以使用它，以及如何避免浪费它。"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "This post builds it up from one attention layer to continuous batching and PagedAttention, with PyTorch code that runs on a CPU and numbers you can check by hand.",
+          "zh": "本文从一个注意力层讲起，逐步构建到连续批处理（continuous batching）和 PagedAttention，所用的 PyTorch 代码可以在 CPU 上运行，其中的数字也可以手工核对。"
+        },
+        {
+          "id": "h003",
+          "type": "heading",
+          "level": 2,
+          "orig": "Training doesn’t need a KV cache",
+          "zh": "训练不需要 KV 缓存"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "Training uses teacher forcing: the whole sequence is known, so all T tokens go through the model in one forward pass, with a causal mask so that token i only attends to tokens ≤ i. Every token’s keys and values are computed exactly once in that pass, and nothing comes later that could reuse them. (They are kept for the backward pass, but as ordinary activations, not as a cache.)",
+          "zh": "训练使用教师强制（teacher forcing）：整个序列是已知的，因此全部 T 个 token 在一次前向传播中通过模型，并使用因果掩码（causal mask），使 token i 只关注 token ≤ i。每个 token 的键和值在这次传播中都只计算一次，之后也没有什么会复用它们。（它们会为反向传播保留下来，但只是作为普通的激活值，而不是缓存。）"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "Generation is different. To produce token 101, the model needs attention over tokens 1–100; for token 102, over 1–101. Without a cache, every step recomputes the keys and values of every earlier token. With a cache, each token’s keys and values are computed once and stored.",
+          "zh": "生成则不同。要产生 token 101，模型需要对 token 1–100 做注意力计算；要产生 token 102，则需要对 1–101。没有缓存时，每一步都会重新计算所有先前 token 的键和值。有了缓存，每个 token 的键和值只计算一次并存储起来。"
+        },
+        {
+          "id": "p006",
+          "type": "paragraph",
+          "orig": "One exception on the training side: RL post-training (PPO, GRPO) generates rollouts inside the training loop, and that generation is inference, KV cache included.",
+          "zh": "训练一侧有一个例外：强化学习后训练（RL post-training，如 PPO、GRPO）会在训练循环内部生成采样轨迹（rollout），而这种生成就是推理，也包括 KV 缓存。"
+        },
+        {
+          "id": "h007",
+          "type": "heading",
+          "level": 2,
+          "orig": "Queries, keys and values: who is who",
+          "zh": "查询、键和值：谁是谁"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "Every token produces all three vectors in every attention layer:",
+          "zh": "在每个注意力层中，每个 token 都会产生全部三种向量："
+        },
+        {
+          "id": "l009",
+          "type": "list_item",
+          "orig": "the query: what this token is looking for,",
+          "zh": "查询（query）：这个 token 在寻找什么；"
+        },
+        {
+          "id": "l010",
+          "type": "list_item",
+          "orig": "the key: what this token offers to be matched against,",
+          "zh": "键（key）：这个 token 提供什么来供匹配；"
+        },
+        {
+          "id": "l011",
+          "type": "list_item",
+          "orig": "the value: what this token passes on if it is matched.",
+          "zh": "值（value）：如果被匹配，这个 token 传递出去什么。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "What changes between phases is which tokens’ queries you need:",
+          "zh": "各阶段之间变化的是：你需要哪些 token 的查询："
+        },
+        {
+          "id": "c013",
+          "type": "code",
+          "orig": "| Phase | Queries | Keys and values |\n|---|---|---|\n| Training | every token | every token (causal mask) |\n| Prefill | every prompt token | every prompt token (causal mask); written to the cache |\n| Decode | only the newest token | every earlier token, read from the cache, plus the newest token’s own |",
+          "zh": "| 阶段 | 查询 | 键和值 |\n|---|---|---|\n| 训练 | 每个 token | 每个 token（因果掩码） |\n| 预填充 | 每个提示词 token | 每个提示词 token（因果掩码）；写入缓存 |\n| 解码 | 只有最新的 token | 每个先前的 token（从缓存读取），加上最新 token 自身的 |"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "So “the query is the new token” is true in decode. In training and prefill, every token is a query and a key and a value at the same time.",
+          "zh": "因此，“查询就是新 token”在解码阶段是成立的。在训练和预填充阶段，每个 token 同时是查询、键和值。"
+        },
+        {
+          "id": "h015",
+          "type": "heading",
+          "level": 2,
+          "orig": "Prefill and decode",
+          "zh": "预填充与解码"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "Generating text is exactly two phases: inference = prefill + decode. Prefill runs once per request; decode runs once per generated token. (Around them sit tokenization, sampling and detokenization, which are cheap. A request that only scores text, such as computing log-probabilities of a fixed answer, is prefill alone.)",
+          "zh": "生成文本恰好分为两个阶段：推理 = 预填充（prefill）+ 解码（decode）。预填充每个请求运行一次；解码每生成一个 token 运行一次。（它们周围还有分词、采样和去分词，这些都很便宜。只对文本打分的请求，例如计算某个固定答案的对数概率，只做预填充。）"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "Prefill processes the prompt. It is known in advance, so all its tokens go through in parallel, exactly like a training forward pass. The key idea: prefill is one large matrix multiplication per layer, [prompt tokens × hidden] × [hidden × hidden], which computes the keys and values of every prompt token at once and writes them into the KV cache. Large matrix multiplies are what GPUs do best, so prefill is limited by compute, not memory. It is efficient but not free: attention grows with the square of the prompt length, so a 100K-token prompt can take seconds. Prefill produces two things: the KV cache for the whole prompt and the first generated token.",
+          "zh": "预填充处理提示词。提示词事先已知，因此它的所有 token 并行通过，和训练时的前向传播完全一样。关键思想是：预填充在每一层是一次大型矩阵乘法，[提示词 token 数 × 隐藏维度] × [隐藏维度 × 隐藏维度]，它一次算出每个提示词 token 的键和值，并写入 KV 缓存。大型矩阵乘法正是 GPU 最擅长的，所以预填充受限于计算，而不是内存。它高效，但并非免费：注意力的计算量随提示词长度的平方增长，因此一个 10 万 token 的提示词可能需要几秒钟。预填充产生两样东西：整个提示词的 KV 缓存，以及第一个生成的 token。"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "Decode produces every later token, one per step:",
+          "zh": "解码产生之后的每一个 token，每步一个："
+        },
+        {
+          "id": "c019",
+          "type": "code",
+          "orig": "query  = the token generated last step          shape [batch, heads, 1, head_dim]\nkeys   = cached K of all earlier tokens + this token's own K (appended first)\nvalues = cached V of all earlier tokens + this token's own V\nattention → MLP → LM head → next token, which becomes the next step's query",
+          "zh": "query  = the token generated last step          shape [batch, heads, 1, head_dim]\nkeys   = cached K of all earlier tokens + this token's own K (appended first)\nvalues = cached V of all earlier tokens + this token's own V\nattention → MLP → LM head → next token, which becomes the next step's query"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "Each decode step does very little arithmetic but has to read every weight of the model and the sequence’s whole KV cache. Decode is limited by memory bandwidth, not compute. That fact drives everything below.",
+          "zh": "每个解码步骤的算术运算很少，却必须读取模型的每一个权重，以及该序列的整个 KV 缓存。解码受限于内存带宽，而不是计算。这一事实决定了下文的一切。"
+        },
+        {
+          "id": "h021",
+          "type": "heading",
+          "level": 2,
+          "orig": "A KV cache in PyTorch",
+          "zh": "用 PyTorch 实现一个 KV 缓存"
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "One attention layer. It runs a prefill of 6 tokens, then decodes 4 tokens one at a time, and checks the result against plain causal attention over all 10 tokens:",
+          "zh": "一个注意力层。它先对 6 个 token 做预填充，然后逐个解码 4 个 token，并把结果与对全部 10 个 token 做普通因果注意力的结果进行对照："
+        },
+        {
+          "id": "c023",
+          "type": "code",
+          "orig": "import torch, torch.nn as nn, torch.nn.functional as F\ntorch.manual_seed(0)\nd, H = 64, 4                      # hidden size, heads\nhd = d // H                       # head dim\nWq, Wk, Wv, Wo = (nn.Linear(d, d, bias=False) for _ in range(4))\n\ndef heads(x):                     # [B, T, d] -> [B, H, T, hd]\n    B, T, _ = x.shape\n    return x.view(B, T, H, hd).transpose(1, 2)\n\ndef merge(o):                     # [B, H, T, hd] -> [B, T, d]\n    B, _, T, _ = o.shape\n    return o.transpose(1, 2).reshape(B, T, d)\n\n# Training / no cache: every token is a query at once, the causal mask hides the future.\ndef attn_full(x):\n    q, k, v = heads(Wq(x)), heads(Wk(x)), heads(Wv(x))\n    return Wo(merge(F.scaled_dot_product_attention(q, k, v, is_causal=True)))\n\n# Inference with a cache: only the NEW tokens are computed; old K/V are reused.\nclass KVCache:\n    def __init__(self):\n        self.k = self.v = None    # [B, H, T_so_far, hd]\n    def append(self, k, v):\n        self.k = k if self.k is None else torch.cat([self.k, k], dim=2)\n        self.v = v if self.v is None else torch.cat([self.v, v], dim=2)\n        return self.k, self.v\n\ndef attn_cached(x_new, cache):    # x_new: [B, t, d], the t newest tokens only\n    q = heads(Wq(x_new))                                       # queries: new tokens\n    k, v = cache.append(heads(Wk(x_new)), heads(Wv(x_new)))    # keys/values: old + new\n    t, T = q.shape[2], k.shape[2]\n    mask = torch.ones(t, T, dtype=torch.bool).tril(diagonal=T - t)  # new token i sees the cache + new tokens ≤ i\n    return Wo(merge(F.scaled_dot_product_attention(q, k, v, attn_mask=mask)))\n\nx = torch.randn(1, 10, d)         # 10 token embeddings: 6 \"prompt\" + 4 \"generated\"\nwith torch.no_grad():\n    ref = attn_full(x)\n    cache = KVCache()\n    outs = [attn_cached(x[:, :6], cache)]          # PREFILL: 6 queries, writes 6 K/V\n    for i in range(6, 10):                         # DECODE: 1 query per step\n        outs.append(attn_cached(x[:, i:i + 1], cache))\n    out = torch.cat(outs, dim=1)\nprint(\"max |cached - full| =\", (out - ref).abs().max().item())",
+          "zh": "import torch, torch.nn as nn, torch.nn.functional as F\ntorch.manual_seed(0)\nd, H = 64, 4                      # hidden size, heads\nhd = d // H                       # head dim\nWq, Wk, Wv, Wo = (nn.Linear(d, d, bias=False) for _ in range(4))\n\ndef heads(x):                     # [B, T, d] -> [B, H, T, hd]\n    B, T, _ = x.shape\n    return x.view(B, T, H, hd).transpose(1, 2)\n\ndef merge(o):                     # [B, H, T, hd] -> [B, T, d]\n    B, _, T, _ = o.shape\n    return o.transpose(1, 2).reshape(B, T, d)\n\n# Training / no cache: every token is a query at once, the causal mask hides the future.\ndef attn_full(x):\n    q, k, v = heads(Wq(x)), heads(Wk(x)), heads(Wv(x))\n    return Wo(merge(F.scaled_dot_product_attention(q, k, v, is_causal=True)))\n\n# Inference with a cache: only the NEW tokens are computed; old K/V are reused.\nclass KVCache:\n    def __init__(self):\n        self.k = self.v = None    # [B, H, T_so_far, hd]\n    def append(self, k, v):\n        self.k = k if self.k is None else torch.cat([self.k, k], dim=2)\n        self.v = v if self.v is None else torch.cat([self.v, v], dim=2)\n        return self.k, self.v\n\ndef attn_cached(x_new, cache):    # x_new: [B, t, d], the t newest tokens only\n    q = heads(Wq(x_new))                                       # queries: new tokens\n    k, v = cache.append(heads(Wk(x_new)), heads(Wv(x_new)))    # keys/values: old + new\n    t, T = q.shape[2], k.shape[2]\n    mask = torch.ones(t, T, dtype=torch.bool).tril(diagonal=T - t)  # new token i sees the cache + new tokens ≤ i\n    return Wo(merge(F.scaled_dot_product_attention(q, k, v, attn_mask=mask)))\n\nx = torch.randn(1, 10, d)         # 10 token embeddings: 6 \"prompt\" + 4 \"generated\"\nwith torch.no_grad():\n    ref = attn_full(x)\n    cache = KVCache()\n    outs = [attn_cached(x[:, :6], cache)]          # PREFILL: 6 queries, writes 6 K/V\n    for i in range(6, 10):                         # DECODE: 1 query per step\n        outs.append(attn_cached(x[:, i:i + 1], cache))\n    out = torch.cat(outs, dim=1)\nprint(\"max |cached - full| =\", (out - ref).abs().max().item())"
+        },
+        {
+          "id": "c024",
+          "type": "code",
+          "orig": "max |cached - full| = 7.5e-08",
+          "zh": "max |cached - full| = 7.5e-08"
+        },
+        {
+          "id": "p025",
+          "type": "paragraph",
+          "orig": "The cached version gives the same answer while computing each token’s K and V once. A real model keeps one such cache per layer. (In real generation the decode input is the embedding of the token just sampled; feeding the known x here lets us compare against the full computation.)",
+          "zh": "带缓存的版本给出相同的答案，同时每个 token 的 K 和 V 只计算一次。真实模型每一层都保留一个这样的缓存。（在真实生成中，解码的输入是刚刚采样出的 token 的嵌入；这里输入已知的 x，是为了能与完整计算进行比较。）"
+        },
+        {
+          "id": "h026",
+          "type": "heading",
+          "level": 2,
+          "orig": "How big is the cache?",
+          "zh": "缓存有多大？"
+        },
+        {
+          "id": "c027",
+          "type": "code",
+          "orig": "bytes per token = 2 (K and V) × layers × kv_heads × head_dim × bytes per value",
+          "zh": "bytes per token = 2 (K and V) × layers × kv_heads × head_dim × bytes per value"
+        },
+        {
+          "id": "p028",
+          "type": "paragraph",
+          "orig": "For Llama-3-8B (32 layers, 8 KV heads, head dimension 128, BF16): 2 × 32 × 8 × 128 × 2 = 131,072 bytes, 128 KB per token. A 4K-token sequence needs 0.5 GB; a 128K-token sequence needs 16 GB, more than the model’s own weights.",
+          "zh": "对于 Llama-3-8B（32 层，8 个 KV 头，头维度 128，BF16）：2 × 32 × 8 × 128 × 2 = 131,072 字节，即每个 token 128 KB。一个 4K token 的序列需要 0.5 GB；一个 128K token 的序列需要 16 GB，比模型自身的权重还多。"
+        },
+        {
+          "id": "p029",
+          "type": "paragraph",
+          "orig": "That is why model designs work hard to shrink it:",
+          "zh": "这就是为什么模型设计要花大力气缩小它："
+        },
+        {
+          "id": "l030",
+          "type": "list_item",
+          "orig": "Multi-query and grouped-query attention (MQA, GQA) share each key/value head across several query heads. Llama-3-8B’s 8 KV heads for 32 query heads make its cache 4× smaller.",
+          "zh": "多查询注意力和分组查询注意力（MQA、GQA）让多个查询头共享同一个键/值头。Llama-3-8B 用 8 个 KV 头对应 32 个查询头，使其缓存缩小到原来的 1/4。"
+        },
+        {
+          "id": "l031",
+          "type": "list_item",
+          "orig": "Multi-head latent attention (MLA), from DeepSeek-V2, caches a small compressed vector per token instead of full keys and values; the paper reports a 93.3% smaller KV cache.",
+          "zh": "多头潜在注意力（MLA），来自 DeepSeek-V2，为每个 token 缓存一个小的压缩向量，而不是完整的键和值；论文报告 KV 缓存缩小了 93.3%。"
+        },
+        {
+          "id": "l032",
+          "type": "list_item",
+          "orig": "Sliding-window, sparse and hybrid attention keep keys and values for only some tokens, or only in some layers.",
+          "zh": "滑动窗口注意力、稀疏注意力和混合注意力只为部分 token 保留键和值，或者只在部分层中保留。"
+        },
+        {
+          "id": "l033",
+          "type": "list_item",
+          "orig": "FP8 KV cache halves the bytes for any model.",
+          "zh": "FP8 KV 缓存能让任何模型的字节数减半。"
+        },
+        {
+          "id": "h034",
+          "type": "heading",
+          "level": 3,
+          "orig": "MLA: how does decode get full-size keys and values back?",
+          "zh": "MLA：解码时如何取回完整尺寸的键和值？"
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "MLA caches one small latent vector per token, c = W_DKV · h, instead of full keys and values. The keys and values are linear functions of it: k_i = W_UK,i · c and v_i = W_UV,i · c for head i. There are two ways to use that in decode.",
+          "zh": "MLA 为每个 token 缓存一个小的潜在向量 c = W_DKV · h，而不是完整的键和值。键和值是它的线性函数：对于头 i，k_i = W_UK,i · c，v_i = W_UV,i · c。在解码中利用这一点有两种方式。"
+        },
+        {
+          "id": "p036",
+          "type": "paragraph",
+          "orig": "Expand. Multiply every cached latent by W_UK and W_UV at every step to rebuild full K and V, then run normal attention. That works, but it rebuilds T full-size keys and values per step, which is the very memory and bandwidth the latent was meant to save.",
+          "zh": "展开（Expand）。每一步都把每个缓存的潜在向量乘以 W_UK 和 W_UV，重建完整的 K 和 V，然后运行普通注意力。这样做可行，但它每一步都要重建 T 个完整尺寸的键和值，而这恰恰是潜在向量本想节省的内存和带宽。"
+        },
+        {
+          "id": "p037",
+          "type": "paragraph",
+          "orig": "Absorb (what real engines do in decode). Because everything is linear, the up-projections can be moved off the cache:",
+          "zh": "吸收（Absorb，真实引擎在解码时的做法）。因为一切都是线性的，可以把上投影从缓存上移走："
+        },
+        {
+          "id": "c038",
+          "type": "code",
+          "orig": "score  = q_i · k_t = q_i · (W_UK,i c_t) = (W_UK,iᵀ q_i) · c_t        → fold W_UK into the query\noutput = Σ_t p_t v_t = W_UV,i (Σ_t p_t c_t)                         → fold W_UV into the output projection",
+          "zh": "score  = q_i · k_t = q_i · (W_UK,i c_t) = (W_UK,iᵀ q_i) · c_t        → fold W_UK into the query\noutput = Σ_t p_t v_t = W_UV,i (Σ_t p_t c_t)                         → fold W_UV into the output projection"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "So the new token’s query is projected into latent space once, attention is computed directly against the cached latents, and the weighted sum of latents is projected up once at the end. Full-size keys and values are never built. In effect, every head attends over one shared 512-dimensional “key = value” vector per token, like multi-query attention with a wide head. Prefill is compute-bound, so engines usually take the expand path there and the absorbed path in decode.",
+          "zh": "于是，新 token 的查询只被投影到潜在空间一次，注意力直接针对缓存的潜在向量计算，潜在向量的加权和在最后被上投影一次。完整尺寸的键和值从未被构建出来。实际上，每个头都在每个 token 的一个共享的 512 维“键 = 值”向量上做注意力，就像一个头很宽的多查询注意力。预填充受计算限制，因此引擎通常在预填充时走展开路径，在解码时走吸收路径。"
+        },
+        {
+          "id": "p040",
+          "type": "paragraph",
+          "orig": "One catch is rotary position embeddings (RoPE). They rotate the key by a position-dependent matrix that sits between q and W_UK, so W_UK can’t be folded into the query. DeepSeek-V2 therefore splits each key into two parts: a part with no position information, built from the latent, and a small extra RoPE key (64 dimensions) shared by all heads and cached next to the latent. Per token and per layer, DeepSeek-V2 caches 512 + 64 = 576 numbers, against 2 × 128 heads × 128 = 32,768 for standard multi-head attention.",
+          "zh": "有一个难点是旋转位置编码（RoPE）。它用一个依赖位置的矩阵旋转键，而这个矩阵位于 q 和 W_UK 之间，因此 W_UK 无法被吸收进查询。于是 DeepSeek-V2 把每个键拆成两部分：一部分不含位置信息，由潜在向量构建；另一部分是一个小的额外 RoPE 键（64 维），由所有头共享，并与潜在向量一起缓存。每个 token、每一层，DeepSeek-V2 缓存 512 + 64 = 576 个数，而标准多头注意力是 2 × 128 个头 × 128 = 32,768 个。"
+        },
+        {
+          "id": "p041",
+          "type": "paragraph",
+          "orig": "A check in PyTorch (RoPE part left out):",
+          "zh": "用 PyTorch 做一次检验（略去 RoPE 部分）："
+        },
+        {
+          "id": "c042",
+          "type": "code",
+          "orig": "c = h_past @ W_DKV.T                                   # KV CACHE: [T, dc]\nq = torch.einsum(\"hkd,d->hk\", W_Q, h_new)              # new token's query, per head\n# (a) expand: rebuild full K, V from the latent\nK = torch.einsum(\"hkc,tc->htk\", W_UK, c); V = torch.einsum(\"hkc,tc->htk\", W_UV, c)\np = torch.softmax(torch.einsum(\"hk,htk->ht\", q, K) / dh**0.5, -1)\nout_a = torch.einsum(\"dhk,hk->d\", W_O, torch.einsum(\"ht,htk->hk\", p, V))\n# (b) absorb: query into latent space, attend over the latents, project up once\nq_lat = torch.einsum(\"hkc,hk->hc\", W_UK, q)\np2 = torch.softmax(torch.einsum(\"hc,tc->ht\", q_lat, c) / dh**0.5, -1)\nout_b = torch.einsum(\"dhk,hk->d\", W_O, torch.einsum(\"hkc,hc->hk\", W_UV, p2 @ c))\n# max |out_a - out_b| = 4.5e-07",
+          "zh": "c = h_past @ W_DKV.T                                   # KV CACHE: [T, dc]\nq = torch.einsum(\"hkd,d->hk\", W_Q, h_new)              # new token's query, per head\n# (a) expand: rebuild full K, V from the latent\nK = torch.einsum(\"hkc,tc->htk\", W_UK, c); V = torch.einsum(\"hkc,tc->htk\", W_UV, c)\np = torch.softmax(torch.einsum(\"hk,htk->ht\", q, K) / dh**0.5, -1)\nout_a = torch.einsum(\"dhk,hk->d\", W_O, torch.einsum(\"ht,htk->hk\", p, V))\n# (b) absorb: query into latent space, attend over the latents, project up once\nq_lat = torch.einsum(\"hkc,hk->hc\", W_UK, q)\np2 = torch.softmax(torch.einsum(\"hc,tc->ht\", q_lat, c) / dh**0.5, -1)\nout_b = torch.einsum(\"dhk,hk->d\", W_O, torch.einsum(\"hkc,hc->hk\", W_UV, p2 @ c))\n# max |out_a - out_b| = 4.5e-07"
+        },
+        {
+          "id": "h043",
+          "type": "heading",
+          "level": 2,
+          "orig": "Why batching helps decode",
+          "zh": "为什么批处理有助于解码"
+        },
+        {
+          "id": "p044",
+          "type": "paragraph",
+          "orig": "A decode step reads all the weights once, whatever the batch size. Batch 256 sequences and the same weight read serves all of them. The KV cache does not share like this: each sequence reads its own.",
+          "zh": "无论批大小是多少，一个解码步骤都要把所有权重读取一次。把 256 个序列组成一批，同一次权重读取就能服务于所有这些序列。KV 缓存不能这样共享：每个序列读取自己的缓存。"
+        },
+        {
+          "id": "p045",
+          "type": "paragraph",
+          "orig": "Where the step times come from, for an 8B model in BF16 on one H200 with 1K-token contexts:",
+          "zh": "以下是步骤耗时的来源，针对在单张 H200 上以 BF16 运行的 8B 模型，上下文长度为 1K token："
+        },
+        {
+          "id": "c046",
+          "type": "code",
+          "orig": "lower bound = bytes read ÷ memory bandwidth\nweights: 8B params × 2 bytes = 16 GB;   16 GB ÷ 4.8 TB/s = 3.3 ms   ← no step can be faster than this\n\nbatch 1:   KV read 1K tokens × 128 KB = 0.13 GB (adds 0.03 ms);  compute 2 × 8B = 16 GFLOP (~0.02 ms)\n           ideal 3.4 ms; real kernels reach ~80–90% of peak bandwidth, plus launch overhead → ~4 ms\nbatch 256: KV read 256 × 0.13 GB = 34 GB (now twice the weights);  16 + 34 = 50 GB → 10.5 ms ideal, ~13 ms real\n           compute 2 × 8B × 256 = 4.1 TFLOP → ~4 ms at peak, ~7 ms real, partly overlapped with the reads\n           plus attention and sampling overheads → ~15–20 ms",
+          "zh": "lower bound = bytes read ÷ memory bandwidth\nweights: 8B params × 2 bytes = 16 GB;   16 GB ÷ 4.8 TB/s = 3.3 ms   ← no step can be faster than this\n\nbatch 1:   KV read 1K tokens × 128 KB = 0.13 GB (adds 0.03 ms);  compute 2 × 8B = 16 GFLOP (~0.02 ms)\n           ideal 3.4 ms; real kernels reach ~80–90% of peak bandwidth, plus launch overhead → ~4 ms\nbatch 256: KV read 256 × 0.13 GB = 34 GB (now twice the weights);  16 + 34 = 50 GB → 10.5 ms ideal, ~13 ms real\n           compute 2 × 8B × 256 = 4.1 TFLOP → ~4 ms at peak, ~7 ms real, partly overlapped with the reads\n           plus attention and sampling overheads → ~15–20 ms"
+        },
+        {
+          "id": "p047",
+          "type": "paragraph",
+          "orig": "So 3.3 ms is the floor set by physics (every weight must cross the memory bus once), and ~4 ms is what real kernels achieve at batch 1. Both are memory-bound: the arithmetic takes a few percent of the time. Roughly:",
+          "zh": "因此，3.3 ms 是物理规律设定的下限（每个权重都必须经过一次内存总线），而约 4 ms 是真实内核在批大小为 1 时达到的水平。两者都受内存限制：算术运算只占时间的百分之几。粗略地说："
+        },
+        {
+          "id": "c048",
+          "type": "code",
+          "orig": "batch 1:    ~4 ms per step   →  250 tokens/s for that user,   250 tokens/s total\nbatch 256:  ~20 ms per step  →   50 tokens/s for each user, ~12,800 tokens/s total",
+          "zh": "batch 1:    ~4 ms per step   →  250 tokens/s for that user,   250 tokens/s total\nbatch 256:  ~20 ms per step  →   50 tokens/s for each user, ~12,800 tokens/s total"
+        },
+        {
+          "id": "p049",
+          "type": "paragraph",
+          "orig": "At large batches the KV reads, not the weights, take most of the time, which is why the cache’s size matters so much.",
+          "zh": "在大批量下，占用大部分时间的是 KV 读取，而不是权重，这就是缓存大小如此重要的原因。"
+        },
+        {
+          "id": "p050",
+          "type": "paragraph",
+          "orig": "So the more sequences fit in memory at once, the higher the throughput, and what limits how many fit is the KV cache.",
+          "zh": "因此，内存中同时能容纳的序列越多，吞吐量就越高，而限制能容纳多少序列的，正是 KV 缓存。"
+        },
+        {
+          "id": "h051",
+          "type": "heading",
+          "level": 2,
+          "orig": "Static batching and its waste",
+          "zh": "静态批处理及其浪费"
+        },
+        {
+          "id": "p052",
+          "type": "paragraph",
+          "orig": "The simple approach: take a batch of prompts, pad them to the same length, and decode until every one is finished.",
+          "zh": "简单的做法是：取一批提示词，把它们填充到相同长度，然后一直解码，直到每一个都完成。"
+        },
+        {
+          "id": "c053",
+          "type": "code",
+          "orig": "request   prompt   tokens wanted\n   0         5          3\n   1         2          8\n   2         7          2\n   3         3          6\n   4         4          4\nstatic: pad all to 7, run 8 steps for all 5 → request 2 finished at step 2 but keeps its slot for 6 more",
+          "zh": "request   prompt   tokens wanted\n   0         5          3\n   1         2          8\n   2         7          2\n   3         3          6\n   4         4          4\nstatic: pad all to 7, run 8 steps for all 5 → request 2 finished at step 2 but keeps its slot for 6 more"
+        },
+        {
+          "id": "p054",
+          "type": "paragraph",
+          "orig": "Two kinds of waste: padding, and finished sequences that hold their slot until the slowest one ends. Older servers also reserved KV memory for the maximum length up front, as one contiguous buffer per request, so most of the memory was reserved but never used. The vLLM paper measured existing systems using only 20–40% of their KV memory for actual tokens.",
+          "zh": "有两种浪费：填充，以及已完成的序列一直占着自己的槽位，直到最慢的那个结束。较老的服务器还会预先为最大长度预留 KV 内存，每个请求一块连续缓冲区，因此大部分内存被预留了却从未使用。vLLM 论文测得，现有系统只有 20–40% 的 KV 内存真正用于存放 token。"
+        },
+        {
+          "id": "h055",
+          "type": "heading",
+          "level": 2,
+          "orig": "Continuous batching",
+          "zh": "连续批处理"
+        },
+        {
+          "id": "p056",
+          "type": "paragraph",
+          "orig": "Orca (OSDI 2022) fixed the scheduling half: decide the batch at every step, not once per batch. A finished sequence leaves immediately; a waiting request joins at the next step. The GPU never runs a slot for a sequence that is done.",
+          "zh": "Orca（OSDI 2022）解决了调度这一半：在每一步决定批次，而不是每个批次决定一次。已完成的序列立即离开；等待中的请求在下一步加入。GPU 永远不会为一个已经完成的序列运行槽位。"
+        },
+        {
+          "id": "p057",
+          "type": "paragraph",
+          "orig": "To make joining and leaving cheap, the memory has to be easy to hand out and take back. That is the job of PagedAttention.",
+          "zh": "要让加入和离开变得廉价，内存必须易于分配和收回。这就是 PagedAttention 的工作。"
+        },
+        {
+          "id": "h058",
+          "type": "heading",
+          "level": 2,
+          "orig": "PagedAttention: the KV cache in blocks",
+          "zh": "PagedAttention：以块为单位的 KV 缓存"
+        },
+        {
+          "id": "p059",
+          "type": "paragraph",
+          "orig": "vLLM (Kwon et al., SOSP 2023) borrowed the idea of virtual memory. The KV cache is one big pool of fixed-size blocks (16 tokens by default), allocated once at startup. Each request has a block table that maps its logical blocks (block 0 = tokens 0–15, block 1 = tokens 16–31, …) to physical blocks anywhere in the pool.",
+          "zh": "vLLM（Kwon 等人，SOSP 2023）借用了虚拟内存的思想。KV 缓存是一大池固定大小的块（默认 16 个 token），在启动时一次性分配。每个请求有一张块表（block table），把它的逻辑块（块 0 = token 0–15，块 1 = token 16–31，……）映射到池中任意位置的物理块。"
+        },
+        {
+          "id": "i060",
+          "type": "image",
+          "image_url": "https://xuewyang.github.io/posts/kv/paged-attention.svg",
+          "orig": "PagedAttention: two requests see contiguous logical blocks of 4 tokens; their block tables map them to physical blocks scattered across one preallocated GPU pool; free blocks are on a free list",
+          "zh": "PagedAttention：两个请求看到的是各自连续的逻辑块，每块 4 个 token；它们的块表把这些逻辑块映射到一个预先分配的 GPU 池中分散的物理块；空闲块放在空闲列表中"
+        },
+        {
+          "id": "p061",
+          "type": "paragraph",
+          "orig": "Block size 4 for readability. Request A has 9 tokens in three logical blocks, stored in physical blocks 7, 1 and 3. Request B has 6 tokens in blocks 5 and 2. When A decodes “and”, the attention kernel follows A’s table and reads all 9 keys and values from three scattered blocks.",
+          "zh": "为便于阅读，块大小取 4。请求 A 有 9 个 token，分布在三个逻辑块中，存放在物理块 7、1 和 3。请求 B 有 6 个 token，存放在块 5 和 2。当 A 解码 “and” 时，注意力内核沿着 A 的块表，从三个分散的块中读取全部 9 个键和值。"
+        },
+        {
+          "id": "p062",
+          "type": "paragraph",
+          "orig": "What this buys:",
+          "zh": "这样做带来的好处："
+        },
+        {
+          "id": "l063",
+          "type": "list_item",
+          "orig": "Allocate on demand. A sequence takes a new block only when its last one is full. The waste is at most one partly filled block per sequence.",
+          "zh": "按需分配。一个序列只有在最后一个块填满时才取一个新块。浪费最多是每个序列一个未填满的块。"
+        },
+        {
+          "id": "l064",
+          "type": "list_item",
+          "orig": "Free immediately. A finished sequence returns its blocks to the free list, and a waiting request can use them at the next step.",
+          "zh": "立即释放。已完成的序列把它的块归还到空闲列表，等待中的请求在下一步就可以使用它们。"
+        },
+        {
+          "id": "l065",
+          "type": "list_item",
+          "orig": "No fragmentation. Blocks don’t need to be contiguous, so any free block will do.",
+          "zh": "没有碎片。块不需要连续，因此任何空闲块都可以使用。"
+        },
+        {
+          "id": "l066",
+          "type": "list_item",
+          "orig": "Sharing. Two block tables can point at the same physical block: a shared system prompt, or n samples of the same prompt. A block is copied only when the sequences diverge (copy-on-write).",
+          "zh": "共享。两张块表可以指向同一个物理块：共享的系统提示词，或同一提示词的 n 个采样。只有当序列出现分歧时，才会复制这个块（写时复制，copy-on-write）。"
+        },
+        {
+          "id": "p067",
+          "type": "paragraph",
+          "orig": "With little waste, more sequences fit, and the vLLM paper reports 2–4× the throughput of earlier systems at the same latency.",
+          "zh": "浪费很少，就能容纳更多序列；vLLM 论文报告，在相同延迟下，吞吐量是早期系统的 2–4 倍。"
+        },
+        {
+          "id": "h068",
+          "type": "heading",
+          "level": 2,
+          "orig": "A toy vLLM: continuous batching with a paged cache",
+          "zh": "一个玩具版 vLLM：带分页缓存的连续批处理"
+        },
+        {
+          "id": "p069",
+          "type": "paragraph",
+          "orig": "Here is the core of a toy engine: a toy model (embedding, one attention layer, LM head, greedy decoding), a paged KV pool, and a scheduler that admits, preempts and retires requests at every step. h and m reshape to and from heads, like heads and merge above.",
+          "zh": "下面是一个玩具引擎的核心：一个玩具模型（嵌入、一个注意力层、LM 头、贪心解码）、一个分页 KV 池，以及一个在每一步接纳、抢占和退出请求的调度器。h 和 m 负责变换到多头形状和从多头形状还原，类似上文的 heads 和 merge。"
+        },
+        {
+          "id": "c070",
+          "type": "code",
+          "orig": "BLOCK, NUM_BLOCKS = 4, 10                        # tiny pool: 10 blocks × 4 tokens\nk_pool = torch.zeros(NUM_BLOCKS, H, BLOCK, hd)   # physical KV memory, allocated once\nv_pool = torch.zeros(NUM_BLOCKS, H, BLOCK, hd)\nfree = list(range(NUM_BLOCKS))                   # free list\n\nclass Seq:\n    def __init__(s, rid, prompt, n_new):\n        s.rid, s.toks, s.n_prompt, s.n_new = rid, list(prompt), len(prompt), n_new\n        s.blocks, s.n_cached = [], 0             # block table: logical j -> physical s.blocks[j]\n    def done(s): return len(s.toks) - s.n_prompt >= s.n_new\n\ndef write_kv(s, k, v):                           # k, v: [H, t, hd] for positions n_cached, ...\n    for j in range(k.shape[1]):\n        pos = s.n_cached + j\n        if pos // BLOCK == len(s.blocks): s.blocks.append(free.pop(0))   # allocate on demand\n        b = s.blocks[pos // BLOCK]                                        # block table lookup\n        k_pool[b, :, pos % BLOCK], v_pool[b, :, pos % BLOCK] = k[:, j], v[:, j]\n    s.n_cached += k.shape[1]\n\ndef read_kv(s):                                  # gather this sequence's blocks via its table\n    idx = torch.tensor(s.blocks)\n    K = k_pool[idx].transpose(0, 1).reshape(H, -1, hd)[:, :s.n_cached]\n    V = v_pool[idx].transpose(0, 1).reshape(H, -1, hd)[:, :s.n_cached]\n    return K, V\n\ndef forward(s, new_toks):                        # run one sequence's new tokens, return next token\n    x = emb(torch.tensor(new_toks)); q = h(Wq(x))\n    write_kv(s, h(Wk(x)), h(Wv(x)))\n    K, V = read_kv(s); t, T = q.shape[1], K.shape[1]\n    mask = torch.ones(t, T, dtype=torch.bool).tril(T - t)\n    return head(Wo(m(F.scaled_dot_product_attention(q, K, V, attn_mask=mask)))[-1]).argmax().item()\n\ndef blocks_needed(n): return -(-n // BLOCK)\n\ndef continuous_batch(requests, max_running=3):\n    waiting, running, results = [Seq(*r) for r in requests], [], {}\n    while waiting or running:\n        # 1) admit while there is a batch slot AND enough free blocks for the prompt\n        while waiting and len(running) < max_running and blocks_needed(len(waiting[0].toks) + 1) <= len(free):\n            s = waiting.pop(0); running.append(s)\n            s.toks.append(forward(s, s.toks))    # PREFILL: whole prompt at once, emits the 1st token\n        # 2) out of blocks? preempt the newest sequence; it is recomputed when readmitted\n        while running and sum(s.n_cached % BLOCK == 0 for s in running) > len(free):\n            s = running.pop(); free.extend(s.blocks); s.blocks, s.n_cached = [], 0\n            s.n_prompt, s.n_new = len(s.toks), s.n_new - (len(s.toks) - s.n_prompt)\n            waiting.insert(0, s)\n        # 3) DECODE one token for every running sequence\n        for s in running:\n            if not s.done(): s.toks.append(forward(s, [s.toks[-1]]))\n        # 4) finished sequences leave now and give their blocks back\n        for s in [s for s in running if s.done()]:\n            running.remove(s); free.extend(s.blocks); results[s.rid] = s\n    return results",
+          "zh": "BLOCK, NUM_BLOCKS = 4, 10                        # tiny pool: 10 blocks × 4 tokens\nk_pool = torch.zeros(NUM_BLOCKS, H, BLOCK, hd)   # physical KV memory, allocated once\nv_pool = torch.zeros(NUM_BLOCKS, H, BLOCK, hd)\nfree = list(range(NUM_BLOCKS))                   # free list\n\nclass Seq:\n    def __init__(s, rid, prompt, n_new):\n        s.rid, s.toks, s.n_prompt, s.n_new = rid, list(prompt), len(prompt), n_new\n        s.blocks, s.n_cached = [], 0             # block table: logical j -> physical s.blocks[j]\n    def done(s): return len(s.toks) - s.n_prompt >= s.n_new\n\ndef write_kv(s, k, v):                           # k, v: [H, t, hd] for positions n_cached, ...\n    for j in range(k.shape[1]):\n        pos = s.n_cached + j\n        if pos // BLOCK == len(s.blocks): s.blocks.append(free.pop(0))   # allocate on demand\n        b = s.blocks[pos // BLOCK]                                        # block table lookup\n        k_pool[b, :, pos % BLOCK], v_pool[b, :, pos % BLOCK] = k[:, j], v[:, j]\n    s.n_cached += k.shape[1]\n\ndef read_kv(s):                                  # gather this sequence's blocks via its table\n    idx = torch.tensor(s.blocks)\n    K = k_pool[idx].transpose(0, 1).reshape(H, -1, hd)[:, :s.n_cached]\n    V = v_pool[idx].transpose(0, 1).reshape(H, -1, hd)[:, :s.n_cached]\n    return K, V\n\ndef forward(s, new_toks):                        # run one sequence's new tokens, return next token\n    x = emb(torch.tensor(new_toks)); q = h(Wq(x))\n    write_kv(s, h(Wk(x)), h(Wv(x)))\n    K, V = read_kv(s); t, T = q.shape[1], K.shape[1]\n    mask = torch.ones(t, T, dtype=torch.bool).tril(T - t)\n    return head(Wo(m(F.scaled_dot_product_attention(q, K, V, attn_mask=mask)))[-1]).argmax().item()\n\ndef blocks_needed(n): return -(-n // BLOCK)\n\ndef continuous_batch(requests, max_running=3):\n    waiting, running, results = [Seq(*r) for r in requests], [], {}\n    while waiting or running:\n        # 1) admit while there is a batch slot AND enough free blocks for the prompt\n        while waiting and len(running) < max_running and blocks_needed(len(waiting[0].toks) + 1) <= len(free):\n            s = waiting.pop(0); running.append(s)\n            s.toks.append(forward(s, s.toks))    # PREFILL: whole prompt at once, emits the 1st token\n        # 2) out of blocks? preempt the newest sequence; it is recomputed when readmitted\n        while running and sum(s.n_cached % BLOCK == 0 for s in running) > len(free):\n            s = running.pop(); free.extend(s.blocks); s.blocks, s.n_cached = [], 0\n            s.n_prompt, s.n_new = len(s.toks), s.n_new - (len(s.toks) - s.n_prompt)\n            waiting.insert(0, s)\n        # 3) DECODE one token for every running sequence\n        for s in running:\n            if not s.done(): s.toks.append(forward(s, [s.toks[-1]]))\n        # 4) finished sequences leave now and give their blocks back\n        for s in [s for s in running if s.done()]:\n            running.remove(s); free.extend(s.blocks); results[s.rid] = s\n    return results"
+        },
+        {
+          "id": "p071",
+          "type": "paragraph",
+          "orig": "Run on the five requests above, printing the batch and block tables after each step:",
+          "zh": "用上面的五个请求运行，并在每一步之后打印批次和块表："
+        },
+        {
+          "id": "c072",
+          "type": "code",
+          "orig": "step  1: batch=[0, 1, 2]  free blocks= 5  tables={0: [0, 1], 1: [2], 2: [3, 4]}\nstep  2: batch=[0, 1, 3]  free blocks= 6  tables={0: [0, 1], 1: [2], 3: [5]}           ← 2 left, 3 joined\nstep  3: batch=[1, 3, 4]  free blocks= 4  tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\nstep  4: batch=[1, 3, 4]  free blocks= 4  tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\nstep  5: batch=[1, 3, 4]  free blocks= 4  tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\nstep  6: batch=[1, 3]  free blocks= 6  tables={1: [2, 7], 3: [5, 8]}\nstep  7: batch=[1]  free blocks= 7  tables={1: [2, 7, 3]}",
+          "zh": "step  1: batch=[0, 1, 2]  free blocks= 5  tables={0: [0, 1], 1: [2], 2: [3, 4]}\nstep  2: batch=[0, 1, 3]  free blocks= 6  tables={0: [0, 1], 1: [2], 3: [5]}           ← 2 left, 3 joined\nstep  3: batch=[1, 3, 4]  free blocks= 4  tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\nstep  4: batch=[1, 3, 4]  free blocks= 4  tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\nstep  5: batch=[1, 3, 4]  free blocks= 4  tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\nstep  6: batch=[1, 3]  free blocks= 6  tables={1: [2, 7], 3: [5, 8]}\nstep  7: batch=[1]  free blocks= 7  tables={1: [2, 7, 3]}"
+        },
+        {
+          "id": "p073",
+          "type": "paragraph",
+          "orig": "Every request’s output matches decoding it alone. Shrink the pool to 4 blocks and you can watch preemption: a request is evicted when the blocks run out, then recomputed later, and the outputs still match. To keep the code readable, decode calls forward once per sequence. A real engine runs the whole batch in one kernel that follows each sequence’s block table, and mixes prefill and decode tokens in the same step.",
+          "zh": "每个请求的输出都与单独解码它时一致。把池缩小到 4 个块，你就能观察到抢占：块用完时某个请求被逐出，之后再重新计算，而输出仍然一致。为了让代码易读，解码时对每个序列分别调用一次 forward。真实引擎会在一个内核中运行整个批次，该内核沿着每个序列的块表读取，并在同一步中混合预填充和解码的 token。"
+        },
+        {
+          "id": "h074",
+          "type": "heading",
+          "level": 3,
+          "orig": "Reading the code: a warehouse of lockers",
+          "zh": "读懂代码：一个储物柜仓库"
+        },
+        {
+          "id": "p075",
+          "type": "paragraph",
+          "orig": "k_pool and v_pool are the GPU memory that holds the KV cache of every request, allocated once before any request arrives. k_pool[b, :, j] is the key of one token (all heads) stored in slot j of block b; v_pool[b, :, j] is that token’s value. The two pools always use the same address, and no block belongs to any request until the block table says so.",
+          "zh": "k_pool 和 v_pool 是存放每个请求 KV 缓存的 GPU 内存，在任何请求到达之前一次性分配。k_pool[b, :, j] 是存放在块 b 的槽位 j 中的某个 token 的键（所有头）；v_pool[b, :, j] 是该 token 的值。两个池始终使用相同的地址，在块表指明之前，没有任何块属于任何请求。"
+        },
+        {
+          "id": "p076",
+          "type": "paragraph",
+          "orig": "Think of a storage warehouse:",
+          "zh": "把它想象成一个仓储仓库："
+        },
+        {
+          "id": "c077",
+          "type": "code",
+          "orig": "| Code | Warehouse |\n|---|---|\n| k_pool, v_pool | two identical buildings of lockers; locker 7 in the K building and locker 7 in the V building always belong to the same customer |\n| a block (NUM_BLOCKS = 10) | one locker; 10 per building, built on opening day |\n| BLOCK = 4 | each locker has 4 shelves, one token’s box per shelf |\n| a token’s K and V | two boxes: the key box in the K building, the value box in the V building, same locker, same shelf |\n| free | the front desk’s list of empty lockers |\n| Seq | a customer (one request) |\n| s.blocks (block table) | the customer’s ticket, listing their lockers in order: “1st locker #2, 2nd locker #7” |\n| s.n_cached | how many boxes the customer has stored so far |",
+          "zh": "| 代码 | 仓库 |\n|---|---|\n| k_pool, v_pool | 两栋相同的储物柜楼；K 楼的 7 号柜和 V 楼的 7 号柜始终属于同一位顾客 |\n| 一个块（NUM_BLOCKS = 10） | 一个储物柜；每栋楼 10 个，开业当天就建好 |\n| BLOCK = 4 | 每个储物柜有 4 层隔板，每层放一个 token 的盒子 |\n| 一个 token 的 K 和 V | 两个盒子：键盒在 K 楼，值盒在 V 楼，同一个柜子、同一层隔板 |\n| free | 前台记录的空储物柜列表 |\n| Seq | 一位顾客（一个请求） |\n| s.blocks（块表） | 顾客的票据，按顺序列出他的储物柜：“第 1 个柜子 #2，第 2 个柜子 #7” |\n| s.n_cached | 顾客到目前为止存放了多少个盒子 |"
+        },
+        {
+          "id": "p078",
+          "type": "paragraph",
+          "orig": "The ticket is the key idea. A customer’s lockers can be anywhere (#2 then #7, not side by side); the ticket keeps them in order, so the customer only ever thinks “my 1st locker, my 2nd locker”.",
+          "zh": "票据是关键思想。一位顾客的储物柜可以在任何位置（先 #2 再 #7，并不相邻）；票据按顺序记录它们，因此顾客只需要想“我的第 1 个柜子、我的第 2 个柜子”。"
+        },
+        {
+          "id": "p079",
+          "type": "paragraph",
+          "orig": "write_kv stores boxes. Box number pos goes to ticket entry pos // BLOCK, shelf pos % BLOCK: box 5 is entry 1, shelf 1, and if the ticket says entry 1 is locker #7, it lands in locker 7, shelf 1. When all the customer’s lockers are full (pos // BLOCK == len(s.blocks)), the desk hands out the next empty locker and writes it on the ticket. A customer can waste at most the empty shelves of their last locker.",
+          "zh": "write_kv 负责存放盒子。编号为 pos 的盒子放到票据的第 pos // BLOCK 项、第 pos % BLOCK 层隔板：5 号盒子对应第 1 项、第 1 层隔板，如果票据上第 1 项写的是 #7 号柜，它就落在 7 号柜的第 1 层。当顾客的所有储物柜都满了（pos // BLOCK == len(s.blocks)），前台会交出下一个空柜子，并把它写在票据上。一位顾客最多只会浪费他最后一个柜子里的空隔板。"
+        },
+        {
+          "id": "p080",
+          "type": "paragraph",
+          "orig": "read_kv takes everything out. Follow the ticket, open the lockers in order (k_pool[idx]), line the shelves up (reshape) and drop the empty shelves at the end ([:, :s.n_cached]). The result is exactly the contiguous [H, T, hd] cache that the simple KVCache class kept, assembled from scattered lockers. A real engine doesn’t copy the boxes out: its attention kernel reads them in place by following the ticket.",
+          "zh": "read_kv 负责把所有东西取出来。沿着票据，按顺序打开储物柜（k_pool[idx]），把隔板排成一列（reshape），并去掉末尾的空隔板（[:, :s.n_cached]）。结果正是简单的 KVCache 类所保存的那种连续的 [H, T, hd] 缓存，只不过是从分散的储物柜中拼装出来的。真实引擎不会把盒子复制出来：它的注意力内核沿着票据，就地读取它们。"
+        },
+        {
+          "id": "p081",
+          "type": "paragraph",
+          "orig": "forward is one visit: the new tokens make their queries, their key and value boxes go into the lockers, then all of the customer’s boxes, old and new, are fetched for attention.",
+          "zh": "forward 是一次来访：新 token 生成它们的查询，它们的键盒和值盒被放进储物柜，然后取出这位顾客所有的盒子（旧的和新的）来做注意力计算。"
+        },
+        {
+          "id": "p082",
+          "type": "paragraph",
+          "orig": "continuous_batch is the front desk:",
+          "zh": "continuous_batch 就是前台："
+        },
+        {
+          "id": "l083",
+          "type": "list_item",
+          "orig": "Admit: a new customer comes in only if there is a free service window (max_running) and enough empty lockers for their prompt; they drop off all their prompt boxes at once (prefill).",
+          "zh": "接纳（Admit）：只有在有空闲服务窗口（max_running）、并且有足够的空储物柜容纳其提示词时，新顾客才能进来；他们一次性放下所有提示词的盒子（预填充）。"
+        },
+        {
+          "id": "l084",
+          "type": "list_item",
+          "orig": "Decode: every customer at a window adds one new box per round.",
+          "zh": "解码（Decode）：每个在窗口前的顾客每轮增加一个新盒子。"
+        },
+        {
+          "id": "l085",
+          "type": "list_item",
+          "orig": "Finish: a customer who is done hands back the ticket, and their lockers go straight onto the empty list, ready for the next customer in the very next round.",
+          "zh": "完成（Finish）：办完事的顾客交还票据，他的储物柜直接回到空柜列表，在紧接着的下一轮就可以给下一位顾客使用。"
+        },
+        {
+          "id": "l086",
+          "type": "list_item",
+          "orig": "Preempt: when lockers run out, the desk asks the newest customer to leave and empties their lockers. When they come back, they rebuild their boxes from their written notes, the tokens so far. That is the recompute.",
+          "zh": "抢占（Preempt）：储物柜用完时，前台请最新来的顾客离开，并清空他的储物柜。他回来时，会根据自己写下的记录——到目前为止的 token——重建他的盒子。这就是重计算（recompute）。"
+        },
+        {
+          "id": "p087",
+          "type": "paragraph",
+          "orig": "The trace above reads the same way:",
+          "zh": "上面的运行记录也可以这样解读："
+        },
+        {
+          "id": "c088",
+          "type": "code",
+          "orig": "step 1: tables={0: [0, 1], 1: [2], 2: [3, 4]}\n  customer 0: 5 prompt + 1 generated = 6 boxes → lockers #0 (full) and #1 (2 of 4 shelves)\n  customer 1: 2 + 1 = 3 boxes → locker #2\n  customer 2: 7 + 1 = 8 boxes → lockers #3 and #4, both full\nstep 2: customer 2 is done; lockers #3 and #4 go back to the desk; customer 3 joins and gets #5\nstep 3: tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\n  customer 1 filled locker #2 and was handed #7: not next to #2, and that is fine, the ticket remembers the order",
+          "zh": "step 1: tables={0: [0, 1], 1: [2], 2: [3, 4]}\n  customer 0: 5 prompt + 1 generated = 6 boxes → lockers #0 (full) and #1 (2 of 4 shelves)\n  customer 1: 2 + 1 = 3 boxes → locker #2\n  customer 2: 7 + 1 = 8 boxes → lockers #3 and #4, both full\nstep 2: customer 2 is done; lockers #3 and #4 go back to the desk; customer 3 joins and gets #5\nstep 3: tables={1: [2, 7], 3: [5, 8], 4: [6, 9]}\n  customer 1 filled locker #2 and was handed #7: not next to #2, and that is fine, the ticket remembers the order"
+        },
+        {
+          "id": "p089",
+          "type": "paragraph",
+          "orig": "A real vLLM differs in scale, not idea: each layer has its own pair of buildings and all layers share one ticket; K and V usually live in one tensor shaped [2, num_blocks, block_size, kv_heads, head_dim]; lockers have 16 shelves and there are hundreds of thousands of them, sized at startup from the leftover GPU memory; and two tickets can list the same locker when customers share a prompt prefix, with a copy made only when one of them needs to write something different.",
+          "zh": "真实的 vLLM 与此的差别在于规模，而不在于思想：每一层有自己的一对楼，所有层共用一张票据；K 和 V 通常存放在一个形状为 [2, num_blocks, block_size, kv_heads, head_dim] 的张量中；储物柜有 16 层隔板，数量有几十万个，在启动时根据剩余的 GPU 内存确定大小；当顾客共享提示词前缀时，两张票据可以列出同一个柜子，只有当其中一位需要写入不同内容时才进行复制。"
+        },
+        {
+          "id": "h090",
+          "type": "heading",
+          "level": 2,
+          "orig": "Why vLLM sizes the cache at startup",
+          "zh": "为什么 vLLM 在启动时确定缓存大小"
+        },
+        {
+          "id": "p091",
+          "type": "paragraph",
+          "orig": "When vLLM starts, it measures the weights and the peak activation memory, and turns everything left under gpu_memory_utilization into KV blocks. The log reports the number of blocks and the maximum concurrency for your max_model_len. For Llama-3-8B on one H200:",
+          "zh": "vLLM 启动时，会测量权重和激活值的峰值内存，并把 gpu_memory_utilization 之下剩下的全部内存转化为 KV 块。日志会报告块的数量，以及在你设定的 max_model_len 下的最大并发数。以单张 H200 上的 Llama-3-8B 为例："
+        },
+        {
+          "id": "c092",
+          "type": "code",
+          "orig": "141 GB × 0.9 = 127 GB\n− 16 GB weights − ~6 GB activations ≈ 105 GB for KV\n105 GB ÷ 128 KB per token ≈ 800K tokens ≈ 200 sequences of 4K tokens at once",
+          "zh": "141 GB × 0.9 = 127 GB\n− 16 GB weights − ~6 GB activations ≈ 105 GB for KV\n105 GB ÷ 128 KB per token ≈ 800K tokens ≈ 200 sequences of 4K tokens at once"
+        },
+        {
+          "id": "p093",
+          "type": "paragraph",
+          "orig": "That figure is a budget for all tokens in flight across all requests, not a per-request limit. Computing it up front does three things:",
+          "zh": "这个数字是所有请求中所有在途 token 的预算，而不是每个请求的上限。提前计算它有三个作用："
+        },
+        {
+          "id": "l094",
+          "type": "list_item",
+          "orig": "One allocation. The pool is a single tensor created at startup: no allocation while serving, no fragmentation, and fixed addresses, which CUDA graphs need.",
+          "zh": "一次分配。池是启动时创建的单个张量：服务期间不再分配，没有碎片，地址固定，而这正是 CUDA 图（CUDA graphs）所需要的。"
+        },
+        {
+          "id": "l095",
+          "type": "list_item",
+          "orig": "A budget for the scheduler. “Admit this request?” and “preempt someone?” are both answered by counting free blocks.",
+          "zh": "给调度器一个预算。“接纳这个请求吗？”和“要抢占某个请求吗？”都通过统计空闲块来回答。"
+        },
+        {
+          "id": "l096",
+          "type": "list_item",
+          "orig": "Fail fast. If one request of max_model_len tokens can’t fit, vLLM refuses to start instead of failing in the middle of a run.",
+          "zh": "快速失败。如果一个长度为 max_model_len 个 token 的请求都放不下，vLLM 会拒绝启动，而不是在运行中途失败。"
+        },
+        {
+          "id": "p097",
+          "type": "paragraph",
+          "orig": "When the budget is full, new requests wait in the queue and running ones may be preempted. You control it with gpu_memory_utilization (the size of the budget), max_model_len (the most tokens one request may have), max_num_seqs (batch slots) and max_num_batched_tokens (tokens per step).",
+          "zh": "预算用满时，新请求在队列中等待，正在运行的请求可能被抢占。你可以通过 gpu_memory_utilization（预算大小）、max_model_len（一个请求最多可以有多少 token）、max_num_seqs（批次槽位）和 max_num_batched_tokens（每步的 token 数）来控制它。"
+        },
+        {
+          "id": "h098",
+          "type": "heading",
+          "level": 2,
+          "orig": "Offline and serving are the same engine",
+          "zh": "离线与在线服务是同一个引擎"
+        },
+        {
+          "id": "p099",
+          "type": "paragraph",
+          "orig": "LLM.generate(prompts) does not form a fixed batch. It adds every prompt to the engine’s waiting queue, then calls engine.step() until nothing is left (vLLM’s _run_engine). At each step the scheduler does what the toy engine above does: it admits waiting requests while there are free batch slots (max_num_seqs), token budget and KV blocks, decodes the running ones, and retires the finished ones. So it does add new sequences: pass 10,000 prompts and roughly 256 run at once; whenever one finishes, the next prompt from your list takes its place at the next step. Only at the end, once the queue is empty, does the batch just drain. That is the same continuous batching vllm serve uses; the queue is filled by your list instead of by HTTP requests.",
+          "zh": "LLM.generate(prompts) 并不会组成一个固定的批次。它把每个提示词加入引擎的等待队列，然后不断调用 engine.step()，直到没有剩余（vLLM 的 _run_engine）。在每一步，调度器做的就是上面玩具引擎所做的事：在有空闲批次槽位（max_num_seqs）、token 预算和 KV 块时接纳等待中的请求，解码正在运行的请求，并退出已完成的请求。所以它确实会加入新序列：传入 10,000 个提示词，大约 256 个同时运行；每当一个完成，你列表中的下一个提示词就在下一步接替它的位置。只有到最后，队列清空之后，批次才会逐渐排空。这与 vllm serve 使用的是同一种连续批处理；只不过队列是由你的列表填充，而不是由 HTTP 请求填充。"
+        },
+        {
+          "id": "p100",
+          "type": "paragraph",
+          "orig": "The differences are where requests come from and what you optimize:",
+          "zh": "区别在于请求从哪里来，以及你优化什么："
+        },
+        {
+          "id": "l101",
+          "type": "list_item",
+          "orig": "Offline (a dataset, an evaluation, RL rollouts): all requests are known up front and nobody waits on any single answer. Only the total time matters, so you want maximum throughput: the biggest batch the KV cache allows.",
+          "zh": "离线（数据集、评测、RL 采样轨迹）：所有请求事先已知，没有人在等待某一个答案。只有总时间重要，因此你想要最大吞吐量：KV 缓存所允许的最大批次。"
+        },
+        {
+          "id": "l102",
+          "type": "list_item",
+          "orig": "Serving: people are waiting. What matters is latency per request: time to first token (queueing plus prefill) and time per output token (the step time). You cap max_num_seqs and use chunked prefill so a long prompt doesn’t stall everyone else’s decoding, giving up some total throughput for each user’s experience.",
+          "zh": "在线服务：有人在等待。重要的是每个请求的延迟：首 token 时间（排队加预填充）和每个输出 token 的时间（步骤耗时）。你会限制 max_num_seqs，并使用分块预填充（chunked prefill），这样长提示词就不会拖慢其他人的解码，为此牺牲一些总吞吐量，换取每个用户的体验。"
+        },
+        {
+          "id": "h103",
+          "type": "heading",
+          "level": 2,
+          "orig": "SGLang: keep the cache, organize it as a tree",
+          "zh": "SGLang：保留缓存，把它组织成一棵树"
+        },
+        {
+          "id": "p104",
+          "type": "paragraph",
+          "orig": "SGLang (Zheng et al., 2023) is the other major open-source engine. It shares vLLM’s foundation: continuous batching, a paged KV pool, chunked prefill, speculative decoding, tensor/data/expert parallelism. The difference is what happens to the KV cache after a request finishes.",
+          "zh": "SGLang（Zheng 等人，2023）是另一个主要的开源引擎。它与 vLLM 共享基础：连续批处理、分页 KV 池、分块预填充、推测解码、张量/数据/专家并行。区别在于请求完成后 KV 缓存会怎样。"
+        },
+        {
+          "id": "p105",
+          "type": "paragraph",
+          "orig": "RadixAttention. vLLM’s original design freed a finished request’s blocks. SGLang keeps them, indexed by a radix tree whose edges are token sequences and whose nodes point to KV slots:",
+          "zh": "RadixAttention。vLLM 最初的设计会释放已完成请求的块。SGLang 则保留它们，并用一棵基数树（radix tree）建立索引，树的边是 token 序列，节点指向 KV 槽位："
+        },
+        {
+          "id": "c106",
+          "type": "code",
+          "orig": "                  [system prompt \"You are a helpful assistant…\"]      ← one copy of its KV, shared\n                    /                                      \\\n     [\"Translate to French: …\"]                      [\"Summarize: …\"]\n          /              \\                                  |\n   [answer A]    [follow-up turn + answer B]             [answer C]",
+          "zh": "                  [system prompt \"You are a helpful assistant…\"]      ← one copy of its KV, shared\n                    /                                      \\\n     [\"Translate to French: …\"]                      [\"Summarize: …\"]\n          /              \\                                  |\n   [answer A]    [follow-up turn + answer B]             [answer C]"
+        },
+        {
+          "id": "p107",
+          "type": "paragraph",
+          "orig": "When a request arrives, the engine walks the tree to find the longest prefix it has already computed, reuses that KV, and prefills only the rest. Nodes in use by running requests are reference-counted and protected; when memory runs out, unused leaves are evicted, least recently used first. The pool is paged with a page size of 1 token by default, so a prefix can match at any length.",
+          "zh": "当一个请求到达时，引擎沿着树查找它已经计算过的最长前缀，复用那部分 KV，只对剩余部分做预填充。正在运行的请求所使用的节点会被引用计数并受到保护；内存耗尽时，未被使用的叶子节点会被逐出，最近最少使用的优先。池是分页的，默认页大小为 1 个 token，因此前缀可以在任意长度上匹配。"
+        },
+        {
+          "id": "p108",
+          "type": "paragraph",
+          "orig": "Today vLLM keeps finished requests’ KV too. With automatic prefix caching (on by default), a finished request’s blocks go back on the free list but keep their contents and a hash of their tokens; a later request whose prefix hashes the same reuses them, and a block is overwritten only when a new request needs the memory, least recently used first. So the remaining difference in reuse is the lookup: vLLM matches whole 16-token blocks through a hash table, SGLang matches any number of tokens through the tree.",
+          "zh": "如今 vLLM 也会保留已完成请求的 KV。启用自动前缀缓存（automatic prefix caching，默认开启）时，已完成请求的块会回到空闲列表，但保留其内容和其 token 的哈希；之后前缀哈希相同的请求会复用它们，只有当新请求需要内存时，块才会被覆盖，最近最少使用的优先。因此，在复用方面剩下的区别在于查找方式：vLLM 通过哈希表匹配完整的 16-token 块，SGLang 通过树匹配任意数量的 token。"
+        },
+        {
+          "id": "p109",
+          "type": "paragraph",
+          "orig": "Is keeping old KV a waste when no later request shares the prefix? Hardly. Cached entries live only in memory that no running request needs, and they are evicted the moment a new request needs space. With no sharing you gain nothing and lose a few microseconds of lookup per request, which is why both engines leave it on (vLLM --no-enable-prefix-caching and SGLang --disable-radix-cache turn it off).",
+          "zh": "如果之后没有请求共享前缀，保留旧的 KV 是浪费吗？几乎不是。缓存的条目只存在于没有正在运行的请求需要的内存中，一旦新请求需要空间，它们就会被逐出。没有共享时，你什么也得不到，每个请求只损失几微秒的查找时间，这就是两个引擎都默认开启它的原因（vLLM 用 --no-enable-prefix-caching、SGLang 用 --disable-radix-cache 可以关闭）。"
+        },
+        {
+          "id": "p110",
+          "type": "paragraph",
+          "orig": "Cache-aware scheduling. Optionally, SGLang picks the next request by how much of its prompt is already cached instead of by arrival time (longest prefix match, explained step by step below). The paper reports up to 6.4× the throughput of earlier systems on workloads with heavy sharing.",
+          "zh": "缓存感知调度。SGLang 可以选择根据请求的提示词已有多少被缓存来挑选下一个请求，而不是按到达时间（最长前缀匹配，下文逐步解释）。论文报告，在共享程度很高的工作负载上，吞吐量最高可达早期系统的 6.4 倍。"
+        },
+        {
+          "id": "p111",
+          "type": "paragraph",
+          "orig": "A frontend language. SGLang began as a way to write multi-call LLM programs (gen, select, fork, join). fork launches several continuations of the same prefix, and the runtime knows they share it.",
+          "zh": "一种前端语言。SGLang 最初是一种编写多次调用 LLM 的程序的方式（gen、select、fork、join）。fork 会启动同一前缀的多个延续，而运行时知道它们共享这个前缀。"
+        },
+        {
+          "id": "p112",
+          "type": "paragraph",
+          "orig": "Faster structured output. For JSON or regex constraints, a compressed finite-state machine lets the engine emit several forced tokens in one step (“jump-forward” decoding) instead of one per step.",
+          "zh": "更快的结构化输出。对于 JSON 或正则约束，一个压缩的有限状态机让引擎可以在一步中输出多个被强制确定的 token（“跳跃前进”解码，jump-forward decoding），而不是每步一个。"
+        },
+        {
+          "id": "p113",
+          "type": "paragraph",
+          "orig": "An overlapped scheduler. The CPU prepares the next batch while the GPU runs the current one, so scheduling overhead disappears from the step time.",
+          "zh": "重叠调度器。CPU 在 GPU 运行当前批次时准备下一个批次，因此调度开销从步骤耗时中消失了。"
+        },
+        {
+          "id": "c114",
+          "type": "code",
+          "orig": "|  | vLLM | SGLang |\n|---|---|---|\n| Memory | PagedAttention, 16-token blocks | paged pool, 1-token pages by default |\n| Prefix reuse | automatic prefix caching: each full block is hashed by its tokens and its parent’s hash; only full blocks are reused | radix tree over tokens; any prefix length; reuse across requests is the core design |\n| Scheduling | first come, first served (priorities optional) | first come, first served by default; --schedule-policy lpm picks the longest cached prefix first |\n| Origin | serving engine | structured LLM programs plus a runtime |",
+          "zh": "|  | vLLM | SGLang |\n|---|---|---|\n| 内存 | PagedAttention，16-token 块 | 分页池，默认 1-token 页 |\n| 前缀复用 | 自动前缀缓存：每个完整块按其 token 及其父块的哈希进行哈希；只有完整块会被复用 | 基于 token 的基数树；任意前缀长度；跨请求复用是核心设计 |\n| 调度 | 先来先服务（可选优先级） | 默认先来先服务；--schedule-policy lpm 优先选择已缓存前缀最长的请求 |\n| 起源 | 服务引擎 | 结构化 LLM 程序加一个运行时 |"
+        },
+        {
+          "id": "p115",
+          "type": "paragraph",
+          "orig": "The gap has narrowed: vLLM’s prefix caching is on by default in its current engine, and both now use the same grammar libraries and attention kernels. SGLang still tends to win when many requests share prefixes: agents, multi-turn chat, few-shot prompts, tree search, and GRPO’s n samples per prompt, which is one reason RL frameworks such as slime use it for rollouts. verl supports both engines.",
+          "zh": "差距已经缩小：vLLM 的前缀缓存在其当前引擎中默认开启，而且两者现在使用相同的语法库和注意力内核。当许多请求共享前缀时，SGLang 仍然往往更胜一筹：智能体、多轮对话、少样本提示词、树搜索，以及 GRPO 中每个提示词的 n 个采样，这也是 slime 等 RL 框架用它来生成采样轨迹的原因之一。verl 同时支持两种引擎。"
+        },
+        {
+          "id": "h116",
+          "type": "heading",
+          "level": 3,
+          "orig": "Longest prefix match, step by step",
+          "zh": "最长前缀匹配，逐步讲解"
+        },
+        {
+          "id": "p117",
+          "type": "paragraph",
+          "orig": "Both engines use continuous batching: neither runs “the first 100 requests, then the next 100”. With 1000 requests and 100 slots, the first 100 are admitted, and each time one finishes, a waiting request takes its slot at the next step. The scheduling policy only decides which waiting request takes the slot, and only matters when more requests wait than there are free slots. vLLM takes the one that arrived first. SGLang does the same by default; with --schedule-policy lpm (longest prefix match) it takes the one with the most tokens already cached.",
+          "zh": "两个引擎都使用连续批处理：两者都不会“先运行前 100 个请求，再运行下 100 个”。有 1000 个请求和 100 个槽位时，先接纳前 100 个，每当一个完成，一个等待中的请求就在下一步接替它的槽位。调度策略只决定由哪个等待中的请求接替槽位，而且只有在等待的请求多于空闲槽位时才有影响。vLLM 选择最先到达的那个。SGLang 默认也这样做；使用 --schedule-policy lpm（最长前缀匹配）时，它选择已缓存 token 最多的那个。"
+        },
+        {
+          "id": "p118",
+          "type": "paragraph",
+          "orig": "“Longest prefix” does not mean the longest prompt. It means the longest part of a request’s prompt whose KV is already in the tree. For each waiting request, the scheduler walks down the radix tree with the request’s tokens for as long as they agree; the number of tokens matched is the request’s match length. Suppose the tree holds:",
+          "zh": "“最长前缀”并不是指最长的提示词。它指的是一个请求的提示词中，KV 已经在树里的最长部分。对于每个等待中的请求，调度器带着该请求的 token 沿基数树向下走，只要它们一致就继续；匹配到的 token 数就是该请求的匹配长度。假设树中存有："
+        },
+        {
+          "id": "c119",
+          "type": "code",
+          "orig": "root\n └─ [system prompt A: 500 tokens]\n      ├─ [few-shot examples: 300 tokens]\n      │     └─ [question 7 + answer]          ← from a finished request\n      └─ [question 3 + answer]",
+          "zh": "root\n └─ [system prompt A: 500 tokens]\n      ├─ [few-shot examples: 300 tokens]\n      │     └─ [question 7 + answer]          ← from a finished request\n      └─ [question 3 + answer]"
+        },
+        {
+          "id": "p120",
+          "type": "paragraph",
+          "orig": "and four requests wait, in this arrival order:",
+          "zh": "并且有四个请求在等待，到达顺序如下："
+        },
+        {
+          "id": "c121",
+          "type": "code",
+          "orig": "| Request | Prompt | Length | Match length (already cached) |\n|---|---|---|---|\n| r1 | new system prompt B + question | 900 | 0 |\n| r2 | A + new question | 540 | 500 (A) |\n| r3 | A + few-shot + new question | 830 | 800 (A + few-shot) |\n| r4 | short new prompt | 20 | 0 |",
+          "zh": "| 请求 | 提示词 | 长度 | 匹配长度（已缓存） |\n|---|---|---|---|\n| r1 | 新系统提示词 B + 问题 | 900 | 0 |\n| r2 | A + 新问题 | 540 | 500（A） |\n| r3 | A + 少样本示例 + 新问题 | 830 | 800（A + 少样本示例） |\n| r4 | 简短的新提示词 | 20 | 0 |"
+        },
+        {
+          "id": "p122",
+          "type": "paragraph",
+          "orig": "Sorted by match length: r3 (800), r2 (500), r1 (0), r4 (0), ties in arrival order. r1 is the longest prompt but goes third, because none of it is cached. What happens to r3 when it is admitted:",
+          "zh": "按匹配长度排序：r3（800）、r2（500）、r1（0）、r4（0），并列时按到达顺序。r1 是最长的提示词，却排在第三，因为它没有任何部分被缓存。r3 被接纳时会发生什么："
+        },
+        {
+          "id": "l123",
+          "type": "list_item",
+          "orig": "Lock the matched nodes (A and few-shot) by raising their reference counts, so they can’t be evicted while r3 runs.",
+          "zh": "锁定匹配到的节点（A 和少样本示例），提高它们的引用计数，这样在 r3 运行期间它们就不能被逐出。"
+        },
+        {
+          "id": "l124",
+          "type": "list_item",
+          "orig": "Allocate KV slots only for the unmatched tail: 30 tokens, not 830.",
+          "zh": "只为未匹配的尾部分配 KV 槽位：30 个 token，而不是 830 个。"
+        },
+        {
+          "id": "l125",
+          "type": "list_item",
+          "orig": "Prefill only those 30 tokens; their queries attend to the 800 cached keys and values plus their own, the same cache-plus-new-tokens attention as attn_cached above.",
+          "zh": "只对这 30 个 token 做预填充；它们的查询会关注 800 个已缓存的键和值，再加上它们自身，与上文 attn_cached 中“缓存加新 token”的注意力相同。"
+        },
+        {
+          "id": "l126",
+          "type": "list_item",
+          "orig": "Decode as usual.",
+          "zh": "照常解码。"
+        },
+        {
+          "id": "l127",
+          "type": "list_item",
+          "orig": "Insert r3’s new tokens into the tree as a child of the few-shot node and release the locks; its KV stays cached until evicted, least recently used first.",
+          "zh": "把 r3 的新 token 作为少样本示例节点的子节点插入树中，并释放锁；它的 KV 会一直缓存，直到被逐出，最近最少使用的优先。"
+        },
+        {
+          "id": "p128",
+          "type": "paragraph",
+          "orig": "r3’s prefill shrinks from 830 tokens to 30, and r2’s from 540 to 40.",
+          "zh": "r3 的预填充从 830 个 token 缩减到 30 个，r2 的从 540 个缩减到 40 个。"
+        },
+        {
+          "id": "p129",
+          "type": "paragraph",
+          "orig": "Nobody tells SGLang which requests belong together; the grouping falls out of re-sorting at every step. Take 1000 waiting requests that use 10 system prompts, A to J, none cached yet:",
+          "zh": "没有人告诉 SGLang 哪些请求属于一组；这种分组是每一步重新排序自然产生的结果。假设有 1000 个等待中的请求，使用 10 个系统提示词 A 到 J，且都尚未缓存："
+        },
+        {
+          "id": "c130",
+          "type": "code",
+          "orig": "step 1: every match length is 0 → admit in arrival order; one A request runs and A enters the tree\nstep 2: every waiting A request now matches 500 tokens, the rest 0 → the A requests jump the queue\n...     A requests run back to back while A is cached; then a B request gets cached, and so on",
+          "zh": "step 1: every match length is 0 → admit in arrival order; one A request runs and A enters the tree\nstep 2: every waiting A request now matches 500 tokens, the rest 0 → the A requests jump the queue\n...     A requests run back to back while A is cached; then a B request gets cached, and so on"
+        },
+        {
+          "id": "p131",
+          "type": "paragraph",
+          "orig": "The first request of each group pays for its prefix; the rest reuse it. One refinement handles step 1: if several waiting requests share a prefix that is not cached yet, SGLang admits one of them and holds the others back for a round (“in-batch prefix caching”, for shared prefixes of 32+ tokens), so they hit the cache instead of all computing the same prefix side by side.",
+          "zh": "每组的第一个请求为其前缀付出代价；其余请求复用它。有一项改进处理第 1 步：如果多个等待中的请求共享一个尚未缓存的前缀，SGLang 会接纳其中一个，并让其他请求等待一轮（“批内前缀缓存”，in-batch prefix caching，适用于 32 个 token 以上的共享前缀），这样它们就能命中缓存，而不是并排地都去计算同一个前缀。"
+        },
+        {
+          "id": "p132",
+          "type": "paragraph",
+          "orig": "In pseudocode:",
+          "zh": "用伪代码表示："
+        },
+        {
+          "id": "c133",
+          "type": "code",
+          "orig": "def pick_next(waiting, tree, free_slots, free_tokens):\n    for r in waiting:\n        r.match = tree.match_prefix(r.tokens)        # walk the radix tree\n    waiting.sort(key=lambda r: -r.match)             # longest cached prefix first (stable: ties keep arrival order)\n    batch = []\n    for r in waiting:\n        need = len(r.tokens) - r.match               # only the unmatched tail needs new KV\n        if len(batch) < free_slots and need <= free_tokens:\n            tree.lock(r.match_nodes); batch.append(r); free_tokens -= need\n    return batch",
+          "zh": "def pick_next(waiting, tree, free_slots, free_tokens):\n    for r in waiting:\n        r.match = tree.match_prefix(r.tokens)        # walk the radix tree\n    waiting.sort(key=lambda r: -r.match)             # longest cached prefix first (stable: ties keep arrival order)\n    batch = []\n    for r in waiting:\n        need = len(r.tokens) - r.match               # only the unmatched tail needs new KV\n        if len(batch) < free_slots and need <= free_tokens:\n            tree.lock(r.match_nodes); batch.append(r); free_tokens -= need\n    return batch"
+        },
+        {
+          "id": "p134",
+          "type": "paragraph",
+          "orig": "Two costs. Matching every waiting request against the tree at every step is expensive for a long queue, so when more than 128 requests wait, SGLang switches back to first come, first served (WAITING_QUEUE_PREFIX_MATCH_MAX = 128 in schedule_policy.py). And it is less fair: a request whose prefix nothing else shares can wait longer.",
+          "zh": "有两个代价。每一步都把每个等待中的请求与树进行匹配，对于长队列来说代价很高，因此当等待的请求超过 128 个时，SGLang 会切回先来先服务（schedule_policy.py 中的 WAITING_QUEUE_PREFIX_MATCH_MAX = 128）。而且它不够公平：一个前缀不被其他任何请求共享的请求，可能要等更久。"
+        },
+        {
+          "id": "h135",
+          "type": "heading",
+          "level": 2,
+          "orig": "Speculative decoding",
+          "zh": "推测解码"
+        },
+        {
+          "id": "p136",
+          "type": "paragraph",
+          "orig": "Decode is memory-bound: one step reads every weight to produce one token per sequence. Scoring several tokens in the same pass costs barely more, because the weights are read once either way. Speculative decoding (Leviathan et al., 2022; Chen et al., 2023) uses that slack: a small, fast draft model guesses the next k tokens, and the large target model checks all k in one pass.",
+          "zh": "解码受内存限制：一步要读取每一个权重，才能为每个序列产生一个 token。在同一次传播中为多个 token 打分，代价几乎不会更高，因为无论哪种情况，权重都只读取一次。推测解码（speculative decoding，Leviathan 等人，2022；Chen 等人，2023）利用了这部分余量：一个小而快的草稿模型（draft model）猜测接下来的 k 个 token，大的目标模型（target model）在一次传播中检查全部 k 个。"
+        },
+        {
+          "id": "p137",
+          "type": "paragraph",
+          "orig": "Both models first prefill the prompt, each into its own KV cache: a model can only use keys and values it computed itself. Then each round goes like this:",
+          "zh": "两个模型首先都对提示词做预填充，各自写入自己的 KV 缓存：一个模型只能使用它自己计算出的键和值。然后每一轮如下进行："
+        },
+        {
+          "id": "i138",
+          "type": "image",
+          "image_url": "https://xuewyang.github.io/posts/kv/spec-decode.svg",
+          "orig": "Speculative decoding, one round with k = 4: the draft model proposes mat, and, fell, asleep one at a time; the target model scores the last accepted token plus the 4 drafts in one pass; mat and and agree, fell does not, so the round emits mat, and, purred; KV entries for fell and asleep are cut from both caches",
+          "zh": "推测解码，k = 4 的一轮：草稿模型依次提出 mat、and、fell、asleep；目标模型在一次传播中为最后一个被接受的 token 加上 4 个草稿打分；mat 和 and 一致，fell 不一致，因此这一轮输出 mat、and、purred；fell 和 asleep 的 KV 条目从两个缓存中被截掉"
+        },
+        {
+          "id": "p139",
+          "type": "paragraph",
+          "orig": "One round with k = 4. The draft model guesses four tokens, one cheap step each. The target model runs one pass over the last accepted token plus the four guesses and predicts the next token at every position. The guesses are accepted while they agree; at the first disagreement the target’s token is used instead, and everything after it is thrown away, from both the output and both KV caches.",
+          "zh": "k = 4 的一轮。草稿模型猜测四个 token，每个只需一个廉价的步骤。目标模型对最后一个被接受的 token 加上四个猜测做一次传播，并在每个位置预测下一个 token。猜测在与预测一致时被接受；在第一个不一致处，改用目标模型的 token，其后的一切都被丢弃，包括输出中的和两个 KV 缓存中的。"
+        },
+        {
+          "id": "h140",
+          "type": "heading",
+          "level": 3,
+          "orig": "What “scoring” is",
+          "zh": "什么是“打分”"
+        },
+        {
+          "id": "p141",
+          "type": "paragraph",
+          "orig": "The target model’s verification is one forward pass over k+1 tokens, [the, mat, and, fell, asleep]: k+1 queries attending causally to the target’s cache plus these tokens, exactly like a small prefill. It returns a next-token prediction at every position:",
+          "zh": "目标模型的验证是对 k+1 个 token [the, mat, and, fell, asleep] 的一次前向传播：k+1 个查询以因果方式关注目标模型的缓存加上这些 token，和一次小型预填充完全一样。它在每个位置返回一个下一个 token 的预测："
+        },
+        {
+          "id": "c142",
+          "type": "code",
+          "orig": "position:            the     mat     and      fell     asleep\ntarget predicts:     mat     and     purred   asleep   .\ndraft guessed:       mat ✓   and ✓   fell ✗",
+          "zh": "position:            the     mat     and      fell     asleep\ntarget predicts:     mat     and     purred   asleep   .\ndraft guessed:       mat ✓   and ✓   fell ✗"
+        },
+        {
+          "id": "p143",
+          "type": "paragraph",
+          "orig": "Output i is the target’s choice given the text plus guesses 1…i. Scoring is a left-to-right comparison: accept guesses while they equal the target’s choice, and at the first mismatch take the target’s token instead. Here one pass yields three tokens: “mat”, “and” and the correction “purred”. If all k guesses agree, the round yields k + 1 tokens: the k guesses plus a bonus token from the last position. A round never yields fewer than one token, so the output can’t be worse than decoding with the target alone, only faster.",
+          "zh": "输出 i 是目标模型在给定文本加上猜测 1…i 时的选择。打分是从左到右的比较：只要猜测等于目标模型的选择就接受，在第一个不匹配处改用目标模型的 token。这里一次传播产生三个 token：“mat”、“and”以及纠正后的“purred”。如果全部 k 个猜测都一致，这一轮产生 k + 1 个 token：k 个猜测加上来自最后一个位置的一个奖励 token。一轮至少产生一个 token，因此输出不可能比只用目标模型解码更差，只会更快。"
+        },
+        {
+          "id": "h144",
+          "type": "heading",
+          "level": 3,
+          "orig": "When a token is wrong: the KV cache and the later guesses",
+          "zh": "当某个 token 出错时：KV 缓存与后续猜测"
+        },
+        {
+          "id": "p145",
+          "type": "paragraph",
+          "orig": "Two consequences of replacing “fell” with “purred”:",
+          "zh": "把 “fell” 替换为 “purred” 有两个后果："
+        },
+        {
+          "id": "l146",
+          "type": "list_item",
+          "orig": "The KV cache is wrong only from that position on. Attention is causal, so a position’s keys and values depend only on the tokens at or before it. The entries for “the mat and” were built on correct tokens and stay. The entries for “fell” and “asleep” were built on a wrong token and are simply cut off the end of the cache: set its length back, recompute nothing. “purred” is not in either cache yet; it is the first input of the next round, as “the” was in this one.",
+          "zh": "KV 缓存只从那个位置开始出错。注意力是因果的，因此某个位置的键和值只依赖于该位置及之前的 token。“the mat and” 的条目是基于正确的 token 构建的，予以保留。“fell” 和 “asleep” 的条目是基于错误的 token 构建的，只需从缓存末尾截掉：把它的长度调回去，什么都不用重新计算。“purred” 还不在任何一个缓存中；它是下一轮的第一个输入，正如这一轮中的 “the” 一样。"
+        },
+        {
+          "id": "l147",
+          "type": "list_item",
+          "orig": "Every later guess is meaningless. “asleep” was guessed after “fell”, and the target’s predictions after the mismatch were computed after “fell” too. So everything past the first mismatch is discarded, even a later guess that happens to match. The draft model then guesses again starting from “purred”.",
+          "zh": "之后的每个猜测都失去意义。“asleep” 是在 “fell” 之后猜出的，目标模型在不匹配之后的预测也是在 “fell” 之后计算的。因此第一个不匹配之后的一切都被丢弃，即使后面某个猜测恰好匹配也一样。然后草稿模型从 “purred” 开始重新猜测。"
+        },
+        {
+          "id": "h148",
+          "type": "heading",
+          "level": 3,
+          "orig": "The code",
+          "zh": "代码"
+        },
+        {
+          "id": "p149",
+          "type": "paragraph",
+          "orig": "Two tiny models with truncatable KV caches, greedy decoding, checked against the target decoding alone. The draft is a stand-in: a copy of the target that guesses wrong about 30% of the time on purpose, which makes the accept and reject paths easy to see.",
+          "zh": "两个带有可截断 KV 缓存的微型模型，使用贪心解码，并与目标模型单独解码的结果对照。草稿模型是一个替身：目标模型的一个副本，被故意设置成大约 30% 的猜测是错的，这样接受和拒绝两条路径都容易看清。"
+        },
+        {
+          "id": "c150",
+          "type": "code",
+          "orig": "\"\"\"Greedy speculative decoding with KV caches, checked against plain greedy decoding of the big model.\"\"\"\nimport torch, torch.nn as nn, torch.nn.functional as F\ntorch.manual_seed(0)\nV, d = 20, 32\n\nclass TinyLM(nn.Module):\n    \"\"\"embedding -> 1 causal attention layer -> LM head, with a KV cache that can be cut back.\"\"\"\n    def __init__(s):\n        super().__init__()\n        s.emb, s.q, s.k, s.v, s.out = nn.Embedding(V, d), nn.Linear(d, d), nn.Linear(d, d), nn.Linear(d, d), nn.Linear(d, V)\n        s.K = s.Vc = None\n    def forward(s, toks):                        # toks: the NEW tokens only -> logits for each of them\n        x = 3 * s.emb(torch.tensor(toks)) + 0.05 * torch.arange(len(toks) + s.cached())[-len(toks):, None]\n        k, v = s.k(x), s.v(x)\n        s.K = k if s.K is None else torch.cat([s.K, k]); s.Vc = v if s.Vc is None else torch.cat([s.Vc, v])\n        t, T = len(toks), len(s.K)\n        mask = torch.ones(t, T, dtype=torch.bool).tril(T - t)\n        return s.out(F.scaled_dot_product_attention(s.q(x)[None], s.K[None], s.Vc[None], attn_mask=mask)[0])\n    def cached(s): return 0 if s.K is None else len(s.K)\n    def truncate(s, n): s.K, s.Vc = s.K[:n], s.Vc[:n]   # throw away K/V of positions >= n\n\ntarget = TinyLM()\ndraft = TinyLM(); draft.load_state_dict(target.state_dict())\n# Stand-in for a small model: same weights (its own cache), but ~30% of its guesses are wrong on purpose.\nrng = torch.Generator().manual_seed(1)\ndef draft_guess(logits):\n    g = logits.argmax().item()\n    return (g + 1) % V if torch.rand(1, generator=rng).item() < 0.3 else g\n\ndef greedy(model, prompt, n):                    # reference: big model alone, one token per step\n    model.K = model.Vc = None; toks = list(prompt); nxt = model(toks)[-1].argmax().item()\n    for _ in range(n):\n        toks.append(nxt); nxt = model([nxt])[-1].argmax().item()\n    return toks[len(prompt):]\n\ndef speculative(prompt, n, k=4):\n    target.K = target.Vc = draft.K = draft.Vc = None\n    toks = list(prompt)\n    target(toks[:-1]); draft(toks[:-1])          # PREFILL both models (all but the last prompt token)\n    passes = 0\n    while len(toks) - len(prompt) < n:\n        start = len(toks) - 1                    # position of the last accepted token (not yet in either cache)\n        # 1) DRAFT: small model proposes k tokens, one at a time (cheap)\n        guess, last = [], toks[-1]\n        for _ in range(k):\n            last = draft_guess(draft([last])[-1]); guess.append(last)\n        # 2) VERIFY: big model scores [last accepted token + k guesses] in ONE forward pass\n        logits = target([toks[-1]] + guess)      # k+1 queries, like a small prefill\n        want = logits.argmax(-1).tolist()        # want[i] = big model's choice after (toks + guess[:i])\n        passes += 1\n        # 3) ACCEPT the longest agreeing prefix, then take the big model's token at the first mismatch\n        a = 0\n        while a < k and guess[a] == want[a]: a += 1\n        new = guess[:a] + [want[a]]              # a accepted guesses + 1 token from the big model\n        print(f\"pass {passes}: draft {guess} | target wants {want} | accept {a} → emit {new}\")\n        toks += new\n        # 4) ROLL BACK both caches to the accepted prefix: K/V after the mismatch were built on wrong tokens\n        keep = start + 1 + a                     # last accepted token + a accepted guesses\n        target.truncate(keep)\n        if a == k: draft([guess[-1]])            # all accepted: the draft never fed its own last guess, add it\n        draft.truncate(keep)\n    return toks[len(prompt):len(prompt) + n], passes\n\nprompt, n = [3, 1, 4, 1, 5], 16\nwith torch.no_grad():\n    ref = greedy(target, prompt, n)\n    out, passes = speculative(prompt, n)\nprint(\"same output as the big model alone:\", out == ref, f\"| {n} tokens in {passes} big-model passes instead of {n}\")",
+          "zh": "\"\"\"Greedy speculative decoding with KV caches, checked against plain greedy decoding of the big model.\"\"\"\nimport torch, torch.nn as nn, torch.nn.functional as F\ntorch.manual_seed(0)\nV, d = 20, 32\n\nclass TinyLM(nn.Module):\n    \"\"\"embedding -> 1 causal attention layer -> LM head, with a KV cache that can be cut back.\"\"\"\n    def __init__(s):\n        super().__init__()\n        s.emb, s.q, s.k, s.v, s.out = nn.Embedding(V, d), nn.Linear(d, d), nn.Linear(d, d), nn.Linear(d, d), nn.Linear(d, V)\n        s.K = s.Vc = None\n    def forward(s, toks):                        # toks: the NEW tokens only -> logits for each of them\n        x = 3 * s.emb(torch.tensor(toks)) + 0.05 * torch.arange(len(toks) + s.cached())[-len(toks):, None]\n        k, v = s.k(x), s.v(x)\n        s.K = k if s.K is None else torch.cat([s.K, k]); s.Vc = v if s.Vc is None else torch.cat([s.Vc, v])\n        t, T = len(toks), len(s.K)\n        mask = torch.ones(t, T, dtype=torch.bool).tril(T - t)\n        return s.out(F.scaled_dot_product_attention(s.q(x)[None], s.K[None], s.Vc[None], attn_mask=mask)[0])\n    def cached(s): return 0 if s.K is None else len(s.K)\n    def truncate(s, n): s.K, s.Vc = s.K[:n], s.Vc[:n]   # throw away K/V of positions >= n\n\ntarget = TinyLM()\ndraft = TinyLM(); draft.load_state_dict(target.state_dict())\n# Stand-in for a small model: same weights (its own cache), but ~30% of its guesses are wrong on purpose.\nrng = torch.Generator().manual_seed(1)\ndef draft_guess(logits):\n    g = logits.argmax().item()\n    return (g + 1) % V if torch.rand(1, generator=rng).item() < 0.3 else g\n\ndef greedy(model, prompt, n):                    # reference: big model alone, one token per step\n    model.K = model.Vc = None; toks = list(prompt); nxt = model(toks)[-1].argmax().item()\n    for _ in range(n):\n        toks.append(nxt); nxt = model([nxt])[-1].argmax().item()\n    return toks[len(prompt):]\n\ndef speculative(prompt, n, k=4):\n    target.K = target.Vc = draft.K = draft.Vc = None\n    toks = list(prompt)\n    target(toks[:-1]); draft(toks[:-1])          # PREFILL both models (all but the last prompt token)\n    passes = 0\n    while len(toks) - len(prompt) < n:\n        start = len(toks) - 1                    # position of the last accepted token (not yet in either cache)\n        # 1) DRAFT: small model proposes k tokens, one at a time (cheap)\n        guess, last = [], toks[-1]\n        for _ in range(k):\n            last = draft_guess(draft([last])[-1]); guess.append(last)\n        # 2) VERIFY: big model scores [last accepted token + k guesses] in ONE forward pass\n        logits = target([toks[-1]] + guess)      # k+1 queries, like a small prefill\n        want = logits.argmax(-1).tolist()        # want[i] = big model's choice after (toks + guess[:i])\n        passes += 1\n        # 3) ACCEPT the longest agreeing prefix, then take the big model's token at the first mismatch\n        a = 0\n        while a < k and guess[a] == want[a]: a += 1\n        new = guess[:a] + [want[a]]              # a accepted guesses + 1 token from the big model\n        print(f\"pass {passes}: draft {guess} | target wants {want} | accept {a} → emit {new}\")\n        toks += new\n        # 4) ROLL BACK both caches to the accepted prefix: K/V after the mismatch were built on wrong tokens\n        keep = start + 1 + a                     # last accepted token + a accepted guesses\n        target.truncate(keep)\n        if a == k: draft([guess[-1]])            # all accepted: the draft never fed its own last guess, add it\n        draft.truncate(keep)\n    return toks[len(prompt):len(prompt) + n], passes\n\nprompt, n = [3, 1, 4, 1, 5], 16\nwith torch.no_grad():\n    ref = greedy(target, prompt, n)\n    out, passes = speculative(prompt, n)\nprint(\"same output as the big model alone:\", out == ref, f\"| {n} tokens in {passes} big-model passes instead of {n}\")"
+        },
+        {
+          "id": "c151",
+          "type": "code",
+          "orig": "pass 1: draft [2, 16, 13, 2] | target wants [2, 15, 13, 2, 18] | accept 1 → emit [2, 15]\npass 2: draft [3, 18, 18, 18] | target wants [2, 18, 18, 18, 18] | accept 0 → emit [2]\npass 3: draft [15, 2, 15, 2] | target wants [15, 2, 15, 2, 15] | accept 4 → emit [15, 2, 15, 2, 15]\npass 4: draft [2, 15, 2, 15] | target wants [2, 15, 2, 15, 2] | accept 4 → emit [2, 15, 2, 15, 2]\npass 5: draft [15, 2, 18, 18] | target wants [15, 2, 18, 18, 18] | accept 4 → emit [15, 2, 18, 18, 18]\nsame output as the big model alone: True | 16 tokens in 5 big-model passes instead of 16",
+          "zh": "pass 1: draft [2, 16, 13, 2] | target wants [2, 15, 13, 2, 18] | accept 1 → emit [2, 15]\npass 2: draft [3, 18, 18, 18] | target wants [2, 18, 18, 18, 18] | accept 0 → emit [2]\npass 3: draft [15, 2, 15, 2] | target wants [15, 2, 15, 2, 15] | accept 4 → emit [15, 2, 15, 2, 15]\npass 4: draft [2, 15, 2, 15] | target wants [2, 15, 2, 15, 2] | accept 4 → emit [2, 15, 2, 15, 2]\npass 5: draft [15, 2, 18, 18] | target wants [15, 2, 18, 18, 18] | accept 4 → emit [15, 2, 18, 18, 18]\nsame output as the big model alone: True | 16 tokens in 5 big-model passes instead of 16"
+        },
+        {
+          "id": "p152",
+          "type": "paragraph",
+          "orig": "Pass 1 shows the point about later guesses: the draft’s third guess (13) matches the target’s third prediction, yet it is discarded, because that prediction assumed the second token was 16.",
+          "zh": "第 1 轮体现了关于后续猜测的那一点：草稿模型的第三个猜测（13）与目标模型的第三个预测一致，但它仍然被丢弃，因为那个预测假定第二个 token 是 16。"
+        },
+        {
+          "id": "p153",
+          "type": "paragraph",
+          "orig": "The cache bookkeeping is easy to get wrong. A first version left out the line if a == k: draft([guess[-1]]). When all k guesses are accepted, the draft model has never fed its own last guess back in, so its cache is one token short and every later guess goes wrong. The output was still correct, since the target fixes every mistake, but nearly every guess was rejected. A test with a draft identical to the target, which should accept every guess, caught it.",
+          "zh": "缓存的记账很容易出错。第一个版本漏掉了 if a == k: draft([guess[-1]]) 这一行。当全部 k 个猜测都被接受时，草稿模型从未把自己的最后一个猜测再输入回去，因此它的缓存少了一个 token，之后的每个猜测都会出错。输出仍然正确，因为目标模型会纠正每一个错误，但几乎每个猜测都被拒绝了。用一个与目标模型完全相同的草稿模型做测试（它本应接受每一个猜测）发现了这个问题。"
+        },
+        {
+          "id": "h154",
+          "type": "heading",
+          "level": 3,
+          "orig": "Where the time is saved",
+          "zh": "时间节省在哪里"
+        },
+        {
+          "id": "p155",
+          "type": "paragraph",
+          "orig": "The target model does just as much arithmetic as before, in fact more: it computes every rejected guess and throws it away. Speculative decoding doesn’t save computation. It saves time, because a decode step’s time goes into reading the weights from memory, not into arithmetic.",
+          "zh": "目标模型做的算术运算和以前一样多，实际上还更多：它计算每一个被拒绝的猜测，然后把它们丢掉。推测解码节省的不是计算，而是时间，因为解码步骤的时间花在从内存读取权重上，而不是花在算术运算上。"
+        },
+        {
+          "id": "p156",
+          "type": "paragraph",
+          "orig": "One decode step for an 8B model in BF16 on an H200, batch 1:",
+          "zh": "在 H200 上以 BF16 运行 8B 模型的一个解码步骤，批大小为 1："
+        },
+        {
+          "id": "c157",
+          "type": "code",
+          "orig": "|  | 1 token (normal decode) | 5 tokens (verify pass) |\n|---|---|---|\n| Read the weights (16 GB at 4.8 TB/s) | 3.3 ms | 3.3 ms, read once and used for all 5 tokens |\n| Read the KV cache (1K tokens) | 0.03 ms | 0.03 ms, all 5 queries share one read |\n| Compute (2 × 8B FLOPs per token, at ~989 TFLOP/s) | 0.02 ms | 0.08 ms |\n| Total (real kernels) | ~4.0 ms | ~4.1 ms |",
+          "zh": "|  | 1 个 token（普通解码） | 5 个 token（验证传播） |\n|---|---|---|\n| 读取权重（16 GB，4.8 TB/s） | 3.3 ms | 3.3 ms，读取一次，供全部 5 个 token 使用 |\n| 读取 KV 缓存（1K token） | 0.03 ms | 0.03 ms，全部 5 个查询共享一次读取 |\n| 计算（每个 token 2 × 8B FLOPs，约 989 TFLOP/s） | 0.02 ms | 0.08 ms |\n| 总计（真实内核） | 约 4.0 ms | 约 4.1 ms |"
+        },
+        {
+          "id": "p158",
+          "type": "paragraph",
+          "orig": "The arithmetic is under 2% of the step; the GPU spends the step waiting for weights to arrive. Once a weight is loaded, multiplying it against 5 tokens instead of 1 is nearly free, and that spare capacity is what speculative decoding uses.",
+          "zh": "算术运算不到这一步的 2%；GPU 在这一步中一直在等待权重到来。一旦某个权重被加载，用它乘以 5 个 token 而不是 1 个几乎是免费的，推测解码利用的正是这部分闲置能力。"
+        },
+        {
+          "id": "p159",
+          "type": "paragraph",
+          "orig": "Think of a delivery truck. The cost of a trip is the drive (reading the weights), whether the truck carries 1 box or 5. Normal decoding makes one trip per box. Speculative decoding sends a scout on a scooter (the draft) to guess the next 4 boxes; the truck carries all 5 in one trip, and the wrong ones are sent back. You save trips, not boxes.",
+          "zh": "想象一辆送货卡车。一趟行程的成本是路程（读取权重），无论卡车载 1 个箱子还是 5 个。普通解码每个箱子跑一趟。推测解码派一个骑踏板车的侦察员（草稿模型）去猜接下来的 4 个箱子；卡车一趟载上全部 5 个，错的那些被退回。你节省的是趟数，而不是箱子。"
+        },
+        {
+          "id": "p160",
+          "type": "paragraph",
+          "orig": "Now the whole run: 100 tokens, an 8B target at ~4.0 ms per step, a 1B draft at ~0.8 ms per step (small models don’t reach full bandwidth; kernel launches dominate), k = 4 and an acceptance rate α = 0.7, which gives (1 − α⁵) / (1 − α) ≈ 2.77 tokens per round:",
+          "zh": "现在看整个运行过程：100 个 token，8B 目标模型每步约 4.0 ms，1B 草稿模型每步约 0.8 ms（小模型达不到满带宽；内核启动占主导），k = 4，接受率 α = 0.7，由此得到每轮 (1 − α⁵) / (1 − α) ≈ 2.77 个 token："
+        },
+        {
+          "id": "c161",
+          "type": "code",
+          "orig": "target only:   |T|T|T|T|T|T|T|T|T|T| …        100 passes × 4.0 ms               = 400 ms\nspeculative:   |d|d|d|d|  V  |d|d|d|d|  V  | …  36 rounds × (4 × 0.8 + 4.1) ms   = 264 ms   ≈ 1.5× faster",
+          "zh": "target only:   |T|T|T|T|T|T|T|T|T|T| …        100 passes × 4.0 ms               = 400 ms\nspeculative:   |d|d|d|d|  V  |d|d|d|d|  V  | …  36 rounds × (4 × 0.8 + 4.1) ms   = 264 ms   ≈ 1.5× faster"
+        },
+        {
+          "id": "c162",
+          "type": "code",
+          "orig": "|  | Target only | Speculative | Change |\n|---|---|---|---|\n| Target passes | 100 | 36 | −64% |\n| Weight bytes read | 100 × 16 GB = 1.6 TB | 36 × 16 GB + 144 draft steps × 2.5 GB = 0.94 TB | −41% |\n| Target FLOPs | 100 × 16 GFLOP = 1.6 TFLOP | 36 × 5 tokens × 16 GFLOP = 2.9 TFLOP | +80% (rejected guesses are computed, then discarded) |\n| Time | 400 ms | 264 ms | −34% |",
+          "zh": "|  | 仅目标模型 | 推测解码 | 变化 |\n|---|---|---|---|\n| 目标模型传播次数 | 100 | 36 | −64% |\n| 读取的权重字节数 | 100 × 16 GB = 1.6 TB | 36 × 16 GB + 144 个草稿步骤 × 2.5 GB = 0.94 TB | −41% |\n| 目标模型 FLOPs | 100 × 16 GFLOP = 1.6 TFLOP | 36 × 5 tokens × 16 GFLOP = 2.9 TFLOP | +80%（被拒绝的猜测被计算后又被丢弃） |\n| 时间 | 400 ms | 264 ms | −34% |"
+        },
+        {
+          "id": "p163",
+          "type": "paragraph",
+          "orig": "The target does 80% more arithmetic, but 2.9 TFLOP takes about 3 ms on an H200, out of 264 ms. The whole saving comes from reading the 16 GB of weights 36 times instead of 100.",
+          "zh": "目标模型多做了 80% 的算术运算，但在 H200 上，2.9 TFLOP 大约只需 3 ms，而总时间是 264 ms。全部节省都来自把 16 GB 权重读取 36 次，而不是 100 次。"
+        },
+        {
+          "id": "h164",
+          "type": "heading",
+          "level": 3,
+          "orig": "When it pays off",
+          "zh": "什么时候划算"
+        },
+        {
+          "id": "c165",
+          "type": "code",
+          "orig": "speedup = expected tokens per round / (k × c + 1)\nc = draft step time ÷ target step time        (a verify pass ≈ 1 target step)",
+          "zh": "speedup = expected tokens per round / (k × c + 1)\nc = draft step time ÷ target step time        (a verify pass ≈ 1 target step)"
+        },
+        {
+          "id": "c166",
+          "type": "code",
+          "orig": "| Case | c | α | Speedup |\n|---|---|---|---|\n| 8B target, 1B draft (above) | 0.2 | 0.7 | 2.77 / 1.8 ≈ 1.5× |\n| 70B target on 4 GPUs (~10 ms per step), 1B draft | 0.08 | 0.7 | 2.77 / 1.32 ≈ 2.1× |\n| Same 70B, a draft that agrees more often | 0.08 | 0.85 | 3.71 / 1.32 ≈ 2.8× |\n| A poor draft | 0.2 | 0.3 | 1.42 / 1.8 ≈ 0.8×, slower |",
+          "zh": "| 情形 | c | α | 加速比 |\n|---|---|---|---|\n| 8B 目标模型，1B 草稿模型（上文） | 0.2 | 0.7 | 2.77 / 1.8 ≈ 1.5× |\n| 4 张 GPU 上的 70B 目标模型（每步约 10 ms），1B 草稿模型 | 0.08 | 0.7 | 2.77 / 1.32 ≈ 2.1× |\n| 同样的 70B，但草稿模型更常与之吻合 | 0.08 | 0.85 | 3.71 / 1.32 ≈ 2.8× |\n| 较差的草稿模型 | 0.2 | 0.3 | 1.42 / 1.8 ≈ 0.8×，更慢 |"
+        },
+        {
+          "id": "p167",
+          "type": "paragraph",
+          "orig": "Three conditions:",
+          "zh": "三个条件："
+        },
+        {
+          "id": "l168",
+          "type": "list_item",
+          "orig": "The draft is much cheaper than the target (small c), which is why big targets gain the most.",
+          "zh": "草稿模型比目标模型便宜得多（c 小），这就是大目标模型获益最多的原因。"
+        },
+        {
+          "id": "l169",
+          "type": "list_item",
+          "orig": "The draft agrees often (high α). Code, translation and copying from the prompt work well; creative text at high temperature doesn’t.",
+          "zh": "草稿模型经常与目标模型一致（α 高）。代码、翻译和从提示词中复制的内容效果好；高温度下的创造性文本则不然。"
+        },
+        {
+          "id": "l170",
+          "type": "list_item",
+          "orig": "The batch is small. At batch 256 the verify pass covers 256 × 5 = 1280 tokens, the step becomes compute-bound, the extra positions stop being free, and the gain disappears. Serving engines often switch speculative decoding off under heavy load.",
+          "zh": "批大小小。批大小为 256 时，验证传播覆盖 256 × 5 = 1280 个 token，这一步变成受计算限制，额外的位置不再免费，收益也就消失了。服务引擎在负载很重时常常关闭推测解码。"
+        },
+        {
+          "id": "p171",
+          "type": "paragraph",
+          "orig": "These numbers are calculated from the H200’s bandwidth and peak FLOPs, like the step times earlier in the post, not measured.",
+          "zh": "这些数字是根据 H200 的带宽和峰值 FLOPs 计算出来的，和本文前面的步骤耗时一样，并非实测。"
+        },
+        {
+          "id": "p172",
+          "type": "paragraph",
+          "orig": "Drafts come in several kinds: a smaller model of the same family; extra prediction heads on the target itself (Medusa, EAGLE); DeepSeek-V3’s multi-token prediction module; or no model at all, matching n-grams from the prompt (“prompt lookup”), which works well when the output copies the input, as in code editing. vLLM and SGLang support these through their speculative decoding options.",
+          "zh": "草稿有几种类型：同一系列的较小模型；目标模型自身上的额外预测头（Medusa、EAGLE）；DeepSeek-V3 的多 token 预测模块；或者完全不用模型，而是从提示词中匹配 n-gram（“提示词查找”，prompt lookup），当输出会复制输入时效果很好，例如代码编辑。vLLM 和 SGLang 通过各自的推测解码选项支持这些方式。"
+        },
+        {
+          "id": "h173",
+          "type": "heading",
+          "level": 3,
+          "orig": "With sampling instead of greedy",
+          "zh": "用采样代替贪心"
+        },
+        {
+          "id": "p174",
+          "type": "paragraph",
+          "orig": "Engines usually sample, so “equal” becomes a coin flip. With q the draft’s probability for its token x and p the target’s:",
+          "zh": "引擎通常使用采样，因此“相等”变成了一次抛硬币。设 q 是草稿模型对其 token x 给出的概率，p 是目标模型的概率："
+        },
+        {
+          "id": "l175",
+          "type": "list_item",
+          "orig": "accept x with probability min(1, p(x) / q(x));",
+          "zh": "以概率 min(1, p(x) / q(x)) 接受 x；"
+        },
+        {
+          "id": "l176",
+          "type": "list_item",
+          "orig": "if rejected, sample a replacement from max(0, p − q), renormalized, and stop the round there.",
+          "zh": "如果被拒绝，从 max(0, p − q) 重新归一化后的分布中采样一个替代 token，并在此处结束这一轮。"
+        },
+        {
+          "id": "p177",
+          "type": "paragraph",
+          "orig": "This rule makes the output distribution exactly the target’s (Leviathan et al.; Chen et al.). Greedy is the special case in which both distributions put all their mass on one token.",
+          "zh": "这条规则使输出分布与目标模型的分布完全相同（Leviathan 等人；Chen 等人）。贪心是两者的分布都把全部概率质量放在一个 token 上的特例。"
+        },
+        {
+          "id": "h178",
+          "type": "heading",
+          "level": 2,
+          "orig": "Related ideas",
+          "zh": "相关思路"
+        },
+        {
+          "id": "l179",
+          "type": "list_item",
+          "orig": "Chunked prefill (Sarathi-Serve): split a long prompt’s prefill into chunks and mix them into steps with ongoing decodes.",
+          "zh": "分块预填充（Sarathi-Serve）：把长提示词的预填充切成若干块，并与正在进行的解码混合到同一步中。"
+        },
+        {
+          "id": "l180",
+          "type": "list_item",
+          "orig": "Prefix caching: requests with the same prefix (a system prompt, earlier chat turns, n samples of one prompt) reuse the same KV blocks; vLLM hashes full blocks, SGLang uses the radix tree above.",
+          "zh": "前缀缓存：具有相同前缀的请求（系统提示词、之前的对话轮次、同一提示词的 n 个采样）复用相同的 KV 块；vLLM 对完整块做哈希，SGLang 使用上文的基数树。"
+        },
+        {
+          "id": "l181",
+          "type": "list_item",
+          "orig": "Tensor parallelism splits KV heads: each GPU stores kv_heads / t heads. With more GPUs than KV heads, heads are duplicated. MLA has no heads to split, so engines use data-parallel attention instead: each GPU holds the full cache of its own requests.",
+          "zh": "张量并行会拆分 KV 头：每张 GPU 存储 kv_heads / t 个头。当 GPU 数量多于 KV 头数量时，头会被复制。MLA 没有可拆分的头，因此引擎改用数据并行注意力：每张 GPU 保存自己那部分请求的完整缓存。"
+        },
+        {
+          "id": "l182",
+          "type": "list_item",
+          "orig": "Prefill/decode disaggregation (DistServe, Splitwise): prefill on some GPUs, decode on others, and the KV cache is sent over the network in between.",
+          "zh": "预填充/解码分离（DistServe、Splitwise）：在一部分 GPU 上做预填充，在另一部分 GPU 上做解码，KV 缓存在两者之间通过网络传输。"
+        },
+        {
+          "id": "l183",
+          "type": "list_item",
+          "orig": "Vision-language models: image tokens occupy the cache like text tokens, so a few images can cost as much as thousands of words.",
+          "zh": "视觉语言模型：图像 token 和文本 token 一样占用缓存，因此几张图像的代价可能相当于数千个词。"
+        },
+        {
+          "id": "l184",
+          "type": "list_item",
+          "orig": "RL post-training: rollout engines share GPUs with the trainer, so their KV memory competes with training memory. Frameworks free the KV cache (and the inference weights) before each training step.",
+          "zh": "RL 后训练：采样轨迹引擎与训练器共享 GPU，因此它们的 KV 内存会与训练内存竞争。框架会在每个训练步骤之前释放 KV 缓存（以及推理权重）。"
+        },
+        {
+          "id": "h185",
+          "type": "heading",
+          "level": 2,
+          "orig": "Cheat sheet",
+          "zh": "速查表"
+        },
+        {
+          "id": "c186",
+          "type": "code",
+          "orig": "| Idea | What it does | Why |\n|---|---|---|\n| KV cache | store each token’s keys and values once | decode would otherwise recompute them every step |\n| Prefill | one large matmul per layer computes K and V for all prompt tokens; fills the cache | compute-bound, one big pass |\n| Decode | one query per step against the cache | memory-bound: reads weights and the cache |\n| Batching | many sequences share one read of the weights | throughput |\n| Continuous batching | rebuild the batch every step | no slots held by finished sequences |\n| PagedAttention | fixed blocks plus block tables | no fragmentation, free sharing, more sequences fit |\n| Token budget | KV pool sized at startup | one allocation, scheduler budget, fail fast |\n| GQA, MLA, FP8 KV | smaller bytes per token | more tokens fit |\n| MLA absorption | fold W_UK into the query and W_UV into the output | decode never rebuilds full K and V |\n| Speculative decoding | a cheap draft guesses k tokens, the target checks them in one pass | several tokens per memory-bound pass, same output |\n| RadixAttention (SGLang) | keep finished requests’ KV in a prefix tree | reuse across requests with shared prefixes |",
+          "zh": "| 思路 | 作用 | 原因 |\n|---|---|---|\n| KV 缓存 | 每个 token 的键和值只存储一次 | 否则解码每一步都要重新计算它们 |\n| 预填充 | 每层一次大型矩阵乘法，计算所有提示词 token 的 K 和 V；填充缓存 | 受计算限制，一次大规模传播 |\n| 解码 | 每步一个查询，针对缓存计算 | 受内存限制：读取权重和缓存 |\n| 批处理 | 许多序列共享一次权重读取 | 吞吐量 |\n| 连续批处理 | 每一步重建批次 | 已完成的序列不会占用槽位 |\n| PagedAttention | 固定大小的块加块表 | 没有碎片，共享免费，能容纳更多序列 |\n| token 预算 | KV 池在启动时确定大小 | 一次分配、调度器预算、快速失败 |\n| GQA、MLA、FP8 KV | 每个 token 的字节数更小 | 能容纳更多 token |\n| MLA 吸收 | 把 W_UK 吸收进查询，把 W_UV 吸收进输出 | 解码从不重建完整的 K 和 V |\n| 推测解码 | 廉价的草稿模型猜测 k 个 token，目标模型一次传播检查它们 | 一次受内存限制的传播产生多个 token，输出相同 |\n| RadixAttention（SGLang） | 把已完成请求的 KV 保留在前缀树中 | 在共享前缀的请求之间复用 |"
+        },
+        {
+          "id": "h187",
+          "type": "heading",
+          "level": 2,
+          "orig": "References",
+          "zh": "参考文献"
+        },
+        {
+          "id": "l188",
+          "type": "list_item",
+          "orig": "Vaswani et al., Attention Is All You Need, 2017. arXiv:1706.03762 (https://arxiv.org/abs/1706.03762)",
+          "zh": "Vaswani 等人，Attention Is All You Need，2017。arXiv:1706.03762 (https://arxiv.org/abs/1706.03762)"
+        },
+        {
+          "id": "l189",
+          "type": "list_item",
+          "orig": "Shazeer, Fast Transformer Decoding: One Write-Head is All You Need (MQA), 2019. arXiv:1911.02150 (https://arxiv.org/abs/1911.02150)",
+          "zh": "Shazeer，Fast Transformer Decoding: One Write-Head is All You Need（MQA），2019。arXiv:1911.02150 (https://arxiv.org/abs/1911.02150)"
+        },
+        {
+          "id": "l190",
+          "type": "list_item",
+          "orig": "Ainslie et al., GQA, 2023. arXiv:2305.13245 (https://arxiv.org/abs/2305.13245)",
+          "zh": "Ainslie 等人，GQA，2023。arXiv:2305.13245 (https://arxiv.org/abs/2305.13245)"
+        },
+        {
+          "id": "l191",
+          "type": "list_item",
+          "orig": "Yu et al., Orca: A Distributed Serving System for Transformer-Based Generative Models, OSDI 2022. usenix.org (https://www.usenix.org/conference/osdi22/presentation/yu)",
+          "zh": "Yu 等人，Orca: A Distributed Serving System for Transformer-Based Generative Models，OSDI 2022。usenix.org (https://www.usenix.org/conference/osdi22/presentation/yu)"
+        },
+        {
+          "id": "l192",
+          "type": "list_item",
+          "orig": "Kwon et al., Efficient Memory Management for Large Language Model Serving with PagedAttention, 2023. arXiv:2309.06180 (https://arxiv.org/abs/2309.06180)",
+          "zh": "Kwon 等人，Efficient Memory Management for Large Language Model Serving with PagedAttention，2023。arXiv:2309.06180 (https://arxiv.org/abs/2309.06180)"
+        },
+        {
+          "id": "l193",
+          "type": "list_item",
+          "orig": "Agrawal et al., Sarathi-Serve, 2024. arXiv:2403.02310 (https://arxiv.org/abs/2403.02310)",
+          "zh": "Agrawal 等人，Sarathi-Serve，2024。arXiv:2403.02310 (https://arxiv.org/abs/2403.02310)"
+        },
+        {
+          "id": "l194",
+          "type": "list_item",
+          "orig": "Zheng et al., SGLang (RadixAttention), 2023. arXiv:2312.07104 (https://arxiv.org/abs/2312.07104)",
+          "zh": "Zheng 等人，SGLang（RadixAttention），2023。arXiv:2312.07104 (https://arxiv.org/abs/2312.07104)"
+        },
+        {
+          "id": "l195",
+          "type": "list_item",
+          "orig": "Leviathan et al., Fast Inference from Transformers via Speculative Decoding, 2022. arXiv:2211.17192 (https://arxiv.org/abs/2211.17192)",
+          "zh": "Leviathan 等人，Fast Inference from Transformers via Speculative Decoding，2022。arXiv:2211.17192 (https://arxiv.org/abs/2211.17192)"
+        },
+        {
+          "id": "l196",
+          "type": "list_item",
+          "orig": "Chen et al., Accelerating Large Language Model Decoding with Speculative Sampling, 2023. arXiv:2302.01318 (https://arxiv.org/abs/2302.01318)",
+          "zh": "Chen 等人，Accelerating Large Language Model Decoding with Speculative Sampling，2023。arXiv:2302.01318 (https://arxiv.org/abs/2302.01318)"
+        },
+        {
+          "id": "l197",
+          "type": "list_item",
+          "orig": "Cai et al., Medusa, 2024. arXiv:2401.10774 (https://arxiv.org/abs/2401.10774)",
+          "zh": "Cai 等人，Medusa，2024。arXiv:2401.10774 (https://arxiv.org/abs/2401.10774)"
+        },
+        {
+          "id": "l198",
+          "type": "list_item",
+          "orig": "Li et al., EAGLE, 2024. arXiv:2401.15077 (https://arxiv.org/abs/2401.15077)",
+          "zh": "Li 等人，EAGLE，2024。arXiv:2401.15077 (https://arxiv.org/abs/2401.15077)"
+        },
+        {
+          "id": "l199",
+          "type": "list_item",
+          "orig": "Zhong et al., DistServe, 2024. arXiv:2401.09670 (https://arxiv.org/abs/2401.09670)",
+          "zh": "Zhong 等人，DistServe，2024。arXiv:2401.09670 (https://arxiv.org/abs/2401.09670)"
+        },
+        {
+          "id": "l200",
+          "type": "list_item",
+          "orig": "Patel et al., Splitwise, 2023. arXiv:2311.18677 (https://arxiv.org/abs/2311.18677)",
+          "zh": "Patel 等人，Splitwise，2023。arXiv:2311.18677 (https://arxiv.org/abs/2311.18677)"
+        },
+        {
+          "id": "l201",
+          "type": "list_item",
+          "orig": "DeepSeek-AI, DeepSeek-V2 (MLA), 2024. arXiv:2405.04434 (https://arxiv.org/abs/2405.04434)",
+          "zh": "DeepSeek-AI，DeepSeek-V2（MLA），2024。arXiv:2405.04434 (https://arxiv.org/abs/2405.04434)"
+        }
+      ]
+    },
+    {
+      "track": "cogsci",
+      "title_orig": "How to Use AI to Design a Liquid Glass UI That Doesn’t Look Like AI Slop",
+      "title_zh": "如何用 AI 设计出不像 AI 劣质品的液态玻璃 UI",
+      "source_platform": "X Article (via X)",
+      "author_name": "Douasa",
+      "author_handle": "@double_asa",
+      "original_url": "https://x.com/double_asa/status/2137569493551296690",
+      "canonical_url": "https://x.com/double_asa/status/2137569493551296690",
+      "published_at": "2026-12-28",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 239,
+        "bookmarks": 562,
+        "reposts": 14
+      },
+      "why_selected_zh": "过去24小时内书签最高的交互设计长文之一：约 3,000 词，用桌面玻璃、水滴和冰块等日常意象讲清液态玻璃界面的布局、层级、圆角与动效，562 书签、239 赞，不是教程盘点。",
+      "tldr_zh": [
+        "液态玻璃是一种拟物化：玻璃对应透镜效应带来的厚度与通透，液态对应交互时像水滴一样的形变；单个组件好看，不等于整体协调。",
+        "有深度感的界面先要变平：内容放在同一平面，靠网格、对齐、字号和间距分组；独立移动或可点击的元素才需要自己的一块玻璃，浮层上的文字和图标要考虑视觉重量与着色以保证易读。",
+        "圆角宜接近超椭圆和同心圆角；动效借鉴水滴的按压反馈、拖动拉伸、流动性与表面张力，让界面过渡时仍像同一块玻璃。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "Liquid Glass",
+          "term_zh": "液态玻璃",
+          "explanation_zh": "Apple 推出的界面材质，外观像有厚度的透明玻璃，交互时会像液体一样形变。",
+          "example_orig": "I think of Liquid Glass as a form of skeuomorphism."
+        },
+        {
+          "term_orig": "AI Slop",
+          "term_zh": "AI 劣质品",
+          "explanation_zh": "由 AI 批量生成、单个元素看似合格但整体缺乏设计和一致性的界面或内容。",
+          "example_orig": "the whole thing still looks like AI Slop"
+        },
+        {
+          "term_orig": "skeuomorphism",
+          "term_zh": "拟物化",
+          "explanation_zh": "让数字界面模仿现实物体的外观或物理特性，例如早期 iOS 模仿皮革和纸张。",
+          "example_orig": "Liquid Glass as a form of skeuomorphism"
+        },
+        {
+          "term_orig": "lensing",
+          "term_zh": "透镜效应",
+          "explanation_zh": "透过水滴或玻璃看物体时，图像被放大、边缘处弯曲移位的光学效果。",
+          "example_orig": "the same effect, known as lensing"
+        },
+        {
+          "term_orig": "superellipse",
+          "term_zh": "超椭圆",
+          "explanation_zh": "介于椭圆与矩形之间的曲线形状，拐角从直边逐渐过渡，作者认为它接近冰块融化后的自然圆角。",
+          "example_orig": "the way the corners of a superellipse curve"
+        },
+        {
+          "term_orig": "concentric corners",
+          "term_zh": "同心圆角",
+          "explanation_zh": "嵌套元素的圆角共享同一圆心，使两者之间的间隙在转弯处保持均匀。",
+          "example_orig": "I get a bit of that feeling with concentric corners."
+        },
+        {
+          "term_orig": "surface tension",
+          "term_zh": "表面张力",
+          "explanation_zh": "使液体趋向暴露更小表面积的力，作者借它解释两块玻璃合并与分离时的动效。",
+          "example_orig": "Surface tension is at work in both cases"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "There are plenty of good open-source Liquid Glass libraries out there. A single prompt is usually enough to get AI to pull one into your project. So why does each component look pretty convincing on its own, while the whole thing still looks like AI Slop?",
+          "zh": "市面上有不少优秀的开源液态玻璃（Liquid Glass）库。通常只要一条提示词，就足以让 AI 把其中一个引入你的项目。那么，为什么每个组件单独看都相当有说服力，整体却仍然像 AI 劣质品（AI Slop）？"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "I’ve seen plenty of tutorials on making a Liquid Glass button. I’ve seen far fewer on how to put those buttons, cards and panels together on a screen.",
+          "zh": "我见过很多制作液态玻璃按钮的教程，却很少见到讲解如何把这些按钮、卡片和面板组合到一个屏幕上的内容。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "I’ve designed quite a few Liquid Glass interfaces since last year. Most of what I’ve learned along the way went into QuotaView, the Mac app I’m working on. I’ll use a few everyday examples to walk you through it. I’ve also included my Liquid Glass Design Spec at the end, so you can give it to AI along with a description of the UI you have in mind.",
+          "zh": "从去年起，我设计了不少液态玻璃界面。一路上学到的大部分东西，都融入了我正在开发的 Mac 应用 QuotaView。我会用几个日常例子带你走一遍。文末还附上了我整理的液态玻璃设计规范（Liquid Glass Design Spec），你可以把它和你心中 UI 的描述一起交给 AI。"
+        },
+        {
+          "id": "i004",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham9hgEbEAAPCrR.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "The same grid appears to bend in different ways through glass controls of different shapes.  Apple · WWDC25",
+          "zh": "同一网格透过不同形状的玻璃控件时，看起来会以不同方式弯曲。  Apple · WWDC25"
+        },
+        {
+          "id": "h006",
+          "type": "heading",
+          "level": 2,
+          "orig": "01 Where I start with Liquid Glass",
+          "zh": "01 我从哪里开始理解液态玻璃"
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "When I’m working on a Liquid Glass UI, I keep coming back to one idea. Look at how things work in the real world.",
+          "zh": "做液态玻璃 UI 时，我总会回到一个想法：看看现实世界中的事物是如何运作的。"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "I think of Liquid Glass as a form of skeuomorphism. Early versions of iOS mimicked leather, wood grain, paper, even a whole bookshelf. So what exactly does Liquid Glass mimic?",
+          "zh": "我把液态玻璃看作拟物化（skeuomorphism）的一种形式。早期版本的 iOS 模仿皮革、木纹、纸张，甚至整个书架。那么，液态玻璃到底在模仿什么？"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "Put a drop of water on a sheet of glass with a newspaper underneath. Look through the drop and the letters appear a little larger. Near the edge, the strokes bend and shift. You can see the same effect, known as lensing, in this image from Apple’s demo.",
+          "zh": "在一张下面垫着报纸的玻璃板上放一滴水。透过水滴看，字母显得稍大一些。靠近边缘处，笔画会弯曲、移位。在这张来自 Apple 演示的图片中，你可以看到同样的效果，即透镜效应（lensing）。"
+        },
+        {
+          "id": "i010",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham9nVebYAAPrMa.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "Follow the edge of the yellow petal upward and notice where it appears as it passes behind the toolbar.  Apple · WWDC25",
+          "zh": "沿着黄色花瓣的边缘向上看，注意它经过工具栏后方时出现的位置。  Apple · WWDC25"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "You can still see the yellow flower clearly through the toolbar. The slight shift in the outline of the petal at the edge, along with that fine highlight, gives the glass a sense of thickness without losing its clarity.",
+          "zh": "透过工具栏，你仍然能清楚地看到那朵黄花。花瓣轮廓在边缘处的轻微偏移，加上那道细细的高光，让玻璃有了厚度感，却不失通透。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "What about the “liquid” part? Lift one end of the glass a little. As the drop starts to slide, it stretches out. When it comes to rest, it rounds up again. Watch the letters through the drop and you’ll see them distort as the drop changes shape.",
+          "zh": "那“液态”的部分呢？把玻璃的一端稍微抬起。水滴开始滑动时，会拉伸开来。停下来时，又会重新变圆。观察透过水滴看到的字母，你会发现它们随着水滴形状的变化而扭曲。"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "Now imagine that drop is the thumb of a slider. How would its shape change as you press, drag, and let go? What would happen to the part of the track you can see through it? When I design motion for Liquid Glass, I think about those two things together.",
+          "zh": "现在想象这滴水是滑块的滑钮。当你按下、拖动、松开时，它的形状会如何变化？透过它看到的那部分轨道又会发生什么？我设计液态玻璃的动效时，会把这两件事放在一起考虑。"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "Notice something else about that toolbar? Apple used just one piece of glass for all three buttons. Once you add text, numbers and charts, what needs a piece of glass of its own, and what can you lay out on a single plane like the contents of a newspaper?",
+          "zh": "你注意到那个工具栏的另一点了吗？Apple 为三个按钮只用了一块玻璃。一旦加入文字、数字和图表，什么需要单独一块玻璃，什么又可以像报纸上的内容一样排布在同一个平面上？"
+        },
+        {
+          "id": "h016",
+          "type": "heading",
+          "level": 2,
+          "orig": "02 A few basic principles",
+          "zh": "02 几条基本原则"
+        },
+        {
+          "id": "h017",
+          "type": "heading",
+          "level": 3,
+          "orig": "1. Flattening the layout",
+          "zh": "1. 让布局变平"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "The funny thing about designing an interface with a real sense of depth is that the first thing we do is make it flatter.",
+          "zh": "设计一个真正有深度感的界面，有趣之处在于，我们做的第一件事是让它变得更平。"
+        },
+        {
+          "id": "p019",
+          "type": "paragraph",
+          "orig": "In China in the 1990s, it was common to cover a wooden desk with a thick sheet of glass. People tucked family photos, newspapers, school timetables and scraps of paper with phone numbers under it. The glass held them all flat on the same plane. The pen, enamel mug and coin sitting on top formed another layer.",
+          "zh": "20 世纪 90 年代的中国，人们常在木桌上盖一块厚玻璃。人们把家庭照片、报纸、课程表和写着电话号码的纸片塞在玻璃下面。玻璃把它们都压平在同一个平面上。放在玻璃上面的钢笔、搪瓷杯和硬币则构成了另一层。"
+        },
+        {
+          "id": "i020",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham9rzIbcAAt5mj.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p021",
+          "type": "paragraph",
+          "orig": "I take much the same approach to Liquid Glass. I keep content that belongs together on one plane. Text, numbers, charts and images can all sit on the page as they would in print, with navigation and controls floating just above them.",
+          "zh": "我对液态玻璃采取大致相同的做法。我把属于同一组的内容放在同一个平面上。文字、数字、图表和图像都可以像印刷品那样放在页面上，而导航和控件则浮在它们上方一点的位置。"
+        },
+        {
+          "id": "i022",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham9uACacAAXljy.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "Viewed from the side, the sidebar and toolbar look like two pieces of glass resting on paper.  Apple · WWDC25",
+          "zh": "从侧面看，侧边栏和工具栏就像放在纸上的两块玻璃。  Apple · WWDC25"
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "Take the usage screen for an individual agent in QuotaView. I started with a fairly typical bento layout. Remaining quota, token usage, estimated cost, account details and the activity heatmap each had its own card. The groups were easy to tell apart and everything lined up nicely. Then I put the whole page inside a Liquid Glass panel and realized I’d put a bunch of little pieces of glass inside a bigger piece of glass.",
+          "zh": "以 QuotaView 中单个智能体（agent）的用量界面为例。一开始，我用的是相当典型的便当盒式布局（bento layout）。剩余额度、token 用量、预估费用、账户详情和活动热力图，各自有一张卡片。各组很容易区分，所有东西也排列得很整齐。后来我把整个页面放进一个液态玻璃面板，才意识到自己是在一块更大的玻璃里放了一堆小玻璃片。"
+        },
+        {
+          "id": "p025",
+          "type": "paragraph",
+          "orig": "I removed most of the card backgrounds and borders, along with the text shadows and a few dividers. Once the figures and charts shared a single surface, the whole screen looked a lot cleaner.",
+          "zh": "我去掉了大部分卡片背景和边框，以及文字阴影和几条分隔线。当数字和图表共享同一个表面后，整个屏幕看起来干净了许多。"
+        },
+        {
+          "id": "i026",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham92D1agAAgOtW.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "The usage screen before and after the redesign.  QuotaView",
+          "zh": "重新设计前后的用量界面。  QuotaView"
+        },
+        {
+          "id": "h028",
+          "type": "heading",
+          "level": 3,
+          "orig": "2. Layout",
+          "zh": "2. 布局"
+        },
+        {
+          "id": "p029",
+          "type": "paragraph",
+          "orig": "Now that we’ve taken away the cards and flattened everything out, how do we make it clear at a glance what belongs together and what matters most on the screen?",
+          "zh": "既然我们已经去掉卡片、把一切压平，怎样才能让人一眼看出哪些内容属于一组，以及屏幕上什么最重要？"
+        },
+        {
+          "id": "p030",
+          "type": "paragraph",
+          "orig": "Even if you can’t read Chinese, you can probably pick out the lead story in the newspaper under the glass and tell which columns go with it.",
+          "zh": "即使你看不懂中文，大概也能找出玻璃下报纸的头条，并分辨哪些栏目与它相关。"
+        },
+        {
+          "id": "p031",
+          "type": "paragraph",
+          "orig": "This is where I like to borrow from print design, particularly the use of grids in Swiss Style posters. (https://posterhouse.org/exhibition/the-swiss-grid/)",
+          "zh": "在这里，我喜欢借鉴平面印刷设计，尤其是瑞士风格海报中网格的用法。(https://posterhouse.org/exhibition/the-swiss-grid/)"
+        },
+        {
+          "id": "p032",
+          "type": "paragraph",
+          "orig": "Take a simple three-column grid. The text flows from column to column, a photo might span two columns and a headline might stretch across all three. Trace the edges of the columns up the page and you’ll see how the photos and headlines line up with them.",
+          "zh": "以一个简单的三栏网格为例。文字从一栏流到下一栏，一张照片可能横跨两栏，一个标题可能横贯三栏。沿着各栏的边缘向上追溯，你会看到照片和标题是如何与它们对齐的。"
+        },
+        {
+          "id": "p033",
+          "type": "paragraph",
+          "orig": "Ever noticed how much space there is above and below a subheading? A subheading usually sits a little closer to the paragraph below it than to the one above. The spacing alone tells you which paragraph it belongs with. (https://www.w3.org/WAI/tips/designing/#use-headings-and-spacing-to-group-related-content)",
+          "zh": "你有没有注意过小标题上下留有多少空间？小标题通常离下面的段落比离上面的段落稍近一些。仅凭间距，就能知道它属于哪个段落。(https://www.w3.org/WAI/tips/designing/#use-headings-and-spacing-to-group-related-content)"
+        },
+        {
+          "id": "i034",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham-EeSa4AEPI-B.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "The same three-column grid in QuotaView. The progress bar spans all three columns, and each figure below gets one column. The dashed lines mark the shared left edge and the baseline of the numbers.",
+          "zh": "QuotaView 中同样的三栏网格。进度条横跨三栏，下面的每个数字各占一栏。虚线标出了共同的左边缘和数字的基线。"
+        },
+        {
+          "id": "p036",
+          "type": "paragraph",
+          "orig": "Try hiding the card backgrounds, borders, shadows and dividers in your own UI. Can you still tell what’s most important and what goes together? If a few groups run together, try adjusting the alignment, type size, weight and spacing first. On a dense screen with little room to spare, a well-placed divider still works just fine.",
+          "zh": "试着在你自己的 UI 中隐藏卡片背景、边框、阴影和分隔线。你还能分辨什么最重要、什么属于一组吗？如果有几组内容混在一起，先试着调整对齐、字号、字重和间距。在空间所剩无几的密集屏幕上，一条位置得当的分隔线仍然完全可行。"
+        },
+        {
+          "id": "h037",
+          "type": "heading",
+          "level": 3,
+          "orig": "3. Layers",
+          "zh": "3. 层级"
+        },
+        {
+          "id": "p038",
+          "type": "paragraph",
+          "orig": "So the text, images and charts are all under the glass. Where does that leave the buttons, sliders and floating panels you need to interact with?",
+          "zh": "那么，文字、图像和图表都在玻璃下面。那些你需要与之交互的按钮、滑块和浮动面板，又该放在哪里？"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "Suppose a newspaper clipping under the glass shows a video player with a big play button in the middle. You recognize it instantly, but it probably wouldn’t occur to you to press it. It’s part of the clipping, just like the words and photos around it.",
+          "zh": "假设玻璃下面的一张报纸剪报上有一个视频播放器，中间有一个大大的播放按钮。你一眼就能认出它，但大概不会想到去按它。它是剪报的一部分，就像周围的文字和照片一样。"
+        },
+        {
+          "id": "p040",
+          "type": "paragraph",
+          "orig": "Now put a coin on the glass. You know you can pick it up and slip it in your pocket. Put that same coin under the glass and the first thing you’ll do is lift the glass. It’s the same coin. Just moving it changes what you reach for.",
+          "zh": "现在把一枚硬币放在玻璃上。你知道可以把它拿起来放进口袋。把同一枚硬币放到玻璃下面，你首先会做的就是掀起玻璃。这是同一枚硬币，只是移动了位置，就改变了你会伸手去拿什么。"
+        },
+        {
+          "id": "p041",
+          "type": "paragraph",
+          "orig": "Take another look at the before-and-after image. I kept the account and quota reset card on the right for a reason. Hover over it and the whole card lifts slightly, so you can tell you can click anywhere on it to open the quota reset screen.",
+          "zh": "再看看那张重新设计前后的对比图。我把账户与额度重置卡片留在右侧是有原因的。鼠标悬停在上面时，整张卡片会稍微抬起，这样你就知道可以点击卡片上的任何位置来打开额度重置界面。"
+        },
+        {
+          "id": "p042",
+          "type": "paragraph",
+          "orig": "In this recording, all the cards start out on the same plane. As I drag Antigravity over Codex, you can tell at a glance which card I’ve picked up and which one is still sitting on the desk.",
+          "zh": "在这段录屏中，所有卡片一开始都在同一个平面上。当我把 Antigravity 拖到 Codex 上方时，你一眼就能看出哪张卡片被我拿了起来，哪张仍然放在桌面上。"
+        },
+        {
+          "id": "i043",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137448561306746880/img/lkhB6n1MBLVlYIqW.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p044",
+          "type": "paragraph",
+          "orig": "Watch what happens to the green ring at the edge of the glass as the cards overlap.  QuotaView screen recording, dragged slowly for clarity",
+          "zh": "注意卡片重叠时，玻璃边缘的绿色圆环发生了什么变化。  QuotaView 屏幕录制，为便于看清而放慢了拖动速度"
+        },
+        {
+          "id": "p045",
+          "type": "paragraph",
+          "orig": "So when does an element need its own piece of glass?",
+          "zh": "那么，一个元素什么时候需要自己的一块玻璃？"
+        },
+        {
+          "id": "p046",
+          "type": "paragraph",
+          "orig": "Remember the three buttons in Apple’s demo? Each does something different, but together they form a single toolbar, so it makes sense for them to share one piece of glass. The reset card flips over when you click it, and you can drag any of the cards on the overview screen to change their order. Each card moves independently, so it makes sense to give each one its own piece of glass.",
+          "zh": "还记得 Apple 演示中的三个按钮吗？它们各自做不同的事，但合在一起构成一个工具栏，所以让它们共用一块玻璃是合理的。重置卡片在点击时会翻转，概览界面上的任何卡片都可以拖动以改变顺序。每张卡片都独立移动，所以给每张卡片各自一块玻璃是合理的。"
+        },
+        {
+          "id": "h047",
+          "type": "heading",
+          "level": 3,
+          "orig": "4. The visual weight of text and icons",
+          "zh": "4. 文字与图标的视觉重量"
+        },
+        {
+          "id": "p048",
+          "type": "paragraph",
+          "orig": "So far we’ve been talking about what goes on top of the glass and what goes underneath it. We’ve taken one thing for granted, though. There’s a solid wooden desk under the glass. What if we took the desk away?",
+          "zh": "到目前为止，我们讨论的是什么放在玻璃上面、什么放在玻璃下面。不过，有一件事我们一直视为理所当然：玻璃下面有一张实心木桌。如果把桌子拿走呢？"
+        },
+        {
+          "id": "p049",
+          "type": "paragraph",
+          "orig": "I ran into this when I was designing QuotaView. The information in the floating panel moves with the glass. I have no way of knowing whether your wallpaper, a web page or a screen full of code will be behind it.",
+          "zh": "我在设计 QuotaView 时遇到了这个问题。浮动面板中的信息会随玻璃一起移动。我无法知道它背后是你的壁纸、一个网页，还是满屏代码。"
+        },
+        {
+          "id": "p050",
+          "type": "paragraph",
+          "orig": "Remember the phone number on that scrap of paper? You could read it just fine with the newspaper underneath. Copy it onto a sheet of clear film and put it back in the same spot, and the digits get lost in the newsprint.",
+          "zh": "还记得那张纸片上的电话号码吗？下面垫着报纸时，你可以看得很清楚。把它抄到一张透明胶片上，再放回原来的位置，数字就会淹没在报纸的印刷字里。"
+        },
+        {
+          "id": "p051",
+          "type": "paragraph",
+          "orig": "That’s when I’ll make the type a little larger and heavier. As for icons, try drawing three stars of the same size on the film. Outline the first with a fine pen, use a thicker pen for the second and fill in the third. Lay the film back on the newspaper.",
+          "zh": "这时，我会把字体做得稍大、稍粗一些。至于图标，试着在胶片上画三个同样大小的星形。第一个用细笔勾勒轮廓，第二个用粗一些的笔，第三个则填满。再把胶片放回报纸上。"
+        },
+        {
+          "id": "i052",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham-NbRbAAAVU4G.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p053",
+          "type": "paragraph",
+          "orig": "All three stars take up the same amount of space in the layout, yet each has a different visual weight. If the first is hard to make out and the third draws too much attention, the second might be just right. You don’t have to use filled icons. With outline icons, I usually try increasing the stroke width a little first.",
+          "zh": "三个星形在布局中占据相同的空间，但各自的视觉重量不同。如果第一个难以辨认，而第三个又太抢眼，那么第二个可能刚刚好。你不一定要用填充图标。对于描边图标，我通常会先试着把描边稍微加粗一点。"
+        },
+        {
+          "id": "h054",
+          "type": "heading",
+          "level": 3,
+          "orig": "5. Clarity and legibility",
+          "zh": "5. 通透与易读"
+        },
+        {
+          "id": "p055",
+          "type": "paragraph",
+          "orig": "Of course, you can make white type as bold as you like and you’ll still have a hard time reading it on white paper. Try dragging a floating window with white text halfway across the boundary between a dark terminal and a white web page. The left half of a line is perfectly clear, while the right half has all but disappeared. The clearer the glass, the more obvious the problem.",
+          "zh": "当然，白色字体无论加粗到什么程度，放在白纸上仍然很难阅读。试着把一个带白色文字的浮动窗口拖到深色终端和白色网页的交界处，让它一半在这边、一半在那边。一行字的左半边非常清晰，右半边却几乎消失了。玻璃越通透，这个问题就越明显。"
+        },
+        {
+          "id": "i056",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham-UAubQAAJACu.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p057",
+          "type": "paragraph",
+          "orig": "Apple added a Tinted option for Liquid Glass in iOS 26.1 and made it a slider in iOS 27. The farther I drag it to the right, the easier the text is to read. Past a certain point, though, I start to lose the very quality I like about the glass.",
+          "zh": "Apple 在 iOS 26.1 中为液态玻璃加入了“着色”（Tinted）选项，并在 iOS 27 中把它做成了滑块。我把它越往右拖，文字就越容易阅读。但超过某个点之后，我开始失去玻璃身上我最喜欢的那种特质。"
+        },
+        {
+          "id": "p058",
+          "type": "paragraph",
+          "orig": "How do you keep the text legible without losing that clarity? That got me thinking about tinted windows and sunglasses.",
+          "zh": "怎样才能在保持文字易读的同时不失去那种通透感？这让我想到了有色车窗和太阳镜。"
+        },
+        {
+          "id": "p059",
+          "type": "paragraph",
+          "orig": "Take a pair of sunglasses with a white logo on one lens. Lay them on the newspaper, then move them onto the dark wood of the desk. You can still see the print and the wood grain through the lens, and the white logo stands out against both.",
+          "zh": "拿一副一边镜片上有白色标志的太阳镜。把它放在报纸上，再移到桌子的深色木面上。透过镜片，你仍然能看到印刷字和木纹，而白色标志在两种背景上都清晰突出。"
+        },
+        {
+          "id": "p060",
+          "type": "paragraph",
+          "orig": "I noticed something similar in Apple’s demo of the new Siri. A pebble-shaped piece of Liquid Glass floats at the top of the screen. At the top, pure black blends into the Dynamic Island. Farther down, the black fades to a light tint and the colors underneath show through. The white text has a dark backing whether the screen behind it is light or dark.",
+          "zh": "我在 Apple 对新版 Siri 的演示中注意到了类似的东西。一块鹅卵石形状的液态玻璃浮在屏幕顶部。在最上方，纯黑与灵动岛（Dynamic Island）融为一体。再往下，黑色逐渐淡成浅浅的色调，下面的颜色透了出来。无论背后的屏幕是浅是深，白色文字都有深色衬底。"
+        },
+        {
+          "id": "i061",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham-ZHPbEAAg4uU.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p062",
+          "type": "paragraph",
+          "orig": "Through the same dark tint, you can see the streets on the map on the left and the colors of the photo on the right.  Apple · WWDC26",
+          "zh": "透过同样的深色着色，你可以看到左边地图上的街道，以及右边照片的色彩。  Apple · WWDC26"
+        },
+        {
+          "id": "p063",
+          "type": "paragraph",
+          "orig": "If you use SwiftUI, put this button over a photo. Move the photo around underneath it and see where the play icon gets hard to read. Try it with both .clear and .regular.",
+          "zh": "如果你使用 SwiftUI，把这个按钮放在一张照片上。在它下面移动照片，看看播放图标在哪里变得难以辨认。分别用 .clear 和 .regular 试一试。"
+        },
+        {
+          "id": "c064",
+          "type": "code",
+          "orig": "Button(action: { /* Play */ }) {\n    Image(systemName: \"play.fill\")\n        .frame(width: 64, height: 64)\n        .contentShape(Circle())\n}\n.buttonStyle(.plain)\n.glassEffect(\n    .clear.interactive(), in: Circle()\n)",
+          "zh": "Button(action: { /* Play */ }) {\n    Image(systemName: \"play.fill\")\n        .frame(width: 64, height: 64)\n        .contentShape(Circle())\n}\n.buttonStyle(.plain)\n.glassEffect(\n    .clear.interactive(), in: Circle()\n)"
+        },
+        {
+          "id": "p065",
+          "type": "paragraph",
+          "orig": "Here, .clear selects the clear material, .interactive() makes the glass respond to a press, and in: sets the shape. With the native Liquid Glass API, the system handles refraction. There’s no separate setting for the refractive index.",
+          "zh": "这里，.clear 选择透明材质，.interactive() 让玻璃对按压作出响应，in: 设置形状。使用原生液态玻璃 API 时，折射由系统处理，没有单独设置折射率的选项。"
+        },
+        {
+          "id": "h066",
+          "type": "heading",
+          "level": 2,
+          "orig": "03 Rounded corners",
+          "zh": "03 圆角"
+        },
+        {
+          "id": "p067",
+          "type": "paragraph",
+          "orig": "I made the play button in that last example round. What if we wanted a square button? For Liquid Glass, I particularly like the way the corners of a superellipse curve.",
+          "zh": "在上一个例子中，我把播放按钮做成了圆形。如果我们想要一个方形按钮呢？对于液态玻璃，我特别喜欢超椭圆（superellipse）拐角的那种曲线。"
+        },
+        {
+          "id": "p068",
+          "type": "paragraph",
+          "orig": "Liquid Glass takes its cues from the natural world. So what looks like a piece of Liquid Glass in real life? An ice cube.",
+          "zh": "液态玻璃从自然界汲取灵感。那么，现实生活中什么东西看起来像一块液态玻璃？一块冰。"
+        },
+        {
+          "id": "p069",
+          "type": "paragraph",
+          "orig": "Take a clear ice cube out of the freezer and set it on the glass covering the newspaper on that writing desk. Let it melt a little, then look straight down. The ice cube is still square, but all four corners have already started to round off.",
+          "zh": "从冰箱里拿出一块透明的冰块，放在那张写字台上盖着报纸的玻璃上。让它融化一会儿，然后垂直向下看。冰块仍然是方形的，但四个角已经开始变圆。"
+        },
+        {
+          "id": "p070",
+          "type": "paragraph",
+          "orig": "On an ordinary rounded rectangle, you can point to the exact spots where the four straight edges meet the four circular arcs. Try tracing the outline of the ice cube and it’s hard to say where a corner begins. What looks like a straight edge has already started to curve, ever so slightly. The closer you get to the corner, the more it bends. It looks like a naturally occurring superellipse.",
+          "zh": "在普通的圆角矩形上，你可以指出四条直边与四段圆弧相接的确切位置。试着描摹冰块的轮廓，却很难说清一个角从哪里开始。看起来笔直的边，其实已经开始极其轻微地弯曲。越靠近角，弯曲得越厉害。它看起来就像一个天然形成的超椭圆。"
+        },
+        {
+          "id": "i071",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham-mX3acAAE5hQ.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p072",
+          "type": "paragraph",
+          "orig": "The first two shapes use the same corner radius. The one on the right was drawn using the superellipse equation. Notice where each top edge starts to pull away from the dotted line.  Drawn in SwiftUI",
+          "zh": "前两个形状使用相同的圆角半径。右边那个是用超椭圆方程绘制的。注意每条顶边从哪里开始偏离虚线。  用 SwiftUI 绘制"
+        },
+        {
+          "id": "p073",
+          "type": "paragraph",
+          "orig": "Slide the ice cube slowly along a line of print. You can almost trace its outline just by watching where the letters start to bend and in which direction.",
+          "zh": "让冰块沿着一行印刷字慢慢滑动。只要观察字母从哪里开始弯曲、朝哪个方向弯曲，你几乎就能描出它的轮廓。"
+        },
+        {
+          "id": "p074",
+          "type": "paragraph",
+          "orig": "Put a white play icon in the middle of the ice cube. Looks a lot like a Liquid Glass button, doesn’t it?",
+          "zh": "在冰块中间放一个白色播放图标。看起来很像一个液态玻璃按钮，不是吗？"
+        },
+        {
+          "id": "p075",
+          "type": "paragraph",
+          "orig": "For a shape like that ice cube, try changing the outline of the play button to RoundedRectangle(cornerRadius: 18, style: .continuous). That uses the system’s built-in continuous corners. To draw the superellipse on the far right of the comparison, you can use the function below to calculate points along its outline. Try changing the exponent n from 2 to 4 and see how the shape changes.",
+          "zh": "对于冰块那样的形状，试着把播放按钮的轮廓改成 RoundedRectangle(cornerRadius: 18, style: .continuous)。这会使用系统内置的连续圆角（continuous corners）。要绘制对比图最右侧的超椭圆，可以用下面的函数计算其轮廓上的点。试着把指数 n 从 2 改到 4，看看形状如何变化。"
+        },
+        {
+          "id": "c076",
+          "type": "code",
+          "orig": "// t is in radians. Returns a point on the unit superellipse.\nfunc point(\n    _ t: Double, n: Double = 4\n) -> CGPoint {\n    let x = cos(t), y = sin(t)\n    let sum = pow(abs(x), n)\n            + pow(abs(y), n)\n    let r = pow(sum, -1 / n)\n    return CGPoint(\n        x: r * x, y: r * y\n    )\n}",
+          "zh": "// t is in radians. Returns a point on the unit superellipse.\nfunc point(\n    _ t: Double, n: Double = 4\n) -> CGPoint {\n    let x = cos(t), y = sin(t)\n    let sum = pow(abs(x), n)\n            + pow(abs(y), n)\n    let r = pow(sum, -1 / n)\n    return CGPoint(\n        x: r * x, y: r * y\n    )\n}"
+        },
+        {
+          "id": "p077",
+          "type": "paragraph",
+          "orig": "There’s something oddly satisfying about two things fitting together just right. I get a bit of that feeling with concentric corners.",
+          "zh": "两样东西严丝合缝地契合在一起，有一种奇妙的满足感。同心圆角（concentric corners）就给我一点这样的感觉。"
+        },
+        {
+          "id": "p078",
+          "type": "paragraph",
+          "orig": "In the photo of the desk, follow the narrow strip of wood around the front right corner of the glass. It stays about the same width all the way around. Now try giving a button tucked into the corner of a window the same corner radius as the window itself. The gap actually widens at the bend.",
+          "zh": "在那张桌子的照片中，沿着玻璃右前角周围那条窄窄的木边看。它绕过去的宽度始终大致相同。现在试着给一个嵌在窗口角落里的按钮设置与窗口本身相同的圆角半径。在转弯处，间隙实际上会变宽。"
+        },
+        {
+          "id": "i079",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ham-sWmaAAAFXMe.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p080",
+          "type": "paragraph",
+          "orig": "Follow the gap between the button and the window as it rounds the bottom-right corner.  Apple · WWDC25",
+          "zh": "沿着按钮与窗口之间的间隙，看它如何绕过右下角。  Apple · WWDC25"
+        },
+        {
+          "id": "h081",
+          "type": "heading",
+          "level": 2,
+          "orig": "04 Motion",
+          "zh": "04 动效"
+        },
+        {
+          "id": "p082",
+          "type": "paragraph",
+          "orig": "We’ve talked quite a bit about what gives the glass its look. Now for the “liquid” part. How do we make these elements move naturally?",
+          "zh": "我们已经谈了不少是什么赋予了玻璃这样的外观。现在来看“液态”的部分。怎样让这些元素自然地运动？"
+        },
+        {
+          "id": "p083",
+          "type": "paragraph",
+          "orig": "By now the ice cube on the desk has probably melted, leaving a small puddle on the glass and a few drops scattered around it.",
+          "zh": "这时，桌上的冰块大概已经融化，在玻璃上留下一小摊水，周围还散落着几滴水珠。"
+        },
+        {
+          "id": "h084",
+          "type": "heading",
+          "level": 3,
+          "orig": "1. Feedback",
+          "zh": "1. 反馈"
+        },
+        {
+          "id": "p085",
+          "type": "paragraph",
+          "orig": "Press gently on one of the drops. It spreads out around your fingertip before you even lift your finger. It’s easy to overlook this when designing a button. What we call a tap is actually two actions, pressing down and letting go.",
+          "zh": "轻轻按一下其中一滴水。在你抬起手指之前，它就已经在指尖周围摊开。设计按钮时，这一点很容易被忽略。我们所说的轻点，实际上是两个动作：按下和松开。"
+        },
+        {
+          "id": "p086",
+          "type": "paragraph",
+          "orig": "Watch the Share button in the clip below. The moment the finger touches it, the glass lights up and expands a little. Look closely and you’ll see the button stretch to the left or right with the finger, then spring back as the finger lifts.",
+          "zh": "观察下面片段中的“分享”按钮。手指一碰到它，玻璃就会亮起并稍微扩大。仔细看，你会发现按钮随着手指向左或向右拉伸，然后在手指抬起时弹回。"
+        },
+        {
+          "id": "i087",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137449236107268096/img/uC2jX5lzzFylZGej.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p088",
+          "type": "paragraph",
+          "orig": "Apple · WWDC25 · Meet Liquid Glass · 3:53 (https://developer.apple.com/videos/play/wwdc2025/219/?time=233)",
+          "zh": "Apple · WWDC25 · Meet Liquid Glass · 3:53 (https://developer.apple.com/videos/play/wwdc2025/219/?time=233)"
+        },
+        {
+          "id": "h089",
+          "type": "heading",
+          "level": 3,
+          "orig": "2. How a slider stretches as you drag it",
+          "zh": "2. 拖动时滑块如何拉伸"
+        },
+        {
+          "id": "p090",
+          "type": "paragraph",
+          "orig": "What if you slide your finger to one side while it’s still pressed down? Watch the drop as you drag it. The front moves with your finger while the back clings to the glass for a moment, stretching the drop out.",
+          "zh": "如果手指仍然按着，同时向一侧滑动呢？观察拖动时的水滴。前端跟着你的手指移动，后端则有一瞬间黏在玻璃上，于是水滴被拉长了。"
+        },
+        {
+          "id": "p091",
+          "type": "paragraph",
+          "orig": "Try watching the clip below twice. Follow the end of the blue track the first time and the outline of the glass thumb the second time. Say you’re using this slider to adjust the volume. The moment your finger stops, the volume should stay put. The glass around it can carry a little momentum and take a moment to settle.",
+          "zh": "试着把下面的片段看两遍。第一遍跟随蓝色轨道的末端，第二遍跟随玻璃滑钮的轮廓。假设你用这个滑块调节音量。手指一停，音量就应该保持不变。而它周围的玻璃可以带着一点惯性，稍过片刻再稳定下来。"
+        },
+        {
+          "id": "i092",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137449325211033601/img/p1Lqxb6oYng6U8HP.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p093",
+          "type": "paragraph",
+          "orig": "Apple · WWDC25 · Meet Liquid Glass · 4:24 (https://developer.apple.com/videos/play/wwdc2025/219/?time=264)",
+          "zh": "Apple · WWDC25 · Meet Liquid Glass · 4:24 (https://developer.apple.com/videos/play/wwdc2025/219/?time=264)"
+        },
+        {
+          "id": "h094",
+          "type": "heading",
+          "level": 3,
+          "orig": "3. Fluidity and surface tension",
+          "zh": "3. 流动性与表面张力"
+        },
+        {
+          "id": "p095",
+          "type": "paragraph",
+          "orig": "Move your fingers over to the little puddle. Spread the water out, then slowly draw it back together. The two shapes might look completely different, yet you’d recognize them as the same puddle.",
+          "zh": "把手指移到那小摊水上。把水摊开，再慢慢把它拢回来。两个形状可能看起来完全不同，但你仍会认出它们是同一摊水。"
+        },
+        {
+          "id": "p096",
+          "type": "paragraph",
+          "orig": "I borrow that fluidity when I design transitions between screens. Even when the two screens have different sizes, proportions and corner radii, I can imagine the glass turning to water for a moment, drawing in or spreading out as the content changes.",
+          "zh": "设计界面之间的过渡时，我会借用这种流动性。即使两个界面的尺寸、比例和圆角半径都不同，我也可以想象玻璃在一瞬间变成水，随着内容的变化而收缩或铺开。"
+        },
+        {
+          "id": "i097",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137449441942708224/img/ZDZlTGa74pvxqVwp.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p098",
+          "type": "paragraph",
+          "orig": "Switching between the usage and quota reset screens.  QuotaView screen recording",
+          "zh": "在用量界面和额度重置界面之间切换。  QuotaView 屏幕录制"
+        },
+        {
+          "id": "p099",
+          "type": "paragraph",
+          "orig": "Keep an eye on the reset card on the right. The size, layout and corner radii all change from one screen to the next. But your eye follows the same card as it flips over, so the glass around it still feels like the same piece.",
+          "zh": "留意右侧的重置卡片。从一个界面到下一个界面，尺寸、布局和圆角半径都发生了变化。但你的目光会跟随同一张卡片翻转，因此它周围的玻璃仍然感觉是同一块。"
+        },
+        {
+          "id": "p100",
+          "type": "paragraph",
+          "orig": "What happens when two pieces of glass come together or pull apart? For QuotaView’s island, I pictured the top edge of the screen as the puddle and the island as a drop beside it. As soon as the drop touches the puddle, the narrow bridge between them widens and the two merge. Pull the drop away and a thin thread of water stretches between them. When it breaks, both ends recoil. Surface tension is at work in both cases, drawing the water into a shape that exposes less of it to the air.",
+          "zh": "当两块玻璃合到一起或分开时，会发生什么？对于 QuotaView 的灵动岛式控件（island），我把屏幕顶边想象成那摊水，把这个控件想象成旁边的一滴水。水滴一碰到水摊，它们之间狭窄的连接处就会变宽，两者融为一体。把水滴拉开时，它们之间会拉出一条细细的水线。水线断开时，两端都会回缩。这两种情况下都是表面张力（surface tension）在起作用，把水拉成一个暴露在空气中的面积更小的形状。"
+        },
+        {
+          "id": "i101",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2137449537447018496/img/WXHNY3l_8y2dye4G.jpg",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "h102",
+          "type": "heading",
+          "level": 2,
+          "orig": "05 A final thought",
+          "zh": "05 最后一点想法"
+        },
+        {
+          "id": "p103",
+          "type": "paragraph",
+          "orig": "Back to the question I started with. If each component looks good on its own, why does the whole thing still look like AI Slop?",
+          "zh": "回到我一开始提出的问题。如果每个组件单独看都不错，为什么整体仍然像 AI 劣质品？"
+        },
+        {
+          "id": "p104",
+          "type": "paragraph",
+          "orig": "To put it simply, “glass” is how the material looks, and “liquid” is how it responds when you interact with it. Often the glass looks convincing on each individual component. It’s the way the pieces sit and move in relation to one another that feels off.",
+          "zh": "简单来说，“玻璃”是这种材质的外观，“液态”则是它在你与之交互时的响应方式。每个组件单独看，玻璃效果往往都很有说服力。问题出在各个部分彼此之间的摆放和运动方式上。"
+        },
+        {
+          "id": "p105",
+          "type": "paragraph",
+          "orig": "Think back to the writing desk. Slipping a report under the glass seems perfectly natural. Covering each group of numbers with its own little piece of glass and then laying a big sheet over the whole thing sounds odd even as I write it.",
+          "zh": "回想那张写字台。把一份报告塞到玻璃下面，显得十分自然。给每组数字各盖一块小玻璃，再在整体上面铺一大张玻璃，我写到这里都觉得奇怪。"
+        },
+        {
+          "id": "p106",
+          "type": "paragraph",
+          "orig": "Think back to the usage screen. Now you know what to ask the AI to change. Lay the figures out on a single plane, remove the extra card backgrounds and borders, and use spacing to group the numbers. Keep the reset card on the right. When I click it, have the glass panel draw in around the card as it flips over.",
+          "zh": "回想那个用量界面。现在你知道该让 AI 改什么了。把数字排布在同一个平面上，去掉多余的卡片背景和边框，用间距来分组这些数字。把重置卡片保留在右侧。当我点击它时，让玻璃面板在卡片翻转时向内收拢，包住这张卡片。"
+        },
+        {
+          "id": "p107",
+          "type": "paragraph",
+          "orig": "You’ll notice the result already looks a lot less like AI Slop, even though you never mentioned it once.",
+          "zh": "你会注意到，结果看起来已经不那么像 AI 劣质品了，尽管你一次都没有提到它。"
+        },
+        {
+          "id": "p108",
+          "type": "paragraph",
+          "orig": "I’ve included the Liquid Glass Design Spec I put together, with some of the settings I use for materials, corner radii, spacing and motion in native macOS apps. If you’d like to give it a try, start with a familiar scene from your own life. Describe what you have in mind and send it to the AI along with the spec. (https://github.com/Duoasa/Liquid-Glass-Design-Spec)",
+          "zh": "我附上了自己整理的液态玻璃设计规范，其中包含我在原生 macOS 应用中用于材质、圆角半径、间距和动效的一些设置。如果你想试一试，可以从你自己生活中熟悉的一个场景开始。描述你心中的样子，并把它和这份规范一起发给 AI。(https://github.com/Duoasa/Liquid-Glass-Design-Spec)"
+        }
+      ]
+    }
+  ],
+  "runner_ups": [
+    {
+      "edition_date": "2026-12-29",
+      "track": "ai",
+      "title": "WTF is T3?",
+      "source_platform": "X Article (via X)",
+      "author_name": "BREAD",
+      "author_handle": "@bread_",
+      "original_url": "https://x.com/bread_/status/2137574678013337684",
+      "canonical_url": "https://x.com/bread_/status/2137574678013337684",
+      "published_at": "2026-12-28",
+      "engagement": {
+        "likes": 322,
+        "bookmarks": 570,
+        "reposts": 17
+      },
+      "reason_short_zh": "过去 24 小时内约 1,900 词，区分模型、harness 与编排层，讲多智能体、worktree 与多机协作，570 书签、322 赞；但偏 T3 产品说明与个人配置清单，工程深度和重读价值不及 KV 缓存长文。"
+    },
+    {
+      "edition_date": "2026-12-29",
+      "track": "ai",
+      "title": "The Industrialization of Intelligence",
+      "source_platform": "X Article (via X)",
+      "author_name": "Abhishek Kumar",
+      "author_handle": "@abhishekpec",
+      "original_url": "https://x.com/abhishekpec/status/2137405199379480999",
+      "canonical_url": "https://x.com/abhishekpec/status/2137405199379480999",
+      "published_at": "2026-12-28",
+      "engagement": {
+        "likes": 170,
+        "bookmarks": 273,
+        "reposts": 39
+      },
+      "reason_short_zh": "过去 24 小时内约 4,500 词，从能源、资本与产业视角讨论智能的工业化及 2027 年的五个预测，273 书签、170 赞；但偏宏观产业与经济分析，不是软件工程实战。"
+    },
+    {
+      "edition_date": "2026-12-29",
+      "track": "cogsci",
+      "title": "This Is How I'd Learn All of Computer Science From Zero",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sriram",
+      "author_handle": "@aisolram",
+      "original_url": "https://x.com/aisolram/status/2137493815686783338",
+      "canonical_url": "https://x.com/aisolram/status/2137493815686783338",
+      "published_at": "2026-12-28",
+      "engagement": {
+        "likes": 68,
+        "bookmarks": 119,
+        "reposts": 10
+      },
+      "reason_short_zh": "过去 24 小时内约 3,700 词，给出从零自学计算机科学的顺序与学习方法，并说明 AI 时代为何仍需理解底层，119 书签、68 赞；学习路径价值高，但收藏量低于胜出篇。"
+    },
+    {
+      "edition_date": "2026-12-29",
+      "track": "cogsci",
+      "title": "Proof of Concept in 2026",
+      "source_platform": "X Article (via X)",
+      "author_name": "David Hoang",
+      "author_handle": "@davidhoang",
+      "original_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "published_at": "2026-12-28",
+      "engagement": {
+        "likes": 46,
+        "bookmarks": 53,
+        "reposts": 3
+      },
+      "reason_short_zh": "过去 24 小时内约 1,850 词，设计师 David Hoang 回顾 2026 年个人智能体、产品发现与设计角色的变化，53 书签、46 赞；偏年度回顾与往期导读，深度不及胜出篇。"
+    }
+  ]
+}

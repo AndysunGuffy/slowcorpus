@@ -1,5 +1,77 @@
 [
   {
+    "edition_date": "2026-12-29",
+    "track": "ai",
+    "title": "WTF is T3?",
+    "source_platform": "X Article (via X)",
+    "author_name": "BREAD",
+    "author_handle": "@bread_",
+    "original_url": "https://x.com/bread_/status/2137574678013337684",
+    "canonical_url": "https://x.com/bread_/status/2137574678013337684",
+    "published_at": "2026-12-28",
+    "reason_short_zh": "过去 24 小时内约 1,900 词，区分模型、harness 与编排层，讲多智能体、worktree 与多机协作，570 书签、322 赞；但偏 T3 产品说明与个人配置清单，工程深度和重读价值不及 KV 缓存长文。",
+    "engagement": {
+      "likes": 322,
+      "bookmarks": 570,
+      "reposts": 17
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-29",
+    "track": "ai",
+    "title": "The Industrialization of Intelligence",
+    "source_platform": "X Article (via X)",
+    "author_name": "Abhishek Kumar",
+    "author_handle": "@abhishekpec",
+    "original_url": "https://x.com/abhishekpec/status/2137405199379480999",
+    "canonical_url": "https://x.com/abhishekpec/status/2137405199379480999",
+    "published_at": "2026-12-28",
+    "reason_short_zh": "过去 24 小时内约 4,500 词，从能源、资本与产业视角讨论智能的工业化及 2027 年的五个预测，273 书签、170 赞；但偏宏观产业与经济分析，不是软件工程实战。",
+    "engagement": {
+      "likes": 170,
+      "bookmarks": 273,
+      "reposts": 39
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-29",
+    "track": "cogsci",
+    "title": "This Is How I'd Learn All of Computer Science From Zero",
+    "source_platform": "X Article (via X)",
+    "author_name": "Sriram",
+    "author_handle": "@aisolram",
+    "original_url": "https://x.com/aisolram/status/2137493815686783338",
+    "canonical_url": "https://x.com/aisolram/status/2137493815686783338",
+    "published_at": "2026-12-28",
+    "reason_short_zh": "过去 24 小时内约 3,700 词，给出从零自学计算机科学的顺序与学习方法，并说明 AI 时代为何仍需理解底层，119 书签、68 赞；学习路径价值高，但收藏量低于胜出篇。",
+    "engagement": {
+      "likes": 68,
+      "bookmarks": 119,
+      "reposts": 10
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-29",
+    "track": "cogsci",
+    "title": "Proof of Concept in 2026",
+    "source_platform": "X Article (via X)",
+    "author_name": "David Hoang",
+    "author_handle": "@davidhoang",
+    "original_url": "https://x.com/davidhoang/status/2137581970930679980",
+    "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
+    "published_at": "2026-12-28",
+    "reason_short_zh": "过去 24 小时内约 1,850 词，设计师 David Hoang 回顾 2026 年个人智能体、产品发现与设计角色的变化，53 书签、46 赞；偏年度回顾与往期导读，深度不及胜出篇。",
+    "engagement": {
+      "likes": 46,
+      "bookmarks": 53,
+      "reposts": 3
+    },
+    "ingested_article_id": null
+  },
+  {
     "edition_date": "2026-12-28",
     "track": "ai",
     "title": "The Hedonic Treadmill of Agentic Memory",

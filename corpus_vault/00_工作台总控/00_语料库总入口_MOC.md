@@ -9,10 +9,10 @@ tags:
 # 00 · InkCorpus 海外高质量双语语料库总控台 (MOC)
 
 > [!summary] 语料库实时状态
-> - **已入库精读长文**：**14** 篇（AI / Agent 工程 `7` 篇 ｜ 认知 / 教育 / 硬件交互 `7` 篇）
-> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `14` 篇
-> - **沉淀术语与地道表达**：**87** 条 → [[00_术语总索引]]
-> - **落选高分候选池**：共 `19` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
+> - **已入库精读长文**：**16** 篇（AI / Agent 工程 `8` 篇 ｜ 认知 / 教育 / 硬件交互 `8` 篇）
+> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `16` 篇
+> - **沉淀术语与地道表达**：**102** 条 → [[00_术语总索引]]
+> - **落选高分候选池**：共 `23` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
 
 ## 常用本地命令
 
@@ -27,6 +27,8 @@ corpus build-site      # 导出纯静态站点到 site_dist/（用于 Cloudflare
 
 | 日期 | 赛道 | 双语精读笔记 | 知乎专栏稿 | rM2 PDF | rM2 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-29 | 认知 | [[2026-12-29_认知_how-to-use-ai-to-design-a-liquid-gla]] | [[2026-12-29_认知_how-to-use-ai-to-design-a-liquid-gla_知乎稿]] | [[20261229-cogsci-how-to-use-ai-to-design-a-liquid-39ccc1-rm2.pdf]] | ⏳ 待同步 |
+| 2026-12-29 | AI | [[2026-12-29_AI_kv-cache-internals-pagedattention-ra]] | [[2026-12-29_AI_kv-cache-internals-pagedattention-ra_知乎稿]] | [[20261229-ai-kv-cache-internals-pagedattentio-d4e2c6-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-28 | 认知 | [[2026-12-28_认知_this-is-the-way-to-create-a-second-b]] | [[2026-12-28_认知_this-is-the-way-to-create-a-second-b_知乎稿]] | [[20261228-cogsci-this-is-the-way-to-create-a-seco-5d4cbc-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-28 | AI | [[2026-12-28_AI_endings-and-beginnings]] | [[2026-12-28_AI_endings-and-beginnings_知乎稿]] | [[20261228-ai-endings-and-beginnings-eff5df-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-27 | 认知 | [[2026-12-27_认知_from-design-systems-to-design-intell]] | [[2026-12-27_认知_from-design-systems-to-design-intell_知乎稿]] | [[20261227-cogsci-from-design-systems-to-design-in-63c65c-rm2.pdf]] | ⏳ 待同步 |
