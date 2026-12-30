@@ -1032,7 +1032,7 @@
   "needs_fulltext_fetch": false,
   "track_label": "认知科学 · 教育科技 · 硬件交互",
   "track_short": "认知",
-  "rm2_status": "synced",
+  "rm2_status": "pending",
   "pdf_rm2_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-rm2.pdf",
   "pdf_a4_url": "./pdfs/20261224-cogsci-you-don-t-need-another-ai-tool-y-7347bb-a4.pdf"
 }

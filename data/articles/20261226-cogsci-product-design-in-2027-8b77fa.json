@@ -1030,7 +1030,7 @@
   "needs_fulltext_fetch": false,
   "track_label": "认知科学 · 教育科技 · 硬件交互",
   "track_short": "认知",
-  "rm2_status": "synced",
+  "rm2_status": "pending",
   "pdf_rm2_url": "./pdfs/20261226-cogsci-product-design-in-2027-8b77fa-rm2.pdf",
   "pdf_a4_url": "./pdfs/20261226-cogsci-product-design-in-2027-8b77fa-a4.pdf"
 }
