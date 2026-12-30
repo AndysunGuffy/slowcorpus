@@ -1,5 +1,77 @@
 [
   {
+    "edition_date": "2026-12-30",
+    "track": "ai",
+    "title": "The Future of Agents Is Multiplayer",
+    "source_platform": "X Article (via X)",
+    "author_name": "Ameya",
+    "author_handle": "@ameyalambat",
+    "original_url": "https://x.com/ameyalambat/status/2137315564573847676",
+    "canonical_url": "https://x.com/ameyalambat/status/2137315564573847676",
+    "published_at": "2026-12-27",
+    "reason_short_zh": "约 1,400 词，讨论智能体走向多人协作的方向，54 书签、73 赞；发布于 7 天窗口内，但书签低于胜出篇，工程机制的展开也不及框架长文。",
+    "engagement": {
+      "likes": 73,
+      "bookmarks": 54,
+      "reposts": 3
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-30",
+    "track": "ai",
+    "title": "What Codex and Claude Code Forget When They Compact Context",
+    "source_platform": "X Article (via X)",
+    "author_name": "Echo Bi（AI research and development）",
+    "author_handle": "@Echo1111bBi",
+    "original_url": "https://x.com/Echo1111bBi/status/2138012158269239710",
+    "canonical_url": "https://x.com/Echo1111bBi/status/2138012158269239710",
+    "published_at": "2026-12-29",
+    "reason_short_zh": "过去 24 小时内约 4,900 词，分析 Codex 与 Claude Code 压缩上下文时如何丢失决策及其证据，紧扣上下文工程；但仅 3 书签、10 赞，且为他人分析的英文改编。",
+    "engagement": {
+      "likes": 10,
+      "bookmarks": 3,
+      "reposts": 0
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-30",
+    "track": "cogsci",
+    "title": "Who does an interface think you are?",
+    "source_platform": "X Article (via X)",
+    "author_name": "Derrick",
+    "author_handle": "@uxderrick",
+    "original_url": "https://x.com/uxderrick/status/2136187632040251520",
+    "canonical_url": "https://x.com/uxderrick/status/2136187632040251520",
+    "published_at": "2026-12-24",
+    "reason_short_zh": "约 1,300 词，从用户画像与界面假设出发讨论设计如何理解用户，29 书签、51 赞；主题贴近交互设计，但收藏量低于胜出篇。",
+    "engagement": {
+      "likes": 51,
+      "bookmarks": 29,
+      "reposts": 16
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-30",
+    "track": "cogsci",
+    "title": "The Gutenberg Parenthesis Is Closing",
+    "source_platform": "X Article (via X)",
+    "author_name": "JA Westenberg",
+    "author_handle": "@jawestenberg",
+    "original_url": "https://x.com/jawestenberg/status/2137319024027738132",
+    "canonical_url": "https://x.com/jawestenberg/status/2137319024027738132",
+    "published_at": "2026-12-27",
+    "reason_short_zh": "约 2,000 词，从柏拉图对书写的疑虑谈到大众读写能力的式微，26 书签、24 赞；偏文化与阅读史随笔，互动低于胜出篇。",
+    "engagement": {
+      "likes": 24,
+      "bookmarks": 26,
+      "reposts": 2
+    },
+    "ingested_article_id": null
+  },
+  {
     "edition_date": "2026-12-29",
     "track": "ai",
     "title": "WTF is T3?",
