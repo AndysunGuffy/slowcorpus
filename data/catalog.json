@@ -2,15 +2,93 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-30T09:21:54+08:00",
+  "generated_at": "2026-12-31T09:12:24+08:00",
   "stats": {
-    "total": 18,
-    "ai": 9,
-    "cogsci": 9,
+    "total": 20,
+    "ai": 10,
+    "cogsci": 10,
     "rm2_synced": 0,
-    "rm2_pending": 18
+    "rm2_pending": 20
   },
   "articles": [
+    {
+      "article_id": "20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e",
+      "edition_date": "2026-12-31",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
+      "title_orig": "This Is How I'd Learn All of Computer Science From Zero",
+      "title_zh": "如果从零开始，我会这样学完整的计算机科学",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sriram",
+      "author_handle": "@aisolram",
+      "original_url": "https://x.com/aisolram/status/2137493815686783338",
+      "canonical_url": "https://x.com/aisolram/status/2137493815686783338",
+      "published_at": "2026-12-28",
+      "source_lang": "en",
+      "word_count": 3733,
+      "reading_minutes": 17,
+      "fig_count": 7,
+      "meta_line": "3,733 words · 17 min · 7 Figures · EN ↔ ZH",
+      "search_blob": "This Is How I'd Learn All of Computer Science From Zero 如果从零开始，我会这样学完整的计算机科学 Sriram X Article (via X) 过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。 Cognition & Interfaces",
+      "engagement": {
+        "likes": 74,
+        "bookmarks": 132,
+        "reposts": 11
+      },
+      "why_selected_zh": "过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。",
+      "tldr_zh": [
+        "从零学习计算机科学，关键不是收集路线图，而是按“语言与数学、核心系统、现代层、工具习惯”的顺序，把被打乱的层次重新接起来。",
+        "项目应迫使学习者向下理解：微型 shell、聊天服务器或玩具语言，比只学会一个框架更能暴露下一层。",
+        "AI 可以用于解释和复习，但应先自己卡住；否则得到的是尚未理解的问题的答案，也看不出系统权衡。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e-a4.pdf",
+      "detail_url": "./data/articles/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e.json",
+      "reader_url": "./corpus/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/"
+    },
+    {
+      "article_id": "20261231-ai-the-hidden-cost-of-agentic-loops-544dc1",
+      "edition_date": "2026-12-31",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "track_editorial": "AI & Systems",
+      "title_orig": "The hidden cost of agentic loops",
+      "title_zh": "智能体循环的隐性成本",
+      "source_platform": "X Article (via X)",
+      "author_name": "Steve (Builder.io)",
+      "author_handle": "@Steve8708",
+      "original_url": "https://x.com/Steve8708/status/2138372693275922875",
+      "canonical_url": "https://x.com/Steve8708/status/2138372693275922875",
+      "published_at": "2026-12-30",
+      "source_lang": "en",
+      "word_count": 2202,
+      "reading_minutes": 10,
+      "fig_count": 14,
+      "meta_line": "2,202 words · 10 min · 14 Figures · EN ↔ ZH",
+      "search_blob": "The hidden cost of agentic loops 智能体循环的隐性成本 Steve (Builder.io) X Article (via X) 过去 24 小时内的 X 长文，约 2,200 词，94 个书签、49 个赞，书签高于点赞。文章用实测拆解长时间运行的智能体循环为何被缓存写入、压缩和重复启动拖高成本，并给出可执行的交接文件方案，贴合 Agent 工程实战。 AI & Systems",
+      "engagement": {
+        "likes": 49,
+        "bookmarks": 94,
+        "reposts": 3
+      },
+      "why_selected_zh": "过去 24 小时内的 X 长文，约 2,200 词，94 个书签、49 个赞，书签高于点赞。文章用实测拆解长时间运行的智能体循环为何被缓存写入、压缩和重复启动拖高成本，并给出可执行的交接文件方案，贴合 Agent 工程实战。",
+      "tldr_zh": [
+        "长时间运行的智能体循环里，真正昂贵的常常不是输出，而是缓存写入，以及反复重读仍留在对话中的旧日志。",
+        "降低频率、自动压缩或每次新开对话，都可能因为缓存失效或重新检索而让费用上升。",
+        "更稳妥的做法是每次启动新会话，并用固定说明文件加一份很短的状态交接，只带走下一次真正需要的内容。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20261231-ai-the-hidden-cost-of-agentic-loops-544dc1-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20261231-ai-the-hidden-cost-of-agentic-loops-544dc1-a4.pdf",
+      "detail_url": "./data/articles/20261231-ai-the-hidden-cost-of-agentic-loops-544dc1.json",
+      "reader_url": "./corpus/20261231-ai-the-hidden-cost-of-agentic-loops-544dc1/"
+    },
     {
       "article_id": "20261230-cogsci-is-ai-bad-at-design-or-are-you-t-b70ea6",
       "edition_date": "2026-12-30",
@@ -708,6 +786,78 @@
   ],
   "runner_ups": [
     {
+      "edition_date": "2026-12-31",
+      "track": "cogsci",
+      "title": "Proof of Concept in 2026",
+      "source_platform": "X Article (via X)",
+      "author_name": "David Hoang",
+      "author_handle": "@davidhoang",
+      "original_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "published_at": "2026-12-28",
+      "reason_short_zh": "约 1,900 词，82 个书签，回顾一年里的创造性智能与原型实践；与设计实践相关，但学习路径的系统性和书签都不及胜出篇。",
+      "engagement": {
+        "likes": 64,
+        "bookmarks": 82,
+        "reposts": 3
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-31",
+      "track": "ai",
+      "title": "Is Robot Learning Over?",
+      "source_platform": "X Article (via X)",
+      "author_name": "Chris Paxton",
+      "author_handle": "@chris_j_paxton",
+      "original_url": "https://x.com/chris_j_paxton/status/2138373648692007199",
+      "canonical_url": "https://x.com/chris_j_paxton/status/2138373648692007199",
+      "published_at": "2026-12-30",
+      "reason_short_zh": "约 3,700 词，211 个书签，讨论前沿模型是否正在取代机器人学习；互动更高，但更偏机器人研究方向判断，不如胜出篇贴近智能体工程实操。",
+      "engagement": {
+        "likes": 182,
+        "bookmarks": 211,
+        "reposts": 26
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-31",
+      "track": "ai",
+      "title": "Where Machine Learning Is Going in 2027",
+      "source_platform": "X Article (via X)",
+      "author_name": "Karan",
+      "author_handle": "@kmeanskaran",
+      "original_url": "https://x.com/kmeanskaran/status/2138240254524150074",
+      "canonical_url": "https://x.com/kmeanskaran/status/2138240254524150074",
+      "published_at": "2026-12-30",
+      "reason_short_zh": "约 1,500 词，54 个书签，讨论机器学习流程中哪些部分可以交给 AI、哪些必须由工程师判断；深度和书签都低于胜出篇。",
+      "engagement": {
+        "likes": 41,
+        "bookmarks": 54,
+        "reposts": 3
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2026-12-31",
+      "track": "cogsci",
+      "title": "The Death of the Beginner",
+      "source_platform": "X Article (via X)",
+      "author_name": "NAMAN RAJ",
+      "author_handle": "@thenamanraj",
+      "original_url": "https://x.com/thenamanraj/status/2138255126972244000",
+      "canonical_url": "https://x.com/thenamanraj/status/2138255126972244000",
+      "published_at": "2026-12-30",
+      "reason_short_zh": "过去 24 小时内约 3,000 词，讨论新手如何通过犯错和旁观专家获得判断力，学习议题很扎实，但只有 1 个书签，口碑不足以压过 7 天窗口里的高书签学习长文。",
+      "engagement": {
+        "likes": 10,
+        "bookmarks": 1,
+        "reposts": 0
+      },
+      "ingested_article_id": null
+    },
+    {
       "edition_date": "2026-12-30",
       "track": "ai",
       "title": "The Future of Agents Is Multiplayer",
@@ -831,25 +981,7 @@
         "bookmarks": 119,
         "reposts": 10
       },
-      "ingested_article_id": null
-    },
-    {
-      "edition_date": "2026-12-29",
-      "track": "cogsci",
-      "title": "Proof of Concept in 2026",
-      "source_platform": "X Article (via X)",
-      "author_name": "David Hoang",
-      "author_handle": "@davidhoang",
-      "original_url": "https://x.com/davidhoang/status/2137581970930679980",
-      "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
-      "published_at": "2026-12-28",
-      "reason_short_zh": "过去 24 小时内约 1,850 词，设计师 David Hoang 回顾 2026 年个人智能体、产品发现与设计角色的变化，53 书签、46 赞；偏年度回顾与往期导读，深度不及胜出篇。",
-      "engagement": {
-        "likes": 46,
-        "bookmarks": 53,
-        "reposts": 3
-      },
-      "ingested_article_id": null
+      "ingested_article_id": "20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e"
     },
     {
       "edition_date": "2026-12-28",

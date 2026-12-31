@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This Is How I&#39;d Learn All of Computer Science From Zero · Andy Sun · SlowCorpus</title>
+  <meta name="description" content="过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。">
+  <meta property="og:title" content="This Is How I&#39;d Learn All of Computer Science From Zero · Andy Sun · SlowCorpus">
+  <meta property="og:description" content="过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://slowcorpus.com/corpus/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/">  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=1798679544">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=1798679544" sizes="48x48 32x32 16x16">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=1798679544">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../../styles.css?v=1798679544">
+</head>
+<body>
+  <div id="localStudioBar" class="local-bar" hidden>
+    <div class="wrap row">
+      <span id="localStudioStatus">LOCAL STUDIO</span>
+      <span class="push"></span>
+      <button id="btnOpenIngest" type="button">+ Ingest URL</button>
+      <button id="btnSyncRm2" type="button">Sync rM2</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <main>
+<div id="controls" class="row">
+  <a href="../../corpus/">← Corpus</a>
+  <div class="tabs" role="group" aria-label="Bilingual reading modes">
+    <button type="button" data-mode="0" aria-pressed="true">左右双栏</button>
+    <button type="button" data-mode="1" aria-pressed="false">上下对照</button>
+    <button type="button" data-mode="2" aria-pressed="false">纯原文</button>
+    <button type="button" data-mode="3" aria-pressed="false">纯中文</button>
+  </div>
+  <button id="exportBtn" type="button">Export ↗</button>
+</div>
+
+<div class="grid reading">
+  <aside class="reading-toc" aria-label="Table of contents">
+    <small>Contents</small>
+    <button type="button" data-jump="0" aria-pressed="true">
+      01　Introduction
+    </button>
+    <button type="button" data-jump="1" aria-pressed="false">
+      02　The Set-Up
+    </button>
+    <button type="button" data-jump="2" aria-pressed="false">
+      03　The Fundamentals
+    </button>
+    <button type="button" data-jump="3" aria-pressed="false">
+      04　Pick One Language And Stay
+    </button>
+    <button type="button" data-jump="4" aria-pressed="false">
+      05　The Math That Earns Its Place
+    </button>
+    <button type="button" data-jump="5" aria-pressed="false">
+      06　The Core Systems
+    </button>
+    <button type="button" data-jump="6" aria-pressed="false">
+      07　The Operating System Is Lying To You
+    </button>
+    <button type="button" data-jump="7" aria-pressed="false">
+      08　Networks Lose Things
+    </button>
+    <button type="button" data-jump="8" aria-pressed="false">
+      09　How Text Becomes Action
+    </button>
+    <button type="button" data-jump="9" aria-pressed="false">
+      10　The Modern Layer
+    </button>
+    <button type="button" data-jump="10" aria-pressed="false">
+      11　The Toolkit
+    </button>
+    <button type="button" data-jump="11" aria-pressed="false">
+      12　The Shell
+    </button>
+    <button type="button" data-jump="12" aria-pressed="false">
+      13　Git, And Then GitHub
+    </button>
+    <button type="button" data-jump="13" aria-pressed="false">
+      14　Testing
+    </button>
+    <button type="button" data-jump="14" aria-pressed="false">
+      15　The Order I Would Follow
+    </button>
+    <button type="button" data-jump="15" aria-pressed="false">
+      16　The Full Shelf
+    </button>
+    <button type="button" data-jump="16" aria-pressed="false">
+      17　Conclusion
+    </button>
+    <button type="button" data-jump="17" aria-pressed="false">
+      18　Key Terms Lexicon
+    </button>
+  </aside>
+
+  <article id="essay" class="m0">
+    <small>2026.12.31　/　Cognition &amp; Interfaces</small>
+    <h1>This Is How I&#39;d Learn All of Computer Science From Zero</h1>
+    <div class="zh" lang="zh">如果从零开始，我会这样学完整的计算机科学</div>
+
+    <p class="mono essay-meta">
+      Sriram · X Article (via X)      · EN ↔ ZH · 3,733 words · 17 min
+      · <a class="link" href="https://x.com/aisolram/status/2137493815686783338" target="_blank" rel="noopener">Original essay ↗</a>
+    </p>
+
+    <div class="editorial-brief">
+      <small>Editorial Brief · 精读导言</small>
+      <p lang="zh">过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。</p>
+      <ul lang="zh">
+        <li>从零学习计算机科学，关键不是收集路线图，而是按“语言与数学、核心系统、现代层、工具习惯”的顺序，把被打乱的层次重新接起来。</li>
+        <li>项目应迫使学习者向下理解：微型 shell、聊天服务器或玩具语言，比只学会一个框架更能暴露下一层。</li>
+        <li>AI 可以用于解释和复习，但应先自己卡住；否则得到的是尚未理解的问题的答案，也看不出系统权衡。</li>
+      </ul>
+    </div>
+
+    <section id="s0" data-sec="0" class="essay-sec ">
+      <small>01</small>
+      <div class="pair pair-heading">
+        <h2>Introduction</h2>
+        <h2 lang="zh">引言</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Open a terminal, type a command, press Enter. A moment later, something appears on the screen.</p>
+          <p lang="zh">打开终端，输入一条命令，按下回车。片刻之后，屏幕上出现了一些东西。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Most of computer science is a careful answer to the question of what just happened.</p>
+          <p lang="zh">计算机科学的大部分内容，都是对“刚才发生了什么”这个问题的细致回答。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Almost nobody gets told that at the start. They get a roadmap with eighty boxes on it. They get operating systems in one semester, networks in another, compilers as the elective everyone warns them about, and a machine learning course that assumes they remember matrices.</p>
+          <p lang="zh">几乎没有人在一开始就被告知这一点。他们拿到的是一张有八十个格子的路线图。操作系统占一个学期，网络占另一个学期，编译原理是人人提醒你小心的选修课，还有一门假定你还记得矩阵的机器学习课。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>So they collect. The bookmark folder fills up. The textbook PDF opens to page 14, again, because that is where they stopped last time.</p>
+          <p lang="zh">于是他们开始收集。书签文件夹越来越满。教材 PDF 又打开到第 14 页，因为上次就是停在那里。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Maybe you have never written a line of code. Maybe you have shipped software for six years and still change the subject when someone says &#34;virtual memory.&#34; Either way, I doubt discipline is your problem. You were handed one story cut into nine pieces, and nobody mentioned that the pieces were shuffled.</p>
+          <p lang="zh">也许你从未写过一行代码。也许你已经交付了六年软件，但一有人说到“虚拟内存”（virtual memory），你仍然会岔开话题。无论哪种情况，我都不认为问题出在你的自律上。你拿到的是一个被切成九块的故事，却没有人告诉你这些碎片被打乱了顺序。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>So here is the order I would learn them in, if I were starting from zero today.</p>
+          <p lang="zh">所以，如果今天让我从零开始，下面就是我会采用的学习顺序。</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_001.png" alt="One keypress travels through all of this." loading="lazy">
+          <figcaption>
+            Figure 01 — <span class="cap-en has-zh">One keypress travels through all of this.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">一次按键会穿过这一切。</span>          </figcaption>
+        </figure>
+    </section>
+    <section id="s1" data-sec="1" class="essay-sec ">
+      <small>02</small>
+      <div class="pair pair-heading">
+        <h2>The Set-Up</h2>
+        <h2 lang="zh">准备工作</h2>
+      </div>
+
+        <div class="pair pair-highlight" tabindex="0">
+          <p>First, the uncomfortable number.</p>
+          <p lang="zh">首先，是那个令人不太舒服的数字。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Teach Yourself Computer Science, the best single guide I know to this territory, covers nine subjects and suggests 100 to 200 hours on each. At an hour a day, that is somewhere between two and a half and five years.</p>
+          <p lang="zh">Teach Yourself Computer Science 是我所知这一领域最好的单份指南。它涵盖九个科目，并建议每个科目投入 100 到 200 小时。按每天一小时计算，大约需要两年半到五年。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Better to hear that now than in month three, when you would probably decide you were slow.</p>
+          <p lang="zh">与其到第三个月才听到这件事——那时你大概会认定自己学得慢——不如现在就知道。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The payoff starts much sooner than that, though. Each layer explains something that has already annoyed you: why the app froze, why the total came out as 0.30000000000000004, why it worked on your machine and nowhere else.</p>
+          <p lang="zh">不过，回报开始得比这早得多。每一层都会解释一件已经让你烦过的事：应用为什么卡住，总数为什么会变成 0.30000000000000004，为什么它在你的机器上能运行、在别处却不行。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Then there is the question of how to study. Andrej Karpathy wrote a short post in 2020 on becoming an expert at anything, and it still gets passed around. Take on real projects and go deep, learning what you need when you need it. Explain what you learn in your own words. Compare yourself only to who you used to be.</p>
+          <p lang="zh">然后是如何学习的问题。Andrej Karpathy 在 2020 年写过一篇关于如何成为任何事情的专家的短文，至今仍被人们传来传去。接下真实项目并深入进去，在需要时再学所需的内容。用自己的话解释你学到的东西。只和过去的自己比较。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @karpathy.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @karpathy。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>People pushed back in the replies, arguing that learning from the bottom up has value too. I think both sides are right, and the way to satisfy both is to choose projects that force you downward. A to-do app will teach you a framework. A tiny shell, a chat server or a toy language will teach you computer science, because there is nowhere to hide from the layer below.</p>
+          <p lang="zh">有人在回复里反驳，认为自下而上的学习也有价值。我认为双方都对，而同时满足双方的办法，是选择那些会迫使你向下深入的项目。一个待办事项应用会教你一个框架。一个微型 shell、一个聊天服务器或一门玩具语言会教你计算机科学，因为在下一层前面无处可藏。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>And yes, there is the other question. Why learn any of this when a model can write the code?</p>
+          <p lang="zh">当然，还有另一个问题。既然模型能写代码，为什么还要学这些？</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Andrew Ng, who interviews AI engineers, answered it in 2025: &#34;Without understanding how computers work, you can&#39;t just &#39;vibe code&#39; your way to greatness.&#34; Ng&#39;s reasoning is that even if, say, 30 percent of computer science knowledge is now obsolete, the remaining 70 is what makes people productive.</p>
+          <p lang="zh">会面试 AI 工程师的 Andrew Ng 在 2025 年回答了这个问题：“如果不理解计算机如何工作，你不可能靠‘氛围编程’（vibe code）走向卓越。”Ng 的理由是，即使比如说 30% 的计算机科学知识已经过时，剩下的 70% 才是让人变得高效的部分。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @AndrewYNg.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @AndrewYNg。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>This essay is about the 70.</p>
+          <p lang="zh">这篇文章讲的就是那 70%。</p>
+        </div>
+    </section>
+    <section id="s2" data-sec="2" class="essay-sec ">
+      <small>03</small>
+      <div class="pair pair-heading">
+        <h2>The Fundamentals</h2>
+        <h2 lang="zh">基础</h2>
+      </div>
+
+    </section>
+    <section id="s3" data-sec="3" class="essay-sec ">
+      <small>04</small>
+      <div class="pair pair-heading">
+        <h2>Pick One Language And Stay</h2>
+        <h2 lang="zh">选定一门语言，并坚持下去</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Beginners lose months to the question of which language to learn. Pick Python if you want the gentlest start. Pick C if you want to see the machine sooner. Then stop reading comparison threads.</p>
+          <p lang="zh">初学者会在“该学哪门语言”这个问题上浪费几个月。如果你想要最温和的起点，选 Python。如果你想更早看见机器，选 C。然后别再看那些比较帖了。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>What you are learning is a small set of ideas that nearly every language shares: values, variables, conditions, loops, functions, and ways to organize data. The second language takes a fraction of the time the first one did, because by then you are mostly learning new spelling.</p>
+          <p lang="zh">你真正在学的，是几乎所有语言共有的一小套观念：值、变量、条件、循环、函数，以及组织数据的方式。第二门语言花的时间只是第一门的一小部分，因为到那时你主要是在学新的写法。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>AI has made this more true. In another post, Ng describes writing plenty of JavaScript with AI help despite being much stronger in Python. The syntax matters less now, Ng argues, but someone who doesn&#39;t understand arrays, dictionaries, caches and memory will get worse code out of the model.</p>
+          <p lang="zh">AI 让这一点更加成立。Ng 在另一篇帖子里说，尽管他的 Python 远强于 JavaScript，借助 AI 他最近写了很多 JavaScript。他认为，AI 辅助编程让具体的编程语言变得不那么重要，但一个不理解数组、字典、缓存和内存的人，从模型那里得到的代码会更差。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @AndrewYNg.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @AndrewYNg。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If you are starting from zero, take Harvard&#39;s CS50x. It is free, it is hard in a fair way, and it makes you write C before it hands you Python. When Python then does in one line what took you twenty, you know exactly what it is doing on your behalf.</p>
+          <p lang="zh">如果你从零开始，去学哈佛的 CS50x。它免费，难度公平，并且会先让你写 C，再把 Python 交给你。当 Python 用一行就完成你原先要写二十行的事情时，你清楚知道它替你做了什么。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If you already program for a living, learn the language you use one level deeper. Find out what it does with memory. Find out what happens when you pass a list into a function and change it there. Plenty of working developers have been burned by that one without ever learning why.</p>
+          <p lang="zh">如果你已经靠编程谋生，就把你正在用的语言再往深学一层。弄清它如何处理内存。弄清当你把一个列表传入函数并在那里修改它时，会发生什么。不少在职开发者都在这一点上吃过亏，却始终不知道原因。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Do the problem sets. Watching someone else code feels like progress in the same way that watching someone else exercise does.</p>
+          <p lang="zh">去做习题集。看别人写代码，感觉像是在进步，就像看别人锻炼一样。</p>
+        </div>
+    </section>
+    <section id="s4" data-sec="4" class="essay-sec ">
+      <small>05</small>
+      <div class="pair pair-heading">
+        <h2>The Math That Earns Its Place</h2>
+        <h2 lang="zh">值得投入的数学</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Math scares off more people than any other part of this, usually because of how it was taught to them at fifteen.</p>
+          <p lang="zh">数学吓退的人，比这部分内容里的任何其他部分都多，通常是因为他们十五岁时被教数学的方式。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You need less than you fear, and it comes in two servings. The first is discrete math: logic, sets, counting, proofs, graphs. This is the math of things that come in whole steps, which is what programs are made of. The second is linear algebra, probability and a little calculus, and it can wait until you reach machine learning.</p>
+          <p lang="zh">你需要的比你担心的少，而且它分成两份。第一份是离散数学：逻辑、集合、计数、证明、图。这是关于以整数步出现的事物的数学，而程序正是由这些事物构成的。第二份是线性代数、概率和一点微积分，它可以等到你进入机器学习时再学。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Here is why the first serving matters. Say you have a sorted list of a million names and want to find one. Checking them one by one could take a million steps. Open the list in the middle, throw away the half that can&#39;t contain the name, and repeat. You are done in about twenty.</p>
+          <p lang="zh">下面说明第一份为什么重要。假设你有一个已排序的、包含一百万个名字的列表，想找到其中一个。逐个检查可能需要一百万步。从列表中间打开，丢掉不可能包含该名字的那一半，然后重复。大约二十步你就完成了。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Make it a billion names and you need about thirty.</p>
+          <p lang="zh">如果变成十亿个名字，你大约需要三十步。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You can watch this happen. I built StackDecode, a free site for CS and AI students, so take my recommendation with that in mind. Its binary search page lets you type in your own sorted list and step through each cut.</p>
+          <p lang="zh">你可以亲眼看到这个过程。我做了 StackDecode，一个面向计算机科学和 AI 学生的免费网站，所以请带着这一点来看待我的推荐。它的二分查找页面允许你输入自己的已排序列表，并逐步查看每一次切割。</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_002.png" alt="Twenty cuts, and one name is left." loading="lazy">
+          <figcaption>
+            Figure 02 — <span class="cap-en has-zh">Twenty cuts, and one name is left.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">二十次切割之后，只剩下一个名字。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>A faster computer cannot buy you that. Only the idea can, and the study of such ideas is what people mean by algorithms.</p>
+          <p lang="zh">更快的计算机买不到这一点。只有这个想法可以，而研究这类想法的学科，就是人们所说的算法（algorithms）。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>For the discrete side, MIT&#39;s Mathematics for Computer Science is free, with lectures, a full textbook and problem sets. For algorithms, Steven Skiena&#39;s The Algorithm Design Manual reads like advice from someone who has had to use them. When you get to linear algebra, watch 3Blue1Brown&#39;s series first and calculate second.</p>
+          <p lang="zh">离散数学方面，MIT 的 Mathematics for Computer Science 是免费的，有讲座、完整教材和习题集。算法方面，Steven Skiena 的 The Algorithm Design Manual 读起来像是一个不得不实际使用算法的人给出的建议。学到线性代数时，先看 3Blue1Brown 的系列，再动手计算。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Study the math next to the code, a little each week. If you try to finish it before you allow yourself to build anything, you will quit.</p>
+          <p lang="zh">把数学和代码放在一起学，每周学一点。如果你试图在允许自己动手做任何东西之前先把数学学完，你会放弃。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If machine learning is where you are headed, Justin Skycak wrote a long post mapping the whole route from high school math to modern AI papers in four stages. Some of the resources in it are Skycak&#39;s own, and the post says so. The map is useful either way.</p>
+          <p lang="zh">如果你的目标是机器学习，Justin Skycak 写过一篇长文，把从高中数学到现代 AI 论文的整条路线分成四个阶段。其中有些资源是 Skycak 自己的，帖子里也说明了这一点。无论如何，这张地图都有用。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @justinskycak.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @justinskycak。</blockquote>
+        </div>
+    </section>
+    <section id="s5" data-sec="5" class="essay-sec ">
+      <small>06</small>
+      <div class="pair pair-heading">
+        <h2>The Core Systems</h2>
+        <h2 lang="zh">核心系统</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>In 2024 Rona Wang asked X for the best way to learn operating systems after missing the class in school. One of the most useful answers was a reading order: Operating Systems: Three Easy Pieces, then Computer Systems: A Programmer&#39;s Perspective. For complete beginners, it said to start with Nand2Tetris.</p>
+          <p lang="zh">2024 年，Rona Wang 在 X 上询问，在学校错过操作系统课之后，学习操作系统的最佳方式是什么。最有用的回答之一给出了一个阅读顺序：先读 Operating Systems: Three Easy Pieces，再读 Computer Systems: A Programmer&#39;s Perspective。对于完全的初学者，它建议从 Nand2Tetris 开始。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @rcx86.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @rcx86。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I would give the same answer, and I would start there even if you aren&#39;t a complete beginner.</p>
+          <p lang="zh">我会给出同样的回答，而且即使你不是完全的初学者，我也会从那里开始。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Nand to Tetris has you build a computer in simulation, beginning with a single kind of logic gate. You make the arithmetic unit, the memory, the processor, an assembler, and eventually enough software to run a game. The materials are free. Somewhere in the middle, the computer stops being magic, and it never goes back.</p>
+          <p lang="zh">Nand to Tetris 让你在模拟环境中建造一台计算机，从一种逻辑门开始。你做出算术单元、内存、处理器、汇编器，最终做出足以运行一个游戏的软件。材料是免费的。在中间某个时刻，计算机不再是魔法，而且再也回不到那种状态。</p>
+        </div>
+    </section>
+    <section id="s6" data-sec="6" class="essay-sec ">
+      <small>07</small>
+      <div class="pair pair-heading">
+        <h2>The Operating System Is Lying To You</h2>
+        <h2 lang="zh">操作系统在对你说谎</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Your laptop has a handful of processor cores and, right now, probably several hundred running processes.</p>
+          <p lang="zh">你的笔记本电脑有少数几个处理器核心，而此刻大概有几百个正在运行的进程。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Each one behaves as though it has the processor to itself and a private stretch of memory that nobody else can touch. Neither is true. The operating system pauses and resumes them so quickly that you never notice, and it hands every program a set of made-up memory addresses that get translated into real ones behind the scenes.</p>
+          <p lang="zh">每个进程都表现得好像它独占处理器，并且拥有一段别人碰不到的私有内存。这两点都不成立。操作系统以你察觉不到的速度暂停和恢复它们，并给每个程序一组虚构的内存地址，这些地址在幕后被翻译成真实地址。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>It is a very useful lie. It is the reason one crashed app doesn&#39;t take the others down with it.</p>
+          <p lang="zh">这是一个非常有用的谎言。正因如此，一个崩溃的应用不会把其他应用一起拖垮。</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_003.png" alt="Each app thinks it is alone." loading="lazy">
+          <figcaption>
+            Figure 03 — <span class="cap-en has-zh">Each app thinks it is alone.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">每个应用都以为自己独自占有整台计算机。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Operating Systems: Three Easy Pieces is free, funny, and organized around three ideas. Virtualization is the lie I just described. Concurrency is what goes wrong when two things happen at once, such as two threads adding one to the same counter and the total rising by only one. Persistence is how data survives when the power goes out.</p>
+          <p lang="zh">Operating Systems: Three Easy Pieces 免费、有趣，并围绕三个观念组织。虚拟化（virtualization）就是我刚才描述的那个谎言。并发（concurrency）是两件事同时发生时会出的问题，比如两个线程给同一个计数器加一，总数却只增加了一。持久化（persistence）是断电后数据如何保存下来。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Two words will come up on almost every page: process and thread. Alex Xu&#39;s short explanation of the difference is a good one to read before you start.</p>
+          <p lang="zh">几乎每一页都会出现两个词：进程（process）和线程（thread）。Alex Xu 对二者区别的简短解释，很适合在开始之前阅读。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @alexxubyte.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @alexxubyte。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Read it with a project open beside it: a tiny shell that reads a command, starts the program, and waits for it to finish. It is a weekend of work, and when it runs you will have rebuilt the thing you type into every day. If you want it broken into steps, StackDecode has a shell project guide.</p>
+          <p lang="zh">读它的时候，旁边打开一个项目：一个微型 shell，读取命令，启动程序，并等待它结束。这是一个周末的工作量，而当它运行起来时，你已经重建了自己每天都在输入的那个东西。如果你希望它被拆成步骤，StackDecode 有一份 shell 项目指南。</p>
+        </div>
+    </section>
+    <section id="s7" data-sec="7" class="essay-sec ">
+      <small>08</small>
+      <div class="pair pair-heading">
+        <h2>Networks Lose Things</h2>
+        <h2 lang="zh">网络会丢东西</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>The internet does not promise to deliver your data.</p>
+          <p lang="zh">互联网并不保证送达你的数据。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Packets get dropped. They show up twice, or in the wrong order. Everything that feels solid about the web is built on top of that mess by protocols that assume the worst.</p>
+          <p lang="zh">数据包会被丢弃。它们会重复出现，或者顺序错乱。网络上一切显得稳固的东西，都是由那些假定最坏情况的协议，建立在这团混乱之上的。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>When you visit a site, your computer first asks DNS to turn the name into an address. Then TCP opens a conversation, numbers what it sends, and resends whatever the other side never confirmed. TLS encrypts it. HTTP, the part most developers know, is a polite request riding on top of all that.</p>
+          <p lang="zh">当你访问一个网站时，你的计算机先请 DNS 把名称转换成地址。然后 TCP 开启一段对话，给它发送的内容编号，并重发对方从未确认收到的部分。TLS 负责加密。HTTP，也就是大多数开发者熟悉的那一层，是骑在这一切之上的一份礼貌请求。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>ByteByteGo&#39;s walkthrough of what happens when you type an address into a browser covers the same trip, one step at a time, right up to the page being drawn.</p>
+          <p lang="zh">ByteByteGo 关于“在浏览器里输入一个地址会发生什么”的讲解，覆盖了同一段旅程，一步一步，直到页面被绘制出来。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @bytebytego.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @bytebytego。</blockquote>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_004.png" alt="Networks lose things. TCP sends them again." loading="lazy">
+          <figcaption>
+            Figure 04 — <span class="cap-en has-zh">Networks lose things. TCP sends them again.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">网络会丢东西。TCP 会再发一次。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Once you can see those steps, &#34;the site is slow&#34; turns into a question you can investigate. It might be the name lookup. It might be the server. It might be plain distance, since a round trip between New York and London costs more than fifty milliseconds even at the speed of light through glass.</p>
+          <p lang="zh">一旦你能看见这些步骤，“网站很慢”就变成一个你可以调查的问题。可能是名称查找。可能是服务器。也可能只是距离，因为即使以光在玻璃中的速度，纽约和伦敦之间的一次往返也要五十多毫秒。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Computer Networking: A Top-Down Approach by Kurose and Ross is the standard textbook, and it starts from the applications you already use. For something friendlier, Julia Evans has free zines that explain networking in drawings. When you are ready to build, Beej&#39;s Guide to Network Programming will take you to a working chat server, and it is free too.</p>
+          <p lang="zh">Kurose 和 Ross 的 Computer Networking: A Top-Down Approach 是标准教材，并且从你已经在用的应用讲起。如果想要更友好的材料，Julia Evans 有一些免费的小册子，用图画解释网络。当你准备动手构建时，Beej&#39;s Guide to Network Programming 会带你做出一个能工作的聊天服务器，而且它也是免费的。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Then install Wireshark, load any page, and look at the packets. It is strange and slightly thrilling to see your own traffic go by.</p>
+          <p lang="zh">然后安装 Wireshark，加载任意页面，看看那些数据包。看见自己的流量经过，感觉奇怪，又有点令人兴奋。</p>
+        </div>
+    </section>
+    <section id="s8" data-sec="8" class="essay-sec ">
+      <small>09</small>
+      <div class="pair pair-heading">
+        <h2>How Text Becomes Action</h2>
+        <h2 lang="zh">文本如何变成行动</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Your code is a text file. The processor has never heard of it.</p>
+          <p lang="zh">你的代码是一个文本文件。处理器从未听说过它。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Something has to turn those characters into behavior, and that something is a compiler or an interpreter. Take 1 + 2 * 3. You know to multiply first. The machine only knows because a program split that line into pieces and arranged them into a tree, with the multiplication sitting underneath the addition.</p>
+          <p lang="zh">必须有某种东西把这些字符变成行为，而这种东西就是编译器（compiler）或解释器（interpreter）。以 1 + 2 * 3 为例。你知道要先做乘法。机器之所以知道，是因为有一个程序把这一行拆成片段，并排列成一棵树，乘法位于加法之下。</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_005.png" alt="Meaning has a shape." loading="lazy">
+          <figcaption>
+            Figure 05 — <span class="cap-en has-zh">Meaning has a shape.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">意义有形状。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>After that, languages go their own ways. C is usually turned into machine code before you run it. Python is compiled to a simpler set of instructions, called bytecode, which another program then carries out.</p>
+          <p lang="zh">在那之后，各种语言走上各自的路。C 通常在运行之前被转换成机器码。Python 被编译成一套更简单的指令，称为字节码（bytecode），再由另一个程序执行。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Compilers have a reputation as the scary elective, and one book has done a lot to fix it. Robert Nystrom&#39;s Crafting Interpreters is free to read online and walks you through building the same small language twice, first in Java and then in C. You type every line yourself. It is probably the most enjoyable technical book I could hand you.</p>
+          <p lang="zh">编译原理有着吓人选修课的名声，而有一本书为此做了很多补救。Robert Nystrom 的 Crafting Interpreters 可以在线免费阅读，并带你把同一门小语言构建两遍，先用 Java，再用 C。每一行都由你自己输入。它大概是我能交给你的最愉快的技术书。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If Java puts you off, you are not alone. Zack, who calls it the best programming book they have read, posted a guide to getting the most out of it. The main tip is to skip the Java and do the first half in a language you already like.</p>
+          <p lang="zh">如果 Java 让你却步，你并不孤单。Zack 称它是自己读过的最好的编程书，并发布了一份如何从中获得最大收益的指南。主要建议是跳过 Java，用你已经喜欢的语言完成前半部分。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @zack_overflow.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @zack_overflow。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You may never write a compiler at work. You will still read error messages differently, and the next time you need to handle a config file or a search query, you will recognize it as the same problem in a smaller size.</p>
+          <p lang="zh">你在工作中也许永远不会写编译器。但你仍会以不同的方式阅读错误信息，而下一次你需要处理配置文件或搜索查询时，你会认出那是同一个问题的较小版本。</p>
+        </div>
+    </section>
+    <section id="s9" data-sec="9" class="essay-sec ">
+      <small>10</small>
+      <div class="pair pair-heading">
+        <h2>The Modern Layer</h2>
+        <h2 lang="zh">现代层</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>This is where many people want to begin, and I understand why. AI is the loudest thing in the room.</p>
+          <p lang="zh">许多人想从这里开始，我理解原因。AI 是房间里最响的东西。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Underneath the noise, the core idea is plain. In ordinary programming you write the rules. In machine learning you supply examples and a way of measuring how wrong the answer is, and the computer adjusts a very large pile of numbers until it is less wrong.</p>
+          <p lang="zh">在喧闹之下，核心想法很朴素。在普通编程中，你写下规则。在机器学习中，你提供例子，以及一种衡量答案错得有多离谱的方法，计算机则调整一大堆数字，直到它错得少一些。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Do that at enormous scale, with the task of predicting the next chunk of text, and you have the foundation of a large language model.</p>
+          <p lang="zh">如果以巨大规模这样做，并把任务设为预测下一段文本，你就得到了大语言模型（large language model）的基础。</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_006.png" alt="Training, minus the mystery." loading="lazy">
+          <figcaption>
+            Figure 06 — <span class="cap-en has-zh">Training, minus the mystery.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">训练，去掉神秘感。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Everything earlier in this essay is in there. The numbers sit in matrices, which is your linear algebra. The nudging is calculus. The predictions are probabilities. Training on thousands of machines is an operating systems and networking problem wearing a more expensive jacket.</p>
+          <p lang="zh">这篇文章前面的一切都在其中。那些数字存放在矩阵里，这是你的线性代数。那种微调是微积分。那些预测是概率。在成千上万台机器上训练，则是穿着更昂贵外套的操作系统和网络问题。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Karpathy&#39;s Neural Networks: Zero to Hero is the course I would choose. It is free, it expects decent Python and some basic math, and it starts by building the learning machinery by hand before working up to a small GPT. If you would rather train something useful first and open the hood later, fast.ai&#39;s Practical Deep Learning goes in the opposite direction and is also free.</p>
+          <p lang="zh">Karpathy 的 Neural Networks: Zero to Hero 是我会选择的课程。它免费，要求不错的 Python 和一些基础数学，并且从手工构建学习机制开始，再逐步做到一个小型 GPT。如果你更愿意先训练一个有用的东西、稍后再打开引擎盖，fast.ai 的 Practical Deep Learning 走的是相反方向，而且同样免费。</p>
+        </div>
+        <div class="pair pair-highlight" tabindex="0">
+          <p>The one lecture I would not skip is the one where Karpathy builds a GPT from an empty file in just under two hours.</p>
+          <p lang="zh">有一堂课我不会跳过：Karpathy 在不到两小时里，从一个空文件构建出一个 GPT。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @karpathy.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @karpathy。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You won&#39;t follow all of it the first time. Watch it anyway, then come back after the math.</p>
+          <p lang="zh">第一次你不会全部听懂。还是看吧，等数学学完后再回来。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>As for the AI tools themselves, use them. Just be careful about the order. Try the problem first, get properly stuck, and then ask the model to explain what you missed. If you ask before you are stuck, you get an answer to a question you haven&#39;t understood yet.</p>
+          <p lang="zh">至于 AI 工具本身，尽管用。只是要注意顺序。先自己尝试这个问题，真正卡住之后，再请模型解释你漏掉了什么。如果你在卡住之前就去问，你得到的是一个你尚未理解的问题的答案。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Tech With Tim makes the same case in a full article on learning to program in the age of AI: struggle with it first, then use the model for explanations, hints and review.</p>
+          <p lang="zh">Tech With Tim 在一篇关于 AI 时代如何学习编程的完整文章里提出了同样的主张：先自己挣扎，再把模型用于解释、提示和复习。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @TechWithTimm.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @TechWithTimm。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Addy Osmani made a point about this that I keep returning to. Every system involves tradeoffs, and a coding agent will happily pick one for you. Your expertise is knowing what the options were and which one your system needs.</p>
+          <p lang="zh">Addy Osmani 对此提出过一个我反复想起的观点。每个系统都涉及权衡，而编码智能体会很乐意替你选一个。你的专业能力，在于知道有哪些选项，以及你的系统需要哪一个。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @addyosmani.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @addyosmani。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You can&#39;t catch a bad choice you didn&#39;t know was a choice.</p>
+          <p lang="zh">如果你不知道某件事曾经是一个选择，你就无法发现它选错了。</p>
+        </div>
+    </section>
+    <section id="s10" data-sec="10" class="essay-sec ">
+      <small>11</small>
+      <div class="pair pair-heading">
+        <h2>The Toolkit</h2>
+        <h2 lang="zh">工具箱</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>I have put this section late, but the habits in it belong in your first month. Few courses teach them properly. MIT students noticed the gap and made a free course called The Missing Semester, which was refreshed in 2026 and is worth every hour.</p>
+          <p lang="zh">我把这一节放得比较靠后，但其中的习惯应该出现在你的第一个月。很少有课程把它们教好。MIT 的学生注意到了这个缺口，做了一门免费课程 The Missing Semester，它在 2026 年更新过，值得投入每一个小时。</p>
+        </div>
+    </section>
+    <section id="s11" data-sec="11" class="essay-sec ">
+      <small>12</small>
+      <div class="pair pair-heading">
+        <h2>The Shell</h2>
+        <h2 lang="zh">Shell</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>The command line looks like a step backward until the first time you need to rename four hundred files.</p>
+          <p lang="zh">命令行看起来像是倒退，直到你第一次需要重命名四百个文件。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>It doesn&#39;t help that people use terminal, shell, prompt and command line as if they were one thing. Linux Handbook untangles the four in a single post.</p>
+          <p lang="zh">人们把 terminal、shell、prompt 和 command line 当作同一个东西来用，这一点也没有帮助。Linux Handbook 用一篇帖子把这四个概念理清了。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @LinuxHandbook.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @LinuxHandbook。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Its trick is that small programs can be connected. One lists, the next filters, the next sorts, the next counts, and you have built a tool nobody had to ship you. Learn it on Linux if you can, because the servers you eventually deploy to will very likely be running it. A virtual machine is fine, and so is WSL on Windows.</p>
+          <p lang="zh">它的诀窍在于小程序可以连接起来。一个负责列出，下一个负责过滤，再下一个负责排序，再下一个负责计数，于是你就做出了一个没有人必须交付给你的工具。如果可以，就在 Linux 上学习它，因为你最终部署到的服务器很可能运行着它。虚拟机可以，Windows 上的 WSL 也可以。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>William Shotts wrote The Linux Command Line for people who have never opened a terminal, and the PDF is free. Read a chapter, then spend the week refusing to use the mouse for whatever it covered.</p>
+          <p lang="zh">William Shotts 为从未打开过终端的人写了 The Linux Command Line，PDF 是免费的。读一章，然后在那一周里，凡是这一章讲过的事情，都拒绝使用鼠标。</p>
+        </div>
+    </section>
+    <section id="s12" data-sec="12" class="essay-sec ">
+      <small>13</small>
+      <div class="pair pair-heading">
+        <h2>Git, And Then GitHub</h2>
+        <h2 lang="zh">Git，然后是 GitHub</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Most people learn Git as five memorized commands and a prayer.</p>
+          <p lang="zh">大多数人把 Git 学成五条背下来的命令，外加一点祈祷。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>It gets much easier once you have the picture. A commit is a snapshot of your whole project that remembers which snapshot came before it. A branch is a movable label stuck to one of those snapshots. Nearly every confusing command is just moving labels around or adding a new snapshot.</p>
+          <p lang="zh">一旦你有了那幅图景，它就会容易得多。一次提交（commit）是整个项目的一张快照，并且记得它之前是哪一张快照。一个分支（branch）是贴在其中一张快照上的可移动标签。几乎每一条令人困惑的命令，都只是在移动标签，或者添加一张新快照。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Julia Evans drew this in 2018, and I still haven&#39;t seen it done better. Click through for the follow-ups on commits and HEAD.</p>
+          <p lang="zh">Julia Evans 在 2018 年画出了这一点，我至今没有见过更好的画法。点进去可以看关于提交和 HEAD 的后续内容。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @b0rk.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @b0rk。</blockquote>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_007.png" alt="Branches are sticky notes." loading="lazy">
+          <figcaption>
+            Figure 07 — <span class="cap-en has-zh">Branches are sticky notes.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">分支就像便利贴。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Spend an evening with Learn Git Branching, which lets you watch that picture move, and keep Pro Git around as the free reference.</p>
+          <p lang="zh">花一个晚上使用 Learn Git Branching，它让你看着那幅图景动起来，并把 Pro Git 留在手边作为免费参考。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>GitHub is a separate thing, a place to host those snapshots and work on them with other people. Its Hello World guide doesn&#39;t need the command line. Put your projects there from the first week, including the ugly ones. Then read other people&#39;s code. Reading good code is the most neglected exercise in this field.</p>
+          <p lang="zh">GitHub 是另一回事，它是托管这些快照并与他人一起处理它们的地方。它的 Hello World 指南不需要命令行。从第一周起就把你的项目放上去，包括那些难看的。然后去读别人的代码。阅读好代码，是这个领域最被忽视的练习。</p>
+        </div>
+    </section>
+    <section id="s13" data-sec="13" class="essay-sec ">
+      <small>14</small>
+      <div class="pair pair-heading">
+        <h2>Testing</h2>
+        <h2 lang="zh">测试</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>A program you ran once and liked has been tested once.</p>
+          <p lang="zh">一个你运行过一次并且觉得不错的程序，只被测试过一次。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Software testing means writing down what you believe your code does, in a form the computer can check every time you change something. Start with one function and three inputs: an ordinary one, an empty one, and one that is a bit rude. When you find a bug, write the test that fails because of it, and only then fix it.</p>
+          <p lang="zh">软件测试意味着把你认为代码会做什么写下来，写成计算机在你每次修改时都能检查的形式。从一个函数和三个输入开始：一个普通的，一个空的，以及一个有点不讲理的。当你发现一个 bug 时，先写出那个会因此失败的测试，然后再修复它。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>In Python, pytest makes this almost pleasant.</p>
+          <p lang="zh">在 Python 中，pytest 让这件事几乎变得愉快。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Writing the test before the code feels backward to nearly everyone at first. Kent Beck, who made test-driven development popular, has an exercise for exactly that: change your code, write a test that needs the change, undo everything, then do it again with the test first.</p>
+          <p lang="zh">先写测试再写代码，一开始几乎让所有人都觉得反了。让测试驱动开发（test-driven development）流行起来的 Kent Beck，正好为此准备了一个练习：修改你的代码，写一个需要这项修改的测试，撤销全部改动，然后再以测试先行的方式重做一遍。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @KentBeck.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @KentBeck。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Google has published an account of its own conversion. Around 2005, the team behind its search web server was in trouble, and at one point more than 80 percent of its releases had bugs bad enough to be rolled back. They made tests mandatory for new code. Within a year, emergency releases fell by half, even as the number of changes hit new highs.</p>
+          <p lang="zh">Google 发布过它自己转变过程的记录。大约在 2005 年，负责其搜索 Web 服务器的团队陷入困境，一度超过 80% 的发布带有严重到必须回滚的 bug。他们规定新代码必须有测试。一年之内，紧急发布减少了一半，尽管变更数量创下新高。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>That chapter is free online and is the best introduction to the subject I can point you to. It matters more now than when it was written, because a growing share of the code you are responsible for will be code you didn&#39;t type.</p>
+          <p lang="zh">那一章可以在线免费阅读，也是我能指出的关于这个主题的最佳入门。它现在比写成之时更重要，因为你所负责的代码中，越来越大的一部分将不是你亲手输入的。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The pieces also start to talk to each other here. Suppose a test fails today that passed a thousand commits ago. Git has a command, bisect, that jumps to the middle commit, checks it, and throws away half the history. About ten checks later it has found the commit that broke things.</p>
+          <p lang="zh">这些部分也在这里开始彼此呼应。假设今天有一个测试失败了，而它在一千次提交之前是通过的。Git 有一条命令 bisect，它跳到中间那次提交，检查它，并丢掉一半历史。大约十次检查之后，它就找到了把事情弄坏的那次提交。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>That is the list of a million names again.</p>
+          <p lang="zh">这又是那一百万个名字的列表。</p>
+        </div>
+    </section>
+    <section id="s14" data-sec="14" class="essay-sec ">
+      <small>15</small>
+      <div class="pair pair-heading">
+        <h2>The Order I Would Follow</h2>
+        <h2 lang="zh">我会遵循的顺序</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>If you are starting from zero, take CS50x and learn the shell and Git alongside it. Then do Nand to Tetris, with a little discrete math every week. After that, operating systems, then networking, then Crafting Interpreters, and then machine learning with the math you now have a reason to want. Write tests from the moment your programs are longer than a page.</p>
+          <p lang="zh">如果你从零开始，学习 CS50x，并同时学习 shell 和 Git。然后做 Nand to Tetris，每周配一点离散数学。之后是操作系统，然后是网络，然后是 Crafting Interpreters，然后是机器学习，那时你已经有理由想要那些数学。从你的程序超过一页开始，就写测试。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If you are already working, skip to whichever layer embarrasses you most. For most developers that is operating systems or networking. Computer Systems: A Programmer&#39;s Perspective is a good place to land, and Teach Yourself Computer Science names it as one of the two books to read if you will only read two. The other is Martin Kleppmann&#39;s Designing Data-Intensive Applications.</p>
+          <p lang="zh">如果你已经在工作，就跳到最让你难堪的那一层。对大多数开发者来说，那是操作系统或网络。Computer Systems: A Programmer&#39;s Perspective 是一个很好的落点，Teach Yourself Computer Science 把它列为如果你只读两本书就该读的两本之一。另一本是 Martin Kleppmann 的 Designing Data-Intensive Applications。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>One subject at a time. One main resource for each. One thing you built at the end of it.</p>
+          <p lang="zh">一次一个科目。每个科目一个主要资源。结束时做出一个东西。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You will forget a lot, and that is fine. The second time you meet an idea, it takes an afternoon.</p>
+          <p lang="zh">你会忘记很多，这没关系。第二次遇到一个想法时，只需要一个下午。</p>
+        </div>
+    </section>
+    <section id="s15" data-sec="15" class="essay-sec ">
+      <small>16</small>
+      <div class="pair pair-heading">
+        <h2>The Full Shelf</h2>
+        <h2 lang="zh">完整书架</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Everything I have mentioned, plus a few extras, in the order you will need it. Take one from each row and leave the rest alone until you finish it. The StackDecode links are mine. Its roadmaps are six-month plans with something to build each month.</p>
+          <p lang="zh">我提到过的一切，再加上一些额外材料，按你会需要它们的顺序排列。每一行取一个，其余的先放着，直到你完成它。StackDecode 的链接是我自己的。它的路线图是六个月计划，每个月都有要做出来的东西。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The whole map. Teach Yourself Computer Science for the reading list, OSSU for a complete free curriculum, and StackDecode&#39;s roadmaps for week-by-week plans.</p>
+          <p lang="zh">整张地图。阅读清单用 Teach Yourself Computer Science，完整免费课程用 OSSU，按周计划用 StackDecode 的路线图。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Programming. CS50x to start, then StackDecode&#39;s free software courses when you want more video.</p>
+          <p lang="zh">编程。从 CS50x 开始，想要更多视频时再用 StackDecode 的免费软件课程。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Math and algorithms. MIT Mathematics for Computer Science, 3Blue1Brown on linear algebra, Gilbert Strang&#39;s MIT linear algebra, The Algorithm Design Manual, and StackDecode&#39;s Maths for CS and animated Algorithm Atlas.</p>
+          <p lang="zh">数学与算法。MIT Mathematics for Computer Science、3Blue1Brown 的线性代数、Gilbert Strang 的 MIT 线性代数、The Algorithm Design Manual，以及 StackDecode 的 Maths for CS 和动画版 Algorithm Atlas。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>How a computer works. Nand to Tetris, then Computer Systems: A Programmer&#39;s Perspective.</p>
+          <p lang="zh">计算机如何工作。先 Nand to Tetris，再 Computer Systems: A Programmer&#39;s Perspective。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Operating systems. Operating Systems: Three Easy Pieces, with the StackDecode operating systems roadmap and shell project.</p>
+          <p lang="zh">操作系统。Operating Systems: Three Easy Pieces，以及 StackDecode 的操作系统路线图和 shell 项目。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Networking. Computer Networking: A Top-Down Approach, Beej&#39;s Guide, Julia Evans&#39;s zines, Wireshark, and StackDecode&#39;s networks roadmap and animated TCP and DNS pages.</p>
+          <p lang="zh">网络。Computer Networking: A Top-Down Approach、Beej&#39;s Guide、Julia Evans 的小册子、Wireshark，以及 StackDecode 的网络路线图和动画版 TCP 与 DNS 页面。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Compilers. Crafting Interpreters, the StackDecode compiler roadmap, and its guide to building your own language.</p>
+          <p lang="zh">编译器。Crafting Interpreters、StackDecode 的编译器路线图，以及它关于构建自己的语言的指南。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>AI and machine learning. Neural Networks: Zero to Hero, Karpathy&#39;s microgpt, fast.ai, 3Blue1Brown on neural networks, and StackDecode&#39;s LLM Library, backpropagation by hand and must-read papers.</p>
+          <p lang="zh">AI 与机器学习。Neural Networks: Zero to Hero、Karpathy 的 microgpt、fast.ai、3Blue1Brown 的神经网络，以及 StackDecode 的 LLM Library、手算反向传播和必读论文。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Linux and the shell. The Missing Semester, The Linux Command Line, and the StackDecode Linux roadmap.</p>
+          <p lang="zh">Linux 与 shell。The Missing Semester、The Linux Command Line，以及 StackDecode 的 Linux 路线图。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Git and GitHub. Learn Git Branching, Pro Git, GitHub&#39;s Hello World, and the StackDecode Git roadmap.</p>
+          <p lang="zh">Git 与 GitHub。Learn Git Branching、Pro Git、GitHub 的 Hello World，以及 StackDecode 的 Git 路线图。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Testing. Google&#39;s testing chapter, pytest, and the StackDecode software engineering roadmap.</p>
+          <p lang="zh">测试。Google 的测试章节、pytest，以及 StackDecode 的软件工程路线图。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>When you want the next step. Designing Data-Intensive Applications.</p>
+          <p lang="zh">当你想要下一步时。Designing Data-Intensive Applications。</p>
+        </div>
+    </section>
+    <section id="s16" data-sec="16" class="essay-sec ">
+      <small>17</small>
+      <div class="pair pair-heading">
+        <h2>Conclusion</h2>
+        <h2 lang="zh">结语</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>I&#39;ll leave you with a story about a terminal.</p>
+          <p lang="zh">最后，我想讲一个关于终端的故事。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>In July 2026, Mitchell Hashimoto, who created the terminal app Ghostty, explained on X why it uses less memory than Alacritty, another well-regarded terminal. Both do the same humble job of drawing letters in a grid. By Hashimoto&#39;s account, Alacritty spends 24 bytes on every cell of that grid, and Ghostty spends 8.</p>
+          <p lang="zh">2026 年 7 月，终端应用 Ghostty 的作者 Mitchell Hashimoto 在 X 上解释，为什么它比另一个评价不错的终端 Alacritty 占用更少内存。两者做的是同一件朴素的事：在网格里绘制字母。按 Hashimoto 的说法，Alacritty 为这个网格的每个单元格花费 24 字节，而 Ghostty 花费 8 字节。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Sixteen bytes is nothing. But picture a window 200 characters wide with 10,000 lines of history. That is two million cells, and by my arithmetic the difference comes to 32 megabytes, for the same letters.</p>
+          <p lang="zh">十六字节算不了什么。但想象一个宽 200 个字符、有 10,000 行历史的窗口。那是两百万个单元格，按我的计算，差异达到 32 兆字节，而显示的是同样的字母。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Much of the saving comes from noticing that most cells look alike. Ghostty stores each style once, in a hash table, and gives the cell a tiny ID that points to it. Rare characters go in a separate table. The grid itself lives in chunks of memory joined in a linked list.</p>
+          <p lang="zh">节省的很大一部分，来自注意到大多数单元格看起来相似。Ghostty 把每种样式只存一次，放在哈希表（hash table）里，并给单元格一个指向它的很小的 ID。罕见字符放在另一张表里。网格本身存放在由链表（linked list）连接起来的内存块中。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Hash tables, pointers, linked lists. It is the stuff people swear they will never use after the exam.</p>
+          <p lang="zh">哈希表、指针、链表。这些正是人们发誓考试之后再也不会用到的东西。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>A little later Hashimoto added that this is why computer science matters. You can teach it to yourself, the post said, while admitting that college had been the better push in Hashimoto&#39;s own case. However you learn it, you end up using it every day.</p>
+          <p lang="zh">稍后 Hashimoto 补充说，这就是计算机科学重要的原因。那篇帖子说，你可以自学它，同时承认就 Hashimoto 自己而言，大学曾是更好的推动力。无论你如何学习它，你最终每天都会用到它。</p>
+        </div>
+        <div class="pair pair-quote " tabindex="0">
+          <blockquote>Embedded post by @mitchellh.</blockquote>
+          <blockquote lang="zh">嵌入帖子，作者 @mitchellh。</blockquote>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>So open a terminal, type a command, and press Enter. The window you are typing into is somebody&#39;s answer to the question.</p>
+          <p lang="zh">所以，打开终端，输入一条命令，按下回车。你正在输入的这个窗口，就是某人对那个问题给出的答案。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Now go and find out what just happened.</p>
+          <p lang="zh">现在去弄清楚刚才发生了什么。</p>
+        </div>
+    </section>
+
+    <section id="s17" data-sec="17" class="essay-sec">
+      <small>18</small>
+      <div class="pair pair-heading">
+        <h2>Key Terms &amp; Bilingual Lexicon</h2>
+        <h2 lang="zh">核心术语与双语词表</h2>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">virtual memory</span>
+          <span class="lexicon-zh" lang="zh">虚拟内存</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          操作系统给程序的虚构地址空间，幕后再映射到真实内存，使程序以为自己独占内存。
+          <span class="lexicon-ex" lang="en">“still change the subject when someone says &#34;virtual memory.&#34;”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">binary search</span>
+          <span class="lexicon-zh" lang="zh">二分查找</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          在已排序列表中每次丢掉一半不可能的范围，从而用很少的步骤找到目标。
+          <span class="lexicon-ex" lang="en">“Its binary search page lets you type in your own sorted list”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">virtualization</span>
+          <span class="lexicon-zh" lang="zh">虚拟化</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          操作系统制造的有用假象：每个进程仿佛独占处理器和私有内存。
+          <span class="lexicon-ex" lang="en">“Virtualization is the lie I just described.”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">concurrency</span>
+          <span class="lexicon-zh" lang="zh">并发</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          多个执行过程同时推进时出现的协调问题，例如两个线程同时修改同一个计数器。
+          <span class="lexicon-ex" lang="en">“Concurrency is what goes wrong when two things happen at once”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">bytecode</span>
+          <span class="lexicon-zh" lang="zh">字节码</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          比源码更接近机器、但仍需由另一个程序执行的中间指令。
+          <span class="lexicon-ex" lang="en">“Python is compiled to a simpler set of instructions, called bytecode”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">test-driven development</span>
+          <span class="lexicon-zh" lang="zh">测试驱动开发</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          先写出会失败的测试，再写刚好能让测试通过的代码。
+          <span class="lexicon-ex" lang="en">“Kent Beck, who made test-driven development popular”</span>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+
+<dialog id="exportDialog" aria-labelledby="exportDialogTitle">
+  <div class="row">
+    <h2 id="exportDialogTitle">Export</h2>
+    <button id="closeExport" type="button">Close ×</button>
+  </div>
+  <p class="mono">Dual-edition Typst PDFs &amp; Zhihu Column rich-text composer.</p>
+
+  <a class="edition" href="../../pdfs/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e-rm2.pdf" target="_blank" rel="noopener">
+    <span>reMarkable 2 E-Ink Edition (157 × 209 mm Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+
+  <a class="edition" href="../../pdfs/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e-a4.pdf" target="_blank" rel="noopener">
+    <span>Desktop A4 Dual-Column Edition (Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+
+  <details class="zhihu-box" open>
+    <summary>Zhihu Column Rich-Text Composer · 知乎专栏精读稿</summary>
+    <p class="mono" style="margin: 14px 0 6px;">Choose or refine title:</p>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="【海外深度精读】如果从零开始，我会这样学完整的计算机科学" checked>【海外深度精读】如果从零开始，我会这样学完整的计算机科学
+    </label>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="如果从零开始，我会这样学完整的计算机科学：来自 Sriram 的一手长文拆解" >如果从零开始，我会这样学完整的计算机科学：来自 Sriram 的一手长文拆解
+    </label>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="为什么这篇关于「认知」的长文值得精读？——《如果从零开始，我会这样学完整的计算机科学》全译与评注" >为什么这篇关于「认知」的长文值得精读？——《如果从零开始，我会这样学完整的计算机科学》全译与评注
+    </label>
+    <div style="margin: 14px 0;">
+      <input id="zhihuTitleInput" type="text" style="width: 100%;" value="【海外深度精读】如果从零开始，我会这样学完整的计算机科学">
+    </div>
+    <div class="row" style="justify-content: flex-start; gap: 16px; margin: 12px 0;">
+      <button id="btnCopyZhihuRich" class="action-btn" type="button">Copy Rich Text</button>
+      <button id="btnDownloadZhihuMd" class="action-btn secondary" type="button">Download .md</button>
+      <a class="mono link" href="https://zhuanlan.zhihu.com/write" target="_blank" rel="noopener">Open Zhihu ↗</a>
+    </div>
+    <p id="zhihuCopyStatus" class="mono" role="status" style="margin: 8px 0;"></p>
+    <div id="zhihuPreview" lang="zh"></div>
+  </details>
+</dialog>
+
+<script id="zhihuData" type="application/json">{"article_id": "20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e", "default_title": "【海外深度精读】如果从零开始，我会这样学完整的计算机科学", "rich_html": "<h2>导语：为什么今天必读这篇<\/h2>\n<p>今天精选一篇来自 X Article (via X)、作者 Sriram 的深度长文《This Is How I&#x27;d Learn All of Computer Science From Zero》。过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。<\/p>\n<h2>三条核心洞察 (TL;DR)<\/h2>\n<ul><li>从零学习计算机科学，关键不是收集路线图，而是按“语言与数学、核心系统、现代层、工具习惯”的顺序，把被打乱的层次重新接起来。<\/li><li>项目应迫使学习者向下理解：微型 shell、聊天服务器或玩具语言，比只学会一个框架更能暴露下一层。<\/li><li>AI 可以用于解释和复习，但应先自己卡住；否则得到的是尚未理解的问题的答案，也看不出系统权衡。<\/li><\/ul>\n<hr>\n<h2>全文深度精读<\/h2>\n<h2>引言<\/h2>\n<p>打开终端，输入一条命令，按下回车。片刻之后，屏幕上出现了一些东西。<\/p>\n<p>计算机科学的大部分内容，都是对“刚才发生了什么”这个问题的细致回答。<\/p>\n<p>几乎没有人在一开始就被告知这一点。他们拿到的是一张有八十个格子的路线图。操作系统占一个学期，网络占另一个学期，编译原理是人人提醒你小心的选修课，还有一门假定你还记得矩阵的机器学习课。<\/p>\n<p>于是他们开始收集。书签文件夹越来越满。教材 PDF 又打开到第 14 页，因为上次就是停在那里。<\/p>\n<p>也许你从未写过一行代码。也许你已经交付了六年软件，但一有人说到“虚拟内存”（virtual memory），你仍然会岔开话题。无论哪种情况，我都不认为问题出在你的自律上。你拿到的是一个被切成九块的故事，却没有人告诉你这些碎片被打乱了顺序。<\/p>\n<p>所以，如果今天让我从零开始，下面就是我会采用的学习顺序。<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_001.png\" alt=\"一次按键会穿过这一切。\" /><figcaption>一次按键会穿过这一切。<\/figcaption><\/figure>\n<h2>准备工作<\/h2>\n<p>首先，是那个令人不太舒服的数字。<\/p>\n<blockquote><b>原文金句：<\/b>First, the uncomfortable number.<\/blockquote>\n<p>Teach Yourself Computer Science 是我所知这一领域最好的单份指南。它涵盖九个科目，并建议每个科目投入 100 到 200 小时。按每天一小时计算，大约需要两年半到五年。<\/p>\n<p>与其到第三个月才听到这件事——那时你大概会认定自己学得慢——不如现在就知道。<\/p>\n<p>不过，回报开始得比这早得多。每一层都会解释一件已经让你烦过的事：应用为什么卡住，总数为什么会变成 0.30000000000000004，为什么它在你的机器上能运行、在别处却不行。<\/p>\n<p>然后是如何学习的问题。Andrej Karpathy 在 2020 年写过一篇关于如何成为任何事情的专家的短文，至今仍被人们传来传去。接下真实项目并深入进去，在需要时再学所需的内容。用自己的话解释你学到的东西。只和过去的自己比较。<\/p>\n<blockquote><p>嵌入帖子，作者 @karpathy。<\/p><p><b>原文：<\/b><i>Embedded post by @karpathy.<\/i><\/p><\/blockquote>\n<p>有人在回复里反驳，认为自下而上的学习也有价值。我认为双方都对，而同时满足双方的办法，是选择那些会迫使你向下深入的项目。一个待办事项应用会教你一个框架。一个微型 shell、一个聊天服务器或一门玩具语言会教你计算机科学，因为在下一层前面无处可藏。<\/p>\n<p>当然，还有另一个问题。既然模型能写代码，为什么还要学这些？<\/p>\n<p>会面试 AI 工程师的 Andrew Ng 在 2025 年回答了这个问题：“如果不理解计算机如何工作，你不可能靠‘氛围编程’（vibe code）走向卓越。”Ng 的理由是，即使比如说 30% 的计算机科学知识已经过时，剩下的 70% 才是让人变得高效的部分。<\/p>\n<blockquote><p>嵌入帖子，作者 @AndrewYNg。<\/p><p><b>原文：<\/b><i>Embedded post by @AndrewYNg.<\/i><\/p><\/blockquote>\n<p>这篇文章讲的就是那 70%。<\/p>\n<h2>基础<\/h2>\n<h2>选定一门语言，并坚持下去<\/h2>\n<p>初学者会在“该学哪门语言”这个问题上浪费几个月。如果你想要最温和的起点，选 Python。如果你想更早看见机器，选 C。然后别再看那些比较帖了。<\/p>\n<p>你真正在学的，是几乎所有语言共有的一小套观念：值、变量、条件、循环、函数，以及组织数据的方式。第二门语言花的时间只是第一门的一小部分，因为到那时你主要是在学新的写法。<\/p>\n<p>AI 让这一点更加成立。Ng 在另一篇帖子里说，尽管他的 Python 远强于 JavaScript，借助 AI 他最近写了很多 JavaScript。他认为，AI 辅助编程让具体的编程语言变得不那么重要，但一个不理解数组、字典、缓存和内存的人，从模型那里得到的代码会更差。<\/p>\n<blockquote><p>嵌入帖子，作者 @AndrewYNg。<\/p><p><b>原文：<\/b><i>Embedded post by @AndrewYNg.<\/i><\/p><\/blockquote>\n<p>如果你从零开始，去学哈佛的 CS50x。它免费，难度公平，并且会先让你写 C，再把 Python 交给你。当 Python 用一行就完成你原先要写二十行的事情时，你清楚知道它替你做了什么。<\/p>\n<p>如果你已经靠编程谋生，就把你正在用的语言再往深学一层。弄清它如何处理内存。弄清当你把一个列表传入函数并在那里修改它时，会发生什么。不少在职开发者都在这一点上吃过亏，却始终不知道原因。<\/p>\n<p>去做习题集。看别人写代码，感觉像是在进步，就像看别人锻炼一样。<\/p>\n<h2>值得投入的数学<\/h2>\n<p>数学吓退的人，比这部分内容里的任何其他部分都多，通常是因为他们十五岁时被教数学的方式。<\/p>\n<p>你需要的比你担心的少，而且它分成两份。第一份是离散数学：逻辑、集合、计数、证明、图。这是关于以整数步出现的事物的数学，而程序正是由这些事物构成的。第二份是线性代数、概率和一点微积分，它可以等到你进入机器学习时再学。<\/p>\n<p>下面说明第一份为什么重要。假设你有一个已排序的、包含一百万个名字的列表，想找到其中一个。逐个检查可能需要一百万步。从列表中间打开，丢掉不可能包含该名字的那一半，然后重复。大约二十步你就完成了。<\/p>\n<p>如果变成十亿个名字，你大约需要三十步。<\/p>\n<p>你可以亲眼看到这个过程。我做了 StackDecode，一个面向计算机科学和 AI 学生的免费网站，所以请带着这一点来看待我的推荐。它的二分查找页面允许你输入自己的已排序列表，并逐步查看每一次切割。<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_002.png\" alt=\"二十次切割之后，只剩下一个名字。\" /><figcaption>二十次切割之后，只剩下一个名字。<\/figcaption><\/figure>\n<p>更快的计算机买不到这一点。只有这个想法可以，而研究这类想法的学科，就是人们所说的算法（algorithms）。<\/p>\n<p>离散数学方面，MIT 的 Mathematics for Computer Science 是免费的，有讲座、完整教材和习题集。算法方面，Steven Skiena 的 The Algorithm Design Manual 读起来像是一个不得不实际使用算法的人给出的建议。学到线性代数时，先看 3Blue1Brown 的系列，再动手计算。<\/p>\n<p>把数学和代码放在一起学，每周学一点。如果你试图在允许自己动手做任何东西之前先把数学学完，你会放弃。<\/p>\n<p>如果你的目标是机器学习，Justin Skycak 写过一篇长文，把从高中数学到现代 AI 论文的整条路线分成四个阶段。其中有些资源是 Skycak 自己的，帖子里也说明了这一点。无论如何，这张地图都有用。<\/p>\n<blockquote><p>嵌入帖子，作者 @justinskycak。<\/p><p><b>原文：<\/b><i>Embedded post by @justinskycak.<\/i><\/p><\/blockquote>\n<h2>核心系统<\/h2>\n<p>2024 年，Rona Wang 在 X 上询问，在学校错过操作系统课之后，学习操作系统的最佳方式是什么。最有用的回答之一给出了一个阅读顺序：先读 Operating Systems: Three Easy Pieces，再读 Computer Systems: A Programmer&#x27;s Perspective。对于完全的初学者，它建议从 Nand2Tetris 开始。<\/p>\n<blockquote><p>嵌入帖子，作者 @rcx86。<\/p><p><b>原文：<\/b><i>Embedded post by @rcx86.<\/i><\/p><\/blockquote>\n<p>我会给出同样的回答，而且即使你不是完全的初学者，我也会从那里开始。<\/p>\n<p>Nand to Tetris 让你在模拟环境中建造一台计算机，从一种逻辑门开始。你做出算术单元、内存、处理器、汇编器，最终做出足以运行一个游戏的软件。材料是免费的。在中间某个时刻，计算机不再是魔法，而且再也回不到那种状态。<\/p>\n<h2>操作系统在对你说谎<\/h2>\n<p>你的笔记本电脑有少数几个处理器核心，而此刻大概有几百个正在运行的进程。<\/p>\n<p>每个进程都表现得好像它独占处理器，并且拥有一段别人碰不到的私有内存。这两点都不成立。操作系统以你察觉不到的速度暂停和恢复它们，并给每个程序一组虚构的内存地址，这些地址在幕后被翻译成真实地址。<\/p>\n<p>这是一个非常有用的谎言。正因如此，一个崩溃的应用不会把其他应用一起拖垮。<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_003.png\" alt=\"每个应用都以为自己独自占有整台计算机。\" /><figcaption>每个应用都以为自己独自占有整台计算机。<\/figcaption><\/figure>\n<p>Operating Systems: Three Easy Pieces 免费、有趣，并围绕三个观念组织。虚拟化（virtualization）就是我刚才描述的那个谎言。并发（concurrency）是两件事同时发生时会出的问题，比如两个线程给同一个计数器加一，总数却只增加了一。持久化（persistence）是断电后数据如何保存下来。<\/p>\n<p>几乎每一页都会出现两个词：进程（process）和线程（thread）。Alex Xu 对二者区别的简短解释，很适合在开始之前阅读。<\/p>\n<blockquote><p>嵌入帖子，作者 @alexxubyte。<\/p><p><b>原文：<\/b><i>Embedded post by @alexxubyte.<\/i><\/p><\/blockquote>\n<p>读它的时候，旁边打开一个项目：一个微型 shell，读取命令，启动程序，并等待它结束。这是一个周末的工作量，而当它运行起来时，你已经重建了自己每天都在输入的那个东西。如果你希望它被拆成步骤，StackDecode 有一份 shell 项目指南。<\/p>\n<h2>网络会丢东西<\/h2>\n<p>互联网并不保证送达你的数据。<\/p>\n<p>数据包会被丢弃。它们会重复出现，或者顺序错乱。网络上一切显得稳固的东西，都是由那些假定最坏情况的协议，建立在这团混乱之上的。<\/p>\n<p>当你访问一个网站时，你的计算机先请 DNS 把名称转换成地址。然后 TCP 开启一段对话，给它发送的内容编号，并重发对方从未确认收到的部分。TLS 负责加密。HTTP，也就是大多数开发者熟悉的那一层，是骑在这一切之上的一份礼貌请求。<\/p>\n<p>ByteByteGo 关于“在浏览器里输入一个地址会发生什么”的讲解，覆盖了同一段旅程，一步一步，直到页面被绘制出来。<\/p>\n<blockquote><p>嵌入帖子，作者 @bytebytego。<\/p><p><b>原文：<\/b><i>Embedded post by @bytebytego.<\/i><\/p><\/blockquote>\n<figure><img src=\"https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_004.png\" alt=\"网络会丢东西。TCP 会再发一次。\" /><figcaption>网络会丢东西。TCP 会再发一次。<\/figcaption><\/figure>\n<p>一旦你能看见这些步骤，“网站很慢”就变成一个你可以调查的问题。可能是名称查找。可能是服务器。也可能只是距离，因为即使以光在玻璃中的速度，纽约和伦敦之间的一次往返也要五十多毫秒。<\/p>\n<p>Kurose 和 Ross 的 Computer Networking: A Top-Down Approach 是标准教材，并且从你已经在用的应用讲起。如果想要更友好的材料，Julia Evans 有一些免费的小册子，用图画解释网络。当你准备动手构建时，Beej&#x27;s Guide to Network Programming 会带你做出一个能工作的聊天服务器，而且它也是免费的。<\/p>\n<p>然后安装 Wireshark，加载任意页面，看看那些数据包。看见自己的流量经过，感觉奇怪，又有点令人兴奋。<\/p>\n<h2>文本如何变成行动<\/h2>\n<p>你的代码是一个文本文件。处理器从未听说过它。<\/p>\n<p>必须有某种东西把这些字符变成行为，而这种东西就是编译器（compiler）或解释器（interpreter）。以 1 + 2 * 3 为例。你知道要先做乘法。机器之所以知道，是因为有一个程序把这一行拆成片段，并排列成一棵树，乘法位于加法之下。<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_005.png\" alt=\"意义有形状。\" /><figcaption>意义有形状。<\/figcaption><\/figure>\n<p>在那之后，各种语言走上各自的路。C 通常在运行之前被转换成机器码。Python 被编译成一套更简单的指令，称为字节码（bytecode），再由另一个程序执行。<\/p>\n<p>编译原理有着吓人选修课的名声，而有一本书为此做了很多补救。Robert Nystrom 的 Crafting Interpreters 可以在线免费阅读，并带你把同一门小语言构建两遍，先用 Java，再用 C。每一行都由你自己输入。它大概是我能交给你的最愉快的技术书。<\/p>\n<p>如果 Java 让你却步，你并不孤单。Zack 称它是自己读过的最好的编程书，并发布了一份如何从中获得最大收益的指南。主要建议是跳过 Java，用你已经喜欢的语言完成前半部分。<\/p>\n<blockquote><p>嵌入帖子，作者 @zack_overflow。<\/p><p><b>原文：<\/b><i>Embedded post by @zack_overflow.<\/i><\/p><\/blockquote>\n<p>你在工作中也许永远不会写编译器。但你仍会以不同的方式阅读错误信息，而下一次你需要处理配置文件或搜索查询时，你会认出那是同一个问题的较小版本。<\/p>\n<h2>现代层<\/h2>\n<p>许多人想从这里开始，我理解原因。AI 是房间里最响的东西。<\/p>\n<p>在喧闹之下，核心想法很朴素。在普通编程中，你写下规则。在机器学习中，你提供例子，以及一种衡量答案错得有多离谱的方法，计算机则调整一大堆数字，直到它错得少一些。<\/p>\n<p>如果以巨大规模这样做，并把任务设为预测下一段文本，你就得到了大语言模型（large language model）的基础。<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_006.png\" alt=\"训练，去掉神秘感。\" /><figcaption>训练，去掉神秘感。<\/figcaption><\/figure>\n<p>这篇文章前面的一切都在其中。那些数字存放在矩阵里，这是你的线性代数。那种微调是微积分。那些预测是概率。在成千上万台机器上训练，则是穿着更昂贵外套的操作系统和网络问题。<\/p>\n<p>Karpathy 的 Neural Networks: Zero to Hero 是我会选择的课程。它免费，要求不错的 Python 和一些基础数学，并且从手工构建学习机制开始，再逐步做到一个小型 GPT。如果你更愿意先训练一个有用的东西、稍后再打开引擎盖，fast.ai 的 Practical Deep Learning 走的是相反方向，而且同样免费。<\/p>\n<p>有一堂课我不会跳过：Karpathy 在不到两小时里，从一个空文件构建出一个 GPT。<\/p>\n<blockquote><b>原文金句：<\/b>The one lecture I would not skip is the one where Karpathy builds a GPT from an empty file in just under two hours.<\/blockquote>\n<blockquote><p>嵌入帖子，作者 @karpathy。<\/p><p><b>原文：<\/b><i>Embedded post by @karpathy.<\/i><\/p><\/blockquote>\n<p>第一次你不会全部听懂。还是看吧，等数学学完后再回来。<\/p>\n<p>至于 AI 工具本身，尽管用。只是要注意顺序。先自己尝试这个问题，真正卡住之后，再请模型解释你漏掉了什么。如果你在卡住之前就去问，你得到的是一个你尚未理解的问题的答案。<\/p>\n<p>Tech With Tim 在一篇关于 AI 时代如何学习编程的完整文章里提出了同样的主张：先自己挣扎，再把模型用于解释、提示和复习。<\/p>\n<blockquote><p>嵌入帖子，作者 @TechWithTimm。<\/p><p><b>原文：<\/b><i>Embedded post by @TechWithTimm.<\/i><\/p><\/blockquote>\n<p>Addy Osmani 对此提出过一个我反复想起的观点。每个系统都涉及权衡，而编码智能体会很乐意替你选一个。你的专业能力，在于知道有哪些选项，以及你的系统需要哪一个。<\/p>\n<blockquote><p>嵌入帖子，作者 @addyosmani。<\/p><p><b>原文：<\/b><i>Embedded post by @addyosmani.<\/i><\/p><\/blockquote>\n<p>如果你不知道某件事曾经是一个选择，你就无法发现它选错了。<\/p>\n<h2>工具箱<\/h2>\n<p>我把这一节放得比较靠后，但其中的习惯应该出现在你的第一个月。很少有课程把它们教好。MIT 的学生注意到了这个缺口，做了一门免费课程 The Missing Semester，它在 2026 年更新过，值得投入每一个小时。<\/p>\n<h2>Shell<\/h2>\n<p>命令行看起来像是倒退，直到你第一次需要重命名四百个文件。<\/p>\n<p>人们把 terminal、shell、prompt 和 command line 当作同一个东西来用，这一点也没有帮助。Linux Handbook 用一篇帖子把这四个概念理清了。<\/p>\n<blockquote><p>嵌入帖子，作者 @LinuxHandbook。<\/p><p><b>原文：<\/b><i>Embedded post by @LinuxHandbook.<\/i><\/p><\/blockquote>\n<p>它的诀窍在于小程序可以连接起来。一个负责列出，下一个负责过滤，再下一个负责排序，再下一个负责计数，于是你就做出了一个没有人必须交付给你的工具。如果可以，就在 Linux 上学习它，因为你最终部署到的服务器很可能运行着它。虚拟机可以，Windows 上的 WSL 也可以。<\/p>\n<p>William Shotts 为从未打开过终端的人写了 The Linux Command Line，PDF 是免费的。读一章，然后在那一周里，凡是这一章讲过的事情，都拒绝使用鼠标。<\/p>\n<h2>Git，然后是 GitHub<\/h2>\n<p>大多数人把 Git 学成五条背下来的命令，外加一点祈祷。<\/p>\n<p>一旦你有了那幅图景，它就会容易得多。一次提交（commit）是整个项目的一张快照，并且记得它之前是哪一张快照。一个分支（branch）是贴在其中一张快照上的可移动标签。几乎每一条令人困惑的命令，都只是在移动标签，或者添加一张新快照。<\/p>\n<p>Julia Evans 在 2018 年画出了这一点，我至今没有见过更好的画法。点进去可以看关于提交和 HEAD 的后续内容。<\/p>\n<blockquote><p>嵌入帖子，作者 @b0rk。<\/p><p><b>原文：<\/b><i>Embedded post by @b0rk.<\/i><\/p><\/blockquote>\n<figure><img src=\"https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_007.png\" alt=\"分支就像便利贴。\" /><figcaption>分支就像便利贴。<\/figcaption><\/figure>\n<p>花一个晚上使用 Learn Git Branching，它让你看着那幅图景动起来，并把 Pro Git 留在手边作为免费参考。<\/p>\n<p>GitHub 是另一回事，它是托管这些快照并与他人一起处理它们的地方。它的 Hello World 指南不需要命令行。从第一周起就把你的项目放上去，包括那些难看的。然后去读别人的代码。阅读好代码，是这个领域最被忽视的练习。<\/p>\n<h2>测试<\/h2>\n<p>一个你运行过一次并且觉得不错的程序，只被测试过一次。<\/p>\n<p>软件测试意味着把你认为代码会做什么写下来，写成计算机在你每次修改时都能检查的形式。从一个函数和三个输入开始：一个普通的，一个空的，以及一个有点不讲理的。当你发现一个 bug 时，先写出那个会因此失败的测试，然后再修复它。<\/p>\n<p>在 Python 中，pytest 让这件事几乎变得愉快。<\/p>\n<p>先写测试再写代码，一开始几乎让所有人都觉得反了。让测试驱动开发（test-driven development）流行起来的 Kent Beck，正好为此准备了一个练习：修改你的代码，写一个需要这项修改的测试，撤销全部改动，然后再以测试先行的方式重做一遍。<\/p>\n<blockquote><p>嵌入帖子，作者 @KentBeck。<\/p><p><b>原文：<\/b><i>Embedded post by @KentBeck.<\/i><\/p><\/blockquote>\n<p>Google 发布过它自己转变过程的记录。大约在 2005 年，负责其搜索 Web 服务器的团队陷入困境，一度超过 80% 的发布带有严重到必须回滚的 bug。他们规定新代码必须有测试。一年之内，紧急发布减少了一半，尽管变更数量创下新高。<\/p>\n<p>那一章可以在线免费阅读，也是我能指出的关于这个主题的最佳入门。它现在比写成之时更重要，因为你所负责的代码中，越来越大的一部分将不是你亲手输入的。<\/p>\n<p>这些部分也在这里开始彼此呼应。假设今天有一个测试失败了，而它在一千次提交之前是通过的。Git 有一条命令 bisect，它跳到中间那次提交，检查它，并丢掉一半历史。大约十次检查之后，它就找到了把事情弄坏的那次提交。<\/p>\n<p>这又是那一百万个名字的列表。<\/p>\n<h2>我会遵循的顺序<\/h2>\n<p>如果你从零开始，学习 CS50x，并同时学习 shell 和 Git。然后做 Nand to Tetris，每周配一点离散数学。之后是操作系统，然后是网络，然后是 Crafting Interpreters，然后是机器学习，那时你已经有理由想要那些数学。从你的程序超过一页开始，就写测试。<\/p>\n<p>如果你已经在工作，就跳到最让你难堪的那一层。对大多数开发者来说，那是操作系统或网络。Computer Systems: A Programmer&#x27;s Perspective 是一个很好的落点，Teach Yourself Computer Science 把它列为如果你只读两本书就该读的两本之一。另一本是 Martin Kleppmann 的 Designing Data-Intensive Applications。<\/p>\n<p>一次一个科目。每个科目一个主要资源。结束时做出一个东西。<\/p>\n<p>你会忘记很多，这没关系。第二次遇到一个想法时，只需要一个下午。<\/p>\n<h2>完整书架<\/h2>\n<p>我提到过的一切，再加上一些额外材料，按你会需要它们的顺序排列。每一行取一个，其余的先放着，直到你完成它。StackDecode 的链接是我自己的。它的路线图是六个月计划，每个月都有要做出来的东西。<\/p>\n<p>整张地图。阅读清单用 Teach Yourself Computer Science，完整免费课程用 OSSU，按周计划用 StackDecode 的路线图。<\/p>\n<p>编程。从 CS50x 开始，想要更多视频时再用 StackDecode 的免费软件课程。<\/p>\n<p>数学与算法。MIT Mathematics for Computer Science、3Blue1Brown 的线性代数、Gilbert Strang 的 MIT 线性代数、The Algorithm Design Manual，以及 StackDecode 的 Maths for CS 和动画版 Algorithm Atlas。<\/p>\n<p>计算机如何工作。先 Nand to Tetris，再 Computer Systems: A Programmer&#x27;s Perspective。<\/p>\n<p>操作系统。Operating Systems: Three Easy Pieces，以及 StackDecode 的操作系统路线图和 shell 项目。<\/p>\n<p>网络。Computer Networking: A Top-Down Approach、Beej&#x27;s Guide、Julia Evans 的小册子、Wireshark，以及 StackDecode 的网络路线图和动画版 TCP 与 DNS 页面。<\/p>\n<p>编译器。Crafting Interpreters、StackDecode 的编译器路线图，以及它关于构建自己的语言的指南。<\/p>\n<p>AI 与机器学习。Neural Networks: Zero to Hero、Karpathy 的 microgpt、fast.ai、3Blue1Brown 的神经网络，以及 StackDecode 的 LLM Library、手算反向传播和必读论文。<\/p>\n<p>Linux 与 shell。The Missing Semester、The Linux Command Line，以及 StackDecode 的 Linux 路线图。<\/p>\n<p>Git 与 GitHub。Learn Git Branching、Pro Git、GitHub 的 Hello World，以及 StackDecode 的 Git 路线图。<\/p>\n<p>测试。Google 的测试章节、pytest，以及 StackDecode 的软件工程路线图。<\/p>\n<p>当你想要下一步时。Designing Data-Intensive Applications。<\/p>\n<h2>结语<\/h2>\n<p>最后，我想讲一个关于终端的故事。<\/p>\n<p>2026 年 7 月，终端应用 Ghostty 的作者 Mitchell Hashimoto 在 X 上解释，为什么它比另一个评价不错的终端 Alacritty 占用更少内存。两者做的是同一件朴素的事：在网格里绘制字母。按 Hashimoto 的说法，Alacritty 为这个网格的每个单元格花费 24 字节，而 Ghostty 花费 8 字节。<\/p>\n<p>十六字节算不了什么。但想象一个宽 200 个字符、有 10,000 行历史的窗口。那是两百万个单元格，按我的计算，差异达到 32 兆字节，而显示的是同样的字母。<\/p>\n<p>节省的很大一部分，来自注意到大多数单元格看起来相似。Ghostty 把每种样式只存一次，放在哈希表（hash table）里，并给单元格一个指向它的很小的 ID。罕见字符放在另一张表里。网格本身存放在由链表（linked list）连接起来的内存块中。<\/p>\n<p>哈希表、指针、链表。这些正是人们发誓考试之后再也不会用到的东西。<\/p>\n<p>稍后 Hashimoto 补充说，这就是计算机科学重要的原因。那篇帖子说，你可以自学它，同时承认就 Hashimoto 自己而言，大学曾是更好的推动力。无论你如何学习它，你最终每天都会用到它。<\/p>\n<blockquote><p>嵌入帖子，作者 @mitchellh。<\/p><p><b>原文：<\/b><i>Embedded post by @mitchellh.<\/i><\/p><\/blockquote>\n<p>所以，打开终端，输入一条命令，按下回车。你正在输入的这个窗口，就是某人对那个问题给出的答案。<\/p>\n<p>现在去弄清楚刚才发生了什么。<\/p>\n<hr>\n<h2>核心术语与高价值英文表达速查<\/h2>\n<ul>\n<li><b>virtual memory（虚拟内存）<\/b>：操作系统给程序的虚构地址空间，幕后再映射到真实内存，使程序以为自己独占内存。<\/li>\n<li><b>binary search（二分查找）<\/b>：在已排序列表中每次丢掉一半不可能的范围，从而用很少的步骤找到目标。<\/li>\n<li><b>virtualization（虚拟化）<\/b>：操作系统制造的有用假象：每个进程仿佛独占处理器和私有内存。<\/li>\n<li><b>concurrency（并发）<\/b>：多个执行过程同时推进时出现的协调问题，例如两个线程同时修改同一个计数器。<\/li>\n<li><b>bytecode（字节码）<\/b>：比源码更接近机器、但仍需由另一个程序执行的中间指令。<\/li>\n<li><b>test-driven development（测试驱动开发）<\/b>：先写出会失败的测试，再写刚好能让测试通过的代码。<\/li>\n<\/ul>\n<hr>\n<h2>原文出处与版权声明<\/h2>\n<ul>\n<li><b>原文标题：<\/b>This Is How I&#x27;d Learn All of Computer Science From Zero<\/li>\n<li><b>原作者：<\/b>Sriram (@aisolram)<\/li>\n<li><b>来源平台：<\/b>X Article (via X) ｜ <b>发布时间：<\/b>2026-12-28<\/li>\n<li><b>原文直达链接：<\/b><a href=\"https://x.com/aisolram/status/2137493815686783338\">https://x.com/aisolram/status/2137493815686783338<\/a><\/li>\n<li><b>声明：<\/b>本文为个人学习与双语精读笔记编译整理，观点与版权归原作者所有，欢迎阅读英文原版支持作者。<\/li>\n<\/ul>", "markdown": "# 【海外深度精读】如果从零开始，我会这样学完整的计算机科学\n\n### 备选标题\n1. 【海外深度精读】如果从零开始，我会这样学完整的计算机科学\n2. 如果从零开始，我会这样学完整的计算机科学：来自 Sriram 的一手长文拆解\n3. 为什么这篇关于「认知」的长文值得精读？——《如果从零开始，我会这样学完整的计算机科学》全译与评注\n\n---\n\n## 导语：为什么今天必读这篇\n\n今天精选一篇来自 X Article (via X)、作者 Sriram 的深度长文《This Is How I'd Learn All of Computer Science From Zero》。过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。\n\n## 三条核心洞察 (TL;DR)\n\n- 从零学习计算机科学，关键不是收集路线图，而是按“语言与数学、核心系统、现代层、工具习惯”的顺序，把被打乱的层次重新接起来。\n- 项目应迫使学习者向下理解：微型 shell、聊天服务器或玩具语言，比只学会一个框架更能暴露下一层。\n- AI 可以用于解释和复习，但应先自己卡住；否则得到的是尚未理解的问题的答案，也看不出系统权衡。\n\n---\n\n## 全文深度精读\n\n## 引言\n\n打开终端，输入一条命令，按下回车。片刻之后，屏幕上出现了一些东西。\n\n计算机科学的大部分内容，都是对“刚才发生了什么”这个问题的细致回答。\n\n几乎没有人在一开始就被告知这一点。他们拿到的是一张有八十个格子的路线图。操作系统占一个学期，网络占另一个学期，编译原理是人人提醒你小心的选修课，还有一门假定你还记得矩阵的机器学习课。\n\n于是他们开始收集。书签文件夹越来越满。教材 PDF 又打开到第 14 页，因为上次就是停在那里。\n\n也许你从未写过一行代码。也许你已经交付了六年软件，但一有人说到“虚拟内存”（virtual memory），你仍然会岔开话题。无论哪种情况，我都不认为问题出在你的自律上。你拿到的是一个被切成九块的故事，却没有人告诉你这些碎片被打乱了顺序。\n\n所以，如果今天让我从零开始，下面就是我会采用的学习顺序。\n\n![一次按键会穿过这一切。](https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_001.png)\n*图：一次按键会穿过这一切。*\n\n## 准备工作\n\n首先，是那个令人不太舒服的数字。\n\n> **原文金句：** First, the uncomfortable number.\n\nTeach Yourself Computer Science 是我所知这一领域最好的单份指南。它涵盖九个科目，并建议每个科目投入 100 到 200 小时。按每天一小时计算，大约需要两年半到五年。\n\n与其到第三个月才听到这件事——那时你大概会认定自己学得慢——不如现在就知道。\n\n不过，回报开始得比这早得多。每一层都会解释一件已经让你烦过的事：应用为什么卡住，总数为什么会变成 0.30000000000000004，为什么它在你的机器上能运行、在别处却不行。\n\n然后是如何学习的问题。Andrej Karpathy 在 2020 年写过一篇关于如何成为任何事情的专家的短文，至今仍被人们传来传去。接下真实项目并深入进去，在需要时再学所需的内容。用自己的话解释你学到的东西。只和过去的自己比较。\n\n> 嵌入帖子，作者 @karpathy。\n> \n> **原文：** *Embedded post by @karpathy.*\n\n有人在回复里反驳，认为自下而上的学习也有价值。我认为双方都对，而同时满足双方的办法，是选择那些会迫使你向下深入的项目。一个待办事项应用会教你一个框架。一个微型 shell、一个聊天服务器或一门玩具语言会教你计算机科学，因为在下一层前面无处可藏。\n\n当然，还有另一个问题。既然模型能写代码，为什么还要学这些？\n\n会面试 AI 工程师的 Andrew Ng 在 2025 年回答了这个问题：“如果不理解计算机如何工作，你不可能靠‘氛围编程’（vibe code）走向卓越。”Ng 的理由是，即使比如说 30% 的计算机科学知识已经过时，剩下的 70% 才是让人变得高效的部分。\n\n> 嵌入帖子，作者 @AndrewYNg。\n> \n> **原文：** *Embedded post by @AndrewYNg.*\n\n这篇文章讲的就是那 70%。\n\n## 基础\n\n## 选定一门语言，并坚持下去\n\n初学者会在“该学哪门语言”这个问题上浪费几个月。如果你想要最温和的起点，选 Python。如果你想更早看见机器，选 C。然后别再看那些比较帖了。\n\n你真正在学的，是几乎所有语言共有的一小套观念：值、变量、条件、循环、函数，以及组织数据的方式。第二门语言花的时间只是第一门的一小部分，因为到那时你主要是在学新的写法。\n\nAI 让这一点更加成立。Ng 在另一篇帖子里说，尽管他的 Python 远强于 JavaScript，借助 AI 他最近写了很多 JavaScript。他认为，AI 辅助编程让具体的编程语言变得不那么重要，但一个不理解数组、字典、缓存和内存的人，从模型那里得到的代码会更差。\n\n> 嵌入帖子，作者 @AndrewYNg。\n> \n> **原文：** *Embedded post by @AndrewYNg.*\n\n如果你从零开始，去学哈佛的 CS50x。它免费，难度公平，并且会先让你写 C，再把 Python 交给你。当 Python 用一行就完成你原先要写二十行的事情时，你清楚知道它替你做了什么。\n\n如果你已经靠编程谋生，就把你正在用的语言再往深学一层。弄清它如何处理内存。弄清当你把一个列表传入函数并在那里修改它时，会发生什么。不少在职开发者都在这一点上吃过亏，却始终不知道原因。\n\n去做习题集。看别人写代码，感觉像是在进步，就像看别人锻炼一样。\n\n## 值得投入的数学\n\n数学吓退的人，比这部分内容里的任何其他部分都多，通常是因为他们十五岁时被教数学的方式。\n\n你需要的比你担心的少，而且它分成两份。第一份是离散数学：逻辑、集合、计数、证明、图。这是关于以整数步出现的事物的数学，而程序正是由这些事物构成的。第二份是线性代数、概率和一点微积分，它可以等到你进入机器学习时再学。\n\n下面说明第一份为什么重要。假设你有一个已排序的、包含一百万个名字的列表，想找到其中一个。逐个检查可能需要一百万步。从列表中间打开，丢掉不可能包含该名字的那一半，然后重复。大约二十步你就完成了。\n\n如果变成十亿个名字，你大约需要三十步。\n\n你可以亲眼看到这个过程。我做了 StackDecode，一个面向计算机科学和 AI 学生的免费网站，所以请带着这一点来看待我的推荐。它的二分查找页面允许你输入自己的已排序列表，并逐步查看每一次切割。\n\n![二十次切割之后，只剩下一个名字。](https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_002.png)\n*图：二十次切割之后，只剩下一个名字。*\n\n更快的计算机买不到这一点。只有这个想法可以，而研究这类想法的学科，就是人们所说的算法（algorithms）。\n\n离散数学方面，MIT 的 Mathematics for Computer Science 是免费的，有讲座、完整教材和习题集。算法方面，Steven Skiena 的 The Algorithm Design Manual 读起来像是一个不得不实际使用算法的人给出的建议。学到线性代数时，先看 3Blue1Brown 的系列，再动手计算。\n\n把数学和代码放在一起学，每周学一点。如果你试图在允许自己动手做任何东西之前先把数学学完，你会放弃。\n\n如果你的目标是机器学习，Justin Skycak 写过一篇长文，把从高中数学到现代 AI 论文的整条路线分成四个阶段。其中有些资源是 Skycak 自己的，帖子里也说明了这一点。无论如何，这张地图都有用。\n\n> 嵌入帖子，作者 @justinskycak。\n> \n> **原文：** *Embedded post by @justinskycak.*\n\n## 核心系统\n\n2024 年，Rona Wang 在 X 上询问，在学校错过操作系统课之后，学习操作系统的最佳方式是什么。最有用的回答之一给出了一个阅读顺序：先读 Operating Systems: Three Easy Pieces，再读 Computer Systems: A Programmer's Perspective。对于完全的初学者，它建议从 Nand2Tetris 开始。\n\n> 嵌入帖子，作者 @rcx86。\n> \n> **原文：** *Embedded post by @rcx86.*\n\n我会给出同样的回答，而且即使你不是完全的初学者，我也会从那里开始。\n\nNand to Tetris 让你在模拟环境中建造一台计算机，从一种逻辑门开始。你做出算术单元、内存、处理器、汇编器，最终做出足以运行一个游戏的软件。材料是免费的。在中间某个时刻，计算机不再是魔法，而且再也回不到那种状态。\n\n## 操作系统在对你说谎\n\n你的笔记本电脑有少数几个处理器核心，而此刻大概有几百个正在运行的进程。\n\n每个进程都表现得好像它独占处理器，并且拥有一段别人碰不到的私有内存。这两点都不成立。操作系统以你察觉不到的速度暂停和恢复它们，并给每个程序一组虚构的内存地址，这些地址在幕后被翻译成真实地址。\n\n这是一个非常有用的谎言。正因如此，一个崩溃的应用不会把其他应用一起拖垮。\n\n![每个应用都以为自己独自占有整台计算机。](https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_003.png)\n*图：每个应用都以为自己独自占有整台计算机。*\n\nOperating Systems: Three Easy Pieces 免费、有趣，并围绕三个观念组织。虚拟化（virtualization）就是我刚才描述的那个谎言。并发（concurrency）是两件事同时发生时会出的问题，比如两个线程给同一个计数器加一，总数却只增加了一。持久化（persistence）是断电后数据如何保存下来。\n\n几乎每一页都会出现两个词：进程（process）和线程（thread）。Alex Xu 对二者区别的简短解释，很适合在开始之前阅读。\n\n> 嵌入帖子，作者 @alexxubyte。\n> \n> **原文：** *Embedded post by @alexxubyte.*\n\n读它的时候，旁边打开一个项目：一个微型 shell，读取命令，启动程序，并等待它结束。这是一个周末的工作量，而当它运行起来时，你已经重建了自己每天都在输入的那个东西。如果你希望它被拆成步骤，StackDecode 有一份 shell 项目指南。\n\n## 网络会丢东西\n\n互联网并不保证送达你的数据。\n\n数据包会被丢弃。它们会重复出现，或者顺序错乱。网络上一切显得稳固的东西，都是由那些假定最坏情况的协议，建立在这团混乱之上的。\n\n当你访问一个网站时，你的计算机先请 DNS 把名称转换成地址。然后 TCP 开启一段对话，给它发送的内容编号，并重发对方从未确认收到的部分。TLS 负责加密。HTTP，也就是大多数开发者熟悉的那一层，是骑在这一切之上的一份礼貌请求。\n\nByteByteGo 关于“在浏览器里输入一个地址会发生什么”的讲解，覆盖了同一段旅程，一步一步，直到页面被绘制出来。\n\n> 嵌入帖子，作者 @bytebytego。\n> \n> **原文：** *Embedded post by @bytebytego.*\n\n![网络会丢东西。TCP 会再发一次。](https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_004.png)\n*图：网络会丢东西。TCP 会再发一次。*\n\n一旦你能看见这些步骤，“网站很慢”就变成一个你可以调查的问题。可能是名称查找。可能是服务器。也可能只是距离，因为即使以光在玻璃中的速度，纽约和伦敦之间的一次往返也要五十多毫秒。\n\nKurose 和 Ross 的 Computer Networking: A Top-Down Approach 是标准教材，并且从你已经在用的应用讲起。如果想要更友好的材料，Julia Evans 有一些免费的小册子，用图画解释网络。当你准备动手构建时，Beej's Guide to Network Programming 会带你做出一个能工作的聊天服务器，而且它也是免费的。\n\n然后安装 Wireshark，加载任意页面，看看那些数据包。看见自己的流量经过，感觉奇怪，又有点令人兴奋。\n\n## 文本如何变成行动\n\n你的代码是一个文本文件。处理器从未听说过它。\n\n必须有某种东西把这些字符变成行为，而这种东西就是编译器（compiler）或解释器（interpreter）。以 1 + 2 * 3 为例。你知道要先做乘法。机器之所以知道，是因为有一个程序把这一行拆成片段，并排列成一棵树，乘法位于加法之下。\n\n![意义有形状。](https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_005.png)\n*图：意义有形状。*\n\n在那之后，各种语言走上各自的路。C 通常在运行之前被转换成机器码。Python 被编译成一套更简单的指令，称为字节码（bytecode），再由另一个程序执行。\n\n编译原理有着吓人选修课的名声，而有一本书为此做了很多补救。Robert Nystrom 的 Crafting Interpreters 可以在线免费阅读，并带你把同一门小语言构建两遍，先用 Java，再用 C。每一行都由你自己输入。它大概是我能交给你的最愉快的技术书。\n\n如果 Java 让你却步，你并不孤单。Zack 称它是自己读过的最好的编程书，并发布了一份如何从中获得最大收益的指南。主要建议是跳过 Java，用你已经喜欢的语言完成前半部分。\n\n> 嵌入帖子，作者 @zack_overflow。\n> \n> **原文：** *Embedded post by @zack_overflow.*\n\n你在工作中也许永远不会写编译器。但你仍会以不同的方式阅读错误信息，而下一次你需要处理配置文件或搜索查询时，你会认出那是同一个问题的较小版本。\n\n## 现代层\n\n许多人想从这里开始，我理解原因。AI 是房间里最响的东西。\n\n在喧闹之下，核心想法很朴素。在普通编程中，你写下规则。在机器学习中，你提供例子，以及一种衡量答案错得有多离谱的方法，计算机则调整一大堆数字，直到它错得少一些。\n\n如果以巨大规模这样做，并把任务设为预测下一段文本，你就得到了大语言模型（large language model）的基础。\n\n![训练，去掉神秘感。](https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_006.png)\n*图：训练，去掉神秘感。*\n\n这篇文章前面的一切都在其中。那些数字存放在矩阵里，这是你的线性代数。那种微调是微积分。那些预测是概率。在成千上万台机器上训练，则是穿着更昂贵外套的操作系统和网络问题。\n\nKarpathy 的 Neural Networks: Zero to Hero 是我会选择的课程。它免费，要求不错的 Python 和一些基础数学，并且从手工构建学习机制开始，再逐步做到一个小型 GPT。如果你更愿意先训练一个有用的东西、稍后再打开引擎盖，fast.ai 的 Practical Deep Learning 走的是相反方向，而且同样免费。\n\n有一堂课我不会跳过：Karpathy 在不到两小时里，从一个空文件构建出一个 GPT。\n\n> **原文金句：** The one lecture I would not skip is the one where Karpathy builds a GPT from an empty file in just under two hours.\n\n> 嵌入帖子，作者 @karpathy。\n> \n> **原文：** *Embedded post by @karpathy.*\n\n第一次你不会全部听懂。还是看吧，等数学学完后再回来。\n\n至于 AI 工具本身，尽管用。只是要注意顺序。先自己尝试这个问题，真正卡住之后，再请模型解释你漏掉了什么。如果你在卡住之前就去问，你得到的是一个你尚未理解的问题的答案。\n\nTech With Tim 在一篇关于 AI 时代如何学习编程的完整文章里提出了同样的主张：先自己挣扎，再把模型用于解释、提示和复习。\n\n> 嵌入帖子，作者 @TechWithTimm。\n> \n> **原文：** *Embedded post by @TechWithTimm.*\n\nAddy Osmani 对此提出过一个我反复想起的观点。每个系统都涉及权衡，而编码智能体会很乐意替你选一个。你的专业能力，在于知道有哪些选项，以及你的系统需要哪一个。\n\n> 嵌入帖子，作者 @addyosmani。\n> \n> **原文：** *Embedded post by @addyosmani.*\n\n如果你不知道某件事曾经是一个选择，你就无法发现它选错了。\n\n## 工具箱\n\n我把这一节放得比较靠后，但其中的习惯应该出现在你的第一个月。很少有课程把它们教好。MIT 的学生注意到了这个缺口，做了一门免费课程 The Missing Semester，它在 2026 年更新过，值得投入每一个小时。\n\n## Shell\n\n命令行看起来像是倒退，直到你第一次需要重命名四百个文件。\n\n人们把 terminal、shell、prompt 和 command line 当作同一个东西来用，这一点也没有帮助。Linux Handbook 用一篇帖子把这四个概念理清了。\n\n> 嵌入帖子，作者 @LinuxHandbook。\n> \n> **原文：** *Embedded post by @LinuxHandbook.*\n\n它的诀窍在于小程序可以连接起来。一个负责列出，下一个负责过滤，再下一个负责排序，再下一个负责计数，于是你就做出了一个没有人必须交付给你的工具。如果可以，就在 Linux 上学习它，因为你最终部署到的服务器很可能运行着它。虚拟机可以，Windows 上的 WSL 也可以。\n\nWilliam Shotts 为从未打开过终端的人写了 The Linux Command Line，PDF 是免费的。读一章，然后在那一周里，凡是这一章讲过的事情，都拒绝使用鼠标。\n\n## Git，然后是 GitHub\n\n大多数人把 Git 学成五条背下来的命令，外加一点祈祷。\n\n一旦你有了那幅图景，它就会容易得多。一次提交（commit）是整个项目的一张快照，并且记得它之前是哪一张快照。一个分支（branch）是贴在其中一张快照上的可移动标签。几乎每一条令人困惑的命令，都只是在移动标签，或者添加一张新快照。\n\nJulia Evans 在 2018 年画出了这一点，我至今没有见过更好的画法。点进去可以看关于提交和 HEAD 的后续内容。\n\n> 嵌入帖子，作者 @b0rk。\n> \n> **原文：** *Embedded post by @b0rk.*\n\n![分支就像便利贴。](https://slowcorpus.com/images/20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e/fig_007.png)\n*图：分支就像便利贴。*\n\n花一个晚上使用 Learn Git Branching，它让你看着那幅图景动起来，并把 Pro Git 留在手边作为免费参考。\n\nGitHub 是另一回事，它是托管这些快照并与他人一起处理它们的地方。它的 Hello World 指南不需要命令行。从第一周起就把你的项目放上去，包括那些难看的。然后去读别人的代码。阅读好代码，是这个领域最被忽视的练习。\n\n## 测试\n\n一个你运行过一次并且觉得不错的程序，只被测试过一次。\n\n软件测试意味着把你认为代码会做什么写下来，写成计算机在你每次修改时都能检查的形式。从一个函数和三个输入开始：一个普通的，一个空的，以及一个有点不讲理的。当你发现一个 bug 时，先写出那个会因此失败的测试，然后再修复它。\n\n在 Python 中，pytest 让这件事几乎变得愉快。\n\n先写测试再写代码，一开始几乎让所有人都觉得反了。让测试驱动开发（test-driven development）流行起来的 Kent Beck，正好为此准备了一个练习：修改你的代码，写一个需要这项修改的测试，撤销全部改动，然后再以测试先行的方式重做一遍。\n\n> 嵌入帖子，作者 @KentBeck。\n> \n> **原文：** *Embedded post by @KentBeck.*\n\nGoogle 发布过它自己转变过程的记录。大约在 2005 年，负责其搜索 Web 服务器的团队陷入困境，一度超过 80% 的发布带有严重到必须回滚的 bug。他们规定新代码必须有测试。一年之内，紧急发布减少了一半，尽管变更数量创下新高。\n\n那一章可以在线免费阅读，也是我能指出的关于这个主题的最佳入门。它现在比写成之时更重要，因为你所负责的代码中，越来越大的一部分将不是你亲手输入的。\n\n这些部分也在这里开始彼此呼应。假设今天有一个测试失败了，而它在一千次提交之前是通过的。Git 有一条命令 bisect，它跳到中间那次提交，检查它，并丢掉一半历史。大约十次检查之后，它就找到了把事情弄坏的那次提交。\n\n这又是那一百万个名字的列表。\n\n## 我会遵循的顺序\n\n如果你从零开始，学习 CS50x，并同时学习 shell 和 Git。然后做 Nand to Tetris，每周配一点离散数学。之后是操作系统，然后是网络，然后是 Crafting Interpreters，然后是机器学习，那时你已经有理由想要那些数学。从你的程序超过一页开始，就写测试。\n\n如果你已经在工作，就跳到最让你难堪的那一层。对大多数开发者来说，那是操作系统或网络。Computer Systems: A Programmer's Perspective 是一个很好的落点，Teach Yourself Computer Science 把它列为如果你只读两本书就该读的两本之一。另一本是 Martin Kleppmann 的 Designing Data-Intensive Applications。\n\n一次一个科目。每个科目一个主要资源。结束时做出一个东西。\n\n你会忘记很多，这没关系。第二次遇到一个想法时，只需要一个下午。\n\n## 完整书架\n\n我提到过的一切，再加上一些额外材料，按你会需要它们的顺序排列。每一行取一个，其余的先放着，直到你完成它。StackDecode 的链接是我自己的。它的路线图是六个月计划，每个月都有要做出来的东西。\n\n整张地图。阅读清单用 Teach Yourself Computer Science，完整免费课程用 OSSU，按周计划用 StackDecode 的路线图。\n\n编程。从 CS50x 开始，想要更多视频时再用 StackDecode 的免费软件课程。\n\n数学与算法。MIT Mathematics for Computer Science、3Blue1Brown 的线性代数、Gilbert Strang 的 MIT 线性代数、The Algorithm Design Manual，以及 StackDecode 的 Maths for CS 和动画版 Algorithm Atlas。\n\n计算机如何工作。先 Nand to Tetris，再 Computer Systems: A Programmer's Perspective。\n\n操作系统。Operating Systems: Three Easy Pieces，以及 StackDecode 的操作系统路线图和 shell 项目。\n\n网络。Computer Networking: A Top-Down Approach、Beej's Guide、Julia Evans 的小册子、Wireshark，以及 StackDecode 的网络路线图和动画版 TCP 与 DNS 页面。\n\n编译器。Crafting Interpreters、StackDecode 的编译器路线图，以及它关于构建自己的语言的指南。\n\nAI 与机器学习。Neural Networks: Zero to Hero、Karpathy 的 microgpt、fast.ai、3Blue1Brown 的神经网络，以及 StackDecode 的 LLM Library、手算反向传播和必读论文。\n\nLinux 与 shell。The Missing Semester、The Linux Command Line，以及 StackDecode 的 Linux 路线图。\n\nGit 与 GitHub。Learn Git Branching、Pro Git、GitHub 的 Hello World，以及 StackDecode 的 Git 路线图。\n\n测试。Google 的测试章节、pytest，以及 StackDecode 的软件工程路线图。\n\n当你想要下一步时。Designing Data-Intensive Applications。\n\n## 结语\n\n最后，我想讲一个关于终端的故事。\n\n2026 年 7 月，终端应用 Ghostty 的作者 Mitchell Hashimoto 在 X 上解释，为什么它比另一个评价不错的终端 Alacritty 占用更少内存。两者做的是同一件朴素的事：在网格里绘制字母。按 Hashimoto 的说法，Alacritty 为这个网格的每个单元格花费 24 字节，而 Ghostty 花费 8 字节。\n\n十六字节算不了什么。但想象一个宽 200 个字符、有 10,000 行历史的窗口。那是两百万个单元格，按我的计算，差异达到 32 兆字节，而显示的是同样的字母。\n\n节省的很大一部分，来自注意到大多数单元格看起来相似。Ghostty 把每种样式只存一次，放在哈希表（hash table）里，并给单元格一个指向它的很小的 ID。罕见字符放在另一张表里。网格本身存放在由链表（linked list）连接起来的内存块中。\n\n哈希表、指针、链表。这些正是人们发誓考试之后再也不会用到的东西。\n\n稍后 Hashimoto 补充说，这就是计算机科学重要的原因。那篇帖子说，你可以自学它，同时承认就 Hashimoto 自己而言，大学曾是更好的推动力。无论你如何学习它，你最终每天都会用到它。\n\n> 嵌入帖子，作者 @mitchellh。\n> \n> **原文：** *Embedded post by @mitchellh.*\n\n所以，打开终端，输入一条命令，按下回车。你正在输入的这个窗口，就是某人对那个问题给出的答案。\n\n现在去弄清楚刚才发生了什么。\n\n---\n\n## 核心术语与高价值英文表达速查\n\n- **virtual memory（虚拟内存）**：操作系统给程序的虚构地址空间，幕后再映射到真实内存，使程序以为自己独占内存。\n- **binary search（二分查找）**：在已排序列表中每次丢掉一半不可能的范围，从而用很少的步骤找到目标。\n- **virtualization（虚拟化）**：操作系统制造的有用假象：每个进程仿佛独占处理器和私有内存。\n- **concurrency（并发）**：多个执行过程同时推进时出现的协调问题，例如两个线程同时修改同一个计数器。\n- **bytecode（字节码）**：比源码更接近机器、但仍需由另一个程序执行的中间指令。\n- **test-driven development（测试驱动开发）**：先写出会失败的测试，再写刚好能让测试通过的代码。\n\n---\n\n## 原文出处与版权声明\n\n- **原文标题**：This Is How I'd Learn All of Computer Science From Zero\n- **原作者**：Sriram (@aisolram)\n- **来源平台**：X Article (via X) ｜ **发布时间**：2026-12-28\n- **原文直达链接**：https://x.com/aisolram/status/2137493815686783338\n- **声明**：本文为个人学习与双语精读笔记编译整理，观点与版权归原作者所有，强烈推荐点击原文链接支持作者。\n"}</script>
+    </main>
+
+    <footer class="site-footer row mono">
+      <span>Andy Sun · SlowCorpus</span>
+      <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top ↑</button>
+    </footer>
+  </div>
+
+  <dialog id="ingestDialog" aria-labelledby="ingestDialogTitle">
+    <div class="row">
+      <h2 id="ingestDialogTitle">Ingest Overseas Essay</h2>
+      <button id="btnCloseIngest" type="button">Close ×</button>
+    </div>
+    <p class="mono">Local live station · fetch, translate, compile dual Typst PDFs &amp; queue rM2 sync.</p>
+    <form id="ingestForm" class="form-stack">
+      <label class="form-field">
+        <small>Canonical URL</small>
+        <input id="ingestUrl" type="url" required placeholder="https://...">
+      </label>
+      <label class="form-field">
+        <small>Research Track</small>
+        <select id="ingestTrack" class="field-select">
+          <option value="ai">AI &amp; Systems</option>
+          <option value="cogsci">Cognition &amp; Interfaces</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <small>Curator Note (Optional)</small>
+        <input id="ingestWhy" type="text" placeholder="入选理由或精读聚焦点…">
+      </label>
+      <div class="row" style="justify-content: flex-start; margin-top: 8px;">
+        <button id="btnSubmitIngest" class="action-btn" type="submit">Ingest &amp; Build</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+  <script defer src="../../app.js?v=1798679544"></script>
+</body>
+</html>
