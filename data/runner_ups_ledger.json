@@ -1,5 +1,77 @@
 [
   {
+    "edition_date": "2026-12-31",
+    "track": "cogsci",
+    "title": "Proof of Concept in 2026",
+    "source_platform": "X Article (via X)",
+    "author_name": "David Hoang",
+    "author_handle": "@davidhoang",
+    "original_url": "https://x.com/davidhoang/status/2137581970930679980",
+    "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
+    "published_at": "2026-12-28",
+    "reason_short_zh": "约 1,900 词，82 个书签，回顾一年里的创造性智能与原型实践；与设计实践相关，但学习路径的系统性和书签都不及胜出篇。",
+    "engagement": {
+      "likes": 64,
+      "bookmarks": 82,
+      "reposts": 3
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-31",
+    "track": "ai",
+    "title": "Is Robot Learning Over?",
+    "source_platform": "X Article (via X)",
+    "author_name": "Chris Paxton",
+    "author_handle": "@chris_j_paxton",
+    "original_url": "https://x.com/chris_j_paxton/status/2138373648692007199",
+    "canonical_url": "https://x.com/chris_j_paxton/status/2138373648692007199",
+    "published_at": "2026-12-30",
+    "reason_short_zh": "约 3,700 词，211 个书签，讨论前沿模型是否正在取代机器人学习；互动更高，但更偏机器人研究方向判断，不如胜出篇贴近智能体工程实操。",
+    "engagement": {
+      "likes": 182,
+      "bookmarks": 211,
+      "reposts": 26
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-31",
+    "track": "ai",
+    "title": "Where Machine Learning Is Going in 2027",
+    "source_platform": "X Article (via X)",
+    "author_name": "Karan",
+    "author_handle": "@kmeanskaran",
+    "original_url": "https://x.com/kmeanskaran/status/2138240254524150074",
+    "canonical_url": "https://x.com/kmeanskaran/status/2138240254524150074",
+    "published_at": "2026-12-30",
+    "reason_short_zh": "约 1,500 词，54 个书签，讨论机器学习流程中哪些部分可以交给 AI、哪些必须由工程师判断；深度和书签都低于胜出篇。",
+    "engagement": {
+      "likes": 41,
+      "bookmarks": 54,
+      "reposts": 3
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2026-12-31",
+    "track": "cogsci",
+    "title": "The Death of the Beginner",
+    "source_platform": "X Article (via X)",
+    "author_name": "NAMAN RAJ",
+    "author_handle": "@thenamanraj",
+    "original_url": "https://x.com/thenamanraj/status/2138255126972244000",
+    "canonical_url": "https://x.com/thenamanraj/status/2138255126972244000",
+    "published_at": "2026-12-30",
+    "reason_short_zh": "过去 24 小时内约 3,000 词，讨论新手如何通过犯错和旁观专家获得判断力，学习议题很扎实，但只有 1 个书签，口碑不足以压过 7 天窗口里的高书签学习长文。",
+    "engagement": {
+      "likes": 10,
+      "bookmarks": 1,
+      "reposts": 0
+    },
+    "ingested_article_id": null
+  },
+  {
     "edition_date": "2026-12-30",
     "track": "ai",
     "title": "The Future of Agents Is Multiplayer",
@@ -123,25 +195,7 @@
       "bookmarks": 119,
       "reposts": 10
     },
-    "ingested_article_id": null
-  },
-  {
-    "edition_date": "2026-12-29",
-    "track": "cogsci",
-    "title": "Proof of Concept in 2026",
-    "source_platform": "X Article (via X)",
-    "author_name": "David Hoang",
-    "author_handle": "@davidhoang",
-    "original_url": "https://x.com/davidhoang/status/2137581970930679980",
-    "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
-    "published_at": "2026-12-28",
-    "reason_short_zh": "过去 24 小时内约 1,850 词，设计师 David Hoang 回顾 2026 年个人智能体、产品发现与设计角色的变化，53 书签、46 赞；偏年度回顾与往期导读，深度不及胜出篇。",
-    "engagement": {
-      "likes": 46,
-      "bookmarks": 53,
-      "reposts": 3
-    },
-    "ingested_article_id": null
+    "ingested_article_id": "20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e"
   },
   {
     "edition_date": "2026-12-28",

@@ -1,0 +1,1981 @@
+{
+  "edition_date": "2026-12-31",
+  "winners": [
+    {
+      "track": "ai",
+      "title_orig": "The hidden cost of agentic loops",
+      "title_zh": "智能体循环的隐性成本",
+      "source_platform": "X Article (via X)",
+      "author_name": "Steve (Builder.io)",
+      "author_handle": "@Steve8708",
+      "original_url": "https://x.com/Steve8708/status/2138372693275922875",
+      "canonical_url": "https://x.com/Steve8708/status/2138372693275922875",
+      "published_at": "2026-12-30",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 49,
+        "bookmarks": 94,
+        "reposts": 3
+      },
+      "why_selected_zh": "过去 24 小时内的 X 长文，约 2,200 词，94 个书签、49 个赞，书签高于点赞。文章用实测拆解长时间运行的智能体循环为何被缓存写入、压缩和重复启动拖高成本，并给出可执行的交接文件方案，贴合 Agent 工程实战。",
+      "tldr_zh": [
+        "长时间运行的智能体循环里，真正昂贵的常常不是输出，而是缓存写入，以及反复重读仍留在对话中的旧日志。",
+        "降低频率、自动压缩或每次新开对话，都可能因为缓存失效或重新检索而让费用上升。",
+        "更稳妥的做法是每次启动新会话，并用固定说明文件加一份很短的状态交接，只带走下一次真正需要的内容。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "cache write",
+          "term_zh": "缓存写入",
+          "explanation_zh": "模型第一次处理并保存一段输入时所产生的计费，单价远高于之后的缓存读取。",
+          "example_orig": "The other 90% went to cache writes."
+        },
+        {
+          "term_orig": "cache read",
+          "term_zh": "缓存读取",
+          "explanation_zh": "复用先前已写入缓存的内容，单价较低，但在长循环里反复读取仍会累积成本。",
+          "example_orig": "That’s a cache read."
+        },
+        {
+          "term_orig": "agent loop",
+          "term_zh": "智能体循环",
+          "explanation_zh": "按时间或事件反复唤醒智能体去检查、修复或跟进任务的自动化流程。",
+          "example_orig": "I love agent loops."
+        },
+        {
+          "term_orig": "compaction",
+          "term_zh": "上下文压缩",
+          "explanation_zh": "在上下文接近上限时让模型总结历史；它能缩小输入，但不保证只留下真正需要的内容。",
+          "example_orig": "Can’t you just compact it?"
+        },
+        {
+          "term_orig": "handoff",
+          "term_zh": "交接",
+          "explanation_zh": "下一次运行开始前交给智能体的简短状态说明，用来替代整段旧对话。",
+          "example_orig": "Control exactly what your agent hands off"
+        },
+        {
+          "term_orig": "software factory",
+          "term_zh": "软件工厂",
+          "explanation_zh": "由多个自动循环持续处理缺陷、审查和回复的工程自动化系统。",
+          "example_orig": "you’ve built yourself a “software factory,”"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "I recently noticed that one of our engineers was on track to cost us nearly $1 million a year in tokens.",
+          "zh": "我最近注意到，我们有一位工程师按目前的速度，一年的 token 费用将接近 100 万美元。"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "They had no clue how that was possible. They didn’t feel like their agents were outputting that much.",
+          "zh": "他们完全不知道这怎么可能。他们并不觉得自己的智能体（agent）输出了那么多内容。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "Then I looked at mine.",
+          "zh": "然后我看了看自己的用量。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "At the rate I was going that week, I was using the equivalent of over $3 million a year in tokens across a bunch of monthly plans.",
+          "zh": "按我那一周的速度，我在好几个月度套餐上的 token 用量，折合一年超过 300 万美元。"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "I didn’t feel like I was doing that much more than usual. But I was draining my subscriptions faster than ever and I couldn’t figure out why.",
+          "zh": "我并不觉得自己比平时多做了多少事。但我消耗订阅额度的速度前所未有，却搞不清原因。"
+        },
+        {
+          "id": "h006",
+          "type": "heading",
+          "level": 2,
+          "orig": "The surprise line item",
+          "zh": "意外的费用项"
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "I love agent loops. I use them to automatically fix bugs people report, review PRs, reply to people on Slack, you name it.",
+          "zh": "我喜欢智能体循环（agent loops）。我用它们自动修复别人报告的 bug、审查 PR、在 Slack 上回复别人，诸如此类。"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "If you’re running loops or you’ve built yourself a “software factory,” you’re probably hitting the same issues.",
+          "zh": "如果你正在运行这类循环，或者给自己搭了一座“软件工厂”（software factory），你很可能也遇到了同样的问题。"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "When I looked at the breakdown for one of my Claude loops, input and output tokens, including all the cache reads, were only 10% of the cost.",
+          "zh": "我查看其中一个 Claude 循环的费用明细时发现，输入和输出 token，连同所有缓存读取（cache reads），只占总成本的 10%。"
+        },
+        {
+          "id": "p010",
+          "type": "paragraph",
+          "orig": "The other 90% went to cache writes.",
+          "zh": "另外 90% 花在了缓存写入（cache writes）上。",
+          "is_highlight": true
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "Cache writes?!",
+          "zh": "缓存写入？！"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "We checked that engineer’s Claude usage for the month, and it was the same for him too.",
+          "zh": "我们查了那位工程师当月的 Claude 用量，他也是一样。"
+        },
+        {
+          "id": "h013",
+          "type": "heading",
+          "level": 2,
+          "orig": "The cache write problem",
+          "zh": "缓存写入问题"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "Say Claude reads a giant build log, changes a line of code and runs the tests.",
+          "zh": "假设 Claude 读了一份巨大的构建日志，改了一行代码，然后运行测试。"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "When the tests finish, Claude gets the conversation all over again. Including that giant build log.",
+          "zh": "测试结束后，Claude 会再次收到整段对话。包括那份巨大的构建日志。"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "The first time around, Claude processes the log and saves that work. Those input tokens get billed at the cache write rate instead of the regular input rate.",
+          "zh": "第一次，Claude 处理这份日志并保存这项工作。这些输入 token 按缓存写入费率计费，而不是按普通输入费率。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "Next time, Claude can reuse that work for a fraction of the price. That’s a cache read.",
+          "zh": "下一次，Claude 可以用很低的价格复用这项工作。这就是缓存读取。"
+        },
+        {
+          "id": "i018",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138366540642959360/img/UEVFPvqOBxB_c4Dd.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p019",
+          "type": "paragraph",
+          "orig": "On Opus 5.6, a one-hour cache write costs 40 times as much per token as a read. An hour is the default in Claude Code on a plan.",
+          "zh": "在 Opus 5.6 上，一小时缓存写入的每 token 成本是读取的 40 倍。在套餐版 Claude Code 中，一小时是默认时长。"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "That loop that spent 90% on writes? Its job was to check if any of my other agents were stuck. Every 10 minutes it would pull up lists of what they were working on.",
+          "zh": "那个把 90% 花在写入上的循环，任务是检查我的其他智能体有没有卡住。它每 10 分钟拉取一次它们正在处理的工作列表。"
+        },
+        {
+          "id": "p021",
+          "type": "paragraph",
+          "orig": "Across 88 runs, Claude read three times as many tokens from cache as it wrote. The writes still cost 13 times as much.",
+          "zh": "在 88 次运行中，Claude 从缓存读取的 token 是写入的三倍。写入的费用仍然是读取的 13 倍。"
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "Using API prices as a rough guide to what’s eating through my weekly limits, I found over 40% of my Claude cost that week went to cache writes.",
+          "zh": "我用 API 价格粗略估算是什么在消耗我的每周额度，发现那一周我超过 40% 的 Claude 成本花在了缓存写入上。"
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "Then I found another conversation where over 60% of the cost was cache reads.",
+          "zh": "后来我又发现另一段对话，超过 60% 的成本花在了缓存读取上。"
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "How do you spend that much on the “cheap” tokens?",
+          "zh": "怎么会在这些“便宜”的 token 上花掉这么多？"
+        },
+        {
+          "id": "h025",
+          "type": "heading",
+          "level": 2,
+          "orig": "How the cost adds up",
+          "zh": "成本是如何累积的"
+        },
+        {
+          "id": "p026",
+          "type": "paragraph",
+          "orig": "Say you’ve got an agent watching all your PRs. At 8 a.m. it finds a broken build, reads the log and pushes a fix.",
+          "zh": "假设你有一个智能体在盯着所有 PR。早上 8 点，它发现构建失败，读取日志并推送了一个修复。"
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "At 8:30 a.m. everything’s green. At 9 a.m. it’s still green.",
+          "zh": "早上 8:30，一切正常。早上 9 点，仍然正常。"
+        },
+        {
+          "id": "p028",
+          "type": "paragraph",
+          "orig": "Guess what’s still in the conversation.",
+          "zh": "猜猜对话里还留着什么。"
+        },
+        {
+          "id": "i029",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138359364796948480/img/kccow6TXmnmSmCiW.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p030",
+          "type": "paragraph",
+          "orig": "This is what Claude Code is optimized for. Give it one big job and let it grind through it. It can keep referring back to that log, dirt cheap, until it figures out the problem.",
+          "zh": "这正是 Claude Code 所优化的场景：交给它一件大事，让它一路做下去。它可以一直非常便宜地回看那份日志，直到把问题弄清楚。"
+        },
+        {
+          "id": "p031",
+          "type": "paragraph",
+          "orig": "But my loop keeps running long after the bug is fixed.",
+          "zh": "但我的循环在 bug 修好之后仍会继续运行很久。"
+        },
+        {
+          "id": "p032",
+          "type": "paragraph",
+          "orig": "I’m paying for that log on the next check. And on every tool call it takes to do that check. And now there’s a second build log. And a third.",
+          "zh": "下一次检查时，我还在为那份日志付费。这次检查中的每一次工具调用也是如此。然后又出现了第二份构建日志。接着是第三份。"
+        },
+        {
+          "id": "h033",
+          "type": "heading",
+          "level": 2,
+          "orig": "The timing paradox",
+          "zh": "时间悖论"
+        },
+        {
+          "id": "p034",
+          "type": "paragraph",
+          "orig": "You’d think if you ran your loop less often, it’d cost you less, right?",
+          "zh": "你可能会想，如果降低循环频率，成本就会下降，对吧？"
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "I looked at over 280k requests in long Opus conversations. I checked how long Claude sat idle between requests and how much the next one cost.",
+          "zh": "我查看了长时间 Opus 对话中的 28 万多次请求。我检查了 Claude 在两次请求之间空闲了多久，以及下一次请求花了多少钱。"
+        },
+        {
+          "id": "i036",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138359661384675328/img/WqEmwqUBZ6lMVTV3.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p037",
+          "type": "paragraph",
+          "orig": "When the gap was an hour or more, the median cost of the next request was 21 times as high.",
+          "zh": "当间隔达到一小时或更长时，下一次请求的成本中位数高出 21 倍。"
+        },
+        {
+          "id": "p038",
+          "type": "paragraph",
+          "orig": "Why? In Claude Code, every cache hit restarts the clock.",
+          "zh": "为什么？在 Claude Code 中，每次缓存命中都会重新开始计时。"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "Come back in half an hour and Claude can read the old conversation from cache and just write the new stuff. Come back in two hours and it may have to write the whole thing again.",
+          "zh": "半小时后回来，Claude 可以从缓存读取旧对话，只写入新增内容。两小时后回来，它可能不得不把整段对话重新写入一遍。"
+        },
+        {
+          "id": "p040",
+          "type": "paragraph",
+          "orig": "With an API key, the default is five minutes. You can set promptCacheTtl to 1h if you want an hour.",
+          "zh": "使用 API key 时，默认是五分钟。如果你想要一小时，可以把 promptCacheTtl 设为 1h。"
+        },
+        {
+          "id": "h041",
+          "type": "heading",
+          "level": 2,
+          "orig": "Should my loops run every 30 minutes?",
+          "zh": "我的循环应该每 30 分钟运行一次吗？"
+        },
+        {
+          "id": "p042",
+          "type": "paragraph",
+          "orig": "I wouldn’t wake an agent up just to keep the cache warm.",
+          "zh": "我不会只为了让缓存保持温热而叫醒一个智能体。"
+        },
+        {
+          "id": "p043",
+          "type": "paragraph",
+          "orig": "Remember that build log from the PR my agent already fixed?",
+          "zh": "还记得我的智能体已经修好的那个 PR 的构建日志吗？"
+        },
+        {
+          "id": "p044",
+          "type": "paragraph",
+          "orig": "Say it stays in the conversation. If my agent checks every half hour and reads that log just once per check, that’s 48 reads a day.",
+          "zh": "假设它留在对话里。如果我的智能体每半小时检查一次，并且每次检查只读一遍那份日志，一天就是 48 次读取。"
+        },
+        {
+          "id": "p045",
+          "type": "paragraph",
+          "orig": "On Opus, 40 reads cost as much as the original one-hour cache write. The last eight put you 20% over.",
+          "zh": "在 Opus 上，40 次读取的成本就等于最初那次一小时缓存写入。最后 8 次会让你超出 20%。"
+        },
+        {
+          "id": "i046",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138359713255575552/img/J_80WaOXdWsEu0cM.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p047",
+          "type": "paragraph",
+          "orig": "That’s just one log. Every time the agent checks another PR, there’s more to read next time.",
+          "zh": "这还只是一份日志。智能体每多检查一个 PR，下一次就要多读一些内容。"
+        },
+        {
+          "id": "p048",
+          "type": "paragraph",
+          "orig": "That conversation where reads were over 60% of the cost? It made over 9k requests in 52 hours.",
+          "zh": "那段读取成本超过 60% 的对话？它在 52 小时里发出了 9,000 多次请求。"
+        },
+        {
+          "id": "p049",
+          "type": "paragraph",
+          "orig": "And good luck timing this perfectly across models.",
+          "zh": "而且，想在不同模型之间把这个时机卡准，祝你好运。"
+        },
+        {
+          "id": "p050",
+          "type": "paragraph",
+          "orig": "OpenAI lists a 30-minute default for its newer API models. In Codex I regularly saw cache hits after an hour. On one half-hour loop in Antigravity, Gemini started 19 of 26 quiet runs with mostly uncached input.",
+          "zh": "OpenAI 为其较新的 API 模型列出的默认时长是 30 分钟。在 Codex 中，我经常在一小时后仍看到缓存命中。在 Antigravity 的一个半小时循环里，Gemini 在 26 次安静运行中，有 19 次一开始几乎都是未缓存的输入。"
+        },
+        {
+          "id": "h051",
+          "type": "heading",
+          "level": 2,
+          "orig": "Can’t you just compact it?",
+          "zh": "难道不能直接压缩吗？"
+        },
+        {
+          "id": "p052",
+          "type": "paragraph",
+          "orig": "I suggested this to my agent every time we looked into it.",
+          "zh": "每次我们排查这个问题时，我都会向我的智能体提出这个建议。"
+        },
+        {
+          "id": "p053",
+          "type": "paragraph",
+          "orig": "Auto-compact gets the model to summarize the conversation when you’re running out of room. Across 417 of my Claude compactions, the median went from 365k input tokens to 87k on the next request.",
+          "zh": "自动压缩（auto-compact）会在空间快用完时，让模型总结这段对话。在我的 417 次 Claude 压缩中，下一次请求的输入 token 中位数从 365k 降到了 87k。"
+        },
+        {
+          "id": "p054",
+          "type": "paragraph",
+          "orig": "87k is still a lot.",
+          "zh": "87k 仍然很多。"
+        },
+        {
+          "id": "p055",
+          "type": "paragraph",
+          "orig": "What if I set the auto-compact limit really low?",
+          "zh": "如果我把自动压缩的上限设得很低呢？"
+        },
+        {
+          "id": "p056",
+          "type": "paragraph",
+          "orig": "We told Codex to compact at 75k tokens. It kept 153 of the messages from our side of the conversation. The next request was still 115k tokens.",
+          "zh": "我们让 Codex 在 75k token 时压缩。它保留了我们这边对话中的 153 条消息。下一次请求仍然有 115k token。"
+        },
+        {
+          "id": "p057",
+          "type": "paragraph",
+          "orig": "The limit tells it when to compact. It doesn’t tell it how much to throw away.",
+          "zh": "这个上限告诉它何时压缩，并不告诉它该丢掉多少。"
+        },
+        {
+          "id": "p058",
+          "type": "paragraph",
+          "orig": "So it compacted again. And again.",
+          "zh": "于是它又压缩了一次。然后再一次。"
+        },
+        {
+          "id": "p059",
+          "type": "paragraph",
+          "orig": "We’d created a compaction loop of death. Ten compactions in seven minutes. We spent 24 times as many output tokens summarizing as we did on the calls right after.",
+          "zh": "我们制造了一个压缩的死亡循环。七分钟内压缩了十次。我们花在总结上的输出 token，是紧随其后那些调用的 24 倍。"
+        },
+        {
+          "id": "p060",
+          "type": "paragraph",
+          "orig": "You do not want to turn that on globally.",
+          "zh": "你绝对不想全局打开这个设置。"
+        },
+        {
+          "id": "i061",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138364681823952897/img/C7eGbRyPJLXJvHwH.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p062",
+          "type": "paragraph",
+          "orig": "Can’t I tell it to compact down to just the stuff I need?",
+          "zh": "我能不能让它只压缩到我需要的内容？"
+        },
+        {
+          "id": "p063",
+          "type": "paragraph",
+          "orig": "I tried this in Claude Code and Codex with the same debugging problem.",
+          "zh": "我在 Claude Code 和 Codex 里，用同一个调试问题试了这个办法。"
+        },
+        {
+          "id": "p064",
+          "type": "paragraph",
+          "orig": "When I asked Claude in plain English to compact the conversation down to a tiny note, it wrote me a lovely little note.",
+          "zh": "当我用平常的英语让 Claude 把对话压缩成一张很小的笔记时，它给我写了一张漂亮的小笔记。"
+        },
+        {
+          "id": "p065",
+          "type": "paragraph",
+          "orig": "The next request still had 104k tokens. It had just added the note to the conversation.",
+          "zh": "下一次请求仍然有 104k token。它只是把那张笔记加进了对话。"
+        },
+        {
+          "id": "p066",
+          "type": "paragraph",
+          "orig": "Using /compact actually shrank it to about 30k. I tried again with very specific instructions about what to keep. About 29k.",
+          "zh": "使用 /compact 确实把它缩到了大约 30k。我又试了一次，并非常具体地说明要保留什么。大约 29k。"
+        },
+        {
+          "id": "p067",
+          "type": "paragraph",
+          "orig": "You can steer the summary. You don’t get to choose everything that stays in the conversation. Codex even kept the logs I’d pasted in.",
+          "zh": "你可以引导摘要的写法。但你无法决定对话里留下的全部内容。Codex 甚至保留了我粘贴进去的日志。"
+        },
+        {
+          "id": "p068",
+          "type": "paragraph",
+          "orig": "Why not compact every turn?",
+          "zh": "为什么不每一轮都压缩？"
+        },
+        {
+          "id": "p069",
+          "type": "paragraph",
+          "orig": "Besides keeping way more than you might want, you’re paying to summarize the conversation every time.",
+          "zh": "除了它保留的内容可能远多于你想要的，你每次都在为总结对话付费。"
+        },
+        {
+          "id": "p070",
+          "type": "paragraph",
+          "orig": "And when you replace the history, a lot of what was cached no longer matches. Claude had to write almost 25k tokens back to cache on the very next request.",
+          "zh": "而且当你替换历史记录时，许多原先缓存的内容就对不上了。Claude 在紧接着的下一次请求中，不得不把将近 25k token 重新写回缓存。"
+        },
+        {
+          "id": "i071",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138368561307680768/img/zUUnyz-jSf2ZI66A.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p072",
+          "type": "paragraph",
+          "orig": "Compaction’s great when I’m halfway through debugging something and need room to finish.",
+          "zh": "当我调试到一半、需要腾出空间才能做完时，压缩非常有用。"
+        },
+        {
+          "id": "p073",
+          "type": "paragraph",
+          "orig": "But take my loop that cleans up old worktrees when my agents fill up my hard drive.",
+          "zh": "但看看我那个在智能体把硬盘塞满时清理旧 worktree 的循环。"
+        },
+        {
+          "id": "p074",
+          "type": "paragraph",
+          "orig": "Why would I want a summary of yesterday’s disk space?",
+          "zh": "我为什么会想要一份昨天磁盘空间的摘要？"
+        },
+        {
+          "id": "h075",
+          "type": "heading",
+          "level": 2,
+          "orig": "Should I start a new chat every time?",
+          "zh": "我应该每次都开一个新对话吗？"
+        },
+        {
+          "id": "p076",
+          "type": "paragraph",
+          "orig": "I switched three loops from keeping the conversation to starting fresh each run.",
+          "zh": "我把三个循环从保留对话，改成每次运行都重新开始。"
+        },
+        {
+          "id": "p077",
+          "type": "paragraph",
+          "orig": "The median cost per run went up on all three.",
+          "zh": "这三个循环每次运行的成本中位数都上升了。"
+        },
+        {
+          "id": "p078",
+          "type": "paragraph",
+          "orig": "One of my agents charts how fast we’re merging PRs so I can see when we’re slowing down. It runs every hour and takes about a minute and a half.",
+          "zh": "我有一个智能体会绘制我们合并 PR 的速度，好让我看到我们什么时候变慢了。它每小时运行一次，大约需要一分半钟。"
+        },
+        {
+          "id": "p079",
+          "type": "paragraph",
+          "orig": "That leaves 58 and a half minutes between runs. Just inside that one-hour cache.",
+          "zh": "两次运行之间剩下 58 分半钟。刚好还在那一小时缓存之内。"
+        },
+        {
+          "id": "p080",
+          "type": "paragraph",
+          "orig": "I compared 35 charts Claude made in the same conversation with 80 it made starting fresh each hour.",
+          "zh": "我比较了 Claude 在同一段对话里做的 35 张图，以及它每小时重新开始后做的 80 张图。"
+        },
+        {
+          "id": "i081",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138359814233448448/img/NYPxHSTGdJIEjTKI.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p082",
+          "type": "paragraph",
+          "orig": "58% fewer tokens. 33% more expensive.",
+          "zh": "token 少了 58%。费用却贵了 33%。",
+          "is_highlight": true
+        },
+        {
+          "id": "p083",
+          "type": "paragraph",
+          "orig": "We’d gotten rid of a ton of cheap reads. But now Claude had to go dig up the information it needed all over again. It went from writing about 10k tokens to cache per chart to 46k.",
+          "zh": "我们去掉了大量便宜的读取。但现在 Claude 不得不重新去找它需要的信息。每张图写入缓存的 token，从大约 10k 变成了 46k。"
+        },
+        {
+          "id": "p084",
+          "type": "paragraph",
+          "orig": "And that agent checking if my other agents were stuck? The one spending 90% on cache writes?",
+          "zh": "还有那个检查我其他智能体是否卡住的智能体呢？就是那个把 90% 花在缓存写入上的？"
+        },
+        {
+          "id": "p085",
+          "type": "paragraph",
+          "orig": "It already started fresh every time.",
+          "zh": "它本来就是每次都重新开始。"
+        },
+        {
+          "id": "p086",
+          "type": "paragraph",
+          "orig": "Every ten minutes it had to go fetch those lists again.",
+          "zh": "它每十分钟都得重新去拉取那些列表。"
+        },
+        {
+          "id": "p087",
+          "type": "paragraph",
+          "orig": "Starting fresh is only half of it. You have to control what it starts with.",
+          "zh": "重新开始只是一半。你还必须控制它一开始带着什么。",
+          "is_highlight": true
+        },
+        {
+          "id": "h088",
+          "type": "heading",
+          "level": 2,
+          "orig": "How I saved 68% on thread startup",
+          "zh": "我如何把线程启动成本降低 68%"
+        },
+        {
+          "id": "p089",
+          "type": "paragraph",
+          "orig": "One of my favorite loops picks up bug reports in Slack. It gets the bug fixed or asks for more info, then follows up in the original thread when the fix is live.",
+          "zh": "我最喜欢的循环之一会接手 Slack 里的 bug 报告。它会修好 bug，或者询问更多信息，然后在修复上线后回到原来的帖子里跟进。"
+        },
+        {
+          "id": "p090",
+          "type": "paragraph",
+          "orig": "The first thing a fresh thread has to figure out is which conversations still need a reply. That’s the startup cost I measured.",
+          "zh": "一个全新线程首先要弄清楚的，是哪些对话还需要回复。这就是我测量的启动成本。"
+        },
+        {
+          "id": "p091",
+          "type": "paragraph",
+          "orig": "I watched it dig through a giant Markdown file to figure out which 49 conversations to check for replies.",
+          "zh": "我看着它翻一份巨大的 Markdown 文件，以确定要检查哪 49 个对话是否有回复。"
+        },
+        {
+          "id": "p092",
+          "type": "paragraph",
+          "orig": "On the next run it did the whole thing again. Same 49 conversations.",
+          "zh": "下一次运行，它又把整件事做了一遍。还是那 49 个对话。"
+        },
+        {
+          "id": "p093",
+          "type": "paragraph",
+          "orig": "Why didn’t I just give it the list?",
+          "zh": "我为什么不直接把列表给它？"
+        },
+        {
+          "id": "p094",
+          "type": "paragraph",
+          "orig": "I tried it both ways in fresh Opus sessions. Claude got either every version of the list or just the latest one.",
+          "zh": "我在全新的 Opus 会话里两种方式都试了。Claude 拿到的要么是这份列表的所有版本，要么只是最新的一份。"
+        },
+        {
+          "id": "i095",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138359866746097664/img/8KciVnbxdjBBHZB9.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p096",
+          "type": "paragraph",
+          "orig": "Claude picked the right conversations all 42 times. With the snapshot, figuring out where to look cost 68% less.",
+          "zh": "Claude 在全部 42 次里都选对了对话。使用快照后，弄清该看哪里的成本降低了 68%。",
+          "is_highlight": true
+        },
+        {
+          "id": "p097",
+          "type": "paragraph",
+          "orig": "That’s work this agent does every hour, all day, every day.",
+          "zh": "这是这个智能体每小时、整天、每天都要做的工作。"
+        },
+        {
+          "id": "h098",
+          "type": "heading",
+          "level": 2,
+          "orig": "Control exactly what your agent hands off",
+          "zh": "精确控制你的智能体交接什么"
+        },
+        {
+          "id": "p099",
+          "type": "paragraph",
+          "orig": "Here’s how I set up my long-running loops now.",
+          "zh": "下面是我现在设置长时间运行循环的方式。"
+        },
+        {
+          "id": "p100",
+          "type": "paragraph",
+          "orig": "I set the scheduled task to start a fresh session every time and point it at a folder with two files.",
+          "zh": "我把定时任务设为每次都开启一个全新会话，并让它指向一个放着两个文件的文件夹。"
+        },
+        {
+          "id": "p101",
+          "type": "paragraph",
+          "orig": "1. thread-instructions.md — Write this once. What’s the job, how do you do it and when should you stop?",
+          "zh": "1. thread-instructions.md —— 这个文件只写一次。任务是什么，怎么做，以及何时停止？"
+        },
+        {
+          "id": "p102",
+          "type": "paragraph",
+          "orig": "For a Sentry bug fixer, I’d use something like this.",
+          "zh": "对于一个修复 Sentry bug 的智能体，我会用类似这样的内容。"
+        },
+        {
+          "id": "c103",
+          "type": "code",
+          "orig": "```\nCheck for new Sentry errors and replies on open bugs. \nReproduce each new bug before opening a PR. \nIf there’s already a PR, update it. \nIf nothing’s changed, stop.\n\n```",
+          "zh": "```\nCheck for new Sentry errors and replies on open bugs. \nReproduce each new bug before opening a PR. \nIf there’s already a PR, update it. \nIf nothing’s changed, stop.\n\n```"
+        },
+        {
+          "id": "p104",
+          "type": "paragraph",
+          "orig": "2. thread-state.md — This is the part the agent updates. What’s still open? What did it learn that’ll save the next run a bunch of work?",
+          "zh": "2. thread-state.md —— 这是智能体要更新的部分。还有什么没完成？它学到了什么，能让下一次运行省下大量工作？"
+        },
+        {
+          "id": "c105",
+          "type": "code",
+          "orig": "```\nChecked through 9 a.m. Checkout timeout has a fix in PR #42. Waiting for CI. If it fails again, run the test with two tabs open.\n```",
+          "zh": "```\nChecked through 9 a.m. Checkout timeout has a fix in PR #42. Waiting for CI. If it fails again, run the test with two tabs open.\n```"
+        },
+        {
+          "id": "i106",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Haz7A3caQAAx92X.png",
+          "orig": "",
+          "zh": ""
+        },
+        {
+          "id": "p107",
+          "type": "paragraph",
+          "orig": "Here’s the prompt for the scheduled task.",
+          "zh": "下面是定时任务的提示词。"
+        },
+        {
+          "id": "c108",
+          "type": "code",
+          "orig": "```markdown\nRead thread-instructions.md and thread-state.md. \nDo the job. After a successful check, replace thread-state.md with the latest checkpoint, open work and anything you learned that the next run needs. \nKeep it under 10 lines. Fetch older details only if you need them.\n\n```",
+          "zh": "```markdown\nRead thread-instructions.md and thread-state.md. \nDo the job. After a successful check, replace thread-state.md with the latest checkpoint, open work and anything you learned that the next run needs. \nKeep it under 10 lines. Fetch older details only if you need them.\n\n```"
+        },
+        {
+          "id": "p109",
+          "type": "paragraph",
+          "orig": "The trick is being specific about what to carry over.",
+          "zh": "诀窍在于明确要带走什么。"
+        },
+        {
+          "id": "p110",
+          "type": "paragraph",
+          "orig": "In that debugging test, “give me a short summary” lost important details. Asking for the exact cause, fixes we’d ruled out and the test that would prove it was fixed kept everything I checked.",
+          "zh": "在那次调试测试中，“给我一个简短摘要”丢掉了重要细节。要求写明确切原因、我们已经排除的修复，以及能证明问题已修好的测试，则保留了我检查过的全部内容。"
+        },
+        {
+          "id": "p111",
+          "type": "paragraph",
+          "orig": "In Claude Code, writing that handoff and doing the next two turns cost 65% less than using focused compaction. In Codex the first request used 79% fewer input tokens.",
+          "zh": "在 Claude Code 中，写出这份交接并完成接下来两轮，比使用聚焦压缩便宜 65%。在 Codex 中，第一次请求使用的输入 token 少了 79%。"
+        },
+        {
+          "id": "h112",
+          "type": "heading",
+          "level": 2,
+          "orig": "Which setup for which task?",
+          "zh": "哪种任务用哪种设置？"
+        },
+        {
+          "id": "l113",
+          "type": "list_item",
+          "orig": "Everyday coding. Leave the defaults alone.",
+          "zh": "日常编码。保持默认设置。"
+        },
+        {
+          "id": "l114",
+          "type": "list_item",
+          "orig": "Short-running loops. Watching one PR until CI passes? Keep the conversation. While it’s cached, that can be the cheapest option. Try /loop 30m check CI on this PR until it passes in Claude Code.",
+          "zh": "短时循环。盯着一个 PR 直到 CI 通过？保留这段对话。在它仍被缓存时，这可能是最便宜的选项。可以在 Claude Code 里试试 /loop 30m check CI on this PR until it passes。"
+        },
+        {
+          "id": "l115",
+          "type": "list_item",
+          "orig": "Long-running loops and factories. Use a scheduled task with a fresh session and a short handoff.",
+          "zh": "长时间运行的循环和工厂。使用定时任务，每次开启全新会话，并带上一份简短交接。"
+        },
+        {
+          "id": "i116",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138363562317996032/img/U5-3tKGCk5TYBp44.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "h117",
+          "type": "heading",
+          "level": 2,
+          "orig": "How to set up long-running loops",
+          "zh": "如何设置长时间运行的循环"
+        },
+        {
+          "id": "p118",
+          "type": "paragraph",
+          "orig": "Here’s the part I found confusing. Where you see the runs and what the agent remembers are two separate things.",
+          "zh": "我觉得容易混淆的是这一点：你在哪里看到这些运行，和智能体记住了什么，是两件分开的事。"
+        },
+        {
+          "id": "p119",
+          "type": "paragraph",
+          "orig": "Claude Code Desktop. Go to Code → Scheduled → New task and choose Local. Pick the folder with your two files and paste in the prompt. Each run starts fresh. You can show one row per task in the sidebar and click into History for past runs. /loop keeps the current conversation.",
+          "zh": "Claude Code Desktop。进入 Code → Scheduled → New task，并选择 Local。选中放着你那两个文件的文件夹，粘贴提示词。每次运行都会重新开始。你可以在侧边栏里让每个任务只显示一行，并点进 History 查看过去的运行。/loop 会保留当前对话。"
+        },
+        {
+          "id": "p120",
+          "type": "paragraph",
+          "orig": "Codex. In the desktop app, ask “Schedule this every 30 minutes in this project. Start a new chat each run.” Add the prompt above. You’ll find the runs under Scheduled. If you ask it to come back to this chat, it keeps the history.",
+          "zh": "Codex。在桌面应用中说：“Schedule this every 30 minutes in this project. Start a new chat each run.” 再加上面的提示词。你可以在 Scheduled 下找到这些运行。如果你让它回到这个对话，它会保留历史。"
+        },
+        {
+          "id": "p121",
+          "type": "paragraph",
+          "orig": "Antigravity. In Automations, choose “New conversation each run.” The local default is to reuse the conversation. Weirdly, if you type /automation instead, a fresh conversation is already the default. Turn it on in Automations.",
+          "zh": "Antigravity。在 Automations 中选择 “New conversation each run.” 本地默认是复用对话。奇怪的是，如果你改输入 /automation，全新对话反而是默认设置。请在 Automations 里打开它。"
+        },
+        {
+          "id": "h122",
+          "type": "heading",
+          "level": 2,
+          "orig": "Solving the exploding threads problem",
+          "zh": "解决线程爆炸问题"
+        },
+        {
+          "id": "p123",
+          "type": "paragraph",
+          "orig": "Depending on your setup, you can wind up with 48 chats a day for one loop. Or the whole thing gets buried in a separate tab.",
+          "zh": "取决于你的设置，一个循环一天可能产生 48 个对话。或者整件事被埋进一个单独的标签页。"
+        },
+        {
+          "id": "i124",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138359998954848256/img/XDX20Cnfz3dA-ka9.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p125",
+          "type": "paragraph",
+          "orig": "I want one pinned thread per loop. I want to scroll back and see everything it’s been doing. I just don’t want my agent loading that entire history every time it wakes up.",
+          "zh": "我想让每个循环只有一个置顶线程。我想往回滚动，看到它一直在做什么。我只是不想让智能体每次醒来都加载全部历史。"
+        },
+        {
+          "id": "p126",
+          "type": "paragraph",
+          "orig": "I use T3 Code to run my Claude, Codex and Antigravity threads side by side.",
+          "zh": "我用 T3 Code 并排运行我的 Claude、Codex 和 Antigravity 线程。"
+        },
+        {
+          "id": "p127",
+          "type": "paragraph",
+          "orig": "I wanted different compaction settings for different threads. So I modded T3 Code to let me right-click any thread and pick one.",
+          "zh": "我想给不同线程设置不同的压缩方式。于是我改了 T3 Code，让我可以右键任意线程并选择一种。"
+        },
+        {
+          "id": "i128",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138360053732376576/img/8y7n9BWPGQMmpkoV.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p129",
+          "type": "paragraph",
+          "orig": "Standard leaves the defaults alone. Eager compacts earlier. Stateless starts each turn fresh.",
+          "zh": "Standard 保持默认设置。Eager 会更早压缩。Stateless 每一轮都重新开始。"
+        },
+        {
+          "id": "p130",
+          "type": "paragraph",
+          "orig": "Loop automates the handoff I described above. Each run starts fresh with my instructions and a little editable note. I tell the agent to replace the note after each run.",
+          "zh": "Loop 会自动完成我上面描述的交接。每次运行都重新开始，带着我的说明和一张可编辑的小笔记。我让智能体在每次运行后替换这张笔记。"
+        },
+        {
+          "id": "p131",
+          "type": "paragraph",
+          "orig": "If either of us needs to look something up, the full history’s right there. I can even ask my agent to change the setting for me.",
+          "zh": "如果我或它需要查什么，完整历史就在那里。我甚至可以让智能体替我更改这个设置。"
+        },
+        {
+          "id": "p132",
+          "type": "paragraph",
+          "orig": "I’ve been building Agent Native to make it easy to share stuff like this. It’s kind of like a package manager for modding open source software.",
+          "zh": "我一直在做 Agent Native，让分享这类东西变得容易。它有点像一个用于改造开源软件的包管理器。"
+        },
+        {
+          "id": "p133",
+          "type": "paragraph",
+          "orig": "You can install my setup with this command.",
+          "zh": "你可以用这条命令安装我的设置。"
+        },
+        {
+          "id": "p134",
+          "type": "paragraph",
+          "orig": "npx an-mod@latest t3 thread-compaction",
+          "zh": "npx an-mod@latest t3 thread-compaction"
+        },
+        {
+          "id": "p135",
+          "type": "paragraph",
+          "orig": "Or open Agent Native Desktop, search for “thread compaction” and click Get. If it doesn’t show up, use the command above.",
+          "zh": "或者打开 Agent Native Desktop，搜索 “thread compaction”，然后点击 Get。如果没有出现，就用上面的命令。"
+        },
+        {
+          "id": "p136",
+          "type": "paragraph",
+          "orig": "Either way, you get a custom build of T3 Code with the mod applied.",
+          "zh": "无论哪种方式，你都会得到一个应用了该改造的 T3 Code 定制构建。"
+        },
+        {
+          "id": "i137",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138360105611718656/img/vsJrtzDrz0Cbx8g1.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        },
+        {
+          "id": "p138",
+          "type": "paragraph",
+          "orig": "Check out the mod and let me know what you think.",
+          "zh": "看看这个改造，并告诉我你的想法。"
+        },
+        {
+          "id": "p139",
+          "type": "paragraph",
+          "orig": "There are a bunch of other mods you can try, too.",
+          "zh": "还有很多其他改造可以试试。"
+        },
+        {
+          "id": "p140",
+          "type": "paragraph",
+          "orig": "I use Simple Sidebar to keep my T3 threads in order.",
+          "zh": "我用 Simple Sidebar 整理我的 T3 线程。"
+        },
+        {
+          "id": "p141",
+          "type": "paragraph",
+          "orig": "And with Live Component in VS Code, you can drag a number in your React code and watch the component update right between the lines.",
+          "zh": "而用 VS Code 里的 Live Component，你可以拖动 React 代码中的一个数字，看着组件就在行间更新。"
+        },
+        {
+          "id": "i142",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/amplify_video_thumb/2138360152483041280/img/CQjSeg35BYxg3aoM.jpg",
+          "orig": "Video embedded in the article (poster frame).",
+          "zh": "文章中嵌入的视频（封面帧）。"
+        }
+      ]
+    },
+    {
+      "track": "cogsci",
+      "title_orig": "This Is How I'd Learn All of Computer Science From Zero",
+      "title_zh": "如果从零开始，我会这样学完整的计算机科学",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sriram",
+      "author_handle": "@aisolram",
+      "original_url": "https://x.com/aisolram/status/2137493815686783338",
+      "canonical_url": "https://x.com/aisolram/status/2137493815686783338",
+      "published_at": "2026-12-28",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 74,
+        "bookmarks": 132,
+        "reposts": 11
+      },
+      "why_selected_zh": "过去 24 小时认知与教育方向虽有超过千词的长文，但书签和口碑偏弱，因此放宽到 7 天。本篇约 3,700 词，132 个书签、74 个赞，讨论如何按层次学习、何时借助 AI，以及项目如何迫使学习者向下理解系统，是该窗口内更扎实的学习长文。",
+      "tldr_zh": [
+        "从零学习计算机科学，关键不是收集路线图，而是按“语言与数学、核心系统、现代层、工具习惯”的顺序，把被打乱的层次重新接起来。",
+        "项目应迫使学习者向下理解：微型 shell、聊天服务器或玩具语言，比只学会一个框架更能暴露下一层。",
+        "AI 可以用于解释和复习，但应先自己卡住；否则得到的是尚未理解的问题的答案，也看不出系统权衡。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "virtual memory",
+          "term_zh": "虚拟内存",
+          "explanation_zh": "操作系统给程序的虚构地址空间，幕后再映射到真实内存，使程序以为自己独占内存。",
+          "example_orig": "still change the subject when someone says \"virtual memory.\""
+        },
+        {
+          "term_orig": "binary search",
+          "term_zh": "二分查找",
+          "explanation_zh": "在已排序列表中每次丢掉一半不可能的范围，从而用很少的步骤找到目标。",
+          "example_orig": "Its binary search page lets you type in your own sorted list"
+        },
+        {
+          "term_orig": "virtualization",
+          "term_zh": "虚拟化",
+          "explanation_zh": "操作系统制造的有用假象：每个进程仿佛独占处理器和私有内存。",
+          "example_orig": "Virtualization is the lie I just described."
+        },
+        {
+          "term_orig": "concurrency",
+          "term_zh": "并发",
+          "explanation_zh": "多个执行过程同时推进时出现的协调问题，例如两个线程同时修改同一个计数器。",
+          "example_orig": "Concurrency is what goes wrong when two things happen at once"
+        },
+        {
+          "term_orig": "bytecode",
+          "term_zh": "字节码",
+          "explanation_zh": "比源码更接近机器、但仍需由另一个程序执行的中间指令。",
+          "example_orig": "Python is compiled to a simpler set of instructions, called bytecode"
+        },
+        {
+          "term_orig": "test-driven development",
+          "term_zh": "测试驱动开发",
+          "explanation_zh": "先写出会失败的测试，再写刚好能让测试通过的代码。",
+          "example_orig": "Kent Beck, who made test-driven development popular"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "h001",
+          "type": "heading",
+          "level": 1,
+          "orig": "Introduction",
+          "zh": "引言"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "Open a terminal, type a command, press Enter. A moment later, something appears on the screen.",
+          "zh": "打开终端，输入一条命令，按下回车。片刻之后，屏幕上出现了一些东西。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "Most of computer science is a careful answer to the question of what just happened.",
+          "zh": "计算机科学的大部分内容，都是对“刚才发生了什么”这个问题的细致回答。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "Almost nobody gets told that at the start. They get a roadmap with eighty boxes on it. They get operating systems in one semester, networks in another, compilers as the elective everyone warns them about, and a machine learning course that assumes they remember matrices.",
+          "zh": "几乎没有人在一开始就被告知这一点。他们拿到的是一张有八十个格子的路线图。操作系统占一个学期，网络占另一个学期，编译原理是人人提醒你小心的选修课，还有一门假定你还记得矩阵的机器学习课。"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "So they collect. The bookmark folder fills up. The textbook PDF opens to page 14, again, because that is where they stopped last time.",
+          "zh": "于是他们开始收集。书签文件夹越来越满。教材 PDF 又打开到第 14 页，因为上次就是停在那里。"
+        },
+        {
+          "id": "p006",
+          "type": "paragraph",
+          "orig": "Maybe you have never written a line of code. Maybe you have shipped software for six years and still change the subject when someone says \"virtual memory.\" Either way, I doubt discipline is your problem. You were handed one story cut into nine pieces, and nobody mentioned that the pieces were shuffled.",
+          "zh": "也许你从未写过一行代码。也许你已经交付了六年软件，但一有人说到“虚拟内存”（virtual memory），你仍然会岔开话题。无论哪种情况，我都不认为问题出在你的自律上。你拿到的是一个被切成九块的故事，却没有人告诉你这些碎片被打乱了顺序。"
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "So here is the order I would learn them in, if I were starting from zero today.",
+          "zh": "所以，如果今天让我从零开始，下面就是我会采用的学习顺序。"
+        },
+        {
+          "id": "i008",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HannRjhbMAATDku.jpg",
+          "orig": "One keypress travels through all of this.",
+          "zh": "一次按键会穿过这一切。"
+        },
+        {
+          "id": "h009",
+          "type": "heading",
+          "level": 1,
+          "orig": "The Set-Up",
+          "zh": "准备工作"
+        },
+        {
+          "id": "p010",
+          "type": "paragraph",
+          "orig": "First, the uncomfortable number.",
+          "zh": "首先，是那个令人不太舒服的数字。",
+          "is_highlight": true
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "Teach Yourself Computer Science, the best single guide I know to this territory, covers nine subjects and suggests 100 to 200 hours on each. At an hour a day, that is somewhere between two and a half and five years.",
+          "zh": "Teach Yourself Computer Science 是我所知这一领域最好的单份指南。它涵盖九个科目，并建议每个科目投入 100 到 200 小时。按每天一小时计算，大约需要两年半到五年。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "Better to hear that now than in month three, when you would probably decide you were slow.",
+          "zh": "与其到第三个月才听到这件事——那时你大概会认定自己学得慢——不如现在就知道。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "The payoff starts much sooner than that, though. Each layer explains something that has already annoyed you: why the app froze, why the total came out as 0.30000000000000004, why it worked on your machine and nowhere else.",
+          "zh": "不过，回报开始得比这早得多。每一层都会解释一件已经让你烦过的事：应用为什么卡住，总数为什么会变成 0.30000000000000004，为什么它在你的机器上能运行、在别处却不行。"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "Then there is the question of how to study. Andrej Karpathy wrote a short post in 2020 on becoming an expert at anything, and it still gets passed around. Take on real projects and go deep, learning what you need when you need it. Explain what you learn in your own words. Compare yourself only to who you used to be.",
+          "zh": "然后是如何学习的问题。Andrej Karpathy 在 2020 年写过一篇关于如何成为任何事情的专家的短文，至今仍被人们传来传去。接下真实项目并深入进去，在需要时再学所需的内容。用自己的话解释你学到的东西。只和过去的自己比较。"
+        },
+        {
+          "id": "q015",
+          "type": "quote",
+          "orig": "Embedded post by @karpathy.",
+          "zh": "嵌入帖子，作者 @karpathy。"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "People pushed back in the replies, arguing that learning from the bottom up has value too. I think both sides are right, and the way to satisfy both is to choose projects that force you downward. A to-do app will teach you a framework. A tiny shell, a chat server or a toy language will teach you computer science, because there is nowhere to hide from the layer below.",
+          "zh": "有人在回复里反驳，认为自下而上的学习也有价值。我认为双方都对，而同时满足双方的办法，是选择那些会迫使你向下深入的项目。一个待办事项应用会教你一个框架。一个微型 shell、一个聊天服务器或一门玩具语言会教你计算机科学，因为在下一层前面无处可藏。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "And yes, there is the other question. Why learn any of this when a model can write the code?",
+          "zh": "当然，还有另一个问题。既然模型能写代码，为什么还要学这些？"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "Andrew Ng, who interviews AI engineers, answered it in 2025: \"Without understanding how computers work, you can't just 'vibe code' your way to greatness.\" Ng's reasoning is that even if, say, 30 percent of computer science knowledge is now obsolete, the remaining 70 is what makes people productive.",
+          "zh": "会面试 AI 工程师的 Andrew Ng 在 2025 年回答了这个问题：“如果不理解计算机如何工作，你不可能靠‘氛围编程’（vibe code）走向卓越。”Ng 的理由是，即使比如说 30% 的计算机科学知识已经过时，剩下的 70% 才是让人变得高效的部分。"
+        },
+        {
+          "id": "q019",
+          "type": "quote",
+          "orig": "Embedded post by @AndrewYNg.",
+          "zh": "嵌入帖子，作者 @AndrewYNg。"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "This essay is about the 70.",
+          "zh": "这篇文章讲的就是那 70%。"
+        },
+        {
+          "id": "h021",
+          "type": "heading",
+          "level": 1,
+          "orig": "The Fundamentals",
+          "zh": "基础"
+        },
+        {
+          "id": "h022",
+          "type": "heading",
+          "level": 2,
+          "orig": "Pick One Language And Stay",
+          "zh": "选定一门语言，并坚持下去"
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "Beginners lose months to the question of which language to learn. Pick Python if you want the gentlest start. Pick C if you want to see the machine sooner. Then stop reading comparison threads.",
+          "zh": "初学者会在“该学哪门语言”这个问题上浪费几个月。如果你想要最温和的起点，选 Python。如果你想更早看见机器，选 C。然后别再看那些比较帖了。"
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "What you are learning is a small set of ideas that nearly every language shares: values, variables, conditions, loops, functions, and ways to organize data. The second language takes a fraction of the time the first one did, because by then you are mostly learning new spelling.",
+          "zh": "你真正在学的，是几乎所有语言共有的一小套观念：值、变量、条件、循环、函数，以及组织数据的方式。第二门语言花的时间只是第一门的一小部分，因为到那时你主要是在学新的写法。"
+        },
+        {
+          "id": "p025",
+          "type": "paragraph",
+          "orig": "AI has made this more true. In another post, Ng describes writing plenty of JavaScript with AI help despite being much stronger in Python. The syntax matters less now, Ng argues, but someone who doesn't understand arrays, dictionaries, caches and memory will get worse code out of the model.",
+          "zh": "AI 让这一点更加成立。Ng 在另一篇帖子里说，尽管他的 Python 远强于 JavaScript，借助 AI 他最近写了很多 JavaScript。他认为，AI 辅助编程让具体的编程语言变得不那么重要，但一个不理解数组、字典、缓存和内存的人，从模型那里得到的代码会更差。"
+        },
+        {
+          "id": "q026",
+          "type": "quote",
+          "orig": "Embedded post by @AndrewYNg.",
+          "zh": "嵌入帖子，作者 @AndrewYNg。"
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "If you are starting from zero, take Harvard's CS50x. It is free, it is hard in a fair way, and it makes you write C before it hands you Python. When Python then does in one line what took you twenty, you know exactly what it is doing on your behalf.",
+          "zh": "如果你从零开始，去学哈佛的 CS50x。它免费，难度公平，并且会先让你写 C，再把 Python 交给你。当 Python 用一行就完成你原先要写二十行的事情时，你清楚知道它替你做了什么。"
+        },
+        {
+          "id": "p028",
+          "type": "paragraph",
+          "orig": "If you already program for a living, learn the language you use one level deeper. Find out what it does with memory. Find out what happens when you pass a list into a function and change it there. Plenty of working developers have been burned by that one without ever learning why.",
+          "zh": "如果你已经靠编程谋生，就把你正在用的语言再往深学一层。弄清它如何处理内存。弄清当你把一个列表传入函数并在那里修改它时，会发生什么。不少在职开发者都在这一点上吃过亏，却始终不知道原因。"
+        },
+        {
+          "id": "p029",
+          "type": "paragraph",
+          "orig": "Do the problem sets. Watching someone else code feels like progress in the same way that watching someone else exercise does.",
+          "zh": "去做习题集。看别人写代码，感觉像是在进步，就像看别人锻炼一样。"
+        },
+        {
+          "id": "h030",
+          "type": "heading",
+          "level": 2,
+          "orig": "The Math That Earns Its Place",
+          "zh": "值得投入的数学"
+        },
+        {
+          "id": "p031",
+          "type": "paragraph",
+          "orig": "Math scares off more people than any other part of this, usually because of how it was taught to them at fifteen.",
+          "zh": "数学吓退的人，比这部分内容里的任何其他部分都多，通常是因为他们十五岁时被教数学的方式。"
+        },
+        {
+          "id": "p032",
+          "type": "paragraph",
+          "orig": "You need less than you fear, and it comes in two servings. The first is discrete math: logic, sets, counting, proofs, graphs. This is the math of things that come in whole steps, which is what programs are made of. The second is linear algebra, probability and a little calculus, and it can wait until you reach machine learning.",
+          "zh": "你需要的比你担心的少，而且它分成两份。第一份是离散数学：逻辑、集合、计数、证明、图。这是关于以整数步出现的事物的数学，而程序正是由这些事物构成的。第二份是线性代数、概率和一点微积分，它可以等到你进入机器学习时再学。"
+        },
+        {
+          "id": "p033",
+          "type": "paragraph",
+          "orig": "Here is why the first serving matters. Say you have a sorted list of a million names and want to find one. Checking them one by one could take a million steps. Open the list in the middle, throw away the half that can't contain the name, and repeat. You are done in about twenty.",
+          "zh": "下面说明第一份为什么重要。假设你有一个已排序的、包含一百万个名字的列表，想找到其中一个。逐个检查可能需要一百万步。从列表中间打开，丢掉不可能包含该名字的那一半，然后重复。大约二十步你就完成了。"
+        },
+        {
+          "id": "p034",
+          "type": "paragraph",
+          "orig": "Make it a billion names and you need about thirty.",
+          "zh": "如果变成十亿个名字，你大约需要三十步。"
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "You can watch this happen. I built StackDecode, a free site for CS and AI students, so take my recommendation with that in mind. Its binary search page lets you type in your own sorted list and step through each cut.",
+          "zh": "你可以亲眼看到这个过程。我做了 StackDecode，一个面向计算机科学和 AI 学生的免费网站，所以请带着这一点来看待我的推荐。它的二分查找页面允许你输入自己的已排序列表，并逐步查看每一次切割。"
+        },
+        {
+          "id": "i036",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HannRvbbUAEhrbN.jpg",
+          "orig": "Twenty cuts, and one name is left.",
+          "zh": "二十次切割之后，只剩下一个名字。"
+        },
+        {
+          "id": "p037",
+          "type": "paragraph",
+          "orig": "A faster computer cannot buy you that. Only the idea can, and the study of such ideas is what people mean by algorithms.",
+          "zh": "更快的计算机买不到这一点。只有这个想法可以，而研究这类想法的学科，就是人们所说的算法（algorithms）。"
+        },
+        {
+          "id": "p038",
+          "type": "paragraph",
+          "orig": "For the discrete side, MIT's Mathematics for Computer Science is free, with lectures, a full textbook and problem sets. For algorithms, Steven Skiena's The Algorithm Design Manual reads like advice from someone who has had to use them. When you get to linear algebra, watch 3Blue1Brown's series first and calculate second.",
+          "zh": "离散数学方面，MIT 的 Mathematics for Computer Science 是免费的，有讲座、完整教材和习题集。算法方面，Steven Skiena 的 The Algorithm Design Manual 读起来像是一个不得不实际使用算法的人给出的建议。学到线性代数时，先看 3Blue1Brown 的系列，再动手计算。"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "Study the math next to the code, a little each week. If you try to finish it before you allow yourself to build anything, you will quit.",
+          "zh": "把数学和代码放在一起学，每周学一点。如果你试图在允许自己动手做任何东西之前先把数学学完，你会放弃。"
+        },
+        {
+          "id": "p040",
+          "type": "paragraph",
+          "orig": "If machine learning is where you are headed, Justin Skycak wrote a long post mapping the whole route from high school math to modern AI papers in four stages. Some of the resources in it are Skycak's own, and the post says so. The map is useful either way.",
+          "zh": "如果你的目标是机器学习，Justin Skycak 写过一篇长文，把从高中数学到现代 AI 论文的整条路线分成四个阶段。其中有些资源是 Skycak 自己的，帖子里也说明了这一点。无论如何，这张地图都有用。"
+        },
+        {
+          "id": "q041",
+          "type": "quote",
+          "orig": "Embedded post by @justinskycak.",
+          "zh": "嵌入帖子，作者 @justinskycak。"
+        },
+        {
+          "id": "h042",
+          "type": "heading",
+          "level": 1,
+          "orig": "The Core Systems",
+          "zh": "核心系统"
+        },
+        {
+          "id": "p043",
+          "type": "paragraph",
+          "orig": "In 2024 Rona Wang asked X for the best way to learn operating systems after missing the class in school. One of the most useful answers was a reading order: Operating Systems: Three Easy Pieces, then Computer Systems: A Programmer's Perspective. For complete beginners, it said to start with Nand2Tetris.",
+          "zh": "2024 年，Rona Wang 在 X 上询问，在学校错过操作系统课之后，学习操作系统的最佳方式是什么。最有用的回答之一给出了一个阅读顺序：先读 Operating Systems: Three Easy Pieces，再读 Computer Systems: A Programmer's Perspective。对于完全的初学者，它建议从 Nand2Tetris 开始。"
+        },
+        {
+          "id": "q044",
+          "type": "quote",
+          "orig": "Embedded post by @rcx86.",
+          "zh": "嵌入帖子，作者 @rcx86。"
+        },
+        {
+          "id": "p045",
+          "type": "paragraph",
+          "orig": "I would give the same answer, and I would start there even if you aren't a complete beginner.",
+          "zh": "我会给出同样的回答，而且即使你不是完全的初学者，我也会从那里开始。"
+        },
+        {
+          "id": "p046",
+          "type": "paragraph",
+          "orig": "Nand to Tetris has you build a computer in simulation, beginning with a single kind of logic gate. You make the arithmetic unit, the memory, the processor, an assembler, and eventually enough software to run a game. The materials are free. Somewhere in the middle, the computer stops being magic, and it never goes back.",
+          "zh": "Nand to Tetris 让你在模拟环境中建造一台计算机，从一种逻辑门开始。你做出算术单元、内存、处理器、汇编器，最终做出足以运行一个游戏的软件。材料是免费的。在中间某个时刻，计算机不再是魔法，而且再也回不到那种状态。"
+        },
+        {
+          "id": "h047",
+          "type": "heading",
+          "level": 2,
+          "orig": "The Operating System Is Lying To You",
+          "zh": "操作系统在对你说谎"
+        },
+        {
+          "id": "p048",
+          "type": "paragraph",
+          "orig": "Your laptop has a handful of processor cores and, right now, probably several hundred running processes.",
+          "zh": "你的笔记本电脑有少数几个处理器核心，而此刻大概有几百个正在运行的进程。"
+        },
+        {
+          "id": "p049",
+          "type": "paragraph",
+          "orig": "Each one behaves as though it has the processor to itself and a private stretch of memory that nobody else can touch. Neither is true. The operating system pauses and resumes them so quickly that you never notice, and it hands every program a set of made-up memory addresses that get translated into real ones behind the scenes.",
+          "zh": "每个进程都表现得好像它独占处理器，并且拥有一段别人碰不到的私有内存。这两点都不成立。操作系统以你察觉不到的速度暂停和恢复它们，并给每个程序一组虚构的内存地址，这些地址在幕后被翻译成真实地址。"
+        },
+        {
+          "id": "p050",
+          "type": "paragraph",
+          "orig": "It is a very useful lie. It is the reason one crashed app doesn't take the others down with it.",
+          "zh": "这是一个非常有用的谎言。正因如此，一个崩溃的应用不会把其他应用一起拖垮。"
+        },
+        {
+          "id": "i051",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HannR7oaAAA92JL.jpg",
+          "orig": "Each app thinks it is alone.",
+          "zh": "每个应用都以为自己独自占有整台计算机。"
+        },
+        {
+          "id": "p052",
+          "type": "paragraph",
+          "orig": "Operating Systems: Three Easy Pieces is free, funny, and organized around three ideas. Virtualization is the lie I just described. Concurrency is what goes wrong when two things happen at once, such as two threads adding one to the same counter and the total rising by only one. Persistence is how data survives when the power goes out.",
+          "zh": "Operating Systems: Three Easy Pieces 免费、有趣，并围绕三个观念组织。虚拟化（virtualization）就是我刚才描述的那个谎言。并发（concurrency）是两件事同时发生时会出的问题，比如两个线程给同一个计数器加一，总数却只增加了一。持久化（persistence）是断电后数据如何保存下来。"
+        },
+        {
+          "id": "p053",
+          "type": "paragraph",
+          "orig": "Two words will come up on almost every page: process and thread. Alex Xu's short explanation of the difference is a good one to read before you start.",
+          "zh": "几乎每一页都会出现两个词：进程（process）和线程（thread）。Alex Xu 对二者区别的简短解释，很适合在开始之前阅读。"
+        },
+        {
+          "id": "q054",
+          "type": "quote",
+          "orig": "Embedded post by @alexxubyte.",
+          "zh": "嵌入帖子，作者 @alexxubyte。"
+        },
+        {
+          "id": "p055",
+          "type": "paragraph",
+          "orig": "Read it with a project open beside it: a tiny shell that reads a command, starts the program, and waits for it to finish. It is a weekend of work, and when it runs you will have rebuilt the thing you type into every day. If you want it broken into steps, StackDecode has a shell project guide.",
+          "zh": "读它的时候，旁边打开一个项目：一个微型 shell，读取命令，启动程序，并等待它结束。这是一个周末的工作量，而当它运行起来时，你已经重建了自己每天都在输入的那个东西。如果你希望它被拆成步骤，StackDecode 有一份 shell 项目指南。"
+        },
+        {
+          "id": "h056",
+          "type": "heading",
+          "level": 2,
+          "orig": "Networks Lose Things",
+          "zh": "网络会丢东西"
+        },
+        {
+          "id": "p057",
+          "type": "paragraph",
+          "orig": "The internet does not promise to deliver your data.",
+          "zh": "互联网并不保证送达你的数据。"
+        },
+        {
+          "id": "p058",
+          "type": "paragraph",
+          "orig": "Packets get dropped. They show up twice, or in the wrong order. Everything that feels solid about the web is built on top of that mess by protocols that assume the worst.",
+          "zh": "数据包会被丢弃。它们会重复出现，或者顺序错乱。网络上一切显得稳固的东西，都是由那些假定最坏情况的协议，建立在这团混乱之上的。"
+        },
+        {
+          "id": "p059",
+          "type": "paragraph",
+          "orig": "When you visit a site, your computer first asks DNS to turn the name into an address. Then TCP opens a conversation, numbers what it sends, and resends whatever the other side never confirmed. TLS encrypts it. HTTP, the part most developers know, is a polite request riding on top of all that.",
+          "zh": "当你访问一个网站时，你的计算机先请 DNS 把名称转换成地址。然后 TCP 开启一段对话，给它发送的内容编号，并重发对方从未确认收到的部分。TLS 负责加密。HTTP，也就是大多数开发者熟悉的那一层，是骑在这一切之上的一份礼貌请求。"
+        },
+        {
+          "id": "p060",
+          "type": "paragraph",
+          "orig": "ByteByteGo's walkthrough of what happens when you type an address into a browser covers the same trip, one step at a time, right up to the page being drawn.",
+          "zh": "ByteByteGo 关于“在浏览器里输入一个地址会发生什么”的讲解，覆盖了同一段旅程，一步一步，直到页面被绘制出来。"
+        },
+        {
+          "id": "q061",
+          "type": "quote",
+          "orig": "Embedded post by @bytebytego.",
+          "zh": "嵌入帖子，作者 @bytebytego。"
+        },
+        {
+          "id": "i062",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HannSIUbkAEicxu.jpg",
+          "orig": "Networks lose things. TCP sends them again.",
+          "zh": "网络会丢东西。TCP 会再发一次。"
+        },
+        {
+          "id": "p063",
+          "type": "paragraph",
+          "orig": "Once you can see those steps, \"the site is slow\" turns into a question you can investigate. It might be the name lookup. It might be the server. It might be plain distance, since a round trip between New York and London costs more than fifty milliseconds even at the speed of light through glass.",
+          "zh": "一旦你能看见这些步骤，“网站很慢”就变成一个你可以调查的问题。可能是名称查找。可能是服务器。也可能只是距离，因为即使以光在玻璃中的速度，纽约和伦敦之间的一次往返也要五十多毫秒。"
+        },
+        {
+          "id": "p064",
+          "type": "paragraph",
+          "orig": "Computer Networking: A Top-Down Approach by Kurose and Ross is the standard textbook, and it starts from the applications you already use. For something friendlier, Julia Evans has free zines that explain networking in drawings. When you are ready to build, Beej's Guide to Network Programming will take you to a working chat server, and it is free too.",
+          "zh": "Kurose 和 Ross 的 Computer Networking: A Top-Down Approach 是标准教材，并且从你已经在用的应用讲起。如果想要更友好的材料，Julia Evans 有一些免费的小册子，用图画解释网络。当你准备动手构建时，Beej's Guide to Network Programming 会带你做出一个能工作的聊天服务器，而且它也是免费的。"
+        },
+        {
+          "id": "p065",
+          "type": "paragraph",
+          "orig": "Then install Wireshark, load any page, and look at the packets. It is strange and slightly thrilling to see your own traffic go by.",
+          "zh": "然后安装 Wireshark，加载任意页面，看看那些数据包。看见自己的流量经过，感觉奇怪，又有点令人兴奋。"
+        },
+        {
+          "id": "h066",
+          "type": "heading",
+          "level": 2,
+          "orig": "How Text Becomes Action",
+          "zh": "文本如何变成行动"
+        },
+        {
+          "id": "p067",
+          "type": "paragraph",
+          "orig": "Your code is a text file. The processor has never heard of it.",
+          "zh": "你的代码是一个文本文件。处理器从未听说过它。"
+        },
+        {
+          "id": "p068",
+          "type": "paragraph",
+          "orig": "Something has to turn those characters into behavior, and that something is a compiler or an interpreter. Take 1 + 2 * 3. You know to multiply first. The machine only knows because a program split that line into pieces and arranged them into a tree, with the multiplication sitting underneath the addition.",
+          "zh": "必须有某种东西把这些字符变成行为，而这种东西就是编译器（compiler）或解释器（interpreter）。以 1 + 2 * 3 为例。你知道要先做乘法。机器之所以知道，是因为有一个程序把这一行拆成片段，并排列成一棵树，乘法位于加法之下。"
+        },
+        {
+          "id": "i069",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HannSURbkAAnyjg.jpg",
+          "orig": "Meaning has a shape.",
+          "zh": "意义有形状。"
+        },
+        {
+          "id": "p070",
+          "type": "paragraph",
+          "orig": "After that, languages go their own ways. C is usually turned into machine code before you run it. Python is compiled to a simpler set of instructions, called bytecode, which another program then carries out.",
+          "zh": "在那之后，各种语言走上各自的路。C 通常在运行之前被转换成机器码。Python 被编译成一套更简单的指令，称为字节码（bytecode），再由另一个程序执行。"
+        },
+        {
+          "id": "p071",
+          "type": "paragraph",
+          "orig": "Compilers have a reputation as the scary elective, and one book has done a lot to fix it. Robert Nystrom's Crafting Interpreters is free to read online and walks you through building the same small language twice, first in Java and then in C. You type every line yourself. It is probably the most enjoyable technical book I could hand you.",
+          "zh": "编译原理有着吓人选修课的名声，而有一本书为此做了很多补救。Robert Nystrom 的 Crafting Interpreters 可以在线免费阅读，并带你把同一门小语言构建两遍，先用 Java，再用 C。每一行都由你自己输入。它大概是我能交给你的最愉快的技术书。"
+        },
+        {
+          "id": "p072",
+          "type": "paragraph",
+          "orig": "If Java puts you off, you are not alone. Zack, who calls it the best programming book they have read, posted a guide to getting the most out of it. The main tip is to skip the Java and do the first half in a language you already like.",
+          "zh": "如果 Java 让你却步，你并不孤单。Zack 称它是自己读过的最好的编程书，并发布了一份如何从中获得最大收益的指南。主要建议是跳过 Java，用你已经喜欢的语言完成前半部分。"
+        },
+        {
+          "id": "q073",
+          "type": "quote",
+          "orig": "Embedded post by @zack_overflow.",
+          "zh": "嵌入帖子，作者 @zack_overflow。"
+        },
+        {
+          "id": "p074",
+          "type": "paragraph",
+          "orig": "You may never write a compiler at work. You will still read error messages differently, and the next time you need to handle a config file or a search query, you will recognize it as the same problem in a smaller size.",
+          "zh": "你在工作中也许永远不会写编译器。但你仍会以不同的方式阅读错误信息，而下一次你需要处理配置文件或搜索查询时，你会认出那是同一个问题的较小版本。"
+        },
+        {
+          "id": "h075",
+          "type": "heading",
+          "level": 1,
+          "orig": "The Modern Layer",
+          "zh": "现代层"
+        },
+        {
+          "id": "p076",
+          "type": "paragraph",
+          "orig": "This is where many people want to begin, and I understand why. AI is the loudest thing in the room.",
+          "zh": "许多人想从这里开始，我理解原因。AI 是房间里最响的东西。"
+        },
+        {
+          "id": "p077",
+          "type": "paragraph",
+          "orig": "Underneath the noise, the core idea is plain. In ordinary programming you write the rules. In machine learning you supply examples and a way of measuring how wrong the answer is, and the computer adjusts a very large pile of numbers until it is less wrong.",
+          "zh": "在喧闹之下，核心想法很朴素。在普通编程中，你写下规则。在机器学习中，你提供例子，以及一种衡量答案错得有多离谱的方法，计算机则调整一大堆数字，直到它错得少一些。"
+        },
+        {
+          "id": "p078",
+          "type": "paragraph",
+          "orig": "Do that at enormous scale, with the task of predicting the next chunk of text, and you have the foundation of a large language model.",
+          "zh": "如果以巨大规模这样做，并把任务设为预测下一段文本，你就得到了大语言模型（large language model）的基础。"
+        },
+        {
+          "id": "i079",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HannSgibAAAqKlb.jpg",
+          "orig": "Training, minus the mystery.",
+          "zh": "训练，去掉神秘感。"
+        },
+        {
+          "id": "p080",
+          "type": "paragraph",
+          "orig": "Everything earlier in this essay is in there. The numbers sit in matrices, which is your linear algebra. The nudging is calculus. The predictions are probabilities. Training on thousands of machines is an operating systems and networking problem wearing a more expensive jacket.",
+          "zh": "这篇文章前面的一切都在其中。那些数字存放在矩阵里，这是你的线性代数。那种微调是微积分。那些预测是概率。在成千上万台机器上训练，则是穿着更昂贵外套的操作系统和网络问题。"
+        },
+        {
+          "id": "p081",
+          "type": "paragraph",
+          "orig": "Karpathy's Neural Networks: Zero to Hero is the course I would choose. It is free, it expects decent Python and some basic math, and it starts by building the learning machinery by hand before working up to a small GPT. If you would rather train something useful first and open the hood later, fast.ai's Practical Deep Learning goes in the opposite direction and is also free.",
+          "zh": "Karpathy 的 Neural Networks: Zero to Hero 是我会选择的课程。它免费，要求不错的 Python 和一些基础数学，并且从手工构建学习机制开始，再逐步做到一个小型 GPT。如果你更愿意先训练一个有用的东西、稍后再打开引擎盖，fast.ai 的 Practical Deep Learning 走的是相反方向，而且同样免费。"
+        },
+        {
+          "id": "p082",
+          "type": "paragraph",
+          "orig": "The one lecture I would not skip is the one where Karpathy builds a GPT from an empty file in just under two hours.",
+          "zh": "有一堂课我不会跳过：Karpathy 在不到两小时里，从一个空文件构建出一个 GPT。",
+          "is_highlight": true
+        },
+        {
+          "id": "q083",
+          "type": "quote",
+          "orig": "Embedded post by @karpathy.",
+          "zh": "嵌入帖子，作者 @karpathy。"
+        },
+        {
+          "id": "p084",
+          "type": "paragraph",
+          "orig": "You won't follow all of it the first time. Watch it anyway, then come back after the math.",
+          "zh": "第一次你不会全部听懂。还是看吧，等数学学完后再回来。"
+        },
+        {
+          "id": "p085",
+          "type": "paragraph",
+          "orig": "As for the AI tools themselves, use them. Just be careful about the order. Try the problem first, get properly stuck, and then ask the model to explain what you missed. If you ask before you are stuck, you get an answer to a question you haven't understood yet.",
+          "zh": "至于 AI 工具本身，尽管用。只是要注意顺序。先自己尝试这个问题，真正卡住之后，再请模型解释你漏掉了什么。如果你在卡住之前就去问，你得到的是一个你尚未理解的问题的答案。"
+        },
+        {
+          "id": "p086",
+          "type": "paragraph",
+          "orig": "Tech With Tim makes the same case in a full article on learning to program in the age of AI: struggle with it first, then use the model for explanations, hints and review.",
+          "zh": "Tech With Tim 在一篇关于 AI 时代如何学习编程的完整文章里提出了同样的主张：先自己挣扎，再把模型用于解释、提示和复习。"
+        },
+        {
+          "id": "q087",
+          "type": "quote",
+          "orig": "Embedded post by @TechWithTimm.",
+          "zh": "嵌入帖子，作者 @TechWithTimm。"
+        },
+        {
+          "id": "p088",
+          "type": "paragraph",
+          "orig": "Addy Osmani made a point about this that I keep returning to. Every system involves tradeoffs, and a coding agent will happily pick one for you. Your expertise is knowing what the options were and which one your system needs.",
+          "zh": "Addy Osmani 对此提出过一个我反复想起的观点。每个系统都涉及权衡，而编码智能体会很乐意替你选一个。你的专业能力，在于知道有哪些选项，以及你的系统需要哪一个。"
+        },
+        {
+          "id": "q089",
+          "type": "quote",
+          "orig": "Embedded post by @addyosmani.",
+          "zh": "嵌入帖子，作者 @addyosmani。"
+        },
+        {
+          "id": "p090",
+          "type": "paragraph",
+          "orig": "You can't catch a bad choice you didn't know was a choice.",
+          "zh": "如果你不知道某件事曾经是一个选择，你就无法发现它选错了。"
+        },
+        {
+          "id": "h091",
+          "type": "heading",
+          "level": 1,
+          "orig": "The Toolkit",
+          "zh": "工具箱"
+        },
+        {
+          "id": "p092",
+          "type": "paragraph",
+          "orig": "I have put this section late, but the habits in it belong in your first month. Few courses teach them properly. MIT students noticed the gap and made a free course called The Missing Semester, which was refreshed in 2026 and is worth every hour.",
+          "zh": "我把这一节放得比较靠后，但其中的习惯应该出现在你的第一个月。很少有课程把它们教好。MIT 的学生注意到了这个缺口，做了一门免费课程 The Missing Semester，它在 2026 年更新过，值得投入每一个小时。"
+        },
+        {
+          "id": "h093",
+          "type": "heading",
+          "level": 2,
+          "orig": "The Shell",
+          "zh": "Shell"
+        },
+        {
+          "id": "p094",
+          "type": "paragraph",
+          "orig": "The command line looks like a step backward until the first time you need to rename four hundred files.",
+          "zh": "命令行看起来像是倒退，直到你第一次需要重命名四百个文件。"
+        },
+        {
+          "id": "p095",
+          "type": "paragraph",
+          "orig": "It doesn't help that people use terminal, shell, prompt and command line as if they were one thing. Linux Handbook untangles the four in a single post.",
+          "zh": "人们把 terminal、shell、prompt 和 command line 当作同一个东西来用，这一点也没有帮助。Linux Handbook 用一篇帖子把这四个概念理清了。"
+        },
+        {
+          "id": "q096",
+          "type": "quote",
+          "orig": "Embedded post by @LinuxHandbook.",
+          "zh": "嵌入帖子，作者 @LinuxHandbook。"
+        },
+        {
+          "id": "p097",
+          "type": "paragraph",
+          "orig": "Its trick is that small programs can be connected. One lists, the next filters, the next sorts, the next counts, and you have built a tool nobody had to ship you. Learn it on Linux if you can, because the servers you eventually deploy to will very likely be running it. A virtual machine is fine, and so is WSL on Windows.",
+          "zh": "它的诀窍在于小程序可以连接起来。一个负责列出，下一个负责过滤，再下一个负责排序，再下一个负责计数，于是你就做出了一个没有人必须交付给你的工具。如果可以，就在 Linux 上学习它，因为你最终部署到的服务器很可能运行着它。虚拟机可以，Windows 上的 WSL 也可以。"
+        },
+        {
+          "id": "p098",
+          "type": "paragraph",
+          "orig": "William Shotts wrote The Linux Command Line for people who have never opened a terminal, and the PDF is free. Read a chapter, then spend the week refusing to use the mouse for whatever it covered.",
+          "zh": "William Shotts 为从未打开过终端的人写了 The Linux Command Line，PDF 是免费的。读一章，然后在那一周里，凡是这一章讲过的事情，都拒绝使用鼠标。"
+        },
+        {
+          "id": "h099",
+          "type": "heading",
+          "level": 2,
+          "orig": "Git, And Then GitHub",
+          "zh": "Git，然后是 GitHub"
+        },
+        {
+          "id": "p100",
+          "type": "paragraph",
+          "orig": "Most people learn Git as five memorized commands and a prayer.",
+          "zh": "大多数人把 Git 学成五条背下来的命令，外加一点祈祷。"
+        },
+        {
+          "id": "p101",
+          "type": "paragraph",
+          "orig": "It gets much easier once you have the picture. A commit is a snapshot of your whole project that remembers which snapshot came before it. A branch is a movable label stuck to one of those snapshots. Nearly every confusing command is just moving labels around or adding a new snapshot.",
+          "zh": "一旦你有了那幅图景，它就会容易得多。一次提交（commit）是整个项目的一张快照，并且记得它之前是哪一张快照。一个分支（branch）是贴在其中一张快照上的可移动标签。几乎每一条令人困惑的命令，都只是在移动标签，或者添加一张新快照。"
+        },
+        {
+          "id": "p102",
+          "type": "paragraph",
+          "orig": "Julia Evans drew this in 2018, and I still haven't seen it done better. Click through for the follow-ups on commits and HEAD.",
+          "zh": "Julia Evans 在 2018 年画出了这一点，我至今没有见过更好的画法。点进去可以看关于提交和 HEAD 的后续内容。"
+        },
+        {
+          "id": "q103",
+          "type": "quote",
+          "orig": "Embedded post by @b0rk.",
+          "zh": "嵌入帖子，作者 @b0rk。"
+        },
+        {
+          "id": "i104",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/HannSs1bQAAkJHd.jpg",
+          "orig": "Branches are sticky notes.",
+          "zh": "分支就像便利贴。"
+        },
+        {
+          "id": "p105",
+          "type": "paragraph",
+          "orig": "Spend an evening with Learn Git Branching, which lets you watch that picture move, and keep Pro Git around as the free reference.",
+          "zh": "花一个晚上使用 Learn Git Branching，它让你看着那幅图景动起来，并把 Pro Git 留在手边作为免费参考。"
+        },
+        {
+          "id": "p106",
+          "type": "paragraph",
+          "orig": "GitHub is a separate thing, a place to host those snapshots and work on them with other people. Its Hello World guide doesn't need the command line. Put your projects there from the first week, including the ugly ones. Then read other people's code. Reading good code is the most neglected exercise in this field.",
+          "zh": "GitHub 是另一回事，它是托管这些快照并与他人一起处理它们的地方。它的 Hello World 指南不需要命令行。从第一周起就把你的项目放上去，包括那些难看的。然后去读别人的代码。阅读好代码，是这个领域最被忽视的练习。"
+        },
+        {
+          "id": "h107",
+          "type": "heading",
+          "level": 2,
+          "orig": "Testing",
+          "zh": "测试"
+        },
+        {
+          "id": "p108",
+          "type": "paragraph",
+          "orig": "A program you ran once and liked has been tested once.",
+          "zh": "一个你运行过一次并且觉得不错的程序，只被测试过一次。"
+        },
+        {
+          "id": "p109",
+          "type": "paragraph",
+          "orig": "Software testing means writing down what you believe your code does, in a form the computer can check every time you change something. Start with one function and three inputs: an ordinary one, an empty one, and one that is a bit rude. When you find a bug, write the test that fails because of it, and only then fix it.",
+          "zh": "软件测试意味着把你认为代码会做什么写下来，写成计算机在你每次修改时都能检查的形式。从一个函数和三个输入开始：一个普通的，一个空的，以及一个有点不讲理的。当你发现一个 bug 时，先写出那个会因此失败的测试，然后再修复它。"
+        },
+        {
+          "id": "p110",
+          "type": "paragraph",
+          "orig": "In Python, pytest makes this almost pleasant.",
+          "zh": "在 Python 中，pytest 让这件事几乎变得愉快。"
+        },
+        {
+          "id": "p111",
+          "type": "paragraph",
+          "orig": "Writing the test before the code feels backward to nearly everyone at first. Kent Beck, who made test-driven development popular, has an exercise for exactly that: change your code, write a test that needs the change, undo everything, then do it again with the test first.",
+          "zh": "先写测试再写代码，一开始几乎让所有人都觉得反了。让测试驱动开发（test-driven development）流行起来的 Kent Beck，正好为此准备了一个练习：修改你的代码，写一个需要这项修改的测试，撤销全部改动，然后再以测试先行的方式重做一遍。"
+        },
+        {
+          "id": "q112",
+          "type": "quote",
+          "orig": "Embedded post by @KentBeck.",
+          "zh": "嵌入帖子，作者 @KentBeck。"
+        },
+        {
+          "id": "p113",
+          "type": "paragraph",
+          "orig": "Google has published an account of its own conversion. Around 2005, the team behind its search web server was in trouble, and at one point more than 80 percent of its releases had bugs bad enough to be rolled back. They made tests mandatory for new code. Within a year, emergency releases fell by half, even as the number of changes hit new highs.",
+          "zh": "Google 发布过它自己转变过程的记录。大约在 2005 年，负责其搜索 Web 服务器的团队陷入困境，一度超过 80% 的发布带有严重到必须回滚的 bug。他们规定新代码必须有测试。一年之内，紧急发布减少了一半，尽管变更数量创下新高。"
+        },
+        {
+          "id": "p114",
+          "type": "paragraph",
+          "orig": "That chapter is free online and is the best introduction to the subject I can point you to. It matters more now than when it was written, because a growing share of the code you are responsible for will be code you didn't type.",
+          "zh": "那一章可以在线免费阅读，也是我能指出的关于这个主题的最佳入门。它现在比写成之时更重要，因为你所负责的代码中，越来越大的一部分将不是你亲手输入的。"
+        },
+        {
+          "id": "p115",
+          "type": "paragraph",
+          "orig": "The pieces also start to talk to each other here. Suppose a test fails today that passed a thousand commits ago. Git has a command, bisect, that jumps to the middle commit, checks it, and throws away half the history. About ten checks later it has found the commit that broke things.",
+          "zh": "这些部分也在这里开始彼此呼应。假设今天有一个测试失败了，而它在一千次提交之前是通过的。Git 有一条命令 bisect，它跳到中间那次提交，检查它，并丢掉一半历史。大约十次检查之后，它就找到了把事情弄坏的那次提交。"
+        },
+        {
+          "id": "p116",
+          "type": "paragraph",
+          "orig": "That is the list of a million names again.",
+          "zh": "这又是那一百万个名字的列表。"
+        },
+        {
+          "id": "h117",
+          "type": "heading",
+          "level": 1,
+          "orig": "The Order I Would Follow",
+          "zh": "我会遵循的顺序"
+        },
+        {
+          "id": "p118",
+          "type": "paragraph",
+          "orig": "If you are starting from zero, take CS50x and learn the shell and Git alongside it. Then do Nand to Tetris, with a little discrete math every week. After that, operating systems, then networking, then Crafting Interpreters, and then machine learning with the math you now have a reason to want. Write tests from the moment your programs are longer than a page.",
+          "zh": "如果你从零开始，学习 CS50x，并同时学习 shell 和 Git。然后做 Nand to Tetris，每周配一点离散数学。之后是操作系统，然后是网络，然后是 Crafting Interpreters，然后是机器学习，那时你已经有理由想要那些数学。从你的程序超过一页开始，就写测试。"
+        },
+        {
+          "id": "p119",
+          "type": "paragraph",
+          "orig": "If you are already working, skip to whichever layer embarrasses you most. For most developers that is operating systems or networking. Computer Systems: A Programmer's Perspective is a good place to land, and Teach Yourself Computer Science names it as one of the two books to read if you will only read two. The other is Martin Kleppmann's Designing Data-Intensive Applications.",
+          "zh": "如果你已经在工作，就跳到最让你难堪的那一层。对大多数开发者来说，那是操作系统或网络。Computer Systems: A Programmer's Perspective 是一个很好的落点，Teach Yourself Computer Science 把它列为如果你只读两本书就该读的两本之一。另一本是 Martin Kleppmann 的 Designing Data-Intensive Applications。"
+        },
+        {
+          "id": "p120",
+          "type": "paragraph",
+          "orig": "One subject at a time. One main resource for each. One thing you built at the end of it.",
+          "zh": "一次一个科目。每个科目一个主要资源。结束时做出一个东西。"
+        },
+        {
+          "id": "p121",
+          "type": "paragraph",
+          "orig": "You will forget a lot, and that is fine. The second time you meet an idea, it takes an afternoon.",
+          "zh": "你会忘记很多，这没关系。第二次遇到一个想法时，只需要一个下午。"
+        },
+        {
+          "id": "h122",
+          "type": "heading",
+          "level": 1,
+          "orig": "The Full Shelf",
+          "zh": "完整书架"
+        },
+        {
+          "id": "p123",
+          "type": "paragraph",
+          "orig": "Everything I have mentioned, plus a few extras, in the order you will need it. Take one from each row and leave the rest alone until you finish it. The StackDecode links are mine. Its roadmaps are six-month plans with something to build each month.",
+          "zh": "我提到过的一切，再加上一些额外材料，按你会需要它们的顺序排列。每一行取一个，其余的先放着，直到你完成它。StackDecode 的链接是我自己的。它的路线图是六个月计划，每个月都有要做出来的东西。"
+        },
+        {
+          "id": "p124",
+          "type": "paragraph",
+          "orig": "The whole map. Teach Yourself Computer Science for the reading list, OSSU for a complete free curriculum, and StackDecode's roadmaps for week-by-week plans.",
+          "zh": "整张地图。阅读清单用 Teach Yourself Computer Science，完整免费课程用 OSSU，按周计划用 StackDecode 的路线图。"
+        },
+        {
+          "id": "p125",
+          "type": "paragraph",
+          "orig": "Programming. CS50x to start, then StackDecode's free software courses when you want more video.",
+          "zh": "编程。从 CS50x 开始，想要更多视频时再用 StackDecode 的免费软件课程。"
+        },
+        {
+          "id": "p126",
+          "type": "paragraph",
+          "orig": "Math and algorithms. MIT Mathematics for Computer Science, 3Blue1Brown on linear algebra, Gilbert Strang's MIT linear algebra, The Algorithm Design Manual, and StackDecode's Maths for CS and animated Algorithm Atlas.",
+          "zh": "数学与算法。MIT Mathematics for Computer Science、3Blue1Brown 的线性代数、Gilbert Strang 的 MIT 线性代数、The Algorithm Design Manual，以及 StackDecode 的 Maths for CS 和动画版 Algorithm Atlas。"
+        },
+        {
+          "id": "p127",
+          "type": "paragraph",
+          "orig": "How a computer works. Nand to Tetris, then Computer Systems: A Programmer's Perspective.",
+          "zh": "计算机如何工作。先 Nand to Tetris，再 Computer Systems: A Programmer's Perspective。"
+        },
+        {
+          "id": "p128",
+          "type": "paragraph",
+          "orig": "Operating systems. Operating Systems: Three Easy Pieces, with the StackDecode operating systems roadmap and shell project.",
+          "zh": "操作系统。Operating Systems: Three Easy Pieces，以及 StackDecode 的操作系统路线图和 shell 项目。"
+        },
+        {
+          "id": "p129",
+          "type": "paragraph",
+          "orig": "Networking. Computer Networking: A Top-Down Approach, Beej's Guide, Julia Evans's zines, Wireshark, and StackDecode's networks roadmap and animated TCP and DNS pages.",
+          "zh": "网络。Computer Networking: A Top-Down Approach、Beej's Guide、Julia Evans 的小册子、Wireshark，以及 StackDecode 的网络路线图和动画版 TCP 与 DNS 页面。"
+        },
+        {
+          "id": "p130",
+          "type": "paragraph",
+          "orig": "Compilers. Crafting Interpreters, the StackDecode compiler roadmap, and its guide to building your own language.",
+          "zh": "编译器。Crafting Interpreters、StackDecode 的编译器路线图，以及它关于构建自己的语言的指南。"
+        },
+        {
+          "id": "p131",
+          "type": "paragraph",
+          "orig": "AI and machine learning. Neural Networks: Zero to Hero, Karpathy's microgpt, fast.ai, 3Blue1Brown on neural networks, and StackDecode's LLM Library, backpropagation by hand and must-read papers.",
+          "zh": "AI 与机器学习。Neural Networks: Zero to Hero、Karpathy 的 microgpt、fast.ai、3Blue1Brown 的神经网络，以及 StackDecode 的 LLM Library、手算反向传播和必读论文。"
+        },
+        {
+          "id": "p132",
+          "type": "paragraph",
+          "orig": "Linux and the shell. The Missing Semester, The Linux Command Line, and the StackDecode Linux roadmap.",
+          "zh": "Linux 与 shell。The Missing Semester、The Linux Command Line，以及 StackDecode 的 Linux 路线图。"
+        },
+        {
+          "id": "p133",
+          "type": "paragraph",
+          "orig": "Git and GitHub. Learn Git Branching, Pro Git, GitHub's Hello World, and the StackDecode Git roadmap.",
+          "zh": "Git 与 GitHub。Learn Git Branching、Pro Git、GitHub 的 Hello World，以及 StackDecode 的 Git 路线图。"
+        },
+        {
+          "id": "p134",
+          "type": "paragraph",
+          "orig": "Testing. Google's testing chapter, pytest, and the StackDecode software engineering roadmap.",
+          "zh": "测试。Google 的测试章节、pytest，以及 StackDecode 的软件工程路线图。"
+        },
+        {
+          "id": "p135",
+          "type": "paragraph",
+          "orig": "When you want the next step. Designing Data-Intensive Applications.",
+          "zh": "当你想要下一步时。Designing Data-Intensive Applications。"
+        },
+        {
+          "id": "h136",
+          "type": "heading",
+          "level": 1,
+          "orig": "Conclusion",
+          "zh": "结语"
+        },
+        {
+          "id": "p137",
+          "type": "paragraph",
+          "orig": "I'll leave you with a story about a terminal.",
+          "zh": "最后，我想讲一个关于终端的故事。"
+        },
+        {
+          "id": "p138",
+          "type": "paragraph",
+          "orig": "In July 2026, Mitchell Hashimoto, who created the terminal app Ghostty, explained on X why it uses less memory than Alacritty, another well-regarded terminal. Both do the same humble job of drawing letters in a grid. By Hashimoto's account, Alacritty spends 24 bytes on every cell of that grid, and Ghostty spends 8.",
+          "zh": "2026 年 7 月，终端应用 Ghostty 的作者 Mitchell Hashimoto 在 X 上解释，为什么它比另一个评价不错的终端 Alacritty 占用更少内存。两者做的是同一件朴素的事：在网格里绘制字母。按 Hashimoto 的说法，Alacritty 为这个网格的每个单元格花费 24 字节，而 Ghostty 花费 8 字节。"
+        },
+        {
+          "id": "p139",
+          "type": "paragraph",
+          "orig": "Sixteen bytes is nothing. But picture a window 200 characters wide with 10,000 lines of history. That is two million cells, and by my arithmetic the difference comes to 32 megabytes, for the same letters.",
+          "zh": "十六字节算不了什么。但想象一个宽 200 个字符、有 10,000 行历史的窗口。那是两百万个单元格，按我的计算，差异达到 32 兆字节，而显示的是同样的字母。"
+        },
+        {
+          "id": "p140",
+          "type": "paragraph",
+          "orig": "Much of the saving comes from noticing that most cells look alike. Ghostty stores each style once, in a hash table, and gives the cell a tiny ID that points to it. Rare characters go in a separate table. The grid itself lives in chunks of memory joined in a linked list.",
+          "zh": "节省的很大一部分，来自注意到大多数单元格看起来相似。Ghostty 把每种样式只存一次，放在哈希表（hash table）里，并给单元格一个指向它的很小的 ID。罕见字符放在另一张表里。网格本身存放在由链表（linked list）连接起来的内存块中。"
+        },
+        {
+          "id": "p141",
+          "type": "paragraph",
+          "orig": "Hash tables, pointers, linked lists. It is the stuff people swear they will never use after the exam.",
+          "zh": "哈希表、指针、链表。这些正是人们发誓考试之后再也不会用到的东西。"
+        },
+        {
+          "id": "p142",
+          "type": "paragraph",
+          "orig": "A little later Hashimoto added that this is why computer science matters. You can teach it to yourself, the post said, while admitting that college had been the better push in Hashimoto's own case. However you learn it, you end up using it every day.",
+          "zh": "稍后 Hashimoto 补充说，这就是计算机科学重要的原因。那篇帖子说，你可以自学它，同时承认就 Hashimoto 自己而言，大学曾是更好的推动力。无论你如何学习它，你最终每天都会用到它。"
+        },
+        {
+          "id": "q143",
+          "type": "quote",
+          "orig": "Embedded post by @mitchellh.",
+          "zh": "嵌入帖子，作者 @mitchellh。"
+        },
+        {
+          "id": "p144",
+          "type": "paragraph",
+          "orig": "So open a terminal, type a command, and press Enter. The window you are typing into is somebody's answer to the question.",
+          "zh": "所以，打开终端，输入一条命令，按下回车。你正在输入的这个窗口，就是某人对那个问题给出的答案。"
+        },
+        {
+          "id": "p145",
+          "type": "paragraph",
+          "orig": "Now go and find out what just happened.",
+          "zh": "现在去弄清楚刚才发生了什么。"
+        }
+      ]
+    }
+  ],
+  "runner_ups": [
+    {
+      "edition_date": "2026-12-31",
+      "track": "ai",
+      "title": "Is Robot Learning Over?",
+      "source_platform": "X Article (via X)",
+      "author_name": "Chris Paxton",
+      "author_handle": "@chris_j_paxton",
+      "original_url": "https://x.com/chris_j_paxton/status/2138373648692007199",
+      "canonical_url": "https://x.com/chris_j_paxton/status/2138373648692007199",
+      "published_at": "2026-12-30",
+      "engagement": {
+        "likes": 182,
+        "bookmarks": 211,
+        "reposts": 26
+      },
+      "reason_short_zh": "约 3,700 词，211 个书签，讨论前沿模型是否正在取代机器人学习；互动更高，但更偏机器人研究方向判断，不如胜出篇贴近智能体工程实操。"
+    },
+    {
+      "edition_date": "2026-12-31",
+      "track": "ai",
+      "title": "Where Machine Learning Is Going in 2027",
+      "source_platform": "X Article (via X)",
+      "author_name": "Karan",
+      "author_handle": "@kmeanskaran",
+      "original_url": "https://x.com/kmeanskaran/status/2138240254524150074",
+      "canonical_url": "https://x.com/kmeanskaran/status/2138240254524150074",
+      "published_at": "2026-12-30",
+      "engagement": {
+        "likes": 41,
+        "bookmarks": 54,
+        "reposts": 3
+      },
+      "reason_short_zh": "约 1,500 词，54 个书签，讨论机器学习流程中哪些部分可以交给 AI、哪些必须由工程师判断；深度和书签都低于胜出篇。"
+    },
+    {
+      "edition_date": "2026-12-31",
+      "track": "cogsci",
+      "title": "Proof of Concept in 2026",
+      "source_platform": "X Article (via X)",
+      "author_name": "David Hoang",
+      "author_handle": "@davidhoang",
+      "original_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "canonical_url": "https://x.com/davidhoang/status/2137581970930679980",
+      "published_at": "2026-12-28",
+      "engagement": {
+        "likes": 64,
+        "bookmarks": 82,
+        "reposts": 3
+      },
+      "reason_short_zh": "约 1,900 词，82 个书签，回顾一年里的创造性智能与原型实践；与设计实践相关，但学习路径的系统性和书签都不及胜出篇。"
+    },
+    {
+      "edition_date": "2026-12-31",
+      "track": "cogsci",
+      "title": "The Death of the Beginner",
+      "source_platform": "X Article (via X)",
+      "author_name": "NAMAN RAJ",
+      "author_handle": "@thenamanraj",
+      "original_url": "https://x.com/thenamanraj/status/2138255126972244000",
+      "canonical_url": "https://x.com/thenamanraj/status/2138255126972244000",
+      "published_at": "2026-12-30",
+      "engagement": {
+        "likes": 10,
+        "bookmarks": 1,
+        "reposts": 0
+      },
+      "reason_short_zh": "过去 24 小时内约 3,000 词，讨论新手如何通过犯错和旁观专家获得判断力，学习议题很扎实，但只有 1 个书签，口碑不足以压过 7 天窗口里的高书签学习长文。"
+    }
+  ]
+}
