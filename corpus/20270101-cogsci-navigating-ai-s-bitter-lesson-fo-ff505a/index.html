@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one · Andy Sun · SlowCorpus</title>
+  <meta name="description" content="24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。">
+  <meta property="og:title" content="Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one · Andy Sun · SlowCorpus">
+  <meta property="og:description" content="24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://slowcorpus.com/corpus/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a/">  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=1798767246">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=1798767246" sizes="48x48 32x32 16x16">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=1798767246">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../../styles.css?v=1798767246">
+</head>
+<body>
+  <div id="localStudioBar" class="local-bar" hidden>
+    <div class="wrap row">
+      <span id="localStudioStatus">LOCAL STUDIO</span>
+      <span class="push"></span>
+      <button id="btnOpenIngest" type="button">+ Ingest URL</button>
+      <button id="btnSyncRm2" type="button">Sync rM2</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <main>
+<div id="controls" class="row">
+  <a href="../../corpus/">← Corpus</a>
+  <div class="tabs" role="group" aria-label="Bilingual reading modes">
+    <button type="button" data-mode="0" aria-pressed="true">左右双栏</button>
+    <button type="button" data-mode="1" aria-pressed="false">上下对照</button>
+    <button type="button" data-mode="2" aria-pressed="false">纯原文</button>
+    <button type="button" data-mode="3" aria-pressed="false">纯中文</button>
+  </div>
+  <button id="exportBtn" type="button">Export ↗</button>
+</div>
+
+<div class="grid reading">
+  <aside class="reading-toc" aria-label="Table of contents">
+    <small>Contents</small>
+    <button type="button" data-jump="0" aria-pressed="true">
+      01　Introduction
+    </button>
+    <button type="button" data-jump="1" aria-pressed="false">
+      02　The bitter part
+    </button>
+    <button type="button" data-jump="2" aria-pressed="false">
+      03　Learning is a hill-climbing problem
+    </button>
+    <button type="button" data-jump="3" aria-pressed="false">
+      04　AI as an intellectual companion
+    </button>
+    <button type="button" data-jump="4" aria-pressed="false">
+      05　Metacognition is the real skill
+    </button>
+    <button type="button" data-jump="5" aria-pressed="false">
+      06　The feedback loop is everything
+    </button>
+    <button type="button" data-jump="6" aria-pressed="false">
+      07　Systems design lets cognition scale
+    </button>
+    <button type="button" data-jump="7" aria-pressed="false">
+      08　Cross-disciplinary learning
+    </button>
+    <button type="button" data-jump="8" aria-pressed="false">
+      09　Separating intelligence from craft
+    </button>
+    <button type="button" data-jump="9" aria-pressed="false">
+      10　The bitter lesson for humans - give away your toys
+    </button>
+    <button type="button" data-jump="10" aria-pressed="false">
+      11　Key Terms Lexicon
+    </button>
+  </aside>
+
+  <article id="essay" class="m0">
+    <small>2027.01.01　/　Cognition &amp; Interfaces</small>
+    <h1>Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one</h1>
+    <div class="zh" lang="zh">应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器</div>
+
+    <p class="mono essay-meta">
+      Karina Q · X Article (via X)      · EN ↔ ZH · 2,704 words · 12 min
+      · <a class="link" href="https://x.com/karinadoteth/status/2138555823014199441" target="_blank" rel="noopener">Original essay ↗</a>
+    </p>
+
+    <div class="editorial-brief">
+      <small>Editorial Brief · 精读导言</small>
+      <p lang="zh">24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。</p>
+      <ul lang="zh">
+        <li>善用 AI 的关键不在工具技巧，而在理解自己的认知方式，并设计一个与之互补的人机协同认知系统。</li>
+        <li>当获取解释和生成实现变得廉价，领域专长更适合作为探索的起点；学习速度越来越取决于反馈回路的质量，而反馈必须落在 AI 之外的现实证据上。</li>
+        <li>元认知告诉你思维如何运作，系统设计则让认知得以扩展：把上下文外置、只把需要判断的决策交给人，并用验证流程约束模型的幻觉。</li>
+      </ul>
+    </div>
+
+    <section id="s0" data-sec="0" class="essay-sec lead-sec">
+
+        <div class="pair " tabindex="0">
+          <p>Most conversations about getting better at AI focus on tool optimization or usage optimization - but they miss the most important variable in the system - YOU! The human. How well you understand your own cognition, and whether you can design an AI system that complements the way you think, that thinks best with you.</p>
+          <p lang="zh">大多数关于如何更好地使用 AI 的讨论，关注的是工具优化或使用方式的优化，却忽略了系统中最重要的变量——你自己！也就是人。你对自己的认知理解得有多深，以及你能否设计出一个与你的思维方式互补、能与你配合得最好的 AI 系统。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I believe the people “best at AI” are those who can create the most effective combined cognitive system between their own brain and AI - and that system will look different for everyone.</p>
+          <p lang="zh">我相信，“最擅长 AI”的人，是那些能在自己的大脑与 AI 之间建立起最有效的联合认知系统的人——而这个系统对每个人来说都会不一样。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>People have different cognitive strengths, weaknesses, biases, attention patterns, and ways of learning. Some are excellent at generating hypotheses but terrible at execution. Others are meticulous implementers but struggle to decide what to build. Some naturally think abstractly.</p>
+          <p lang="zh">人们有不同的认知优势、弱点、偏见、注意力模式和学习方式。有些人非常擅长提出假设，却极不擅长执行。另一些人是一丝不苟的执行者，却难以决定该做什么。还有些人天生就习惯抽象地思考。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If you can make AI part of your cognitive infrastructure, it’ll greatly expand the scope of what you can do. Designing that system requires two key skills I think become more important in the age of AI - metacognition and systems thinking.</p>
+          <p lang="zh">如果你能让 AI 成为你认知基础设施（cognitive infrastructure）的一部分，它将大大扩展你能做的事情的范围。设计这样的系统需要两项关键技能，我认为它们在 AI 时代会变得更加重要——元认知（metacognition）和系统思维（systems thinking）。</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a/fig_001.png" alt="Screenshot of the author’s “Hub PWA” dashboard monitoring a GPU workstation, a MacBook Pro, and personal health stats." loading="lazy">
+          <figcaption>
+            Figure 01 — <span class="cap-en has-zh">Screenshot of the author’s “Hub PWA” dashboard monitoring a GPU workstation, a MacBook Pro, and personal health stats.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">作者的“Hub PWA”仪表盘截图，监控一台 GPU 工作站、一台 MacBook Pro 以及个人健康数据。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>See above screenshot of my “Hub PWA” where I monitor the health stats of my ‘compute cluster’ which includes my GPU workstation, Macbook Pro and my physical body.</p>
+          <p lang="zh">上图是我的“Hub PWA”截图，我用它监控我的“计算集群”的健康状态，其中包括我的 GPU 工作站、MacBook Pro 和我自己的身体。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Metacognition tells you how your mind works.</p>
+          <p lang="zh">元认知告诉你，你的思维是如何运作的。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Systems design lets you extend it with AI.</p>
+          <p lang="zh">系统设计让你能够用 AI 扩展它。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>And then reality tells you whether the resulting system works.</p>
+          <p lang="zh">然后，现实会告诉你，由此得到的系统是否有效。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>And I wonder if this is a kind of “bitter lesson” for humans.</p>
+          <p lang="zh">我不禁想，这是否算是一种属于人类的“苦涩教训”（bitter lesson）。</p>
+        </div>
+    </section>
+    <section id="s1" data-sec="1" class="essay-sec ">
+      <small>02</small>
+      <div class="pair pair-heading">
+        <h2>The bitter part</h2>
+        <h2 lang="zh">苦涩之处</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>For most of history, being knowledgeable was valuable because acquiring knowledge was so expensive.</p>
+          <p lang="zh">在历史上的大部分时间里，知识渊博之所以有价值，是因为获取知识的代价非常高昂。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Early on, it was hard to find written knowledge - books were only available to an elite class. Then books were heavy, hard to access and knowledge spread out in different languages. But once the Internet made knowledge readily available and translation easy, you would still spend years learning going to school and then years afterwards specializing in a domain. You accumulated expertise, developed intuition, and learned how to do difficult things yourself.</p>
+          <p lang="zh">早期，书面知识很难找到——书籍只为精英阶层所有。后来，书籍笨重、不易获取，知识还分散在不同的语言之中。但即使互联网让知识唾手可得、翻译变得容易之后，你仍然要花多年时间上学，之后还要再花多年时间专攻某个领域。你积累专业能力，培养直觉，并学会亲自完成困难的事情。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>That accumulated knowledge became part of your professional identity. And in some places, like America, most of your personal identity.</p>
+          <p lang="zh">这些积累起来的知识成为你职业身份的一部分。而在某些地方，比如美国，它几乎成了你个人身份的大部分。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>But what happens when intelligence becomes cheap?</p>
+          <p lang="zh">但是，当智能变得廉价时，会发生什么？</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Not all intelligence - tacit expertise, judgment, experiential learning, emotional intelligence and real-world experience haven’t been captured by AI (yet). But the cost of accessing explanations, generating implementations, and investigating unfamiliar subjects has collapsed.</p>
+          <p lang="zh">并非所有智能都如此——隐性专长、判断力、经验性学习、情商和现实世界的经验，尚未被 AI 掌握（至少目前还没有）。但获取解释、生成实现方案、探究陌生主题的成本已经大幅下降。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I can now explore a field I know almost nothing about, ask hundreds of questions, generate hypotheses, read papers, build prototypes, and test whether my understanding is correct.</p>
+          <p lang="zh">现在，我可以探索一个我几乎一无所知的领域，提出数百个问题，生成假设，阅读论文，构建原型，并检验我的理解是否正确。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The bitter lesson is that being a domain expert no longer means you should be executing - especially if your domain has been “slurped up” by AI. And attachment to your existing expertise can be a liability if it prevents you from exploring novel, AI-assisted approaches.</p>
+          <p lang="zh">这个苦涩教训在于：作为领域专家，不再意味着你应该亲自去执行——尤其是当你的领域已经被 AI“吞下”的时候。而对既有专长的执念，如果妨碍你探索新颖的、借助 AI 的方法，就可能成为一种负担。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Expertise isn’t worthless - it gives you priors and taste. But it’s now best understood as a starting point for exploration, rather than a ceiling.</p>
+          <p lang="zh">专长并非毫无价值——它给你先验（priors）和品味。但如今，最好把它理解为探索的起点，而不是天花板。</p>
+        </div>
+    </section>
+    <section id="s2" data-sec="2" class="essay-sec ">
+      <small>03</small>
+      <div class="pair pair-heading">
+        <h2>Learning is a hill-climbing problem</h2>
+        <h2 lang="zh">学习是一个爬山问题</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>I don&#39;t wait until I understand an entire field before attempting something in it. I just need a reasonable mental model, a way to identify where it&#39;s wrong, and a feedback loop to optimize against. AI has supercharged this - now my typical learning process looks like this:</p>
+          <p lang="zh">我不会等到完全理解整个领域之后才去尝试其中的事情。我只需要一个合理的心智模型（mental model）、一种找出它错在哪里的方法，以及一个可以据以优化的反馈回路（feedback loop）。AI 极大地强化了这一点——如今我典型的学习过程是这样的：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>I find something interesting.</p>
+          <p lang="zh">我发现某个有趣的东西。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>I ask AI to explain it.</p>
+          <p lang="zh">我请 AI 解释它。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Usually the first explanation is insufficient, so I interrogate it - why does this work? Under what conditions might it fail? What assumptions are we making? How does this relate to something I already know?</p>
+          <p lang="zh">通常第一次解释并不充分，于是我追问它——这为什么行得通？在什么条件下它可能失效？我们做了哪些假设？这与我已经知道的东西有什么联系？</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Then I try to build something.I discover that some part of my understanding is wrong. I investigate why. I update my model and try again. And again. And again.</p>
+          <p lang="zh">然后我试着动手做点东西。我发现自己理解中的某一部分是错的。我探究原因。我更新自己的模型，然后再试一次。一次又一次。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>AI helps me run hundreds of iterations of this loop in an afternoon, when it would’ve taken me months previously.</p>
+          <p lang="zh">AI 帮助我在一个下午里把这个循环跑上数百次，而以前这可能要花上几个月。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>My learning velocity is increasingly determined by the quality of my feedback loops, not by how much information I can consume.</p>
+          <p lang="zh">我的学习速度越来越取决于反馈回路的质量，而不是我能消化多少信息。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>And this is where domain expertise becomes incredibly powerful. If you already understand one complex system, you can use those intuitions to explore another.</p>
+          <p lang="zh">而这正是领域专长变得极其强大的地方。如果你已经理解了一个复杂系统，就可以利用这些直觉去探索另一个系统。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I&#39;ve spent years working with data, financial markets, and blockchain systems. So when I encounter unfamiliar problems in AI infrastructure, distributed computing, or robotics, I naturally start looking for structural similarities.</p>
+          <p lang="zh">我多年来一直与数据、金融市场和区块链系统打交道。因此，当我遇到 AI 基础设施、分布式计算或机器人领域中不熟悉的问题时，我自然会开始寻找结构上的相似之处。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>What&#39;s the bottleneck?</p>
+          <p lang="zh">瓶颈在哪里？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>What&#39;s the objective function?</p>
+          <p lang="zh">目标函数（objective function）是什么？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>What are the failure modes?</p>
+          <p lang="zh">失效模式有哪些？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Where is the information asymmetry?</p>
+          <p lang="zh">信息不对称出现在哪里？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>What does the feedback loop look like?</p>
+          <p lang="zh">反馈回路是什么样的？</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Some analogies turn out to be wrong - great! That&#39;s learning too.</p>
+          <p lang="zh">有些类比最后被证明是错的——很好！这也是学习。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The goal isn&#39;t to defend my original mental model - it’s to get to a better one, as fast as possible.</p>
+          <p lang="zh">目标不是捍卫我最初的心智模型——而是尽快得到一个更好的模型。</p>
+        </div>
+    </section>
+    <section id="s3" data-sec="3" class="essay-sec ">
+      <small>04</small>
+      <div class="pair pair-heading">
+        <h2>AI as an intellectual companion</h2>
+        <h2 lang="zh">AI 作为智识伙伴</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>One of the most underrated things about AI is how much it reduces the social cost of learning.</p>
+          <p lang="zh">AI 最被低估的一点，是它极大地降低了学习的社交成本。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I was the kid who asked too many questions growing up, whose parents constantly told me to “please be quiet.” Coworkers in the past have also told me, “you have so many opinions!”</p>
+          <p lang="zh">我从小就是那个问题太多的孩子，父母总是叫我“请安静”。过去也有同事对我说：“你的观点可真多！”</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>But AI never tires of my questions! And I can ask AI something embarrassingly basic, then immediately ask a question that might require a PhD to answer.</p>
+          <p lang="zh">但 AI 从来不会对我的问题感到厌倦！我可以先问 AI 一个简单到令人尴尬的问题，紧接着再问一个可能需要博士才能回答的问题。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I can change my mind five times. Ask the same question in different ways. Explore some completely ridiculous tangent because I find it interesting. Keep going down rabbit holes then circling back to my original questions.</p>
+          <p lang="zh">我可以改变五次主意。用不同的方式问同一个问题。因为觉得有趣，去探索某个完全荒谬的岔路。不断钻进一个又一个兔子洞，然后再绕回最初的问题。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I don&#39;t have to worry about wasting someone&#39;s time. In fact, AI is incentivized to keep me asking questions - though I have run into the ChatGPT “you’ve been talking to us for 5+ hours. Do you want to take a break?” 7x times now.</p>
+          <p lang="zh">我不必担心浪费别人的时间。事实上，AI 是被激励着让我不断提问的——尽管我已经 7 次遇到 ChatGPT 那句“你已经和我们聊了 5 个多小时。要不要休息一下？”。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>This is a much bigger deal than it sounds.</p>
+          <p lang="zh">这一点比听起来重要得多。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Most current education is gated on access to materials and experts’ desire to teach. And even if you have access to the best teachers and best books, the education you receive is fundamentally what someone else determines you should learn and in what order.</p>
+          <p lang="zh">当前的大多数教育，受限于能否获得学习材料，以及专家是否愿意施教。而且，即使你能接触到最好的老师和最好的书，你所接受的教育本质上也是别人决定你应该学什么、按什么顺序学。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>But what if that’s not how you learn best? At least, that&#39;s not how I learn best.</p>
+          <p lang="zh">但如果那并不是你学得最好的方式呢？至少，那不是我学得最好的方式。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I learn because I&#39;m curious about something. One question leads to another, and suddenly I&#39;ve spent six hours investigating a subject I knew nothing about that morning.</p>
+          <p lang="zh">我学习，是因为我对某件事感到好奇。一个问题引出另一个问题，突然之间，我已经花了六个小时研究一个当天早上还一无所知的主题。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>AI is incredibly well suited to this kind of self-directed exploration.</p>
+          <p lang="zh">AI 非常适合这种自主导向的探索。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I want an intellectual companion that can keep up, challenge my assumptions, introduce concepts I haven&#39;t encountered, and help me test if my ideas make sense.</p>
+          <p lang="zh">我想要一个能跟得上我、挑战我的假设、引入我未曾接触过的概念，并帮助我检验自己的想法是否说得通的智识伙伴。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Sometimes it helps me see connections I missed. Sometimes it makes things up. Sometimes the most useful part of the conversation is realizing that my original question was wrong.</p>
+          <p lang="zh">有时它帮助我看到自己遗漏的联系。有时它会编造内容。有时，对话中最有用的部分，是意识到我最初的问题本身就问错了。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I see all of these as productive, because I use AI to create an environment where I can think more, explore further, and explore new ideas with almost no friction.</p>
+          <p lang="zh">我认为这些都是有成效的，因为我用 AI 创造了一个环境，让我能够思考得更多、探索得更远，并以几乎没有摩擦的方式探索新想法。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>For someone who derives deep pleasure from learning, this feels like gaining access to an almost infinite intellectual playground. I am literally having the time of my life, and feel like an excited kid in a gigantic Chuck-e-Cheese.</p>
+          <p lang="zh">对于一个从学习中获得深层乐趣的人来说，这就像进入了一个几乎无限的智识游乐场。我真的度过了人生中最快乐的时光，感觉自己像个兴奋的孩子，置身于巨大的 Chuck E. Cheese 游乐场里。</p>
+        </div>
+    </section>
+    <section id="s4" data-sec="4" class="essay-sec ">
+      <small>05</small>
+      <div class="pair pair-heading">
+        <h2>Metacognition is the real skill</h2>
+        <h2 lang="zh">元认知才是真正的技能</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>I think a lot of people fundamentally misunderstand what it means to be good at AI - they assume there&#39;s some magical prompting technique that power users have.</p>
+          <p lang="zh">我认为很多人对“擅长 AI”意味着什么有根本性的误解——他们以为高手掌握了某种神奇的提示词技巧。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>But I think the deeper skill with AI, as in life, is knowing yourself - specifically, knowing how you think.</p>
+          <p lang="zh">但我认为，与 AI 相处时更深层的技能，和生活中一样，是了解自己——具体来说，是了解你如何思考。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>What am I actually good at? What do I suck at or dislike?</p>
+          <p lang="zh">我真正擅长什么？我不擅长或不喜欢什么？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Where is my judgment valuable?</p>
+          <p lang="zh">我的判断力在哪里有价值？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>What mistakes do I repeatedly make?</p>
+          <p lang="zh">我会反复犯哪些错误？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Which parts of a problem require my attention, and which can be delegated?</p>
+          <p lang="zh">问题的哪些部分需要我亲自关注，哪些可以委派出去？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>What information do I need before making a decision?</p>
+          <p lang="zh">做决定之前，我需要哪些信息？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>How will I decide if the output is correct?</p>
+          <p lang="zh">我将如何判断输出是否正确？</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>These are metacognitive questions. And they&#39;re increasingly important because AI lets us delegate so much of the implementation that used to occupy our attention.</p>
+          <p lang="zh">这些都是元认知层面的问题。它们之所以越来越重要，是因为 AI 让我们能够把过去占据我们注意力的大量实现工作委派出去。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I run coding agents across my own compute infrastructure. They write code, process data, investigate discrepancies, and construct systems I never would’ve been able to implement alone at this speed.</p>
+          <p lang="zh">我在自己的计算基础设施上运行编码智能体。它们编写代码、处理数据、调查差异，并构建出我独自一人绝不可能以这种速度实现的系统。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>But more agents don&#39;t automatically mean more productivity - my attention doesn&#39;t parallelize. I still need to understand the architecture, determine what&#39;s important, investigate unexpected behavior, and decide whether the resulting system is correct.</p>
+          <p lang="zh">但智能体更多，并不自动意味着生产力更高——我的注意力无法并行化。我仍然需要理解架构，判断什么是重要的，调查异常行为，并决定最终的系统是否正确。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If I spend all day babysitting agents, I&#39;ve simply traded one bottleneck for another. So I have to think carefully about how to architect the work itself.</p>
+          <p lang="zh">如果我整天都在照看智能体，那我只是把一个瓶颈换成了另一个瓶颈。因此，我必须仔细思考如何设计工作本身的架构。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>What should be automated? What should be independently verified? What needs escalation? Which decisions can be made without me?</p>
+          <p lang="zh">什么应该自动化？什么应该独立验证？什么需要上报？哪些决定可以不经过我来做？</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The system has to be designed around the limitations of my own cognition - as well as my personal preferences, because I also know I hate doing work I don’t like (and therefore, suck at it).</p>
+          <p lang="zh">系统必须围绕我自身认知的局限来设计——同时也要考虑我的个人偏好，因为我也知道，我讨厌做自己不喜欢的工作（因此也做不好）。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>That&#39;s metacognition translated into systems engineering.</p>
+          <p lang="zh">这就是转化为系统工程的元认知。</p>
+        </div>
+    </section>
+    <section id="s5" data-sec="5" class="essay-sec ">
+      <small>06</small>
+      <div class="pair pair-heading">
+        <h2>The feedback loop is everything</h2>
+        <h2 lang="zh">反馈回路就是一切</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>There&#39;s one big caveat - AI can make you feel like you&#39;re learning when you&#39;re actually just consuming increasingly sophisticated explanations.</p>
+          <p lang="zh">有一个很大的前提需要注意——AI 会让你感觉自己在学习，而实际上你只是在消费越来越复杂的解释。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>It can produce code you don&#39;t understand, arguments that sound persuasive, and elaborate theories built on completely fabricated premises.</p>
+          <p lang="zh">它可以生成你并不理解的代码、听起来很有说服力的论证，以及建立在完全虚构前提之上的繁复的理论。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I&#39;ve caught agents making mistakes in blockchain data that would have been very difficult to identify without my own domain knowledge.</p>
+          <p lang="zh">我曾发现智能体在区块链数据上犯下的错误，如果没有我自己的领域知识，这些错误会非常难以识别。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You have to go back to the underlying data &amp; verification -</p>
+          <p lang="zh">你必须回到底层数据和验证——</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>When I work on blockchain data, I check interpretations against actual transactions, node traces, and execution results.</p>
+          <p lang="zh">当我处理区块链数据时，我会用真实的交易、节点追踪记录和执行结果来核对各种解读。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>When I build infrastructure, I run tests, inspect failures, and measure performance.</p>
+          <p lang="zh">当我构建基础设施时，我会运行测试、检查失败并测量性能。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>When I investigate a scientific claim, I read the underlying paper rather than relying on a model&#39;s summary.</p>
+          <p lang="zh">当我调查一个科学论断时，我会阅读原始论文，而不是依赖模型的摘要。</p>
+        </div>
+        <div class="pair pair-highlight" tabindex="0">
+          <p>The feedback loop has to terminate somewhere outside AI - otherwise, you&#39;re just using AI to validate AI. The faster these systems become, the more dangerous that can be. Worth mentioning that this is the business plan of the biggest AI companies - which means we need to provide them with meaningful feedback on how things are working. (The 2026 midterms were a particularly strong piece of feedback.)</p>
+          <p lang="zh">反馈回路必须在 AI 之外的某个地方终止——否则，你只是在用 AI 验证 AI。这些系统变得越快，这样做就越危险。值得一提的是，这正是那些最大的 AI 公司的商业计划——这意味着我们需要就事情的实际运行情况向它们提供有意义的反馈。（2026 年的中期选举就是一次特别有力的反馈。）</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I think a useful distinction is between generating work and generating verified understanding.</p>
+          <p lang="zh">我认为，区分“生成工作成果”和“生成经过验证的理解”是有用的。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The former is becoming incredibly cheap, but the latter still requires judgment, well-designed tests, and contact with reality. The key metric then is how much verified, useful functionality I produce per unit of human attention.</p>
+          <p lang="zh">前者正变得极其廉价，但后者仍然需要判断力、精心设计的测试，以及与现实的接触。因此，关键指标是：我每投入一单位人类注意力，能产出多少经过验证、真正有用的功能。</p>
+        </div>
+    </section>
+    <section id="s6" data-sec="6" class="essay-sec ">
+      <small>07</small>
+      <div class="pair pair-heading">
+        <h2>Systems design lets cognition scale</h2>
+        <h2 lang="zh">系统设计让认知得以扩展</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>This brings me to the second half of the argument.</p>
+          <p lang="zh">这就引出了我论证的另一半。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Metacognition tells you how your mind works - but systems design lets you extend it.</p>
+          <p lang="zh">元认知告诉你，你的思维是如何运作的——但系统设计让你能够扩展它。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If I know that I have limited working memory, I can externalize context into durable documentation, structured data, and agent-readable state.</p>
+          <p lang="zh">如果我知道自己的工作记忆（working memory）有限，我就可以把上下文外置到持久的文档、结构化数据和智能体可读取的状态中。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If I know I&#39;m bad at tracking dozens of parallel tasks, I can design orchestration systems that surface only the decisions requiring my judgment.</p>
+          <p lang="zh">如果我知道自己不擅长追踪几十个并行任务，我就可以设计编排系统，只把需要我判断的决策呈现给我。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If I know models hallucinate, I can create verification pipelines that compare outputs against deterministic tests and primary evidence.</p>
+          <p lang="zh">如果我知道模型会产生幻觉，我就可以建立验证流水线，把输出与确定性测试和一手证据进行比对。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>If I know I learn best through experimentation, I can design workflows that move rapidly from hypothesis to implementation to feedback.</p>
+          <p lang="zh">如果我知道自己最擅长通过实验来学习，我就可以设计工作流，快速地从假设推进到实现，再推进到反馈。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>These are ways of reorganizing cognition around increasingly capable machines. In fact, a harness is exactly that - a way for humans to work with AI given that we don’t have infinitely expandable computational ability and require rest, forget things, etc.</p>
+          <p lang="zh">这些都是围绕日益强大的机器重新组织认知的方式。事实上，运行框架（harness）正是如此——它是一种让人类与 AI 协作的方式，因为我们没有可以无限扩展的计算能力，需要休息，也会遗忘事情，等等。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>An ideal system improves recursively to fit you better - I use AI to build tools that make me better at using AI, which let me attempt bigger problems. The problems expose weaknesses in my workflow, which I then continuously re-design.</p>
+          <p lang="zh">理想的系统会递归地改进，以更好地适应你——我用 AI 构建工具，让自己更擅长使用 AI，从而能够尝试更大的问题。这些问题会暴露我工作流中的弱点，然后我再不断地重新设计它。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Eventually, you&#39;re not just learning new subjects but also improving the machinery through which you learn - and therefore, increasing your learning rate.</p>
+          <p lang="zh">最终，你不只是在学习新的学科，也在改进你用来学习的机器本身——从而提升你的学习速率。</p>
+        </div>
+    </section>
+    <section id="s7" data-sec="7" class="essay-sec ">
+      <small>08</small>
+      <div class="pair pair-heading">
+        <h2>Cross-disciplinary learning</h2>
+        <h2 lang="zh">跨学科学习</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>AI doesn&#39;t just make it easier to learn within a field. It makes it dramatically easier to move between fields.</p>
+          <p lang="zh">AI 不仅让在一个领域内学习变得更容易，也让在不同领域之间迁移变得容易得多。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I can become curious about distributed systems, robotics, cognitive science, or some unfamiliar mathematical concept and start investigating it immediately. And because I already have expertise in other domains, I bring existing mental models with me.</p>
+          <p lang="zh">我可以对分布式系统、机器人学、认知科学或某个陌生的数学概念产生好奇，并立即开始探究。而且因为我已经在其他领域拥有专长，我会带着已有的心智模型进入其中。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Something interesting happens when you accumulate enough mental models across different disciplines. You start recognizing patterns, questioning assumptions, and identifying problems that might not be obvious to people working within any single field.</p>
+          <p lang="zh">当你在不同学科中积累了足够多的心智模型时，会发生一件有趣的事。你开始识别模式、质疑假设，并发现那些只在单一领域内工作的人可能不易察觉的问题。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Indeed, much of human innovation comes from recombining existing ideas from different fields in novel ways. AI dramatically expands the number of concepts we can access and understand, while reducing the cost of experimenting with unusual connections.</p>
+          <p lang="zh">的确，人类的许多创新都来自以新颖的方式重新组合不同领域的既有想法。AI 极大地扩展了我们能够接触和理解的概念数量，同时降低了尝试各种不寻常联系的成本。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>That creates a compounding feedback loop.</p>
+          <p lang="zh">这就形成了一个不断增强的反馈回路。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The faster you learn, the more mental models you acquire, the more connections you can make. Those connections generate new hypotheses, which create new opportunities to learn.</p>
+          <p lang="zh">你学得越快，获得的心智模型就越多，能建立的联系也就越多。这些联系会产生新的假设，而新的假设又会创造新的学习机会。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>And because AI makes it cheaper to test these hypotheses, you can explore ideas that might previously have been too expensive, technically difficult, or time-consuming to pursue.</p>
+          <p lang="zh">而且，由于 AI 降低了检验这些假设的成本，你可以探索那些以前可能因为太昂贵、技术上太困难或太耗时而无法着手的想法。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>AI expands not only what you can learn, but the space of ideas you can generate from what you&#39;ve learned.</p>
+          <p lang="zh">AI 扩展的不只是你能学到什么，还有你能从已学到的东西中生成的想法空间。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>This is why I think learning velocity may become such an important source of human advantage. It can help you keep up with a rapidly moving frontier - and might help you discover new ones.</p>
+          <p lang="zh">这就是为什么我认为，学习速度可能会成为人类优势的一个如此重要的来源。它可以帮助你跟上快速移动的前沿——也可能帮助你发现新的前沿。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I’d go as far to argue that this might be the century of cross disciplinary thinkers,  polymaths and autodidacts.</p>
+          <p lang="zh">我甚至愿意进一步主张，这或许将是跨学科思考者、博学者（polymaths）和自学者（autodidacts）的世纪。</p>
+        </div>
+    </section>
+    <section id="s8" data-sec="8" class="essay-sec ">
+      <small>09</small>
+      <div class="pair pair-heading">
+        <h2>Separating intelligence from craft</h2>
+        <h2 lang="zh">把智能与技艺分开</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>In 1967, conceptual artist Sol LeWitt wrote, “The idea becomes a machine that makes the art.”</p>
+          <p lang="zh">1967 年，观念艺术家索尔·勒维特（Sol LeWitt）写道：“观念成为制造艺术的机器。”</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>LeWitt separated the “idea” as the conception of a work from its physical execution, which he called “the craft.” His art was sometimes just a set of instructions (a prompt!) like “draw a line 3 feet from the bottom of the floor, 5 feet long and 1 inch wide” - and someone else (AI?) could carry this out. He argued that this didn’t make him any less of an artist.</p>
+          <p lang="zh">勒维特把“观念”，即一件作品的构思，与它的实际制作分开，后者他称为“技艺”（craft）。他的艺术有时只是一组指令（一个提示词！），比如“在距地面 3 英尺处画一条线，长 5 英尺，宽 1 英寸”——然后由别人（AI？）来执行。他认为，这并不会让他因此就不是艺术家。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>“Intelligence” was then simply conceiving the system to generate the work - not the technical skill required to produce the work.</p>
+          <p lang="zh">于是，“智能”就只是构想出生成作品的系统——而不是制作作品所需的技术技能。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I think this distinction applies beautifully to AI. For most of human history, the ability to imagine something and the ability to make it were tightly coupled by the necessity of mastering a craft.</p>
+          <p lang="zh">我认为这一区分非常适用于 AI。在人类历史的大部分时间里，想象某样东西的能力和把它做出来的能力，因为必须掌握一门技艺而紧密地绑在一起。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>But AI will eventually fully separate these two.</p>
+          <p lang="zh">但 AI 最终会把这两者完全分开。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Which I don’t think is bad! Building off Sol LeWitt, I believe that true “conceptual intelligence” is coming up with a novel idea, externalizing it effectively in a prompt, specifying its constraints, evaluating its execution, and recognizing whether the result is correct.</p>
+          <p lang="zh">我不认为这是坏事！沿着索尔·勒维特的思路，我相信真正的“观念智能”在于：提出一个新颖的想法，用提示词有效地把它外化出来，明确它的约束条件，评估它的执行结果，并判断结果是否正确。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I’d even go so far as to argue that we as humans need to let go of work and productivity as identity. Much of what we call work is execution and coordination rather than conceptualization anyway. The Europeans are world class at separating what they do for a living and who they are as a person.</p>
+          <p lang="zh">我甚至愿意进一步主张，我们人类需要放下把工作和生产力当作身份认同。我们称之为工作的许多内容，本来就是执行和协调，而不是构思。欧洲人非常擅长把谋生所做的事与自己是什么样的人区分开来。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You&#39;re not fundamentally a software engineer, accountant, or mathematician. You&#39;re a human who happens to do those things for a living. Your economic productivity was never the measure of your worth.</p>
+          <p lang="zh">从根本上说，你并不是软件工程师、会计师或数学家。你是一个恰好以这些事情为生的人。你的经济产出从来都不是衡量你价值的标准。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You are a human being with curiosity, taste, judgment, and the capacity to imagine things that don&#39;t yet exist. Why should your identity depend on personally executing them?</p>
+          <p lang="zh">你是一个有好奇心、品味、判断力，并且有能力想象尚未存在之物的人。为什么你的身份要取决于你是否亲自去执行这些事情？</p>
+        </div>
+    </section>
+    <section id="s9" data-sec="9" class="essay-sec ">
+      <small>10</small>
+      <div class="pair pair-heading">
+        <h2>The bitter lesson for humans - give away your toys</h2>
+        <h2 lang="zh">人类的苦涩教训——交出你的玩具</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Sutton&#39;s Bitter Lesson was about researchers repeatedly discovering their carefully engineered human knowledge was less valuable than general methods and scale. (Even he has publicly admitted this is a bit too extreme now!)</p>
+          <p lang="zh">萨顿（Sutton）的“苦涩教训”讲的是：研究者一再发现，他们精心设计的人类知识，其价值不如通用方法和规模。（甚至他自己也公开承认，这种说法现在有点过于极端了！）</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I wonder whether humans are about to experience something similar.</p>
+          <p lang="zh">我想知道，人类是否即将经历类似的事情。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>We&#39;ve spent centuries building institutions that reward the accumulation and demonstration of individual expertise.</p>
+          <p lang="zh">几个世纪以来，我们建立的制度一直奖励个人专长的积累与展示。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>But AI increasingly rewards the ability to orchestrate intelligence, learn rapidly, verify results, and continuously redesign how work gets done.</p>
+          <p lang="zh">但 AI 越来越奖励这样的能力：调度智能、快速学习、验证结果，并不断重新设计工作的完成方式。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The uncomfortable part is this requires relinquishing some things we&#39;ve traditionally used to define competence - knowing the most, doing everything ourselves, having the right credentials and being the smartest person in the room.</p>
+          <p lang="zh">令人不安的是，这要求我们放弃一些传统上用来定义能力的东西——知道得最多、凡事亲力亲为、拥有合适的资历，以及成为房间里最聪明的人。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>I don&#39;t think any of those are reliable proxies for AI leverage.</p>
+          <p lang="zh">我认为，这些都不能可靠地代表一个人运用 AI 所获得的杠杆。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The people who get unusually good at AI may not be the ones who know the most today - but those who are best at learning, unlearning, and rebuilding their own methods of thinking. Especially if they’re already building on top of existing domain expertise, a polymath or autodidact.</p>
+          <p lang="zh">那些变得异常擅长使用 AI 的人，未必是今天知道得最多的人——而是最擅长学习、忘却旧知（unlearning），并重建自己思维方式的人。尤其是当他们已经建立在既有领域专长之上，本身就是博学者或自学者时。</p>
+        </div>
+        <div class="pair pair-highlight" tabindex="0">
+          <p>And that&#39;s the bitter lesson: the thing you spent years becoming good at may matter less than your ability to become good at something entirely different tomorrow.</p>
+          <p lang="zh">而这就是那个苦涩教训：你花了多年才擅长的事情，其重要性可能不如你明天学会一件完全不同的事情的能力。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>The most valuable thing you can cultivate might be a better understanding of how you think, learn, and change.</p>
+          <p lang="zh">你能培养的最有价值的东西，也许是更好地理解自己如何思考、如何学习、如何改变。</p>
+        </div>
+    </section>
+
+    <section id="s10" data-sec="10" class="essay-sec">
+      <small>11</small>
+      <div class="pair pair-heading">
+        <h2>Key Terms &amp; Bilingual Lexicon</h2>
+        <h2 lang="zh">核心术语与双语词表</h2>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">metacognition</span>
+          <span class="lexicon-zh" lang="zh">元认知</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          对自己如何思考、学习、判断和犯错的认识，用来决定哪些工作交给 AI、哪些留给自己。
+          <span class="lexicon-ex" lang="en">“Metacognition tells you how your mind works.”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">bitter lesson</span>
+          <span class="lexicon-zh" lang="zh">苦涩教训</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          借用 Sutton 的说法：精心积累的人类知识或专长，可能不如通用方法和规模，对人而言则是既有专长的执行价值下降。
+          <span class="lexicon-ex" lang="en">“And I wonder if this is a kind of “bitter lesson” for humans.”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">cognitive infrastructure</span>
+          <span class="lexicon-zh" lang="zh">认知基础设施</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          把 AI、文档、数据和验证流程组织起来，用以扩展个人思考与学习能力的系统。
+          <span class="lexicon-ex" lang="en">“If you can make AI part of your cognitive infrastructure”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">feedback loop</span>
+          <span class="lexicon-zh" lang="zh">反馈回路</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          从尝试、发现错误到更新理解的循环；作者认为学习速度取决于它的质量，且终点应在 AI 之外。
+          <span class="lexicon-ex" lang="en">“The feedback loop is everything”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">harness</span>
+          <span class="lexicon-zh" lang="zh">运行框架</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          围绕人和 AI 协作设计的工作方式，用来弥补人会疲劳、会遗忘、注意力有限的约束。
+          <span class="lexicon-ex" lang="en">“In fact, a harness is exactly that”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">verified understanding</span>
+          <span class="lexicon-zh" lang="zh">经过验证的理解</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          经过判断、测试并与现实证据核对的理解，区别于仅仅生成出来的内容。
+          <span class="lexicon-ex" lang="en">“generating work and generating verified understanding”</span>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+
+<dialog id="exportDialog" aria-labelledby="exportDialogTitle">
+  <div class="row">
+    <h2 id="exportDialogTitle">Export</h2>
+    <button id="closeExport" type="button">Close ×</button>
+  </div>
+  <p class="mono">Dual-edition Typst PDFs &amp; Zhihu Column rich-text composer.</p>
+
+  <a class="edition" href="../../pdfs/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a-rm2.pdf" target="_blank" rel="noopener">
+    <span>reMarkable 2 E-Ink Edition (157 × 209 mm Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+
+  <a class="edition" href="../../pdfs/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a-a4.pdf" target="_blank" rel="noopener">
+    <span>Desktop A4 Dual-Column Edition (Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+
+  <details class="zhihu-box" open>
+    <summary>Zhihu Column Rich-Text Composer · 知乎专栏精读稿</summary>
+    <p class="mono" style="margin: 14px 0 6px;">Choose or refine title:</p>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="【海外深度精读】应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器" checked>【海外深度精读】应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器
+    </label>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器：来自 Karina Q 的一手长文拆解" >应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器：来自 Karina Q 的一手长文拆解
+    </label>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="为什么这篇关于「认知」的长文值得精读？——《应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器》全译与评注" >为什么这篇关于「认知」的长文值得精读？——《应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器》全译与评注
+    </label>
+    <div style="margin: 14px 0;">
+      <input id="zhihuTitleInput" type="text" style="width: 100%;" value="【海外深度精读】应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器">
+    </div>
+    <div class="row" style="justify-content: flex-start; gap: 16px; margin: 12px 0;">
+      <button id="btnCopyZhihuRich" class="action-btn" type="button">Copy Rich Text</button>
+      <button id="btnDownloadZhihuMd" class="action-btn secondary" type="button">Download .md</button>
+      <a class="mono link" href="https://zhuanlan.zhihu.com/write" target="_blank" rel="noopener">Open Zhihu ↗</a>
+    </div>
+    <p id="zhihuCopyStatus" class="mono" role="status" style="margin: 8px 0;"></p>
+    <div id="zhihuPreview" lang="zh"></div>
+  </details>
+</dialog>
+
+<script id="zhihuData" type="application/json">{"article_id": "20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a", "default_title": "【海外深度精读】应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器", "rich_html": "<h2>导语：为什么今天必读这篇<\/h2>\n<p>今天精选一篇来自 X Article (via X)、作者 Karina Q 的深度长文《Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one》。24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。<\/p>\n<h2>三条核心洞察 (TL;DR)<\/h2>\n<ul><li>善用 AI 的关键不在工具技巧，而在理解自己的认知方式，并设计一个与之互补的人机协同认知系统。<\/li><li>当获取解释和生成实现变得廉价，领域专长更适合作为探索的起点；学习速度越来越取决于反馈回路的质量，而反馈必须落在 AI 之外的现实证据上。<\/li><li>元认知告诉你思维如何运作，系统设计则让认知得以扩展：把上下文外置、只把需要判断的决策交给人，并用验证流程约束模型的幻觉。<\/li><\/ul>\n<hr>\n<h2>全文深度精读<\/h2>\n<p>大多数关于如何更好地使用 AI 的讨论，关注的是工具优化或使用方式的优化，却忽略了系统中最重要的变量——你自己！也就是人。你对自己的认知理解得有多深，以及你能否设计出一个与你的思维方式互补、能与你配合得最好的 AI 系统。<\/p>\n<p>我相信，“最擅长 AI”的人，是那些能在自己的大脑与 AI 之间建立起最有效的联合认知系统的人——而这个系统对每个人来说都会不一样。<\/p>\n<p>人们有不同的认知优势、弱点、偏见、注意力模式和学习方式。有些人非常擅长提出假设，却极不擅长执行。另一些人是一丝不苟的执行者，却难以决定该做什么。还有些人天生就习惯抽象地思考。<\/p>\n<p>如果你能让 AI 成为你认知基础设施（cognitive infrastructure）的一部分，它将大大扩展你能做的事情的范围。设计这样的系统需要两项关键技能，我认为它们在 AI 时代会变得更加重要——元认知（metacognition）和系统思维（systems thinking）。<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a/fig_001.png\" alt=\"作者的“Hub PWA”仪表盘截图，监控一台 GPU 工作站、一台 MacBook Pro 以及个人健康数据。\" /><figcaption>作者的“Hub PWA”仪表盘截图，监控一台 GPU 工作站、一台 MacBook Pro 以及个人健康数据。<\/figcaption><\/figure>\n<p>上图是我的“Hub PWA”截图，我用它监控我的“计算集群”的健康状态，其中包括我的 GPU 工作站、MacBook Pro 和我自己的身体。<\/p>\n<p>元认知告诉你，你的思维是如何运作的。<\/p>\n<p>系统设计让你能够用 AI 扩展它。<\/p>\n<p>然后，现实会告诉你，由此得到的系统是否有效。<\/p>\n<p>我不禁想，这是否算是一种属于人类的“苦涩教训”（bitter lesson）。<\/p>\n<h2>苦涩之处<\/h2>\n<p>在历史上的大部分时间里，知识渊博之所以有价值，是因为获取知识的代价非常高昂。<\/p>\n<p>早期，书面知识很难找到——书籍只为精英阶层所有。后来，书籍笨重、不易获取，知识还分散在不同的语言之中。但即使互联网让知识唾手可得、翻译变得容易之后，你仍然要花多年时间上学，之后还要再花多年时间专攻某个领域。你积累专业能力，培养直觉，并学会亲自完成困难的事情。<\/p>\n<p>这些积累起来的知识成为你职业身份的一部分。而在某些地方，比如美国，它几乎成了你个人身份的大部分。<\/p>\n<p>但是，当智能变得廉价时，会发生什么？<\/p>\n<p>并非所有智能都如此——隐性专长、判断力、经验性学习、情商和现实世界的经验，尚未被 AI 掌握（至少目前还没有）。但获取解释、生成实现方案、探究陌生主题的成本已经大幅下降。<\/p>\n<p>现在，我可以探索一个我几乎一无所知的领域，提出数百个问题，生成假设，阅读论文，构建原型，并检验我的理解是否正确。<\/p>\n<p>这个苦涩教训在于：作为领域专家，不再意味着你应该亲自去执行——尤其是当你的领域已经被 AI“吞下”的时候。而对既有专长的执念，如果妨碍你探索新颖的、借助 AI 的方法，就可能成为一种负担。<\/p>\n<p>专长并非毫无价值——它给你先验（priors）和品味。但如今，最好把它理解为探索的起点，而不是天花板。<\/p>\n<h2>学习是一个爬山问题<\/h2>\n<p>我不会等到完全理解整个领域之后才去尝试其中的事情。我只需要一个合理的心智模型（mental model）、一种找出它错在哪里的方法，以及一个可以据以优化的反馈回路（feedback loop）。AI 极大地强化了这一点——如今我典型的学习过程是这样的：<\/p>\n<ul>\n<li>我发现某个有趣的东西。<\/li>\n<li>我请 AI 解释它。<\/li>\n<\/ul>\n<p>通常第一次解释并不充分，于是我追问它——这为什么行得通？在什么条件下它可能失效？我们做了哪些假设？这与我已经知道的东西有什么联系？<\/p>\n<p>然后我试着动手做点东西。我发现自己理解中的某一部分是错的。我探究原因。我更新自己的模型，然后再试一次。一次又一次。<\/p>\n<p>AI 帮助我在一个下午里把这个循环跑上数百次，而以前这可能要花上几个月。<\/p>\n<p>我的学习速度越来越取决于反馈回路的质量，而不是我能消化多少信息。<\/p>\n<p>而这正是领域专长变得极其强大的地方。如果你已经理解了一个复杂系统，就可以利用这些直觉去探索另一个系统。<\/p>\n<p>我多年来一直与数据、金融市场和区块链系统打交道。因此，当我遇到 AI 基础设施、分布式计算或机器人领域中不熟悉的问题时，我自然会开始寻找结构上的相似之处。<\/p>\n<ul>\n<li>瓶颈在哪里？<\/li>\n<li>目标函数（objective function）是什么？<\/li>\n<li>失效模式有哪些？<\/li>\n<li>信息不对称出现在哪里？<\/li>\n<li>反馈回路是什么样的？<\/li>\n<\/ul>\n<p>有些类比最后被证明是错的——很好！这也是学习。<\/p>\n<p>目标不是捍卫我最初的心智模型——而是尽快得到一个更好的模型。<\/p>\n<h2>AI 作为智识伙伴<\/h2>\n<p>AI 最被低估的一点，是它极大地降低了学习的社交成本。<\/p>\n<p>我从小就是那个问题太多的孩子，父母总是叫我“请安静”。过去也有同事对我说：“你的观点可真多！”<\/p>\n<p>但 AI 从来不会对我的问题感到厌倦！我可以先问 AI 一个简单到令人尴尬的问题，紧接着再问一个可能需要博士才能回答的问题。<\/p>\n<p>我可以改变五次主意。用不同的方式问同一个问题。因为觉得有趣，去探索某个完全荒谬的岔路。不断钻进一个又一个兔子洞，然后再绕回最初的问题。<\/p>\n<p>我不必担心浪费别人的时间。事实上，AI 是被激励着让我不断提问的——尽管我已经 7 次遇到 ChatGPT 那句“你已经和我们聊了 5 个多小时。要不要休息一下？”。<\/p>\n<p>这一点比听起来重要得多。<\/p>\n<p>当前的大多数教育，受限于能否获得学习材料，以及专家是否愿意施教。而且，即使你能接触到最好的老师和最好的书，你所接受的教育本质上也是别人决定你应该学什么、按什么顺序学。<\/p>\n<p>但如果那并不是你学得最好的方式呢？至少，那不是我学得最好的方式。<\/p>\n<p>我学习，是因为我对某件事感到好奇。一个问题引出另一个问题，突然之间，我已经花了六个小时研究一个当天早上还一无所知的主题。<\/p>\n<p>AI 非常适合这种自主导向的探索。<\/p>\n<p>我想要一个能跟得上我、挑战我的假设、引入我未曾接触过的概念，并帮助我检验自己的想法是否说得通的智识伙伴。<\/p>\n<p>有时它帮助我看到自己遗漏的联系。有时它会编造内容。有时，对话中最有用的部分，是意识到我最初的问题本身就问错了。<\/p>\n<p>我认为这些都是有成效的，因为我用 AI 创造了一个环境，让我能够思考得更多、探索得更远，并以几乎没有摩擦的方式探索新想法。<\/p>\n<p>对于一个从学习中获得深层乐趣的人来说，这就像进入了一个几乎无限的智识游乐场。我真的度过了人生中最快乐的时光，感觉自己像个兴奋的孩子，置身于巨大的 Chuck E. Cheese 游乐场里。<\/p>\n<h2>元认知才是真正的技能<\/h2>\n<p>我认为很多人对“擅长 AI”意味着什么有根本性的误解——他们以为高手掌握了某种神奇的提示词技巧。<\/p>\n<p>但我认为，与 AI 相处时更深层的技能，和生活中一样，是了解自己——具体来说，是了解你如何思考。<\/p>\n<ul>\n<li>我真正擅长什么？我不擅长或不喜欢什么？<\/li>\n<li>我的判断力在哪里有价值？<\/li>\n<li>我会反复犯哪些错误？<\/li>\n<li>问题的哪些部分需要我亲自关注，哪些可以委派出去？<\/li>\n<li>做决定之前，我需要哪些信息？<\/li>\n<li>我将如何判断输出是否正确？<\/li>\n<\/ul>\n<p>这些都是元认知层面的问题。它们之所以越来越重要，是因为 AI 让我们能够把过去占据我们注意力的大量实现工作委派出去。<\/p>\n<p>我在自己的计算基础设施上运行编码智能体。它们编写代码、处理数据、调查差异，并构建出我独自一人绝不可能以这种速度实现的系统。<\/p>\n<p>但智能体更多，并不自动意味着生产力更高——我的注意力无法并行化。我仍然需要理解架构，判断什么是重要的，调查异常行为，并决定最终的系统是否正确。<\/p>\n<p>如果我整天都在照看智能体，那我只是把一个瓶颈换成了另一个瓶颈。因此，我必须仔细思考如何设计工作本身的架构。<\/p>\n<p>什么应该自动化？什么应该独立验证？什么需要上报？哪些决定可以不经过我来做？<\/p>\n<p>系统必须围绕我自身认知的局限来设计——同时也要考虑我的个人偏好，因为我也知道，我讨厌做自己不喜欢的工作（因此也做不好）。<\/p>\n<p>这就是转化为系统工程的元认知。<\/p>\n<h2>反馈回路就是一切<\/h2>\n<p>有一个很大的前提需要注意——AI 会让你感觉自己在学习，而实际上你只是在消费越来越复杂的解释。<\/p>\n<p>它可以生成你并不理解的代码、听起来很有说服力的论证，以及建立在完全虚构前提之上的繁复的理论。<\/p>\n<p>我曾发现智能体在区块链数据上犯下的错误，如果没有我自己的领域知识，这些错误会非常难以识别。<\/p>\n<p>你必须回到底层数据和验证——<\/p>\n<ul>\n<li>当我处理区块链数据时，我会用真实的交易、节点追踪记录和执行结果来核对各种解读。<\/li>\n<li>当我构建基础设施时，我会运行测试、检查失败并测量性能。<\/li>\n<li>当我调查一个科学论断时，我会阅读原始论文，而不是依赖模型的摘要。<\/li>\n<\/ul>\n<p>反馈回路必须在 AI 之外的某个地方终止——否则，你只是在用 AI 验证 AI。这些系统变得越快，这样做就越危险。值得一提的是，这正是那些最大的 AI 公司的商业计划——这意味着我们需要就事情的实际运行情况向它们提供有意义的反馈。（2026 年的中期选举就是一次特别有力的反馈。）<\/p>\n<blockquote><b>原文金句：<\/b>The feedback loop has to terminate somewhere outside AI - otherwise, you&#x27;re just using AI to validate AI. The faster these systems become, the more dangerous that can be. Worth mentioning that this is the business plan of the biggest AI companies - which means we need to provide them with meaningful feedback on how things are working. (The 2026 midterms were a particularly strong piece of feedback.)<\/blockquote>\n<p>我认为，区分“生成工作成果”和“生成经过验证的理解”是有用的。<\/p>\n<p>前者正变得极其廉价，但后者仍然需要判断力、精心设计的测试，以及与现实的接触。因此，关键指标是：我每投入一单位人类注意力，能产出多少经过验证、真正有用的功能。<\/p>\n<h2>系统设计让认知得以扩展<\/h2>\n<p>这就引出了我论证的另一半。<\/p>\n<p>元认知告诉你，你的思维是如何运作的——但系统设计让你能够扩展它。<\/p>\n<p>如果我知道自己的工作记忆（working memory）有限，我就可以把上下文外置到持久的文档、结构化数据和智能体可读取的状态中。<\/p>\n<p>如果我知道自己不擅长追踪几十个并行任务，我就可以设计编排系统，只把需要我判断的决策呈现给我。<\/p>\n<p>如果我知道模型会产生幻觉，我就可以建立验证流水线，把输出与确定性测试和一手证据进行比对。<\/p>\n<p>如果我知道自己最擅长通过实验来学习，我就可以设计工作流，快速地从假设推进到实现，再推进到反馈。<\/p>\n<p>这些都是围绕日益强大的机器重新组织认知的方式。事实上，运行框架（harness）正是如此——它是一种让人类与 AI 协作的方式，因为我们没有可以无限扩展的计算能力，需要休息，也会遗忘事情，等等。<\/p>\n<p>理想的系统会递归地改进，以更好地适应你——我用 AI 构建工具，让自己更擅长使用 AI，从而能够尝试更大的问题。这些问题会暴露我工作流中的弱点，然后我再不断地重新设计它。<\/p>\n<p>最终，你不只是在学习新的学科，也在改进你用来学习的机器本身——从而提升你的学习速率。<\/p>\n<h2>跨学科学习<\/h2>\n<p>AI 不仅让在一个领域内学习变得更容易，也让在不同领域之间迁移变得容易得多。<\/p>\n<p>我可以对分布式系统、机器人学、认知科学或某个陌生的数学概念产生好奇，并立即开始探究。而且因为我已经在其他领域拥有专长，我会带着已有的心智模型进入其中。<\/p>\n<p>当你在不同学科中积累了足够多的心智模型时，会发生一件有趣的事。你开始识别模式、质疑假设，并发现那些只在单一领域内工作的人可能不易察觉的问题。<\/p>\n<p>的确，人类的许多创新都来自以新颖的方式重新组合不同领域的既有想法。AI 极大地扩展了我们能够接触和理解的概念数量，同时降低了尝试各种不寻常联系的成本。<\/p>\n<p>这就形成了一个不断增强的反馈回路。<\/p>\n<p>你学得越快，获得的心智模型就越多，能建立的联系也就越多。这些联系会产生新的假设，而新的假设又会创造新的学习机会。<\/p>\n<p>而且，由于 AI 降低了检验这些假设的成本，你可以探索那些以前可能因为太昂贵、技术上太困难或太耗时而无法着手的想法。<\/p>\n<p>AI 扩展的不只是你能学到什么，还有你能从已学到的东西中生成的想法空间。<\/p>\n<p>这就是为什么我认为，学习速度可能会成为人类优势的一个如此重要的来源。它可以帮助你跟上快速移动的前沿——也可能帮助你发现新的前沿。<\/p>\n<p>我甚至愿意进一步主张，这或许将是跨学科思考者、博学者（polymaths）和自学者（autodidacts）的世纪。<\/p>\n<h2>把智能与技艺分开<\/h2>\n<p>1967 年，观念艺术家索尔·勒维特（Sol LeWitt）写道：“观念成为制造艺术的机器。”<\/p>\n<p>勒维特把“观念”，即一件作品的构思，与它的实际制作分开，后者他称为“技艺”（craft）。他的艺术有时只是一组指令（一个提示词！），比如“在距地面 3 英尺处画一条线，长 5 英尺，宽 1 英寸”——然后由别人（AI？）来执行。他认为，这并不会让他因此就不是艺术家。<\/p>\n<p>于是，“智能”就只是构想出生成作品的系统——而不是制作作品所需的技术技能。<\/p>\n<p>我认为这一区分非常适用于 AI。在人类历史的大部分时间里，想象某样东西的能力和把它做出来的能力，因为必须掌握一门技艺而紧密地绑在一起。<\/p>\n<p>但 AI 最终会把这两者完全分开。<\/p>\n<p>我不认为这是坏事！沿着索尔·勒维特的思路，我相信真正的“观念智能”在于：提出一个新颖的想法，用提示词有效地把它外化出来，明确它的约束条件，评估它的执行结果，并判断结果是否正确。<\/p>\n<p>我甚至愿意进一步主张，我们人类需要放下把工作和生产力当作身份认同。我们称之为工作的许多内容，本来就是执行和协调，而不是构思。欧洲人非常擅长把谋生所做的事与自己是什么样的人区分开来。<\/p>\n<p>从根本上说，你并不是软件工程师、会计师或数学家。你是一个恰好以这些事情为生的人。你的经济产出从来都不是衡量你价值的标准。<\/p>\n<p>你是一个有好奇心、品味、判断力，并且有能力想象尚未存在之物的人。为什么你的身份要取决于你是否亲自去执行这些事情？<\/p>\n<h2>人类的苦涩教训——交出你的玩具<\/h2>\n<p>萨顿（Sutton）的“苦涩教训”讲的是：研究者一再发现，他们精心设计的人类知识，其价值不如通用方法和规模。（甚至他自己也公开承认，这种说法现在有点过于极端了！）<\/p>\n<p>我想知道，人类是否即将经历类似的事情。<\/p>\n<p>几个世纪以来，我们建立的制度一直奖励个人专长的积累与展示。<\/p>\n<p>但 AI 越来越奖励这样的能力：调度智能、快速学习、验证结果，并不断重新设计工作的完成方式。<\/p>\n<p>令人不安的是，这要求我们放弃一些传统上用来定义能力的东西——知道得最多、凡事亲力亲为、拥有合适的资历，以及成为房间里最聪明的人。<\/p>\n<p>我认为，这些都不能可靠地代表一个人运用 AI 所获得的杠杆。<\/p>\n<p>那些变得异常擅长使用 AI 的人，未必是今天知道得最多的人——而是最擅长学习、忘却旧知（unlearning），并重建自己思维方式的人。尤其是当他们已经建立在既有领域专长之上，本身就是博学者或自学者时。<\/p>\n<p>而这就是那个苦涩教训：你花了多年才擅长的事情，其重要性可能不如你明天学会一件完全不同的事情的能力。<\/p>\n<blockquote><b>原文金句：<\/b>And that&#x27;s the bitter lesson: the thing you spent years becoming good at may matter less than your ability to become good at something entirely different tomorrow.<\/blockquote>\n<p>你能培养的最有价值的东西，也许是更好地理解自己如何思考、如何学习、如何改变。<\/p>\n<hr>\n<h2>核心术语与高价值英文表达速查<\/h2>\n<ul>\n<li><b>metacognition（元认知）<\/b>：对自己如何思考、学习、判断和犯错的认识，用来决定哪些工作交给 AI、哪些留给自己。<\/li>\n<li><b>bitter lesson（苦涩教训）<\/b>：借用 Sutton 的说法：精心积累的人类知识或专长，可能不如通用方法和规模，对人而言则是既有专长的执行价值下降。<\/li>\n<li><b>cognitive infrastructure（认知基础设施）<\/b>：把 AI、文档、数据和验证流程组织起来，用以扩展个人思考与学习能力的系统。<\/li>\n<li><b>feedback loop（反馈回路）<\/b>：从尝试、发现错误到更新理解的循环；作者认为学习速度取决于它的质量，且终点应在 AI 之外。<\/li>\n<li><b>harness（运行框架）<\/b>：围绕人和 AI 协作设计的工作方式，用来弥补人会疲劳、会遗忘、注意力有限的约束。<\/li>\n<li><b>verified understanding（经过验证的理解）<\/b>：经过判断、测试并与现实证据核对的理解，区别于仅仅生成出来的内容。<\/li>\n<\/ul>\n<hr>\n<h2>原文出处与版权声明<\/h2>\n<ul>\n<li><b>原文标题：<\/b>Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one<\/li>\n<li><b>原作者：<\/b>Karina Q (@karinadoteth)<\/li>\n<li><b>来源平台：<\/b>X Article (via X) ｜ <b>发布时间：<\/b>2026-12-31<\/li>\n<li><b>原文直达链接：<\/b><a href=\"https://x.com/karinadoteth/status/2138555823014199441\">https://x.com/karinadoteth/status/2138555823014199441<\/a><\/li>\n<li><b>声明：<\/b>本文为个人学习与双语精读笔记编译整理，观点与版权归原作者所有，欢迎阅读英文原版支持作者。<\/li>\n<\/ul>", "markdown": "# 【海外深度精读】应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器\n\n### 备选标题\n1. 【海外深度精读】应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器\n2. 应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器：来自 Karina Q 的一手长文拆解\n3. 为什么这篇关于「认知」的长文值得精读？——《应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器》全译与评注\n\n---\n\n## 导语：为什么今天必读这篇\n\n今天精选一篇来自 X Article (via X)、作者 Karina Q 的深度长文《Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one》。24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。\n\n## 三条核心洞察 (TL;DR)\n\n- 善用 AI 的关键不在工具技巧，而在理解自己的认知方式，并设计一个与之互补的人机协同认知系统。\n- 当获取解释和生成实现变得廉价，领域专长更适合作为探索的起点；学习速度越来越取决于反馈回路的质量，而反馈必须落在 AI 之外的现实证据上。\n- 元认知告诉你思维如何运作，系统设计则让认知得以扩展：把上下文外置、只把需要判断的决策交给人，并用验证流程约束模型的幻觉。\n\n---\n\n## 全文深度精读\n\n大多数关于如何更好地使用 AI 的讨论，关注的是工具优化或使用方式的优化，却忽略了系统中最重要的变量——你自己！也就是人。你对自己的认知理解得有多深，以及你能否设计出一个与你的思维方式互补、能与你配合得最好的 AI 系统。\n\n我相信，“最擅长 AI”的人，是那些能在自己的大脑与 AI 之间建立起最有效的联合认知系统的人——而这个系统对每个人来说都会不一样。\n\n人们有不同的认知优势、弱点、偏见、注意力模式和学习方式。有些人非常擅长提出假设，却极不擅长执行。另一些人是一丝不苟的执行者，却难以决定该做什么。还有些人天生就习惯抽象地思考。\n\n如果你能让 AI 成为你认知基础设施（cognitive infrastructure）的一部分，它将大大扩展你能做的事情的范围。设计这样的系统需要两项关键技能，我认为它们在 AI 时代会变得更加重要——元认知（metacognition）和系统思维（systems thinking）。\n\n![作者的“Hub PWA”仪表盘截图，监控一台 GPU 工作站、一台 MacBook Pro 以及个人健康数据。](https://slowcorpus.com/images/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a/fig_001.png)\n*图：作者的“Hub PWA”仪表盘截图，监控一台 GPU 工作站、一台 MacBook Pro 以及个人健康数据。*\n\n上图是我的“Hub PWA”截图，我用它监控我的“计算集群”的健康状态，其中包括我的 GPU 工作站、MacBook Pro 和我自己的身体。\n\n元认知告诉你，你的思维是如何运作的。\n\n系统设计让你能够用 AI 扩展它。\n\n然后，现实会告诉你，由此得到的系统是否有效。\n\n我不禁想，这是否算是一种属于人类的“苦涩教训”（bitter lesson）。\n\n## 苦涩之处\n\n在历史上的大部分时间里，知识渊博之所以有价值，是因为获取知识的代价非常高昂。\n\n早期，书面知识很难找到——书籍只为精英阶层所有。后来，书籍笨重、不易获取，知识还分散在不同的语言之中。但即使互联网让知识唾手可得、翻译变得容易之后，你仍然要花多年时间上学，之后还要再花多年时间专攻某个领域。你积累专业能力，培养直觉，并学会亲自完成困难的事情。\n\n这些积累起来的知识成为你职业身份的一部分。而在某些地方，比如美国，它几乎成了你个人身份的大部分。\n\n但是，当智能变得廉价时，会发生什么？\n\n并非所有智能都如此——隐性专长、判断力、经验性学习、情商和现实世界的经验，尚未被 AI 掌握（至少目前还没有）。但获取解释、生成实现方案、探究陌生主题的成本已经大幅下降。\n\n现在，我可以探索一个我几乎一无所知的领域，提出数百个问题，生成假设，阅读论文，构建原型，并检验我的理解是否正确。\n\n这个苦涩教训在于：作为领域专家，不再意味着你应该亲自去执行——尤其是当你的领域已经被 AI“吞下”的时候。而对既有专长的执念，如果妨碍你探索新颖的、借助 AI 的方法，就可能成为一种负担。\n\n专长并非毫无价值——它给你先验（priors）和品味。但如今，最好把它理解为探索的起点，而不是天花板。\n\n## 学习是一个爬山问题\n\n我不会等到完全理解整个领域之后才去尝试其中的事情。我只需要一个合理的心智模型（mental model）、一种找出它错在哪里的方法，以及一个可以据以优化的反馈回路（feedback loop）。AI 极大地强化了这一点——如今我典型的学习过程是这样的：\n\n- 我发现某个有趣的东西。\n- 我请 AI 解释它。\n通常第一次解释并不充分，于是我追问它——这为什么行得通？在什么条件下它可能失效？我们做了哪些假设？这与我已经知道的东西有什么联系？\n\n然后我试着动手做点东西。我发现自己理解中的某一部分是错的。我探究原因。我更新自己的模型，然后再试一次。一次又一次。\n\nAI 帮助我在一个下午里把这个循环跑上数百次，而以前这可能要花上几个月。\n\n我的学习速度越来越取决于反馈回路的质量，而不是我能消化多少信息。\n\n而这正是领域专长变得极其强大的地方。如果你已经理解了一个复杂系统，就可以利用这些直觉去探索另一个系统。\n\n我多年来一直与数据、金融市场和区块链系统打交道。因此，当我遇到 AI 基础设施、分布式计算或机器人领域中不熟悉的问题时，我自然会开始寻找结构上的相似之处。\n\n- 瓶颈在哪里？\n- 目标函数（objective function）是什么？\n- 失效模式有哪些？\n- 信息不对称出现在哪里？\n- 反馈回路是什么样的？\n有些类比最后被证明是错的——很好！这也是学习。\n\n目标不是捍卫我最初的心智模型——而是尽快得到一个更好的模型。\n\n## AI 作为智识伙伴\n\nAI 最被低估的一点，是它极大地降低了学习的社交成本。\n\n我从小就是那个问题太多的孩子，父母总是叫我“请安静”。过去也有同事对我说：“你的观点可真多！”\n\n但 AI 从来不会对我的问题感到厌倦！我可以先问 AI 一个简单到令人尴尬的问题，紧接着再问一个可能需要博士才能回答的问题。\n\n我可以改变五次主意。用不同的方式问同一个问题。因为觉得有趣，去探索某个完全荒谬的岔路。不断钻进一个又一个兔子洞，然后再绕回最初的问题。\n\n我不必担心浪费别人的时间。事实上，AI 是被激励着让我不断提问的——尽管我已经 7 次遇到 ChatGPT 那句“你已经和我们聊了 5 个多小时。要不要休息一下？”。\n\n这一点比听起来重要得多。\n\n当前的大多数教育，受限于能否获得学习材料，以及专家是否愿意施教。而且，即使你能接触到最好的老师和最好的书，你所接受的教育本质上也是别人决定你应该学什么、按什么顺序学。\n\n但如果那并不是你学得最好的方式呢？至少，那不是我学得最好的方式。\n\n我学习，是因为我对某件事感到好奇。一个问题引出另一个问题，突然之间，我已经花了六个小时研究一个当天早上还一无所知的主题。\n\nAI 非常适合这种自主导向的探索。\n\n我想要一个能跟得上我、挑战我的假设、引入我未曾接触过的概念，并帮助我检验自己的想法是否说得通的智识伙伴。\n\n有时它帮助我看到自己遗漏的联系。有时它会编造内容。有时，对话中最有用的部分，是意识到我最初的问题本身就问错了。\n\n我认为这些都是有成效的，因为我用 AI 创造了一个环境，让我能够思考得更多、探索得更远，并以几乎没有摩擦的方式探索新想法。\n\n对于一个从学习中获得深层乐趣的人来说，这就像进入了一个几乎无限的智识游乐场。我真的度过了人生中最快乐的时光，感觉自己像个兴奋的孩子，置身于巨大的 Chuck E. Cheese 游乐场里。\n\n## 元认知才是真正的技能\n\n我认为很多人对“擅长 AI”意味着什么有根本性的误解——他们以为高手掌握了某种神奇的提示词技巧。\n\n但我认为，与 AI 相处时更深层的技能，和生活中一样，是了解自己——具体来说，是了解你如何思考。\n\n- 我真正擅长什么？我不擅长或不喜欢什么？\n- 我的判断力在哪里有价值？\n- 我会反复犯哪些错误？\n- 问题的哪些部分需要我亲自关注，哪些可以委派出去？\n- 做决定之前，我需要哪些信息？\n- 我将如何判断输出是否正确？\n这些都是元认知层面的问题。它们之所以越来越重要，是因为 AI 让我们能够把过去占据我们注意力的大量实现工作委派出去。\n\n我在自己的计算基础设施上运行编码智能体。它们编写代码、处理数据、调查差异，并构建出我独自一人绝不可能以这种速度实现的系统。\n\n但智能体更多，并不自动意味着生产力更高——我的注意力无法并行化。我仍然需要理解架构，判断什么是重要的，调查异常行为，并决定最终的系统是否正确。\n\n如果我整天都在照看智能体，那我只是把一个瓶颈换成了另一个瓶颈。因此，我必须仔细思考如何设计工作本身的架构。\n\n什么应该自动化？什么应该独立验证？什么需要上报？哪些决定可以不经过我来做？\n\n系统必须围绕我自身认知的局限来设计——同时也要考虑我的个人偏好，因为我也知道，我讨厌做自己不喜欢的工作（因此也做不好）。\n\n这就是转化为系统工程的元认知。\n\n## 反馈回路就是一切\n\n有一个很大的前提需要注意——AI 会让你感觉自己在学习，而实际上你只是在消费越来越复杂的解释。\n\n它可以生成你并不理解的代码、听起来很有说服力的论证，以及建立在完全虚构前提之上的繁复的理论。\n\n我曾发现智能体在区块链数据上犯下的错误，如果没有我自己的领域知识，这些错误会非常难以识别。\n\n你必须回到底层数据和验证——\n\n- 当我处理区块链数据时，我会用真实的交易、节点追踪记录和执行结果来核对各种解读。\n- 当我构建基础设施时，我会运行测试、检查失败并测量性能。\n- 当我调查一个科学论断时，我会阅读原始论文，而不是依赖模型的摘要。\n反馈回路必须在 AI 之外的某个地方终止——否则，你只是在用 AI 验证 AI。这些系统变得越快，这样做就越危险。值得一提的是，这正是那些最大的 AI 公司的商业计划——这意味着我们需要就事情的实际运行情况向它们提供有意义的反馈。（2026 年的中期选举就是一次特别有力的反馈。）\n\n> **原文金句：** The feedback loop has to terminate somewhere outside AI - otherwise, you're just using AI to validate AI. The faster these systems become, the more dangerous that can be. Worth mentioning that this is the business plan of the biggest AI companies - which means we need to provide them with meaningful feedback on how things are working. (The 2026 midterms were a particularly strong piece of feedback.)\n\n我认为，区分“生成工作成果”和“生成经过验证的理解”是有用的。\n\n前者正变得极其廉价，但后者仍然需要判断力、精心设计的测试，以及与现实的接触。因此，关键指标是：我每投入一单位人类注意力，能产出多少经过验证、真正有用的功能。\n\n## 系统设计让认知得以扩展\n\n这就引出了我论证的另一半。\n\n元认知告诉你，你的思维是如何运作的——但系统设计让你能够扩展它。\n\n如果我知道自己的工作记忆（working memory）有限，我就可以把上下文外置到持久的文档、结构化数据和智能体可读取的状态中。\n\n如果我知道自己不擅长追踪几十个并行任务，我就可以设计编排系统，只把需要我判断的决策呈现给我。\n\n如果我知道模型会产生幻觉，我就可以建立验证流水线，把输出与确定性测试和一手证据进行比对。\n\n如果我知道自己最擅长通过实验来学习，我就可以设计工作流，快速地从假设推进到实现，再推进到反馈。\n\n这些都是围绕日益强大的机器重新组织认知的方式。事实上，运行框架（harness）正是如此——它是一种让人类与 AI 协作的方式，因为我们没有可以无限扩展的计算能力，需要休息，也会遗忘事情，等等。\n\n理想的系统会递归地改进，以更好地适应你——我用 AI 构建工具，让自己更擅长使用 AI，从而能够尝试更大的问题。这些问题会暴露我工作流中的弱点，然后我再不断地重新设计它。\n\n最终，你不只是在学习新的学科，也在改进你用来学习的机器本身——从而提升你的学习速率。\n\n## 跨学科学习\n\nAI 不仅让在一个领域内学习变得更容易，也让在不同领域之间迁移变得容易得多。\n\n我可以对分布式系统、机器人学、认知科学或某个陌生的数学概念产生好奇，并立即开始探究。而且因为我已经在其他领域拥有专长，我会带着已有的心智模型进入其中。\n\n当你在不同学科中积累了足够多的心智模型时，会发生一件有趣的事。你开始识别模式、质疑假设，并发现那些只在单一领域内工作的人可能不易察觉的问题。\n\n的确，人类的许多创新都来自以新颖的方式重新组合不同领域的既有想法。AI 极大地扩展了我们能够接触和理解的概念数量，同时降低了尝试各种不寻常联系的成本。\n\n这就形成了一个不断增强的反馈回路。\n\n你学得越快，获得的心智模型就越多，能建立的联系也就越多。这些联系会产生新的假设，而新的假设又会创造新的学习机会。\n\n而且，由于 AI 降低了检验这些假设的成本，你可以探索那些以前可能因为太昂贵、技术上太困难或太耗时而无法着手的想法。\n\nAI 扩展的不只是你能学到什么，还有你能从已学到的东西中生成的想法空间。\n\n这就是为什么我认为，学习速度可能会成为人类优势的一个如此重要的来源。它可以帮助你跟上快速移动的前沿——也可能帮助你发现新的前沿。\n\n我甚至愿意进一步主张，这或许将是跨学科思考者、博学者（polymaths）和自学者（autodidacts）的世纪。\n\n## 把智能与技艺分开\n\n1967 年，观念艺术家索尔·勒维特（Sol LeWitt）写道：“观念成为制造艺术的机器。”\n\n勒维特把“观念”，即一件作品的构思，与它的实际制作分开，后者他称为“技艺”（craft）。他的艺术有时只是一组指令（一个提示词！），比如“在距地面 3 英尺处画一条线，长 5 英尺，宽 1 英寸”——然后由别人（AI？）来执行。他认为，这并不会让他因此就不是艺术家。\n\n于是，“智能”就只是构想出生成作品的系统——而不是制作作品所需的技术技能。\n\n我认为这一区分非常适用于 AI。在人类历史的大部分时间里，想象某样东西的能力和把它做出来的能力，因为必须掌握一门技艺而紧密地绑在一起。\n\n但 AI 最终会把这两者完全分开。\n\n我不认为这是坏事！沿着索尔·勒维特的思路，我相信真正的“观念智能”在于：提出一个新颖的想法，用提示词有效地把它外化出来，明确它的约束条件，评估它的执行结果，并判断结果是否正确。\n\n我甚至愿意进一步主张，我们人类需要放下把工作和生产力当作身份认同。我们称之为工作的许多内容，本来就是执行和协调，而不是构思。欧洲人非常擅长把谋生所做的事与自己是什么样的人区分开来。\n\n从根本上说，你并不是软件工程师、会计师或数学家。你是一个恰好以这些事情为生的人。你的经济产出从来都不是衡量你价值的标准。\n\n你是一个有好奇心、品味、判断力，并且有能力想象尚未存在之物的人。为什么你的身份要取决于你是否亲自去执行这些事情？\n\n## 人类的苦涩教训——交出你的玩具\n\n萨顿（Sutton）的“苦涩教训”讲的是：研究者一再发现，他们精心设计的人类知识，其价值不如通用方法和规模。（甚至他自己也公开承认，这种说法现在有点过于极端了！）\n\n我想知道，人类是否即将经历类似的事情。\n\n几个世纪以来，我们建立的制度一直奖励个人专长的积累与展示。\n\n但 AI 越来越奖励这样的能力：调度智能、快速学习、验证结果，并不断重新设计工作的完成方式。\n\n令人不安的是，这要求我们放弃一些传统上用来定义能力的东西——知道得最多、凡事亲力亲为、拥有合适的资历，以及成为房间里最聪明的人。\n\n我认为，这些都不能可靠地代表一个人运用 AI 所获得的杠杆。\n\n那些变得异常擅长使用 AI 的人，未必是今天知道得最多的人——而是最擅长学习、忘却旧知（unlearning），并重建自己思维方式的人。尤其是当他们已经建立在既有领域专长之上，本身就是博学者或自学者时。\n\n而这就是那个苦涩教训：你花了多年才擅长的事情，其重要性可能不如你明天学会一件完全不同的事情的能力。\n\n> **原文金句：** And that's the bitter lesson: the thing you spent years becoming good at may matter less than your ability to become good at something entirely different tomorrow.\n\n你能培养的最有价值的东西，也许是更好地理解自己如何思考、如何学习、如何改变。\n\n---\n\n## 核心术语与高价值英文表达速查\n\n- **metacognition（元认知）**：对自己如何思考、学习、判断和犯错的认识，用来决定哪些工作交给 AI、哪些留给自己。\n- **bitter lesson（苦涩教训）**：借用 Sutton 的说法：精心积累的人类知识或专长，可能不如通用方法和规模，对人而言则是既有专长的执行价值下降。\n- **cognitive infrastructure（认知基础设施）**：把 AI、文档、数据和验证流程组织起来，用以扩展个人思考与学习能力的系统。\n- **feedback loop（反馈回路）**：从尝试、发现错误到更新理解的循环；作者认为学习速度取决于它的质量，且终点应在 AI 之外。\n- **harness（运行框架）**：围绕人和 AI 协作设计的工作方式，用来弥补人会疲劳、会遗忘、注意力有限的约束。\n- **verified understanding（经过验证的理解）**：经过判断、测试并与现实证据核对的理解，区别于仅仅生成出来的内容。\n\n---\n\n## 原文出处与版权声明\n\n- **原文标题**：Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one\n- **原作者**：Karina Q (@karinadoteth)\n- **来源平台**：X Article (via X) ｜ **发布时间**：2026-12-31\n- **原文直达链接**：https://x.com/karinadoteth/status/2138555823014199441\n- **声明**：本文为个人学习与双语精读笔记编译整理，观点与版权归原作者所有，强烈推荐点击原文链接支持作者。\n"}</script>
+    </main>
+
+    <footer class="site-footer row mono">
+      <span>Andy Sun · SlowCorpus</span>
+      <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top ↑</button>
+    </footer>
+  </div>
+
+  <dialog id="ingestDialog" aria-labelledby="ingestDialogTitle">
+    <div class="row">
+      <h2 id="ingestDialogTitle">Ingest Overseas Essay</h2>
+      <button id="btnCloseIngest" type="button">Close ×</button>
+    </div>
+    <p class="mono">Local live station · fetch, translate, compile dual Typst PDFs &amp; queue rM2 sync.</p>
+    <form id="ingestForm" class="form-stack">
+      <label class="form-field">
+        <small>Canonical URL</small>
+        <input id="ingestUrl" type="url" required placeholder="https://...">
+      </label>
+      <label class="form-field">
+        <small>Research Track</small>
+        <select id="ingestTrack" class="field-select">
+          <option value="ai">AI &amp; Systems</option>
+          <option value="cogsci">Cognition &amp; Interfaces</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <small>Curator Note (Optional)</small>
+        <input id="ingestWhy" type="text" placeholder="入选理由或精读聚焦点…">
+      </label>
+      <div class="row" style="justify-content: flex-start; margin-top: 8px;">
+        <button id="btnSubmitIngest" class="action-btn" type="submit">Ingest &amp; Build</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+  <script defer src="../../app.js?v=1798767246"></script>
+</body>
+</html>

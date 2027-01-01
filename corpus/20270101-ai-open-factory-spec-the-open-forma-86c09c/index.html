@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Factory Spec: The open format for defining software factories as code · Andy Sun · SlowCorpus</title>
+  <meta name="description" content="24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。">
+  <meta property="og:title" content="Open Factory Spec: The open format for defining software factories as code · Andy Sun · SlowCorpus">
+  <meta property="og:description" content="24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。">
+  <meta property="og:type" content="article">
+<meta property="og:url" content="https://slowcorpus.com/corpus/20270101-ai-open-factory-spec-the-open-forma-86c09c/">  <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=1798767246">
+  <link rel="icon" type="image/x-icon" href="../../favicon.ico?v=1798767246" sizes="48x48 32x32 16x16">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=1798767246">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,60,400;0,60,500;1,60,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../../styles.css?v=1798767246">
+</head>
+<body>
+  <div id="localStudioBar" class="local-bar" hidden>
+    <div class="wrap row">
+      <span id="localStudioStatus">LOCAL STUDIO</span>
+      <span class="push"></span>
+      <button id="btnOpenIngest" type="button">+ Ingest URL</button>
+      <button id="btnSyncRm2" type="button">Sync rM2</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <main>
+<div id="controls" class="row">
+  <a href="../../corpus/">← Corpus</a>
+  <div class="tabs" role="group" aria-label="Bilingual reading modes">
+    <button type="button" data-mode="0" aria-pressed="true">左右双栏</button>
+    <button type="button" data-mode="1" aria-pressed="false">上下对照</button>
+    <button type="button" data-mode="2" aria-pressed="false">纯原文</button>
+    <button type="button" data-mode="3" aria-pressed="false">纯中文</button>
+  </div>
+  <button id="exportBtn" type="button">Export ↗</button>
+</div>
+
+<div class="grid reading">
+  <aside class="reading-toc" aria-label="Table of contents">
+    <small>Contents</small>
+    <button type="button" data-jump="0" aria-pressed="true">
+      01　Introduction
+    </button>
+    <button type="button" data-jump="1" aria-pressed="false">
+      02　Why put your software factory in code?
+    </button>
+    <button type="button" data-jump="2" aria-pressed="false">
+      03　What is the Open Factory Spec?
+    </button>
+    <button type="button" data-jump="3" aria-pressed="false">
+      04　The factory definition (factory.yaml)
+    </button>
+    <button type="button" data-jump="4" aria-pressed="false">
+      05　The factory blueprint
+    </button>
+    <button type="button" data-jump="5" aria-pressed="false">
+      06　Workers (workers/)
+    </button>
+    <button type="button" data-jump="6" aria-pressed="false">
+      07　Automations (automations/)
+    </button>
+    <button type="button" data-jump="7" aria-pressed="false">
+      08　Webhooks (webhooks/)
+    </button>
+    <button type="button" data-jump="8" aria-pressed="false">
+      09　Runners (runners/)
+    </button>
+    <button type="button" data-jump="9" aria-pressed="false">
+      10　Skills (skills/)
+    </button>
+    <button type="button" data-jump="10" aria-pressed="false">
+      11　Scorers (scorers/)
+    </button>
+    <button type="button" data-jump="11" aria-pressed="false">
+      12　Benchmarks (benchmarks/)
+    </button>
+    <button type="button" data-jump="12" aria-pressed="false">
+      13　Want to set up a software factory as code?
+    </button>
+    <button type="button" data-jump="13" aria-pressed="false">
+      14　Key Terms Lexicon
+    </button>
+  </aside>
+
+  <article id="essay" class="m0">
+    <small>2027.01.01　/　AI &amp; Systems</small>
+    <h1>Open Factory Spec: The open format for defining software factories as code</h1>
+    <div class="zh" lang="zh">开放工厂规范：用代码定义软件工厂的开放格式</div>
+
+    <p class="mono essay-meta">
+      Ben Holmes · X Article (via X)      · EN ↔ ZH · 2,048 words · 9 min
+      · <a class="link" href="https://x.com/BHolmesDev/status/2138680056377401591" target="_blank" rel="noopener">Original essay ↗</a>
+    </p>
+
+    <div class="editorial-brief">
+      <small>Editorial Brief · 精读导言</small>
+      <p lang="zh">24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。</p>
+      <ul lang="zh">
+        <li>把智能体流水线写成纳入版本控制的 Markdown 与 YAML，人和智能体都能通过 PR 修改、回滚和试验不同配置。</li>
+        <li>工厂由 factory.yaml、蓝图、工人、自动化、Webhook、运行器、技能、评分器和基准测试组成，各自承担编排、执行、治理与度量。</li>
+        <li>评分器用 LLM 评审对话质量，自我改进智能体据此提出配置修改；基准测试则回放历史任务，比较不同工厂配置的成本与正确性。</li>
+      </ul>
+    </div>
+
+    <section id="s0" data-sec="0" class="essay-sec lead-sec">
+
+        <div class="pair " tabindex="0">
+          <p>All the coding agents at Warp run out of this one configuration file:</p>
+          <p lang="zh">Warp 的所有编码智能体（coding agents）都由这一个配置文件驱动：</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_001.png" alt="Screenshot of factory.yaml in the factory file browser, listing workers, automations, runners, skills, webhooks, scorers, and benchmarks." loading="lazy">
+          <figcaption>
+            Figure 01 — <span class="cap-en has-zh">Screenshot of factory.yaml in the factory file browser, listing workers, automations, runners, skills, webhooks, scorers, and benchmarks.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">工厂文件浏览器中的 factory.yaml 截图，左侧列出 workers、automations、runners、skills、webhooks、scorers 和 benchmarks。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>It’s kind of like… Terraform for agents.</p>
+          <p lang="zh">它有点像……面向智能体的 Terraform。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>It started as a place to save some configuration for cloud runners, like Docker container information and repositories to clone. Since then, just about everything our agents do is configured as code:</p>
+          <p lang="zh">起初，它只是用来保存云端运行器（cloud runners）的一些配置，比如 Docker 容器信息和要克隆的代码仓库。从那以后，我们的智能体所做的几乎所有事情都以代码形式配置：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Automations and triggers that kick off coding agents in the cloud</p>
+          <p lang="zh">在云端启动编码智能体的自动化与触发器</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>All stages of work our agents should follow, from research and spec writing to code review and QA</p>
+          <p lang="zh">智能体应遵循的全部工作阶段，从调研、撰写规格说明到代码审查和 QA</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Eval suites that measure agent performance, and self-improvement agents that turn findings into fixes</p>
+          <p lang="zh">衡量智能体表现的评测套件（eval suites），以及把发现的问题转化为修复的自我改进智能体</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>For agent accessibility and version control, it’s a really powerful pattern. And now we’re making this setup available for any team to deploy and run themselves with Warp Factories and the Open Factory Spec.</p>
+          <p lang="zh">无论是为了让智能体能够读取和操作这些配置，还是为了版本控制，这都是一种非常强大的模式。现在，我们通过 Warp Factories 和开放工厂规范（Open Factory Spec），让任何团队都能自行部署和运行这套配置。</p>
+        </div>
+    </section>
+    <section id="s1" data-sec="1" class="essay-sec ">
+      <small>02</small>
+      <div class="pair pair-heading">
+        <h2>Why put your software factory in code?</h2>
+        <h2 lang="zh">为什么要把软件工厂写进代码？</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Both humans and agents should be able to modify any part of the agent pipeline: stages of work, automations, multi-agent model selections, security access, etc.</p>
+          <p lang="zh">人和智能体都应该能够修改智能体流水线（agent pipeline）的任何部分：工作阶段、自动化、多智能体的模型选择、安全访问权限等等。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Ideally, that pipeline is checked into version control as configuration files, using pull requests to propose and review changes. This gives you a version history for rollbacks, and footholds for agents to tweak their own setup as your project’s needs evolve.</p>
+          <p lang="zh">理想情况下，这条流水线以配置文件的形式纳入版本控制，并通过拉取请求（pull requests）来提出和审查变更。这样你就有了可用于回滚的版本历史，也为智能体随着项目需求的演进而调整自身配置提供了着力点。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>What’s more, configuring agents as code lets you experiment with new setups to see how they compare. We’ve trialed new versions of our factory workflow (which we call Factory Blueprints) by comparing different code review methods, adding a research subagent, and implementing an auto-merge agent that can assess risk before merging its own work.</p>
+          <p lang="zh">此外，把智能体配置为代码，还能让你试验新的配置并比较它们的效果。我们曾试验过工厂工作流（我们称之为工厂蓝图，Factory Blueprints）的新版本：比较不同的代码审查方法，加入一个调研子智能体（research subagent），以及实现一个能在合并自己的工作之前评估风险的自动合并智能体。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You should also be able to test these ideas before deploying them using evals. Using Factory Benchmarks, you can build eval suites that replay pull requests and conversations written by factory agents, and compare different factory configurations to see how they affect performance. This is how our team found the right setup for agentic code review, for instance, which we’ve made optional based on the cost and quality tradeoffs we saw.</p>
+          <p lang="zh">你还应该能够在部署之前用评测（evals）检验这些想法。借助工厂基准测试（Factory Benchmarks），你可以构建评测套件，回放由工厂智能体编写的拉取请求和对话，并比较不同的工厂配置，看它们如何影响表现。例如，我们团队正是这样找到了智能体代码审查的合适配置；根据我们观察到的成本与质量权衡，我们把这项审查设为了可选。</p>
+        </div>
+    </section>
+    <section id="s2" data-sec="2" class="essay-sec ">
+      <small>03</small>
+      <div class="pair pair-heading">
+        <h2>What is the Open Factory Spec?</h2>
+        <h2 lang="zh">什么是开放工厂规范？</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>The Open Factory Spec is a format for defining a software factory as structured Markdown and YAML files. It’s the core format used by Warp Factories, and it’s open source under the MIT License for other tools to adopt.</p>
+          <p lang="zh">开放工厂规范是一种用结构化的 Markdown 和 YAML 文件来定义软件工厂的格式。它是 Warp Factories 使用的核心格式，并以 MIT 许可证开源，供其他工具采用。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>At a technical level, the format defines a coordinated system of agents, workflows, triggers, execution environments, governance controls, and evaluation loops. Here is the file structure at a high level:</p>
+          <p lang="zh">从技术层面看，这一格式定义了一个由智能体、工作流、触发器、执行环境、治理控制（governance controls）和评估循环协同组成的系统。下面是其文件结构的概览：</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_002.png" alt="Overview table: factory.yaml — root settings and workflow; workers/ — roles and instructions; stages/ — workflow prompts; automations/ + webhooks/ — triggers and event sources; runners/ + skills/ — environments and playbooks; scorers/ + benchmarks/ — live scoring and comparisons." loading="lazy">
+          <figcaption>
+            Figure 02 — <span class="cap-en has-zh">Overview table: factory.yaml — root settings and workflow; workers/ — roles and instructions; stages/ — workflow prompts; automations/ + webhooks/ — triggers and event sources; runners/ + skills/ — environments and playbooks; scorers/ + benchmarks/ — live scoring and comparisons.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">概览表：factory.yaml——根设置与工作流；workers/——角色与指令；stages/——工作流提示词；automations/ + webhooks/——触发器与事件源；runners/ + skills/——环境与操作手册；scorers/ + benchmarks/——实时评分与比较。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Let’s walk through the components of the factory configuration. You can follow along with our interactive factory demo.</p>
+          <p lang="zh">下面我们逐一介绍工厂配置的各个组成部分。你可以对照我们的交互式工厂演示一起看。</p>
+        </div>
+    </section>
+    <section id="s3" data-sec="3" class="essay-sec ">
+      <small>04</small>
+      <div class="pair pair-heading">
+        <h2>The factory definition (factory.yaml)</h2>
+        <h2 lang="zh">工厂定义（factory.yaml）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_003.png" alt="Example factory.yaml defining schemaVersion, name, codeForges, repositories, workerDefaults, and a blueprint with triage and implement stages." loading="lazy">
+          <figcaption>
+            Figure 03 — <span class="cap-en has-zh">Example factory.yaml defining schemaVersion, name, codeForges, repositories, workerDefaults, and a blueprint with triage and implement stages.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">factory.yaml 示例：定义了 schemaVersion、name、codeForges、repositories、workerDefaults，以及包含 triage 和 implement 阶段的蓝图。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>The factory.yaml defines the root of a software factory. This includes:</p>
+          <p lang="zh">factory.yaml 定义了一个软件工厂的根配置。其中包括：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Factory details: its name, description, and an alias you use to @-mention a factory using integrations like Slack or Linear.</p>
+          <p lang="zh">工厂详情：名称、描述，以及通过 Slack 或 Linear 等集成 @ 提及某个工厂时使用的别名。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Repositories: the GitHub repos every agent in the factory can access.</p>
+          <p lang="zh">代码仓库：工厂中每个智能体都能访问的 GitHub 仓库。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Secrets, MCP servers, and cloud providers: credentials and tools that can be bound to agents.</p>
+          <p lang="zh">密钥、MCP 服务器和云服务商：可以绑定到智能体的凭据和工具。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Integrations: turnkey connections to messaging tools and task boards such as Slack, Microsoft Teams, Linear, or Jira.</p>
+          <p lang="zh">集成：与 Slack、Microsoft Teams、Linear 或 Jira 等消息工具和任务看板的开箱即用连接。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>We’ve defined all of our company’s agents using these files, creating separate factories across teams based on product surface:</p>
+          <p lang="zh">我们用这些文件定义了公司所有的智能体，并按产品领域为不同团队建立了各自独立的工厂：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Engineering Factory to manage the full stack codebase behind Warp Factories itself</p>
+          <p lang="zh">工程工厂，负责管理 Warp Factories 自身背后的全栈代码库</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Marketing Factory to manage our marketing sites and educational resources</p>
+          <p lang="zh">营销工厂，负责管理我们的营销网站和教育资源</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Data Science Factory to manage our analytics pipelines</p>
+          <p lang="zh">数据科学工厂，负责管理我们的分析流水线</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>DevEx Factory to manage the task board and community engagement automations for the DevEx team</p>
+          <p lang="zh">开发者体验（DevEx）工厂，负责管理 DevEx 团队的任务看板和社区互动自动化</p>
+        </div>
+    </section>
+    <section id="s4" data-sec="4" class="essay-sec ">
+      <small>05</small>
+      <div class="pair pair-heading">
+        <h2>The factory blueprint</h2>
+        <h2 lang="zh">工厂蓝图</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Within each factory.yaml, you’ll also find the Factory Blueprint. This defines the stages of work your agents should follow when taking on new tasks.</p>
+          <p lang="zh">在每个 factory.yaml 中，你还会找到工厂蓝图。它定义了智能体接手新任务时应遵循的工作阶段。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>A blueprint is built from three core concepts:</p>
+          <p lang="zh">蓝图由三个核心概念构成：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Stages: The work an agent performs at a station in the factory, such as triage, spec writing, implementation, or code review.</p>
+          <p lang="zh">阶段（Stages）：智能体在工厂某个工位上执行的工作，例如分诊、撰写规格说明、实现或代码审查。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Transitions: The natural-language rules for moving from one stage to the next based on what the agent found or produced.</p>
+          <p lang="zh">流转（Transitions）：根据智能体发现或产出的内容，决定从一个阶段进入下一阶段的自然语言规则。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Gates: Checkpoints where work pauses for input or approval from a human before continuing.</p>
+          <p lang="zh">关卡（Gates）：工作暂停、等待人工提供输入或批准后才能继续的检查点。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Agents are free to navigate from one stage to the next using their own judgment, like a construction worker following the instructions laid out in an architectural blueprint.</p>
+          <p lang="zh">智能体可以运用自己的判断从一个阶段推进到下一个阶段，就像建筑工人按照建筑蓝图上列出的说明施工一样。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Compared to a loose set of skills and prompts, blueprints let you (and your agents) understand how work gets done in a clear and visual way. We’ve built a UI into Warp Factories to turn blueprints into state diagrams to watch work flow through the factory and inspect the prompts and gates at each stage.</p>
+          <p lang="zh">与一组松散的技能和提示词相比，蓝图让你（以及你的智能体）能够以清晰、可视化的方式理解工作是如何完成的。我们在 Warp Factories 中内置了一个界面，把蓝图转化为状态图，以便观察工作在工厂中的流转，并查看每个阶段的提示词和关卡。</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_004.png" alt="Warp Factories blueprint view for Acme Engineering, showing stages such as New task, Delivery, Triage, Plan, Implement, Review, Recap, and End as a flow diagram." loading="lazy">
+          <figcaption>
+            Figure 04 — <span class="cap-en has-zh">Warp Factories blueprint view for Acme Engineering, showing stages such as New task, Delivery, Triage, Plan, Implement, Review, Recap, and End as a flow diagram.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">Warp Factories 中 Acme Engineering 的蓝图视图，以流程图展示 New task、Delivery、Triage、Plan、Implement、Review、Recap 和 End 等阶段。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>You can click around an example blueprint on our factory demo explorer, and learn more about the Factory Blueprints format in our docs.</p>
+          <p lang="zh">你可以在我们的工厂演示浏览器中点开一个示例蓝图四处看看，并在我们的文档中进一步了解工厂蓝图的格式。</p>
+        </div>
+    </section>
+    <section id="s5" data-sec="5" class="essay-sec ">
+      <small>06</small>
+      <div class="pair pair-heading">
+        <h2>Workers (workers/)</h2>
+        <h2 lang="zh">工人（workers/）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_005.png" alt="workers/implement/worker.md: description “Implements scoped changes.”, workerRole implement, runner linux-standard, followed by instructions to follow the contribution guide and run focused tests before opening a pull request." loading="lazy">
+          <figcaption>
+            Figure 05 — <span class="cap-en has-zh">workers/implement/worker.md: description “Implements scoped changes.”, workerRole implement, runner linux-standard, followed by instructions to follow the contribution guide and run focused tests before opening a pull request.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">workers/implement/worker.md：description 为“Implements scoped changes.”，workerRole 为 implement，runner 为 linux-standard；随后是遵循贡献指南、在发起拉取请求前运行针对性测试的指令。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Workers define the agents that perform work in a software factory. Every factory starts with a Foreman worker that routes and coordinates tasks, alongside optional specialist workers for tasks like research, merge-readiness, or QA testing.</p>
+          <p lang="zh">工人定义了在软件工厂中执行工作的智能体。每个工厂都以一个负责分派和协调任务的工头（Foreman）工人开始，此外还可以配备负责调研、合并就绪检查或 QA 测试等任务的可选专职工人。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Each worker runs in its own sandbox with its own context window and AI model selection, using a message-passing system to coordinate with the foreman as they work.</p>
+          <p lang="zh">每个工人都在自己的沙箱中运行，拥有自己的上下文窗口（context window）和 AI 模型选择，并在工作过程中通过消息传递系统与工头协调。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Blueprints can assign stages to different workers depending on the delegation strategy you prefer. In our default configuration, we use:</p>
+          <p lang="zh">蓝图可以根据你偏好的委派策略，把不同阶段分配给不同的工人。在我们的默认配置中，我们使用：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>A foreman to accept tasks and chat with the developer</p>
+          <p lang="zh">一个工头，负责接收任务并与开发者交流</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>A (creatively named) task-worker to accomplish the bulk of implementation, from triage to spec writing to implementation.</p>
+          <p lang="zh">一个（名字起得很有创意的）任务工人（task-worker），负责完成大部分实现工作，从分诊、撰写规格说明到具体实现。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>A specialized researcher to investigate the scope of a task using a lightweight model as a cost-saving measure.</p>
+          <p lang="zh">一个专职调研员，使用轻量级模型调查任务范围，以节省成本。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>An auto-merge worker to assess the risk of a PR in a separate context window, and to decide whether the change needs human approval before merging.</p>
+          <p lang="zh">一个自动合并工人，在独立的上下文窗口中评估 PR 的风险，并决定该变更在合并前是否需要人工批准。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>We’ve landed on these workers by evaling different configurations to see where it pays to delegate vs. allowing a single agent to accomplish a task. More on evals using Factory Benchmarks later on.</p>
+          <p lang="zh">我们是通过评测不同配置，看清在哪些情况下委派更划算、哪些情况下让单个智能体完成任务更好，才确定了这些工人。关于使用工厂基准测试进行评测，后文会详细介绍。</p>
+        </div>
+    </section>
+    <section id="s6" data-sec="6" class="essay-sec ">
+      <small>07</small>
+      <div class="pair pair-heading">
+        <h2>Automations (automations/)</h2>
+        <h2 lang="zh">自动化（automations/）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_006.png" alt="automations/sentry-fatal-errors/automation.md: a webhook trigger filtered to fatal Sentry issues, with instructions to read the event payload, find the failing code path, and open a pull request if a fix is found." loading="lazy">
+          <figcaption>
+            Figure 06 — <span class="cap-en has-zh">automations/sentry-fatal-errors/automation.md: a webhook trigger filtered to fatal Sentry issues, with instructions to read the event payload, find the failing code path, and open a pull request if a fix is found.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">automations/sentry-fatal-errors/automation.md：一个筛选致命 Sentry 问题的 Webhook 触发器，并附有读取事件载荷、找出出错代码路径、若找到修复则发起拉取请求的指令。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Automations define the triggers that connect agents to the outside world. Each automation gets its own directory with the trigger defined in an automation.md with metadata according to the trigger type:</p>
+          <p lang="zh">自动化定义了把智能体与外部世界连接起来的触发器。每个自动化都有自己的目录，触发器定义在 automation.md 中，并根据触发器类型附带相应的元数据：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>GitHub: sets metadata for which repositories the automation applies to.</p>
+          <p lang="zh">GitHub：设置该自动化适用于哪些代码仓库的元数据。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Scheduled: defines a cron schedule string for when the agent should run.</p>
+          <p lang="zh">定时：定义一个 cron 调度字符串，指定智能体应在何时运行。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Webhook: sets verified webhook source, plus payload filters so only the events you care about can start a run.</p>
+          <p lang="zh">Webhook：设置经过验证的 Webhook 来源，以及载荷过滤器，确保只有你关心的事件才能启动一次运行。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>When the trigger fires, the automation passes the payload and an optional instruction prompt to the Foreman. In this example, a Sentry fatal-crash alert starts an automation to investigate that issue. This starts a new sandbox for the foreman agent to start investigating the issue, delegating work according to the Factory Blueprint and opening a pull request if it finds a fix.</p>
+          <p lang="zh">触发器触发时，自动化会把载荷和一段可选的指令提示词交给工头。在这个例子中，一条 Sentry 致命崩溃警报启动了一个用于调查该问题的自动化。这会为工头智能体启动一个新的沙箱，让它开始调查问题，按照工厂蓝图委派工作，并在找到修复方案时发起拉取请求。</p>
+        </div>
+    </section>
+    <section id="s7" data-sec="7" class="essay-sec ">
+      <small>08</small>
+      <div class="pair pair-heading">
+        <h2>Webhooks (webhooks/)</h2>
+        <h2 lang="zh">Webhook（webhooks/）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_007.png" alt="webhooks/sentry-fatal.yaml: authMode signature, signatureScheme sentry, secretName SENTRY_WEBHOOK_SECRET, deliveryIdHeader Sentry-Hook-Resource, enabled true." loading="lazy">
+          <figcaption>
+            Figure 07 — <span class="cap-en has-zh">webhooks/sentry-fatal.yaml: authMode signature, signatureScheme sentry, secretName SENTRY_WEBHOOK_SECRET, deliveryIdHeader Sentry-Hook-Resource, enabled true.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">webhooks/sentry-fatal.yaml：authMode 为 signature，signatureScheme 为 sentry，secretName 为 SENTRY_WEBHOOK_SECRET，deliveryIdHeader 为 Sentry-Hook-Resource，enabled 为 true。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Webhooks register third-party event sources you can connect to automation triggers. This example registers a Sentry webhook to check each incoming request against a managed secret, which can be bound to an automation for investigating those issues using factory agents.</p>
+          <p lang="zh">Webhook 用于注册第三方事件源，你可以把它连接到自动化触发器。这个示例注册了一个 Sentry Webhook，用托管密钥校验每一个传入请求；它可以绑定到某个自动化，让工厂智能体调查这些问题。</p>
+        </div>
+    </section>
+    <section id="s8" data-sec="8" class="essay-sec ">
+      <small>09</small>
+      <div class="pair pair-heading">
+        <h2>Runners (runners/)</h2>
+        <h2 lang="zh">运行器（runners/）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_008.png" alt="runners/linux-standard.yaml: instanceShape with vcpus 4 and memoryGb 8; platform os linux, arch x86_64; linux dockerImage node:22-bookworm." loading="lazy">
+          <figcaption>
+            Figure 08 — <span class="cap-en has-zh">runners/linux-standard.yaml: instanceShape with vcpus 4 and memoryGb 8; platform os linux, arch x86_64; linux dockerImage node:22-bookworm.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">runners/linux-standard.yaml：instanceShape 为 vcpus 4、memoryGb 8；platform 为 os linux、arch x86_64；linux 下 dockerImage 为 node:22-bookworm。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Runner configuration for the operating system, VM size, and Docker image</p>
+          <p lang="zh">运行器配置：操作系统、虚拟机规格和 Docker 镜像</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Runners define where that sandbox lives: the operating system, the VM size, and the Docker image to set what is installed in the environment.</p>
+          <p lang="zh">运行器定义了沙箱所在的位置：操作系统、虚拟机规格，以及决定环境中安装哪些内容的 Docker 镜像。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>In Warp Factories, every worker agent runs inside its own cloud environment (Docker, k8s, or direct), so agents are isolated from each other to separate secret and MCP server access.</p>
+          <p lang="zh">在 Warp Factories 中，每个工人智能体都在自己的云环境（Docker、k8s 或直接运行）中运行，因此智能体之间相互隔离，密钥和 MCP 服务器的访问权限也彼此分开。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You can run all agents on the default Linux environment, or give each agent their own runner configuration for specialized tasks. For example, our mobile app development team splits work between a foreman agent running on Linux for general chat and investigation, and a task-worker running on a macOS box for implementation and testing.</p>
+          <p lang="zh">你可以让所有智能体都运行在默认的 Linux 环境中，也可以为每个智能体配置各自的运行器以处理专门任务。例如，我们的移动应用开发团队把工作分开：工头智能体运行在 Linux 上，负责一般性交流和调查；任务工人则运行在一台 macOS 机器上，负责实现和测试。</p>
+        </div>
+    </section>
+    <section id="s9" data-sec="9" class="essay-sec ">
+      <small>10</small>
+      <div class="pair pair-heading">
+        <h2>Skills (skills/)</h2>
+        <h2 lang="zh">技能（skills/）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_009.png" alt="skills/crash-investigation/SKILL.md: name crash-investigation, description “Investigate crash alerts.”, followed by three steps: identify the service and failing frame, check the commits touching that frame, and report the likely cause and next step." loading="lazy">
+          <figcaption>
+            Figure 09 — <span class="cap-en has-zh">skills/crash-investigation/SKILL.md: name crash-investigation, description “Investigate crash alerts.”, followed by three steps: identify the service and failing frame, check the commits touching that frame, and report the likely cause and next step.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">skills/crash-investigation/SKILL.md：name 为 crash-investigation，description 为“Investigate crash alerts.”；随后是三个步骤：确定服务和出错的栈帧，检查涉及该栈帧的提交，报告可能的原因和下一步。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Skills work as you might expect, following the skills convention that’s standard across other agent harnesses. These skills can live in the factory configuration itself or in repositories you’ve specified in the factory.yaml for agents to discover. You can also scope skills to specific workers by nesting the skills/ directory within a workers/ configuration.</p>
+          <p lang="zh">技能的用法和你预想的一样，遵循其他智能体运行框架（agent harnesses）通用的技能约定。这些技能可以放在工厂配置本身之中，也可以放在你于 factory.yaml 中指定的代码仓库里，供智能体发现。你还可以把 skills/ 目录嵌套在 workers/ 配置中，从而把技能限定给特定的工人。</p>
+        </div>
+    </section>
+    <section id="s10" data-sec="10" class="essay-sec ">
+      <small>11</small>
+      <div class="pair pair-heading">
+        <h2>Scorers (scorers/)</h2>
+        <h2 lang="zh">评分器（scorers/）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_010.png" alt="scorers/code-quality/scorer.md: name “Implementation code quality”, stages [implement], labels pass (score 1) and revise (score 0), passingScore 1, samplingRate 50, with the instruction “Check that the diff is focused and tested.”" loading="lazy">
+          <figcaption>
+            Figure 10 — <span class="cap-en has-zh">scorers/code-quality/scorer.md: name “Implementation code quality”, stages [implement], labels pass (score 1) and revise (score 0), passingScore 1, samplingRate 50, with the instruction “Check that the diff is focused and tested.”</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">scorers/code-quality/scorer.md：name 为“Implementation code quality”，stages 为 [implement]，labels 为 pass（score 1）和 revise（score 0），passingScore 为 1，samplingRate 为 50，并附有指令“Check that the diff is focused and tested.”</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Once your factory is configured, it’s time for the second piece: measurement and improvement.</p>
+          <p lang="zh">工厂配置完成后，就该进入第二部分：度量与改进。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>These are some questions we hear from teams after setting up a software factory:</p>
+          <p lang="zh">以下是团队在搭建软件工厂后常向我们提出的一些问题：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Is the factory outputting high quality code?</p>
+          <p lang="zh">工厂产出的代码质量高吗？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>How efficient is the agent as it works, and how does that affect cost?</p>
+          <p lang="zh">智能体工作的效率如何？这对成本有什么影响？</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>And why is the agent writing so many unnecessary tests?</p>
+          <p lang="zh">还有，为什么智能体会写这么多不必要的测试？</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You could have an engineer review every conversation to assess this, but as agents start to accomplish hundreds or even thousands of tasks a week, this isn’t always feasible.</p>
+          <p lang="zh">你可以让工程师审查每一段对话来评估这些问题，但当智能体每周开始完成数百甚至数千个任务时，这并不总是可行的。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Ideally, agents should be reviewing their own conversations to diagnose problems and suggest improvements to the factory configuration. That&#39;s what scorers are for.</p>
+          <p lang="zh">理想情况下，智能体应该审查自己的对话，诊断问题，并对工厂配置提出改进建议。这正是评分器（scorers）的用途。</p>
+        </div>
+        <div class="pair pair-highlight" tabindex="0">
+          <p>A scorer is an eval agent that uses judging criteria you define to grade the quality of agent conversations. When a conversation finishes, a scorer will review both the transcript and the code output to assign a score. More on this approach in Using LLM-as-a-judge scoring to measure your software factory.</p>
+          <p lang="zh">评分器是一种评测智能体，它使用你定义的评判标准来给智能体对话的质量打分。一段对话结束后，评分器会同时审查对话记录和代码产出，并给出分数。关于这种方法的更多内容，见《Using LLM-as-a-judge scoring to measure your software factory》。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>In the scorer definition file:</p>
+          <p lang="zh">在评分器定义文件中：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>Labels set the possible verdicts, each with a score between 0 and 1.</p>
+          <p lang="zh">Labels 设定可能的判定结果，每个结果对应一个 0 到 1 之间的分数。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>passingScore sets the cutoff between pass and fail.</p>
+          <p lang="zh">passingScore 设定通过与不通过之间的分数线。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>samplingRate sets the share of conversations that get scored. “100” means that all conversations are scored, and lower amounts use a random sample.</p>
+          <p lang="zh">samplingRate 设定接受评分的对话比例。“100”表示所有对话都会被评分，数值更低时则采用随机抽样。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Each scorer evaluates a different aspect of agent quality. Here are some example scorers you might define:</p>
+          <p lang="zh">每个评分器评估智能体质量的不同方面。以下是你可能会定义的一些评分器示例：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>A code quality scorer that reviews code output against your team&#39;s skills and preferences to see whether agents follow best practices. This could include test quality, use of abstractions, or adhering to a design system.</p>
+          <p lang="zh">代码质量评分器：对照团队的技能和偏好审查代码产出，看智能体是否遵循最佳实践。这可以包括测试质量、抽象的使用，或是否遵循设计系统。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>An efficiency scorer that scans the tool calls within a conversation to gauge the agent’s efficiency at reaching a goal. For instance, whether the agent spun its wheels or second-guessed its output instead of solving the problem directly. This may catch whether the agent burned tool calls learning about its environment (where a skill would’ve been helpful) or installing missed dependencies to start work (where an update to the runner configuration would save the agent some time).</p>
+          <p lang="zh">效率评分器：扫描一段对话中的工具调用，衡量智能体达成目标的效率。例如，智能体是在原地打转或反复怀疑自己的产出，还是直接解决问题。它可能发现智能体把工具调用浪费在了解环境上（这时一个技能会有帮助），或者浪费在安装开始工作前缺失的依赖上（这时更新运行器配置能为智能体节省一些时间）。</p>
+        </div>
+        <div class="pair pair-heading">
+          <h3>Self-improvement</h3>
+          <h3 lang="zh">自我改进</h3>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>There&#39;s one more flag on scorers worth noting: self improvement. When it&#39;s enabled, a separate agent runs on a schedule you choose, say every 24 hours, to review those scored runs for improvement opportunities. It collects the scored runs from that window that failed, finds what went wrong, and suggests changes to your skills and agent configuration to try and prevent those failures in the future.</p>
+          <p lang="zh">评分器还有一个值得注意的标志：自我改进（self improvement）。启用后，一个独立的智能体会按照你选择的周期运行，比如每 24 小时一次，审查这些已评分的运行，寻找改进机会。它会收集该时间窗口内评分未通过的运行，找出问题所在，并对你的技能和智能体配置提出修改建议，尝试防止这些失败再次发生。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>This agent can review the full factory configuration to propose changes that save tokens, raise code quality, or cut latency, sent as pull requests for the team to review.</p>
+          <p lang="zh">这个智能体可以审查完整的工厂配置，提出节省 token、提高代码质量或降低延迟的修改，并以拉取请求的形式提交给团队审查。</p>
+        </div>
+    </section>
+    <section id="s11" data-sec="11" class="essay-sec ">
+      <small>12</small>
+      <div class="pair pair-heading">
+        <h2>Benchmarks (benchmarks/)</h2>
+        <h2 lang="zh">基准测试（benchmarks/）</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>Configuration reference</p>
+          <p lang="zh">配置参考</p>
+        </div>
+        <figure class="editorial-figure">
+          <img src="../../images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_011.png" alt="benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml: title, prompt, successCriteria, and a pinned startingRepoRef for a task that adds TOML support to a Markdown editor’s code block language picker." loading="lazy">
+          <figcaption>
+            Figure 11 — <span class="cap-en has-zh">benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml: title, prompt, successCriteria, and a pinned startingRepoRef for a task that adds TOML support to a Markdown editor’s code block language picker.</span><span class="cap-sep"> / </span><span class="cap-zh" lang="zh">benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml：包含 title、prompt、successCriteria，以及固定的 startingRepoRef；该任务是为 Markdown 编辑器的代码块语言选择器添加 TOML 支持。</span>          </figcaption>
+        </figure>
+        <div class="pair " tabindex="0">
+          <p>Benchmarks help you build eval suites for your software factory by replaying past factory tasks against different factory configurations.</p>
+          <p lang="zh">基准测试通过针对不同的工厂配置回放过去的工厂任务，帮助你为软件工厂构建评测套件。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Think of benchmarks as a science experiment against your factory configuration, changing one variable while holding everything else constant. You may use this to compare different model selections to see how they compare on cost and correctness, or to compare different Factory Blueprints to see how new stages affect output quality. We consider each of these in our interactive course on building software factories.</p>
+          <p lang="zh">可以把基准测试看作针对工厂配置的科学实验：只改变一个变量，其他一切保持不变。你可以用它比较不同的模型选择在成本和正确性上的表现，或者比较不同的工厂蓝图，看新增的阶段如何影响产出质量。在我们关于构建软件工厂的交互式课程中，这两种情况都有涉及。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Benchmarks are defined by a suite.yaml and a set of tasks/ generated from previous agent runs. Each task includes:</p>
+          <p lang="zh">基准测试由一个 suite.yaml 和一组根据以往智能体运行生成的 tasks/ 定义。每个任务包括：</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>A pinned repository commit to check out in the agent’s environment before it starts the task.</p>
+          <p lang="zh">一个固定的代码仓库提交，智能体开始任务前会在其环境中检出该提交。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>An adapted prompt that captures the details of the task so the worker can complete it in one shot. In the future, we&#39;ll be adding support for mock responses in Warp Factories to simulate multi-turn conversations.</p>
+          <p lang="zh">一段经过改写的提示词，包含任务的细节，使工人能够一次性完成任务。未来，我们会在 Warp Factories 中加入对模拟回复（mock responses）的支持，以模拟多轮对话。</p>
+        </div>
+        <div class="pair pair-list " tabindex="0">
+          <p>The success criteria for an LLM-as-a-judge to grade the result of each run. This includes the code change and the set of checks an agent is expected to run.</p>
+          <p lang="zh">供 LLM 评审（LLM-as-a-judge）为每次运行的结果打分的成功标准。其中包括代码变更，以及期望智能体运行的一组检查。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>You can author these tasks yourself, or if you’re using Warp Factories, we’ll generate this for you based on previous factory conversations.</p>
+          <p lang="zh">你可以自己编写这些任务；如果你使用的是 Warp Factories，我们会根据以往的工厂对话为你生成这些任务。</p>
+        </div>
+    </section>
+    <section id="s12" data-sec="12" class="essay-sec ">
+      <small>13</small>
+      <div class="pair pair-heading">
+        <h2>Want to set up a software factory as code?</h2>
+        <h2 lang="zh">想把软件工厂配置为代码吗？</h2>
+      </div>
+
+        <div class="pair " tabindex="0">
+          <p>If you want to configure your own agents as code, Warp Factories is the simplest place to start. We’ll start you off with our own recommended defaults for coding tasks, along with interactive dashboards to inspect blueprints, review eval results, and chat with your agents. And if you want to adapt this format to your own tooling, point your agents at the Open Factory Spec and start building.</p>
+          <p lang="zh">如果你想把自己的智能体配置为代码，Warp Factories 是最简单的起点。我们会为你准备我们针对编码任务推荐的默认配置，以及用于查看蓝图、审查评测结果和与智能体对话的交互式仪表盘。如果你想把这一格式适配到自己的工具链中，可以让你的智能体去阅读开放工厂规范，然后开始构建。</p>
+        </div>
+        <div class="pair " tabindex="0">
+          <p>Get started with Warp Factories here</p>
+          <p lang="zh">在这里开始使用 Warp Factories</p>
+        </div>
+    </section>
+
+    <section id="s13" data-sec="13" class="essay-sec">
+      <small>14</small>
+      <div class="pair pair-heading">
+        <h2>Key Terms &amp; Bilingual Lexicon</h2>
+        <h2 lang="zh">核心术语与双语词表</h2>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">software factory</span>
+          <span class="lexicon-zh" lang="zh">软件工厂</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          由多个智能体、工作流、触发器和评测环节组成、持续完成软件研发任务的系统。
+          <span class="lexicon-ex" lang="en">“Why put your software factory in code?”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">Open Factory Spec</span>
+          <span class="lexicon-zh" lang="zh">开放工厂规范</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          用结构化 Markdown 和 YAML 定义软件工厂的开放文件格式，以 MIT 许可证开源。
+          <span class="lexicon-ex" lang="en">“The Open Factory Spec is a format for defining a software factory as structured Markdown and YAML files.”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">Factory Blueprint</span>
+          <span class="lexicon-zh" lang="zh">工厂蓝图</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          定义智能体处理新任务时应遵循的工作阶段、阶段间流转规则和人工审批关卡。
+          <span class="lexicon-ex" lang="en">“Within each factory.yaml, you’ll also find the Factory Blueprint.”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">worker</span>
+          <span class="lexicon-zh" lang="zh">工人</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          在软件工厂中执行工作的智能体，例如负责分派的工头和负责实现的任务工人。
+          <span class="lexicon-ex" lang="en">“Workers define the agents that perform work in a software factory.”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">scorer</span>
+          <span class="lexicon-zh" lang="zh">评分器</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          按预设评判标准给智能体对话和代码产出打分的评测智能体。
+          <span class="lexicon-ex" lang="en">“A scorer is an eval agent that uses judging criteria you define to grade the quality of agent conversations.”</span>
+        </div>
+      </div>
+      <div class="lexicon-row">
+        <div>
+          <span class="lexicon-term">benchmark</span>
+          <span class="lexicon-zh" lang="zh">基准测试</span>
+        </div>
+        <div class="lexicon-exp" lang="zh">
+          回放过去的工厂任务，在其他条件不变时比较不同工厂配置的评测套件。
+          <span class="lexicon-ex" lang="en">“Benchmarks help you build eval suites for your software factory by replaying past factory tasks against different factory configurations.”</span>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+
+<dialog id="exportDialog" aria-labelledby="exportDialogTitle">
+  <div class="row">
+    <h2 id="exportDialogTitle">Export</h2>
+    <button id="closeExport" type="button">Close ×</button>
+  </div>
+  <p class="mono">Dual-edition Typst PDFs &amp; Zhihu Column rich-text composer.</p>
+
+  <a class="edition" href="../../pdfs/20270101-ai-open-factory-spec-the-open-forma-86c09c-rm2.pdf" target="_blank" rel="noopener">
+    <span>reMarkable 2 E-Ink Edition (157 × 209 mm Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+
+  <a class="edition" href="../../pdfs/20270101-ai-open-factory-spec-the-open-forma-86c09c-a4.pdf" target="_blank" rel="noopener">
+    <span>Desktop A4 Dual-Column Edition (Typst PDF)</span>
+    <span class="mono">PDF ↗</span>
+  </a>
+
+  <details class="zhihu-box" open>
+    <summary>Zhihu Column Rich-Text Composer · 知乎专栏精读稿</summary>
+    <p class="mono" style="margin: 14px 0 6px;">Choose or refine title:</p>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="【海外深度精读】开放工厂规范：用代码定义软件工厂的开放格式" checked>【海外深度精读】开放工厂规范：用代码定义软件工厂的开放格式
+    </label>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="开放工厂规范：用代码定义软件工厂的开放格式：来自 Ben Holmes 的一手长文拆解" >开放工厂规范：用代码定义软件工厂的开放格式：来自 Ben Holmes 的一手长文拆解
+    </label>
+    <label class="radio-opt" lang="zh">
+      <input type="radio" name="zhihu_title_opt" value="为什么这篇关于「AI」的长文值得精读？——《开放工厂规范：用代码定义软件工厂的开放格式》全译与评注" >为什么这篇关于「AI」的长文值得精读？——《开放工厂规范：用代码定义软件工厂的开放格式》全译与评注
+    </label>
+    <div style="margin: 14px 0;">
+      <input id="zhihuTitleInput" type="text" style="width: 100%;" value="【海外深度精读】开放工厂规范：用代码定义软件工厂的开放格式">
+    </div>
+    <div class="row" style="justify-content: flex-start; gap: 16px; margin: 12px 0;">
+      <button id="btnCopyZhihuRich" class="action-btn" type="button">Copy Rich Text</button>
+      <button id="btnDownloadZhihuMd" class="action-btn secondary" type="button">Download .md</button>
+      <a class="mono link" href="https://zhuanlan.zhihu.com/write" target="_blank" rel="noopener">Open Zhihu ↗</a>
+    </div>
+    <p id="zhihuCopyStatus" class="mono" role="status" style="margin: 8px 0;"></p>
+    <div id="zhihuPreview" lang="zh"></div>
+  </details>
+</dialog>
+
+<script id="zhihuData" type="application/json">{"article_id": "20270101-ai-open-factory-spec-the-open-forma-86c09c", "default_title": "【海外深度精读】开放工厂规范：用代码定义软件工厂的开放格式", "rich_html": "<h2>导语：为什么今天必读这篇<\/h2>\n<p>今天精选一篇来自 X Article (via X)、作者 Ben Holmes 的深度长文《Open Factory Spec: The open format for defining software factories as code》。24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。<\/p>\n<h2>三条核心洞察 (TL;DR)<\/h2>\n<ul><li>把智能体流水线写成纳入版本控制的 Markdown 与 YAML，人和智能体都能通过 PR 修改、回滚和试验不同配置。<\/li><li>工厂由 factory.yaml、蓝图、工人、自动化、Webhook、运行器、技能、评分器和基准测试组成，各自承担编排、执行、治理与度量。<\/li><li>评分器用 LLM 评审对话质量，自我改进智能体据此提出配置修改；基准测试则回放历史任务，比较不同工厂配置的成本与正确性。<\/li><\/ul>\n<hr>\n<h2>全文深度精读<\/h2>\n<p>Warp 的所有编码智能体（coding agents）都由这一个配置文件驱动：<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_001.png\" alt=\"工厂文件浏览器中的 factory.yaml 截图，左侧列出 workers、automations、runners、skills、webhooks、scorers 和 benchmarks。\" /><figcaption>工厂文件浏览器中的 factory.yaml 截图，左侧列出 workers、automations、runners、skills、webhooks、scorers 和 benchmarks。<\/figcaption><\/figure>\n<p>它有点像……面向智能体的 Terraform。<\/p>\n<p>起初，它只是用来保存云端运行器（cloud runners）的一些配置，比如 Docker 容器信息和要克隆的代码仓库。从那以后，我们的智能体所做的几乎所有事情都以代码形式配置：<\/p>\n<ul>\n<li>在云端启动编码智能体的自动化与触发器<\/li>\n<li>智能体应遵循的全部工作阶段，从调研、撰写规格说明到代码审查和 QA<\/li>\n<li>衡量智能体表现的评测套件（eval suites），以及把发现的问题转化为修复的自我改进智能体<\/li>\n<\/ul>\n<p>无论是为了让智能体能够读取和操作这些配置，还是为了版本控制，这都是一种非常强大的模式。现在，我们通过 Warp Factories 和开放工厂规范（Open Factory Spec），让任何团队都能自行部署和运行这套配置。<\/p>\n<h2>为什么要把软件工厂写进代码？<\/h2>\n<p>人和智能体都应该能够修改智能体流水线（agent pipeline）的任何部分：工作阶段、自动化、多智能体的模型选择、安全访问权限等等。<\/p>\n<p>理想情况下，这条流水线以配置文件的形式纳入版本控制，并通过拉取请求（pull requests）来提出和审查变更。这样你就有了可用于回滚的版本历史，也为智能体随着项目需求的演进而调整自身配置提供了着力点。<\/p>\n<p>此外，把智能体配置为代码，还能让你试验新的配置并比较它们的效果。我们曾试验过工厂工作流（我们称之为工厂蓝图，Factory Blueprints）的新版本：比较不同的代码审查方法，加入一个调研子智能体（research subagent），以及实现一个能在合并自己的工作之前评估风险的自动合并智能体。<\/p>\n<p>你还应该能够在部署之前用评测（evals）检验这些想法。借助工厂基准测试（Factory Benchmarks），你可以构建评测套件，回放由工厂智能体编写的拉取请求和对话，并比较不同的工厂配置，看它们如何影响表现。例如，我们团队正是这样找到了智能体代码审查的合适配置；根据我们观察到的成本与质量权衡，我们把这项审查设为了可选。<\/p>\n<h2>什么是开放工厂规范？<\/h2>\n<p>开放工厂规范是一种用结构化的 Markdown 和 YAML 文件来定义软件工厂的格式。它是 Warp Factories 使用的核心格式，并以 MIT 许可证开源，供其他工具采用。<\/p>\n<p>从技术层面看，这一格式定义了一个由智能体、工作流、触发器、执行环境、治理控制（governance controls）和评估循环协同组成的系统。下面是其文件结构的概览：<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_002.png\" alt=\"概览表：factory.yaml——根设置与工作流；workers/——角色与指令；stages/——工作流提示词；automations/ + webhooks/——触发器与事件源；runners/ + skills/——环境与操作手册；scorers/ + benchmarks/——实时评分与比较。\" /><figcaption>概览表：factory.yaml——根设置与工作流；workers/——角色与指令；stages/——工作流提示词；automations/ + webhooks/——触发器与事件源；runners/ + skills/——环境与操作手册；scorers/ + benchmarks/——实时评分与比较。<\/figcaption><\/figure>\n<p>下面我们逐一介绍工厂配置的各个组成部分。你可以对照我们的交互式工厂演示一起看。<\/p>\n<h2>工厂定义（factory.yaml）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_003.png\" alt=\"factory.yaml 示例：定义了 schemaVersion、name、codeForges、repositories、workerDefaults，以及包含 triage 和 implement 阶段的蓝图。\" /><figcaption>factory.yaml 示例：定义了 schemaVersion、name、codeForges、repositories、workerDefaults，以及包含 triage 和 implement 阶段的蓝图。<\/figcaption><\/figure>\n<p>factory.yaml 定义了一个软件工厂的根配置。其中包括：<\/p>\n<ul>\n<li>工厂详情：名称、描述，以及通过 Slack 或 Linear 等集成 @ 提及某个工厂时使用的别名。<\/li>\n<li>代码仓库：工厂中每个智能体都能访问的 GitHub 仓库。<\/li>\n<li>密钥、MCP 服务器和云服务商：可以绑定到智能体的凭据和工具。<\/li>\n<li>集成：与 Slack、Microsoft Teams、Linear 或 Jira 等消息工具和任务看板的开箱即用连接。<\/li>\n<\/ul>\n<p>我们用这些文件定义了公司所有的智能体，并按产品领域为不同团队建立了各自独立的工厂：<\/p>\n<ul>\n<li>工程工厂，负责管理 Warp Factories 自身背后的全栈代码库<\/li>\n<li>营销工厂，负责管理我们的营销网站和教育资源<\/li>\n<li>数据科学工厂，负责管理我们的分析流水线<\/li>\n<li>开发者体验（DevEx）工厂，负责管理 DevEx 团队的任务看板和社区互动自动化<\/li>\n<\/ul>\n<h2>工厂蓝图<\/h2>\n<p>配置参考<\/p>\n<p>在每个 factory.yaml 中，你还会找到工厂蓝图。它定义了智能体接手新任务时应遵循的工作阶段。<\/p>\n<p>蓝图由三个核心概念构成：<\/p>\n<ul>\n<li>阶段（Stages）：智能体在工厂某个工位上执行的工作，例如分诊、撰写规格说明、实现或代码审查。<\/li>\n<li>流转（Transitions）：根据智能体发现或产出的内容，决定从一个阶段进入下一阶段的自然语言规则。<\/li>\n<li>关卡（Gates）：工作暂停、等待人工提供输入或批准后才能继续的检查点。<\/li>\n<\/ul>\n<p>智能体可以运用自己的判断从一个阶段推进到下一个阶段，就像建筑工人按照建筑蓝图上列出的说明施工一样。<\/p>\n<p>与一组松散的技能和提示词相比，蓝图让你（以及你的智能体）能够以清晰、可视化的方式理解工作是如何完成的。我们在 Warp Factories 中内置了一个界面，把蓝图转化为状态图，以便观察工作在工厂中的流转，并查看每个阶段的提示词和关卡。<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_004.png\" alt=\"Warp Factories 中 Acme Engineering 的蓝图视图，以流程图展示 New task、Delivery、Triage、Plan、Implement、Review、Recap 和 End 等阶段。\" /><figcaption>Warp Factories 中 Acme Engineering 的蓝图视图，以流程图展示 New task、Delivery、Triage、Plan、Implement、Review、Recap 和 End 等阶段。<\/figcaption><\/figure>\n<p>你可以在我们的工厂演示浏览器中点开一个示例蓝图四处看看，并在我们的文档中进一步了解工厂蓝图的格式。<\/p>\n<h2>工人（workers/）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_005.png\" alt=\"workers/implement/worker.md：description 为“Implements scoped changes.”，workerRole 为 implement，runner 为 linux-standard；随后是遵循贡献指南、在发起拉取请求前运行针对性测试的指令。\" /><figcaption>workers/implement/worker.md：description 为“Implements scoped changes.”，workerRole 为 implement，runner 为 linux-standard；随后是遵循贡献指南、在发起拉取请求前运行针对性测试的指令。<\/figcaption><\/figure>\n<p>工人定义了在软件工厂中执行工作的智能体。每个工厂都以一个负责分派和协调任务的工头（Foreman）工人开始，此外还可以配备负责调研、合并就绪检查或 QA 测试等任务的可选专职工人。<\/p>\n<p>每个工人都在自己的沙箱中运行，拥有自己的上下文窗口（context window）和 AI 模型选择，并在工作过程中通过消息传递系统与工头协调。<\/p>\n<p>蓝图可以根据你偏好的委派策略，把不同阶段分配给不同的工人。在我们的默认配置中，我们使用：<\/p>\n<ul>\n<li>一个工头，负责接收任务并与开发者交流<\/li>\n<li>一个（名字起得很有创意的）任务工人（task-worker），负责完成大部分实现工作，从分诊、撰写规格说明到具体实现。<\/li>\n<li>一个专职调研员，使用轻量级模型调查任务范围，以节省成本。<\/li>\n<li>一个自动合并工人，在独立的上下文窗口中评估 PR 的风险，并决定该变更在合并前是否需要人工批准。<\/li>\n<\/ul>\n<p>我们是通过评测不同配置，看清在哪些情况下委派更划算、哪些情况下让单个智能体完成任务更好，才确定了这些工人。关于使用工厂基准测试进行评测，后文会详细介绍。<\/p>\n<h2>自动化（automations/）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_006.png\" alt=\"automations/sentry-fatal-errors/automation.md：一个筛选致命 Sentry 问题的 Webhook 触发器，并附有读取事件载荷、找出出错代码路径、若找到修复则发起拉取请求的指令。\" /><figcaption>automations/sentry-fatal-errors/automation.md：一个筛选致命 Sentry 问题的 Webhook 触发器，并附有读取事件载荷、找出出错代码路径、若找到修复则发起拉取请求的指令。<\/figcaption><\/figure>\n<p>自动化定义了把智能体与外部世界连接起来的触发器。每个自动化都有自己的目录，触发器定义在 automation.md 中，并根据触发器类型附带相应的元数据：<\/p>\n<ul>\n<li>GitHub：设置该自动化适用于哪些代码仓库的元数据。<\/li>\n<li>定时：定义一个 cron 调度字符串，指定智能体应在何时运行。<\/li>\n<li>Webhook：设置经过验证的 Webhook 来源，以及载荷过滤器，确保只有你关心的事件才能启动一次运行。<\/li>\n<\/ul>\n<p>触发器触发时，自动化会把载荷和一段可选的指令提示词交给工头。在这个例子中，一条 Sentry 致命崩溃警报启动了一个用于调查该问题的自动化。这会为工头智能体启动一个新的沙箱，让它开始调查问题，按照工厂蓝图委派工作，并在找到修复方案时发起拉取请求。<\/p>\n<h2>Webhook（webhooks/）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_007.png\" alt=\"webhooks/sentry-fatal.yaml：authMode 为 signature，signatureScheme 为 sentry，secretName 为 SENTRY_WEBHOOK_SECRET，deliveryIdHeader 为 Sentry-Hook-Resource，enabled 为 true。\" /><figcaption>webhooks/sentry-fatal.yaml：authMode 为 signature，signatureScheme 为 sentry，secretName 为 SENTRY_WEBHOOK_SECRET，deliveryIdHeader 为 Sentry-Hook-Resource，enabled 为 true。<\/figcaption><\/figure>\n<p>Webhook 用于注册第三方事件源，你可以把它连接到自动化触发器。这个示例注册了一个 Sentry Webhook，用托管密钥校验每一个传入请求；它可以绑定到某个自动化，让工厂智能体调查这些问题。<\/p>\n<h2>运行器（runners/）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_008.png\" alt=\"runners/linux-standard.yaml：instanceShape 为 vcpus 4、memoryGb 8；platform 为 os linux、arch x86_64；linux 下 dockerImage 为 node:22-bookworm。\" /><figcaption>runners/linux-standard.yaml：instanceShape 为 vcpus 4、memoryGb 8；platform 为 os linux、arch x86_64；linux 下 dockerImage 为 node:22-bookworm。<\/figcaption><\/figure>\n<p>运行器配置：操作系统、虚拟机规格和 Docker 镜像<\/p>\n<p>运行器定义了沙箱所在的位置：操作系统、虚拟机规格，以及决定环境中安装哪些内容的 Docker 镜像。<\/p>\n<p>在 Warp Factories 中，每个工人智能体都在自己的云环境（Docker、k8s 或直接运行）中运行，因此智能体之间相互隔离，密钥和 MCP 服务器的访问权限也彼此分开。<\/p>\n<p>你可以让所有智能体都运行在默认的 Linux 环境中，也可以为每个智能体配置各自的运行器以处理专门任务。例如，我们的移动应用开发团队把工作分开：工头智能体运行在 Linux 上，负责一般性交流和调查；任务工人则运行在一台 macOS 机器上，负责实现和测试。<\/p>\n<h2>技能（skills/）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_009.png\" alt=\"skills/crash-investigation/SKILL.md：name 为 crash-investigation，description 为“Investigate crash alerts.”；随后是三个步骤：确定服务和出错的栈帧，检查涉及该栈帧的提交，报告可能的原因和下一步。\" /><figcaption>skills/crash-investigation/SKILL.md：name 为 crash-investigation，description 为“Investigate crash alerts.”；随后是三个步骤：确定服务和出错的栈帧，检查涉及该栈帧的提交，报告可能的原因和下一步。<\/figcaption><\/figure>\n<p>技能的用法和你预想的一样，遵循其他智能体运行框架（agent harnesses）通用的技能约定。这些技能可以放在工厂配置本身之中，也可以放在你于 factory.yaml 中指定的代码仓库里，供智能体发现。你还可以把 skills/ 目录嵌套在 workers/ 配置中，从而把技能限定给特定的工人。<\/p>\n<h2>评分器（scorers/）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_010.png\" alt=\"scorers/code-quality/scorer.md：name 为“Implementation code quality”，stages 为 [implement]，labels 为 pass（score 1）和 revise（score 0），passingScore 为 1，samplingRate 为 50，并附有指令“Check that the diff is focused and tested.”\" /><figcaption>scorers/code-quality/scorer.md：name 为“Implementation code quality”，stages 为 [implement]，labels 为 pass（score 1）和 revise（score 0），passingScore 为 1，samplingRate 为 50，并附有指令“Check that the diff is focused and tested.”<\/figcaption><\/figure>\n<p>工厂配置完成后，就该进入第二部分：度量与改进。<\/p>\n<p>以下是团队在搭建软件工厂后常向我们提出的一些问题：<\/p>\n<ul>\n<li>工厂产出的代码质量高吗？<\/li>\n<li>智能体工作的效率如何？这对成本有什么影响？<\/li>\n<li>还有，为什么智能体会写这么多不必要的测试？<\/li>\n<\/ul>\n<p>你可以让工程师审查每一段对话来评估这些问题，但当智能体每周开始完成数百甚至数千个任务时，这并不总是可行的。<\/p>\n<p>理想情况下，智能体应该审查自己的对话，诊断问题，并对工厂配置提出改进建议。这正是评分器（scorers）的用途。<\/p>\n<p>评分器是一种评测智能体，它使用你定义的评判标准来给智能体对话的质量打分。一段对话结束后，评分器会同时审查对话记录和代码产出，并给出分数。关于这种方法的更多内容，见《Using LLM-as-a-judge scoring to measure your software factory》。<\/p>\n<blockquote><b>原文金句：<\/b>A scorer is an eval agent that uses judging criteria you define to grade the quality of agent conversations. When a conversation finishes, a scorer will review both the transcript and the code output to assign a score. More on this approach in Using LLM-as-a-judge scoring to measure your software factory.<\/blockquote>\n<p>在评分器定义文件中：<\/p>\n<ul>\n<li>Labels 设定可能的判定结果，每个结果对应一个 0 到 1 之间的分数。<\/li>\n<li>passingScore 设定通过与不通过之间的分数线。<\/li>\n<li>samplingRate 设定接受评分的对话比例。“100”表示所有对话都会被评分，数值更低时则采用随机抽样。<\/li>\n<\/ul>\n<p>每个评分器评估智能体质量的不同方面。以下是你可能会定义的一些评分器示例：<\/p>\n<ul>\n<li>代码质量评分器：对照团队的技能和偏好审查代码产出，看智能体是否遵循最佳实践。这可以包括测试质量、抽象的使用，或是否遵循设计系统。<\/li>\n<li>效率评分器：扫描一段对话中的工具调用，衡量智能体达成目标的效率。例如，智能体是在原地打转或反复怀疑自己的产出，还是直接解决问题。它可能发现智能体把工具调用浪费在了解环境上（这时一个技能会有帮助），或者浪费在安装开始工作前缺失的依赖上（这时更新运行器配置能为智能体节省一些时间）。<\/li>\n<\/ul>\n<h3>自我改进<\/h3>\n<p>评分器还有一个值得注意的标志：自我改进（self improvement）。启用后，一个独立的智能体会按照你选择的周期运行，比如每 24 小时一次，审查这些已评分的运行，寻找改进机会。它会收集该时间窗口内评分未通过的运行，找出问题所在，并对你的技能和智能体配置提出修改建议，尝试防止这些失败再次发生。<\/p>\n<p>这个智能体可以审查完整的工厂配置，提出节省 token、提高代码质量或降低延迟的修改，并以拉取请求的形式提交给团队审查。<\/p>\n<h2>基准测试（benchmarks/）<\/h2>\n<p>配置参考<\/p>\n<figure><img src=\"https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_011.png\" alt=\"benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml：包含 title、prompt、successCriteria，以及固定的 startingRepoRef；该任务是为 Markdown 编辑器的代码块语言选择器添加 TOML 支持。\" /><figcaption>benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml：包含 title、prompt、successCriteria，以及固定的 startingRepoRef；该任务是为 Markdown 编辑器的代码块语言选择器添加 TOML 支持。<\/figcaption><\/figure>\n<p>基准测试通过针对不同的工厂配置回放过去的工厂任务，帮助你为软件工厂构建评测套件。<\/p>\n<p>可以把基准测试看作针对工厂配置的科学实验：只改变一个变量，其他一切保持不变。你可以用它比较不同的模型选择在成本和正确性上的表现，或者比较不同的工厂蓝图，看新增的阶段如何影响产出质量。在我们关于构建软件工厂的交互式课程中，这两种情况都有涉及。<\/p>\n<p>基准测试由一个 suite.yaml 和一组根据以往智能体运行生成的 tasks/ 定义。每个任务包括：<\/p>\n<ul>\n<li>一个固定的代码仓库提交，智能体开始任务前会在其环境中检出该提交。<\/li>\n<li>一段经过改写的提示词，包含任务的细节，使工人能够一次性完成任务。未来，我们会在 Warp Factories 中加入对模拟回复（mock responses）的支持，以模拟多轮对话。<\/li>\n<li>供 LLM 评审（LLM-as-a-judge）为每次运行的结果打分的成功标准。其中包括代码变更，以及期望智能体运行的一组检查。<\/li>\n<\/ul>\n<p>你可以自己编写这些任务；如果你使用的是 Warp Factories，我们会根据以往的工厂对话为你生成这些任务。<\/p>\n<h2>想把软件工厂配置为代码吗？<\/h2>\n<p>如果你想把自己的智能体配置为代码，Warp Factories 是最简单的起点。我们会为你准备我们针对编码任务推荐的默认配置，以及用于查看蓝图、审查评测结果和与智能体对话的交互式仪表盘。如果你想把这一格式适配到自己的工具链中，可以让你的智能体去阅读开放工厂规范，然后开始构建。<\/p>\n<p>在这里开始使用 Warp Factories<\/p>\n<hr>\n<h2>核心术语与高价值英文表达速查<\/h2>\n<ul>\n<li><b>software factory（软件工厂）<\/b>：由多个智能体、工作流、触发器和评测环节组成、持续完成软件研发任务的系统。<\/li>\n<li><b>Open Factory Spec（开放工厂规范）<\/b>：用结构化 Markdown 和 YAML 定义软件工厂的开放文件格式，以 MIT 许可证开源。<\/li>\n<li><b>Factory Blueprint（工厂蓝图）<\/b>：定义智能体处理新任务时应遵循的工作阶段、阶段间流转规则和人工审批关卡。<\/li>\n<li><b>worker（工人）<\/b>：在软件工厂中执行工作的智能体，例如负责分派的工头和负责实现的任务工人。<\/li>\n<li><b>scorer（评分器）<\/b>：按预设评判标准给智能体对话和代码产出打分的评测智能体。<\/li>\n<li><b>benchmark（基准测试）<\/b>：回放过去的工厂任务，在其他条件不变时比较不同工厂配置的评测套件。<\/li>\n<\/ul>\n<hr>\n<h2>原文出处与版权声明<\/h2>\n<ul>\n<li><b>原文标题：<\/b>Open Factory Spec: The open format for defining software factories as code<\/li>\n<li><b>原作者：<\/b>Ben Holmes (@BHolmesDev)<\/li>\n<li><b>来源平台：<\/b>X Article (via X) ｜ <b>发布时间：<\/b>2026-12-31<\/li>\n<li><b>原文直达链接：<\/b><a href=\"https://x.com/BHolmesDev/status/2138680056377401591\">https://x.com/BHolmesDev/status/2138680056377401591<\/a><\/li>\n<li><b>声明：<\/b>本文为个人学习与双语精读笔记编译整理，观点与版权归原作者所有，欢迎阅读英文原版支持作者。<\/li>\n<\/ul>", "markdown": "# 【海外深度精读】开放工厂规范：用代码定义软件工厂的开放格式\n\n### 备选标题\n1. 【海外深度精读】开放工厂规范：用代码定义软件工厂的开放格式\n2. 开放工厂规范：用代码定义软件工厂的开放格式：来自 Ben Holmes 的一手长文拆解\n3. 为什么这篇关于「AI」的长文值得精读？——《开放工厂规范：用代码定义软件工厂的开放格式》全译与评注\n\n---\n\n## 导语：为什么今天必读这篇\n\n今天精选一篇来自 X Article (via X)、作者 Ben Holmes 的深度长文《Open Factory Spec: The open format for defining software factories as code》。24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。\n\n## 三条核心洞察 (TL;DR)\n\n- 把智能体流水线写成纳入版本控制的 Markdown 与 YAML，人和智能体都能通过 PR 修改、回滚和试验不同配置。\n- 工厂由 factory.yaml、蓝图、工人、自动化、Webhook、运行器、技能、评分器和基准测试组成，各自承担编排、执行、治理与度量。\n- 评分器用 LLM 评审对话质量，自我改进智能体据此提出配置修改；基准测试则回放历史任务，比较不同工厂配置的成本与正确性。\n\n---\n\n## 全文深度精读\n\nWarp 的所有编码智能体（coding agents）都由这一个配置文件驱动：\n\n![工厂文件浏览器中的 factory.yaml 截图，左侧列出 workers、automations、runners、skills、webhooks、scorers 和 benchmarks。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_001.png)\n*图：工厂文件浏览器中的 factory.yaml 截图，左侧列出 workers、automations、runners、skills、webhooks、scorers 和 benchmarks。*\n\n它有点像……面向智能体的 Terraform。\n\n起初，它只是用来保存云端运行器（cloud runners）的一些配置，比如 Docker 容器信息和要克隆的代码仓库。从那以后，我们的智能体所做的几乎所有事情都以代码形式配置：\n\n- 在云端启动编码智能体的自动化与触发器\n- 智能体应遵循的全部工作阶段，从调研、撰写规格说明到代码审查和 QA\n- 衡量智能体表现的评测套件（eval suites），以及把发现的问题转化为修复的自我改进智能体\n无论是为了让智能体能够读取和操作这些配置，还是为了版本控制，这都是一种非常强大的模式。现在，我们通过 Warp Factories 和开放工厂规范（Open Factory Spec），让任何团队都能自行部署和运行这套配置。\n\n## 为什么要把软件工厂写进代码？\n\n人和智能体都应该能够修改智能体流水线（agent pipeline）的任何部分：工作阶段、自动化、多智能体的模型选择、安全访问权限等等。\n\n理想情况下，这条流水线以配置文件的形式纳入版本控制，并通过拉取请求（pull requests）来提出和审查变更。这样你就有了可用于回滚的版本历史，也为智能体随着项目需求的演进而调整自身配置提供了着力点。\n\n此外，把智能体配置为代码，还能让你试验新的配置并比较它们的效果。我们曾试验过工厂工作流（我们称之为工厂蓝图，Factory Blueprints）的新版本：比较不同的代码审查方法，加入一个调研子智能体（research subagent），以及实现一个能在合并自己的工作之前评估风险的自动合并智能体。\n\n你还应该能够在部署之前用评测（evals）检验这些想法。借助工厂基准测试（Factory Benchmarks），你可以构建评测套件，回放由工厂智能体编写的拉取请求和对话，并比较不同的工厂配置，看它们如何影响表现。例如，我们团队正是这样找到了智能体代码审查的合适配置；根据我们观察到的成本与质量权衡，我们把这项审查设为了可选。\n\n## 什么是开放工厂规范？\n\n开放工厂规范是一种用结构化的 Markdown 和 YAML 文件来定义软件工厂的格式。它是 Warp Factories 使用的核心格式，并以 MIT 许可证开源，供其他工具采用。\n\n从技术层面看，这一格式定义了一个由智能体、工作流、触发器、执行环境、治理控制（governance controls）和评估循环协同组成的系统。下面是其文件结构的概览：\n\n![概览表：factory.yaml——根设置与工作流；workers/——角色与指令；stages/——工作流提示词；automations/ + webhooks/——触发器与事件源；runners/ + skills/——环境与操作手册；scorers/ + benchmarks/——实时评分与比较。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_002.png)\n*图：概览表：factory.yaml——根设置与工作流；workers/——角色与指令；stages/——工作流提示词；automations/ + webhooks/——触发器与事件源；runners/ + skills/——环境与操作手册；scorers/ + benchmarks/——实时评分与比较。*\n\n下面我们逐一介绍工厂配置的各个组成部分。你可以对照我们的交互式工厂演示一起看。\n\n## 工厂定义（factory.yaml）\n\n配置参考\n\n![factory.yaml 示例：定义了 schemaVersion、name、codeForges、repositories、workerDefaults，以及包含 triage 和 implement 阶段的蓝图。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_003.png)\n*图：factory.yaml 示例：定义了 schemaVersion、name、codeForges、repositories、workerDefaults，以及包含 triage 和 implement 阶段的蓝图。*\n\nfactory.yaml 定义了一个软件工厂的根配置。其中包括：\n\n- 工厂详情：名称、描述，以及通过 Slack 或 Linear 等集成 @ 提及某个工厂时使用的别名。\n- 代码仓库：工厂中每个智能体都能访问的 GitHub 仓库。\n- 密钥、MCP 服务器和云服务商：可以绑定到智能体的凭据和工具。\n- 集成：与 Slack、Microsoft Teams、Linear 或 Jira 等消息工具和任务看板的开箱即用连接。\n我们用这些文件定义了公司所有的智能体，并按产品领域为不同团队建立了各自独立的工厂：\n\n- 工程工厂，负责管理 Warp Factories 自身背后的全栈代码库\n- 营销工厂，负责管理我们的营销网站和教育资源\n- 数据科学工厂，负责管理我们的分析流水线\n- 开发者体验（DevEx）工厂，负责管理 DevEx 团队的任务看板和社区互动自动化\n## 工厂蓝图\n\n配置参考\n\n在每个 factory.yaml 中，你还会找到工厂蓝图。它定义了智能体接手新任务时应遵循的工作阶段。\n\n蓝图由三个核心概念构成：\n\n- 阶段（Stages）：智能体在工厂某个工位上执行的工作，例如分诊、撰写规格说明、实现或代码审查。\n- 流转（Transitions）：根据智能体发现或产出的内容，决定从一个阶段进入下一阶段的自然语言规则。\n- 关卡（Gates）：工作暂停、等待人工提供输入或批准后才能继续的检查点。\n智能体可以运用自己的判断从一个阶段推进到下一个阶段，就像建筑工人按照建筑蓝图上列出的说明施工一样。\n\n与一组松散的技能和提示词相比，蓝图让你（以及你的智能体）能够以清晰、可视化的方式理解工作是如何完成的。我们在 Warp Factories 中内置了一个界面，把蓝图转化为状态图，以便观察工作在工厂中的流转，并查看每个阶段的提示词和关卡。\n\n![Warp Factories 中 Acme Engineering 的蓝图视图，以流程图展示 New task、Delivery、Triage、Plan、Implement、Review、Recap 和 End 等阶段。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_004.png)\n*图：Warp Factories 中 Acme Engineering 的蓝图视图，以流程图展示 New task、Delivery、Triage、Plan、Implement、Review、Recap 和 End 等阶段。*\n\n你可以在我们的工厂演示浏览器中点开一个示例蓝图四处看看，并在我们的文档中进一步了解工厂蓝图的格式。\n\n## 工人（workers/）\n\n配置参考\n\n![workers/implement/worker.md：description 为“Implements scoped changes.”，workerRole 为 implement，runner 为 linux-standard；随后是遵循贡献指南、在发起拉取请求前运行针对性测试的指令。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_005.png)\n*图：workers/implement/worker.md：description 为“Implements scoped changes.”，workerRole 为 implement，runner 为 linux-standard；随后是遵循贡献指南、在发起拉取请求前运行针对性测试的指令。*\n\n工人定义了在软件工厂中执行工作的智能体。每个工厂都以一个负责分派和协调任务的工头（Foreman）工人开始，此外还可以配备负责调研、合并就绪检查或 QA 测试等任务的可选专职工人。\n\n每个工人都在自己的沙箱中运行，拥有自己的上下文窗口（context window）和 AI 模型选择，并在工作过程中通过消息传递系统与工头协调。\n\n蓝图可以根据你偏好的委派策略，把不同阶段分配给不同的工人。在我们的默认配置中，我们使用：\n\n- 一个工头，负责接收任务并与开发者交流\n- 一个（名字起得很有创意的）任务工人（task-worker），负责完成大部分实现工作，从分诊、撰写规格说明到具体实现。\n- 一个专职调研员，使用轻量级模型调查任务范围，以节省成本。\n- 一个自动合并工人，在独立的上下文窗口中评估 PR 的风险，并决定该变更在合并前是否需要人工批准。\n我们是通过评测不同配置，看清在哪些情况下委派更划算、哪些情况下让单个智能体完成任务更好，才确定了这些工人。关于使用工厂基准测试进行评测，后文会详细介绍。\n\n## 自动化（automations/）\n\n配置参考\n\n![automations/sentry-fatal-errors/automation.md：一个筛选致命 Sentry 问题的 Webhook 触发器，并附有读取事件载荷、找出出错代码路径、若找到修复则发起拉取请求的指令。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_006.png)\n*图：automations/sentry-fatal-errors/automation.md：一个筛选致命 Sentry 问题的 Webhook 触发器，并附有读取事件载荷、找出出错代码路径、若找到修复则发起拉取请求的指令。*\n\n自动化定义了把智能体与外部世界连接起来的触发器。每个自动化都有自己的目录，触发器定义在 automation.md 中，并根据触发器类型附带相应的元数据：\n\n- GitHub：设置该自动化适用于哪些代码仓库的元数据。\n- 定时：定义一个 cron 调度字符串，指定智能体应在何时运行。\n- Webhook：设置经过验证的 Webhook 来源，以及载荷过滤器，确保只有你关心的事件才能启动一次运行。\n触发器触发时，自动化会把载荷和一段可选的指令提示词交给工头。在这个例子中，一条 Sentry 致命崩溃警报启动了一个用于调查该问题的自动化。这会为工头智能体启动一个新的沙箱，让它开始调查问题，按照工厂蓝图委派工作，并在找到修复方案时发起拉取请求。\n\n## Webhook（webhooks/）\n\n配置参考\n\n![webhooks/sentry-fatal.yaml：authMode 为 signature，signatureScheme 为 sentry，secretName 为 SENTRY_WEBHOOK_SECRET，deliveryIdHeader 为 Sentry-Hook-Resource，enabled 为 true。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_007.png)\n*图：webhooks/sentry-fatal.yaml：authMode 为 signature，signatureScheme 为 sentry，secretName 为 SENTRY_WEBHOOK_SECRET，deliveryIdHeader 为 Sentry-Hook-Resource，enabled 为 true。*\n\nWebhook 用于注册第三方事件源，你可以把它连接到自动化触发器。这个示例注册了一个 Sentry Webhook，用托管密钥校验每一个传入请求；它可以绑定到某个自动化，让工厂智能体调查这些问题。\n\n## 运行器（runners/）\n\n配置参考\n\n![runners/linux-standard.yaml：instanceShape 为 vcpus 4、memoryGb 8；platform 为 os linux、arch x86_64；linux 下 dockerImage 为 node:22-bookworm。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_008.png)\n*图：runners/linux-standard.yaml：instanceShape 为 vcpus 4、memoryGb 8；platform 为 os linux、arch x86_64；linux 下 dockerImage 为 node:22-bookworm。*\n\n运行器配置：操作系统、虚拟机规格和 Docker 镜像\n\n运行器定义了沙箱所在的位置：操作系统、虚拟机规格，以及决定环境中安装哪些内容的 Docker 镜像。\n\n在 Warp Factories 中，每个工人智能体都在自己的云环境（Docker、k8s 或直接运行）中运行，因此智能体之间相互隔离，密钥和 MCP 服务器的访问权限也彼此分开。\n\n你可以让所有智能体都运行在默认的 Linux 环境中，也可以为每个智能体配置各自的运行器以处理专门任务。例如，我们的移动应用开发团队把工作分开：工头智能体运行在 Linux 上，负责一般性交流和调查；任务工人则运行在一台 macOS 机器上，负责实现和测试。\n\n## 技能（skills/）\n\n配置参考\n\n![skills/crash-investigation/SKILL.md：name 为 crash-investigation，description 为“Investigate crash alerts.”；随后是三个步骤：确定服务和出错的栈帧，检查涉及该栈帧的提交，报告可能的原因和下一步。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_009.png)\n*图：skills/crash-investigation/SKILL.md：name 为 crash-investigation，description 为“Investigate crash alerts.”；随后是三个步骤：确定服务和出错的栈帧，检查涉及该栈帧的提交，报告可能的原因和下一步。*\n\n技能的用法和你预想的一样，遵循其他智能体运行框架（agent harnesses）通用的技能约定。这些技能可以放在工厂配置本身之中，也可以放在你于 factory.yaml 中指定的代码仓库里，供智能体发现。你还可以把 skills/ 目录嵌套在 workers/ 配置中，从而把技能限定给特定的工人。\n\n## 评分器（scorers/）\n\n配置参考\n\n![scorers/code-quality/scorer.md：name 为“Implementation code quality”，stages 为 [implement]，labels 为 pass（score 1）和 revise（score 0），passingScore 为 1，samplingRate 为 50，并附有指令“Check that the diff is focused and tested.”](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_010.png)\n*图：scorers/code-quality/scorer.md：name 为“Implementation code quality”，stages 为 [implement]，labels 为 pass（score 1）和 revise（score 0），passingScore 为 1，samplingRate 为 50，并附有指令“Check that the diff is focused and tested.”*\n\n工厂配置完成后，就该进入第二部分：度量与改进。\n\n以下是团队在搭建软件工厂后常向我们提出的一些问题：\n\n- 工厂产出的代码质量高吗？\n- 智能体工作的效率如何？这对成本有什么影响？\n- 还有，为什么智能体会写这么多不必要的测试？\n你可以让工程师审查每一段对话来评估这些问题，但当智能体每周开始完成数百甚至数千个任务时，这并不总是可行的。\n\n理想情况下，智能体应该审查自己的对话，诊断问题，并对工厂配置提出改进建议。这正是评分器（scorers）的用途。\n\n评分器是一种评测智能体，它使用你定义的评判标准来给智能体对话的质量打分。一段对话结束后，评分器会同时审查对话记录和代码产出，并给出分数。关于这种方法的更多内容，见《Using LLM-as-a-judge scoring to measure your software factory》。\n\n> **原文金句：** A scorer is an eval agent that uses judging criteria you define to grade the quality of agent conversations. When a conversation finishes, a scorer will review both the transcript and the code output to assign a score. More on this approach in Using LLM-as-a-judge scoring to measure your software factory.\n\n在评分器定义文件中：\n\n- Labels 设定可能的判定结果，每个结果对应一个 0 到 1 之间的分数。\n- passingScore 设定通过与不通过之间的分数线。\n- samplingRate 设定接受评分的对话比例。“100”表示所有对话都会被评分，数值更低时则采用随机抽样。\n每个评分器评估智能体质量的不同方面。以下是你可能会定义的一些评分器示例：\n\n- 代码质量评分器：对照团队的技能和偏好审查代码产出，看智能体是否遵循最佳实践。这可以包括测试质量、抽象的使用，或是否遵循设计系统。\n- 效率评分器：扫描一段对话中的工具调用，衡量智能体达成目标的效率。例如，智能体是在原地打转或反复怀疑自己的产出，还是直接解决问题。它可能发现智能体把工具调用浪费在了解环境上（这时一个技能会有帮助），或者浪费在安装开始工作前缺失的依赖上（这时更新运行器配置能为智能体节省一些时间）。\n### 自我改进\n\n评分器还有一个值得注意的标志：自我改进（self improvement）。启用后，一个独立的智能体会按照你选择的周期运行，比如每 24 小时一次，审查这些已评分的运行，寻找改进机会。它会收集该时间窗口内评分未通过的运行，找出问题所在，并对你的技能和智能体配置提出修改建议，尝试防止这些失败再次发生。\n\n这个智能体可以审查完整的工厂配置，提出节省 token、提高代码质量或降低延迟的修改，并以拉取请求的形式提交给团队审查。\n\n## 基准测试（benchmarks/）\n\n配置参考\n\n![benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml：包含 title、prompt、successCriteria，以及固定的 startingRepoRef；该任务是为 Markdown 编辑器的代码块语言选择器添加 TOML 支持。](https://slowcorpus.com/images/20270101-ai-open-factory-spec-the-open-forma-86c09c/fig_011.png)\n*图：benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml：包含 title、prompt、successCriteria，以及固定的 startingRepoRef；该任务是为 Markdown 编辑器的代码块语言选择器添加 TOML 支持。*\n\n基准测试通过针对不同的工厂配置回放过去的工厂任务，帮助你为软件工厂构建评测套件。\n\n可以把基准测试看作针对工厂配置的科学实验：只改变一个变量，其他一切保持不变。你可以用它比较不同的模型选择在成本和正确性上的表现，或者比较不同的工厂蓝图，看新增的阶段如何影响产出质量。在我们关于构建软件工厂的交互式课程中，这两种情况都有涉及。\n\n基准测试由一个 suite.yaml 和一组根据以往智能体运行生成的 tasks/ 定义。每个任务包括：\n\n- 一个固定的代码仓库提交，智能体开始任务前会在其环境中检出该提交。\n- 一段经过改写的提示词，包含任务的细节，使工人能够一次性完成任务。未来，我们会在 Warp Factories 中加入对模拟回复（mock responses）的支持，以模拟多轮对话。\n- 供 LLM 评审（LLM-as-a-judge）为每次运行的结果打分的成功标准。其中包括代码变更，以及期望智能体运行的一组检查。\n你可以自己编写这些任务；如果你使用的是 Warp Factories，我们会根据以往的工厂对话为你生成这些任务。\n\n## 想把软件工厂配置为代码吗？\n\n如果你想把自己的智能体配置为代码，Warp Factories 是最简单的起点。我们会为你准备我们针对编码任务推荐的默认配置，以及用于查看蓝图、审查评测结果和与智能体对话的交互式仪表盘。如果你想把这一格式适配到自己的工具链中，可以让你的智能体去阅读开放工厂规范，然后开始构建。\n\n在这里开始使用 Warp Factories\n\n---\n\n## 核心术语与高价值英文表达速查\n\n- **software factory（软件工厂）**：由多个智能体、工作流、触发器和评测环节组成、持续完成软件研发任务的系统。\n- **Open Factory Spec（开放工厂规范）**：用结构化 Markdown 和 YAML 定义软件工厂的开放文件格式，以 MIT 许可证开源。\n- **Factory Blueprint（工厂蓝图）**：定义智能体处理新任务时应遵循的工作阶段、阶段间流转规则和人工审批关卡。\n- **worker（工人）**：在软件工厂中执行工作的智能体，例如负责分派的工头和负责实现的任务工人。\n- **scorer（评分器）**：按预设评判标准给智能体对话和代码产出打分的评测智能体。\n- **benchmark（基准测试）**：回放过去的工厂任务，在其他条件不变时比较不同工厂配置的评测套件。\n\n---\n\n## 原文出处与版权声明\n\n- **原文标题**：Open Factory Spec: The open format for defining software factories as code\n- **原作者**：Ben Holmes (@BHolmesDev)\n- **来源平台**：X Article (via X) ｜ **发布时间**：2026-12-31\n- **原文直达链接**：https://x.com/BHolmesDev/status/2138680056377401591\n- **声明**：本文为个人学习与双语精读笔记编译整理，观点与版权归原作者所有，强烈推荐点击原文链接支持作者。\n"}</script>
+    </main>
+
+    <footer class="site-footer row mono">
+      <span>Andy Sun · SlowCorpus</span>
+      <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to top ↑</button>
+    </footer>
+  </div>
+
+  <dialog id="ingestDialog" aria-labelledby="ingestDialogTitle">
+    <div class="row">
+      <h2 id="ingestDialogTitle">Ingest Overseas Essay</h2>
+      <button id="btnCloseIngest" type="button">Close ×</button>
+    </div>
+    <p class="mono">Local live station · fetch, translate, compile dual Typst PDFs &amp; queue rM2 sync.</p>
+    <form id="ingestForm" class="form-stack">
+      <label class="form-field">
+        <small>Canonical URL</small>
+        <input id="ingestUrl" type="url" required placeholder="https://...">
+      </label>
+      <label class="form-field">
+        <small>Research Track</small>
+        <select id="ingestTrack" class="field-select">
+          <option value="ai">AI &amp; Systems</option>
+          <option value="cogsci">Cognition &amp; Interfaces</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <small>Curator Note (Optional)</small>
+        <input id="ingestWhy" type="text" placeholder="入选理由或精读聚焦点…">
+      </label>
+      <div class="row" style="justify-content: flex-start; margin-top: 8px;">
+        <button id="btnSubmitIngest" class="action-btn" type="submit">Ingest &amp; Build</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden></div>
+  <script defer src="../../app.js?v=1798767246"></script>
+</body>
+</html>

@@ -2,15 +2,93 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2026-12-31T09:12:24+08:00",
+  "generated_at": "2027-01-01T09:34:06+08:00",
   "stats": {
-    "total": 20,
-    "ai": 10,
-    "cogsci": 10,
+    "total": 22,
+    "ai": 11,
+    "cogsci": 11,
     "rm2_synced": 0,
-    "rm2_pending": 20
+    "rm2_pending": 22
   },
   "articles": [
+    {
+      "article_id": "20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a",
+      "edition_date": "2027-01-01",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
+      "title_orig": "Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one",
+      "title_zh": "应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器",
+      "source_platform": "X Article (via X)",
+      "author_name": "Karina Q",
+      "author_handle": "@karinadoteth",
+      "original_url": "https://x.com/karinadoteth/status/2138555823014199441",
+      "canonical_url": "https://x.com/karinadoteth/status/2138555823014199441",
+      "published_at": "2026-12-31",
+      "source_lang": "en",
+      "word_count": 2704,
+      "reading_minutes": 12,
+      "fig_count": 1,
+      "meta_line": "2,704 words · 12 min · 1 Figure · EN ↔ ZH",
+      "search_blob": "Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one 应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器 Karina Q X Article (via X) 24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。 Cognition & Interfaces",
+      "engagement": {
+        "likes": 85,
+        "bookmarks": 206,
+        "reposts": 3
+      },
+      "why_selected_zh": "24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。",
+      "tldr_zh": [
+        "善用 AI 的关键不在工具技巧，而在理解自己的认知方式，并设计一个与之互补的人机协同认知系统。",
+        "当获取解释和生成实现变得廉价，领域专长更适合作为探索的起点；学习速度越来越取决于反馈回路的质量，而反馈必须落在 AI 之外的现实证据上。",
+        "元认知告诉你思维如何运作，系统设计则让认知得以扩展：把上下文外置、只把需要判断的决策交给人，并用验证流程约束模型的幻觉。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a-a4.pdf",
+      "detail_url": "./data/articles/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a.json",
+      "reader_url": "./corpus/20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a/"
+    },
+    {
+      "article_id": "20270101-ai-open-factory-spec-the-open-forma-86c09c",
+      "edition_date": "2027-01-01",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "track_editorial": "AI & Systems",
+      "title_orig": "Open Factory Spec: The open format for defining software factories as code",
+      "title_zh": "开放工厂规范：用代码定义软件工厂的开放格式",
+      "source_platform": "X Article (via X)",
+      "author_name": "Ben Holmes",
+      "author_handle": "@BHolmesDev",
+      "original_url": "https://x.com/BHolmesDev/status/2138680056377401591",
+      "canonical_url": "https://x.com/BHolmesDev/status/2138680056377401591",
+      "published_at": "2026-12-31",
+      "source_lang": "en",
+      "word_count": 2048,
+      "reading_minutes": 9,
+      "fig_count": 11,
+      "meta_line": "2,048 words · 9 min · 11 Figures · EN ↔ ZH",
+      "search_blob": "Open Factory Spec: The open format for defining software factories as code 开放工厂规范：用代码定义软件工厂的开放格式 Ben Holmes X Article (via X) 24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。 AI & Systems",
+      "engagement": {
+        "likes": 622,
+        "bookmarks": 1204,
+        "reposts": 44
+      },
+      "why_selected_zh": "24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。",
+      "tldr_zh": [
+        "把智能体流水线写成纳入版本控制的 Markdown 与 YAML，人和智能体都能通过 PR 修改、回滚和试验不同配置。",
+        "工厂由 factory.yaml、蓝图、工人、自动化、Webhook、运行器、技能、评分器和基准测试组成，各自承担编排、执行、治理与度量。",
+        "评分器用 LLM 评审对话质量，自我改进智能体据此提出配置修改；基准测试则回放历史任务，比较不同工厂配置的成本与正确性。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20270101-ai-open-factory-spec-the-open-forma-86c09c-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20270101-ai-open-factory-spec-the-open-forma-86c09c-a4.pdf",
+      "detail_url": "./data/articles/20270101-ai-open-factory-spec-the-open-forma-86c09c.json",
+      "reader_url": "./corpus/20270101-ai-open-factory-spec-the-open-forma-86c09c/"
+    },
     {
       "article_id": "20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e",
       "edition_date": "2026-12-31",
@@ -785,6 +863,78 @@
     }
   ],
   "runner_ups": [
+    {
+      "edition_date": "2027-01-01",
+      "track": "ai",
+      "title": "Storing Memories Isn't Enough: Implementing DeepMind's MemOrch for Any Coding Agent",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sergii Makarevych",
+      "author_handle": "@sermakarevich",
+      "original_url": "https://x.com/sermakarevich/status/2138576323664859315",
+      "canonical_url": "https://x.com/sermakarevich/status/2138576323664859315",
+      "published_at": "2026-12-31",
+      "reason_short_zh": "约 1,200 词，254 个书签，讲解如何把 MemOrch 记忆治理接入编码智能体；工程细节扎实，但篇幅刚过千词，书签也低于胜出篇。",
+      "engagement": {
+        "likes": 138,
+        "bookmarks": 254,
+        "reposts": 15
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2027-01-01",
+      "track": "ai",
+      "title": "WTH is happening in robotics?",
+      "source_platform": "X Article (via X)",
+      "author_name": "Welton Wang",
+      "author_handle": "@wltnwang",
+      "original_url": "https://x.com/wltnwang/status/2138685378337124854",
+      "canonical_url": "https://x.com/wltnwang/status/2138685378337124854",
+      "published_at": "2026-12-31",
+      "reason_short_zh": "约 2,100 词，220 个书签，从任务时间跨度与熵的角度讨论机器人能力如何扩展；思想性强，但偏机器人趋势判断，不如胜出篇贴近软件工程与智能体架构实操。",
+      "engagement": {
+        "likes": 175,
+        "bookmarks": 220,
+        "reposts": 8
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2027-01-01",
+      "track": "cogsci",
+      "title": "You Are So Early.",
+      "source_platform": "X Article (via X)",
+      "author_name": "Jen Zhu",
+      "author_handle": "@jenzhuscott",
+      "original_url": "https://x.com/jenzhuscott/status/2138655107059167400",
+      "canonical_url": "https://x.com/jenzhuscott/status/2138655107059167400",
+      "published_at": "2026-12-31",
+      "reason_short_zh": "约 1,900 词，180 个书签，写给年轻一代的新年信，讨论在 AI 时代如何保持希望与行动；真诚但偏励志随笔，对学习与认知机制的拆解不及胜出篇。",
+      "engagement": {
+        "likes": 249,
+        "bookmarks": 180,
+        "reposts": 33
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2027-01-01",
+      "track": "cogsci",
+      "title": "We are all hallucinating (the future)",
+      "source_platform": "X Article (via X)",
+      "author_name": "Linda Xue",
+      "author_handle": "@lindaxue",
+      "original_url": "https://x.com/lindaxue/status/2138699447068680646",
+      "canonical_url": "https://x.com/lindaxue/status/2138699447068680646",
+      "published_at": "2026-12-31",
+      "reason_short_zh": "约 1,500 词，从 Ganzfeld 效应谈到人类创造力与想象未来，认知科学色彩最浓，但只有 27 个书签，口碑不及胜出篇。",
+      "engagement": {
+        "likes": 43,
+        "bookmarks": 27,
+        "reposts": 2
+      },
+      "ingested_article_id": null
+    },
     {
       "edition_date": "2026-12-31",
       "track": "cogsci",
