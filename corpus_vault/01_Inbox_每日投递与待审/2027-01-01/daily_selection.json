@@ -1,0 +1,1614 @@
+{
+  "edition_date": "2027-01-01",
+  "winners": [
+    {
+      "track": "ai",
+      "title_orig": "Open Factory Spec: The open format for defining software factories as code",
+      "title_zh": "开放工厂规范：用代码定义软件工厂的开放格式",
+      "source_platform": "X Article (via X)",
+      "author_name": "Ben Holmes",
+      "author_handle": "@BHolmesDev",
+      "original_url": "https://x.com/BHolmesDev/status/2138680056377401591",
+      "canonical_url": "https://x.com/BHolmesDev/status/2138680056377401591",
+      "published_at": "2026-12-31",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 622,
+        "bookmarks": 1204,
+        "reposts": 44
+      },
+      "why_selected_zh": "24 小时内书签最高的 AI 长文，约 2,000 词，1,204 书签对 622 赞。把软件工厂的阶段、工人、触发器、评分器与基准测试讲成可版本控制的配置，贴合智能体架构与评测实战。",
+      "tldr_zh": [
+        "把智能体流水线写成纳入版本控制的 Markdown 与 YAML，人和智能体都能通过 PR 修改、回滚和试验不同配置。",
+        "工厂由 factory.yaml、蓝图、工人、自动化、Webhook、运行器、技能、评分器和基准测试组成，各自承担编排、执行、治理与度量。",
+        "评分器用 LLM 评审对话质量，自我改进智能体据此提出配置修改；基准测试则回放历史任务，比较不同工厂配置的成本与正确性。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "software factory",
+          "term_zh": "软件工厂",
+          "explanation_zh": "由多个智能体、工作流、触发器和评测环节组成、持续完成软件研发任务的系统。",
+          "example_orig": "Why put your software factory in code?"
+        },
+        {
+          "term_orig": "Open Factory Spec",
+          "term_zh": "开放工厂规范",
+          "explanation_zh": "用结构化 Markdown 和 YAML 定义软件工厂的开放文件格式，以 MIT 许可证开源。",
+          "example_orig": "The Open Factory Spec is a format for defining a software factory as structured Markdown and YAML files."
+        },
+        {
+          "term_orig": "Factory Blueprint",
+          "term_zh": "工厂蓝图",
+          "explanation_zh": "定义智能体处理新任务时应遵循的工作阶段、阶段间流转规则和人工审批关卡。",
+          "example_orig": "Within each factory.yaml, you’ll also find the Factory Blueprint."
+        },
+        {
+          "term_orig": "worker",
+          "term_zh": "工人",
+          "explanation_zh": "在软件工厂中执行工作的智能体，例如负责分派的工头和负责实现的任务工人。",
+          "example_orig": "Workers define the agents that perform work in a software factory."
+        },
+        {
+          "term_orig": "scorer",
+          "term_zh": "评分器",
+          "explanation_zh": "按预设评判标准给智能体对话和代码产出打分的评测智能体。",
+          "example_orig": "A scorer is an eval agent that uses judging criteria you define to grade the quality of agent conversations."
+        },
+        {
+          "term_orig": "benchmark",
+          "term_zh": "基准测试",
+          "explanation_zh": "回放过去的工厂任务，在其他条件不变时比较不同工厂配置的评测套件。",
+          "example_orig": "Benchmarks help you build eval suites for your software factory by replaying past factory tasks against different factory configurations."
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "All the coding agents at Warp run out of this one configuration file:",
+          "zh": "Warp 的所有编码智能体（coding agents）都由这一个配置文件驱动："
+        },
+        {
+          "id": "i002",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4UTNyXAAA8if4.png",
+          "orig": "Screenshot of factory.yaml in the factory file browser, listing workers, automations, runners, skills, webhooks, scorers, and benchmarks.",
+          "zh": "工厂文件浏览器中的 factory.yaml 截图，左侧列出 workers、automations、runners、skills、webhooks、scorers 和 benchmarks。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "It’s kind of like… Terraform for agents.",
+          "zh": "它有点像……面向智能体的 Terraform。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "It started as a place to save some configuration for cloud runners, like Docker container information and repositories to clone. Since then, just about everything our agents do is configured as code:",
+          "zh": "起初，它只是用来保存云端运行器（cloud runners）的一些配置，比如 Docker 容器信息和要克隆的代码仓库。从那以后，我们的智能体所做的几乎所有事情都以代码形式配置："
+        },
+        {
+          "id": "l005",
+          "type": "list_item",
+          "orig": "Automations and triggers that kick off coding agents in the cloud",
+          "zh": "在云端启动编码智能体的自动化与触发器"
+        },
+        {
+          "id": "l006",
+          "type": "list_item",
+          "orig": "All stages of work our agents should follow, from research and spec writing to code review and QA",
+          "zh": "智能体应遵循的全部工作阶段，从调研、撰写规格说明到代码审查和 QA"
+        },
+        {
+          "id": "l007",
+          "type": "list_item",
+          "orig": "Eval suites that measure agent performance, and self-improvement agents that turn findings into fixes",
+          "zh": "衡量智能体表现的评测套件（eval suites），以及把发现的问题转化为修复的自我改进智能体"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "For agent accessibility and version control, it’s a really powerful pattern. And now we’re making this setup available for any team to deploy and run themselves with Warp Factories and the Open Factory Spec.",
+          "zh": "无论是为了让智能体能够读取和操作这些配置，还是为了版本控制，这都是一种非常强大的模式。现在，我们通过 Warp Factories 和开放工厂规范（Open Factory Spec），让任何团队都能自行部署和运行这套配置。"
+        },
+        {
+          "id": "h009",
+          "type": "heading",
+          "level": 2,
+          "orig": "Why put your software factory in code?",
+          "zh": "为什么要把软件工厂写进代码？"
+        },
+        {
+          "id": "p010",
+          "type": "paragraph",
+          "orig": "Both humans and agents should be able to modify any part of the agent pipeline: stages of work, automations, multi-agent model selections, security access, etc.",
+          "zh": "人和智能体都应该能够修改智能体流水线（agent pipeline）的任何部分：工作阶段、自动化、多智能体的模型选择、安全访问权限等等。"
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "Ideally, that pipeline is checked into version control as configuration files, using pull requests to propose and review changes. This gives you a version history for rollbacks, and footholds for agents to tweak their own setup as your project’s needs evolve.",
+          "zh": "理想情况下，这条流水线以配置文件的形式纳入版本控制，并通过拉取请求（pull requests）来提出和审查变更。这样你就有了可用于回滚的版本历史，也为智能体随着项目需求的演进而调整自身配置提供了着力点。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "What’s more, configuring agents as code lets you experiment with new setups to see how they compare. We’ve trialed new versions of our factory workflow (which we call Factory Blueprints) by comparing different code review methods, adding a research subagent, and implementing an auto-merge agent that can assess risk before merging its own work.",
+          "zh": "此外，把智能体配置为代码，还能让你试验新的配置并比较它们的效果。我们曾试验过工厂工作流（我们称之为工厂蓝图，Factory Blueprints）的新版本：比较不同的代码审查方法，加入一个调研子智能体（research subagent），以及实现一个能在合并自己的工作之前评估风险的自动合并智能体。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "You should also be able to test these ideas before deploying them using evals. Using Factory Benchmarks, you can build eval suites that replay pull requests and conversations written by factory agents, and compare different factory configurations to see how they affect performance. This is how our team found the right setup for agentic code review, for instance, which we’ve made optional based on the cost and quality tradeoffs we saw.",
+          "zh": "你还应该能够在部署之前用评测（evals）检验这些想法。借助工厂基准测试（Factory Benchmarks），你可以构建评测套件，回放由工厂智能体编写的拉取请求和对话，并比较不同的工厂配置，看它们如何影响表现。例如，我们团队正是这样找到了智能体代码审查的合适配置；根据我们观察到的成本与质量权衡，我们把这项审查设为了可选。"
+        },
+        {
+          "id": "h014",
+          "type": "heading",
+          "level": 2,
+          "orig": "What is the Open Factory Spec?",
+          "zh": "什么是开放工厂规范？"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "The Open Factory Spec is a format for defining a software factory as structured Markdown and YAML files. It’s the core format used by Warp Factories, and it’s open source under the MIT License for other tools to adopt.",
+          "zh": "开放工厂规范是一种用结构化的 Markdown 和 YAML 文件来定义软件工厂的格式。它是 Warp Factories 使用的核心格式，并以 MIT 许可证开源，供其他工具采用。"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "At a technical level, the format defines a coordinated system of agents, workflows, triggers, execution environments, governance controls, and evaluation loops. Here is the file structure at a high level:",
+          "zh": "从技术层面看，这一格式定义了一个由智能体、工作流、触发器、执行环境、治理控制（governance controls）和评估循环协同组成的系统。下面是其文件结构的概览："
+        },
+        {
+          "id": "i017",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4WeItWgAEZlcs.jpg",
+          "orig": "Overview table: factory.yaml — root settings and workflow; workers/ — roles and instructions; stages/ — workflow prompts; automations/ + webhooks/ — triggers and event sources; runners/ + skills/ — environments and playbooks; scorers/ + benchmarks/ — live scoring and comparisons.",
+          "zh": "概览表：factory.yaml——根设置与工作流；workers/——角色与指令；stages/——工作流提示词；automations/ + webhooks/——触发器与事件源；runners/ + skills/——环境与操作手册；scorers/ + benchmarks/——实时评分与比较。"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "Let’s walk through the components of the factory configuration. You can follow along with our interactive factory demo.",
+          "zh": "下面我们逐一介绍工厂配置的各个组成部分。你可以对照我们的交互式工厂演示一起看。"
+        },
+        {
+          "id": "h019",
+          "type": "heading",
+          "level": 2,
+          "orig": "The factory definition (factory.yaml)",
+          "zh": "工厂定义（factory.yaml）"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i021",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4UKwMWoAAd07T.png",
+          "orig": "Example factory.yaml defining schemaVersion, name, codeForges, repositories, workerDefaults, and a blueprint with triage and implement stages.",
+          "zh": "factory.yaml 示例：定义了 schemaVersion、name、codeForges、repositories、workerDefaults，以及包含 triage 和 implement 阶段的蓝图。"
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "The factory.yaml defines the root of a software factory. This includes:",
+          "zh": "factory.yaml 定义了一个软件工厂的根配置。其中包括："
+        },
+        {
+          "id": "l023",
+          "type": "list_item",
+          "orig": "Factory details: its name, description, and an alias you use to @-mention a factory using integrations like Slack or Linear.",
+          "zh": "工厂详情：名称、描述，以及通过 Slack 或 Linear 等集成 @ 提及某个工厂时使用的别名。"
+        },
+        {
+          "id": "l024",
+          "type": "list_item",
+          "orig": "Repositories: the GitHub repos every agent in the factory can access.",
+          "zh": "代码仓库：工厂中每个智能体都能访问的 GitHub 仓库。"
+        },
+        {
+          "id": "l025",
+          "type": "list_item",
+          "orig": "Secrets, MCP servers, and cloud providers: credentials and tools that can be bound to agents.",
+          "zh": "密钥、MCP 服务器和云服务商：可以绑定到智能体的凭据和工具。"
+        },
+        {
+          "id": "l026",
+          "type": "list_item",
+          "orig": "Integrations: turnkey connections to messaging tools and task boards such as Slack, Microsoft Teams, Linear, or Jira.",
+          "zh": "集成：与 Slack、Microsoft Teams、Linear 或 Jira 等消息工具和任务看板的开箱即用连接。"
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "We’ve defined all of our company’s agents using these files, creating separate factories across teams based on product surface:",
+          "zh": "我们用这些文件定义了公司所有的智能体，并按产品领域为不同团队建立了各自独立的工厂："
+        },
+        {
+          "id": "l028",
+          "type": "list_item",
+          "orig": "Engineering Factory to manage the full stack codebase behind Warp Factories itself",
+          "zh": "工程工厂，负责管理 Warp Factories 自身背后的全栈代码库"
+        },
+        {
+          "id": "l029",
+          "type": "list_item",
+          "orig": "Marketing Factory to manage our marketing sites and educational resources",
+          "zh": "营销工厂，负责管理我们的营销网站和教育资源"
+        },
+        {
+          "id": "l030",
+          "type": "list_item",
+          "orig": "Data Science Factory to manage our analytics pipelines",
+          "zh": "数据科学工厂，负责管理我们的分析流水线"
+        },
+        {
+          "id": "l031",
+          "type": "list_item",
+          "orig": "DevEx Factory to manage the task board and community engagement automations for the DevEx team",
+          "zh": "开发者体验（DevEx）工厂，负责管理 DevEx 团队的任务看板和社区互动自动化"
+        },
+        {
+          "id": "h032",
+          "type": "heading",
+          "level": 2,
+          "orig": "The factory blueprint",
+          "zh": "工厂蓝图"
+        },
+        {
+          "id": "p033",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "p034",
+          "type": "paragraph",
+          "orig": "Within each factory.yaml, you’ll also find the Factory Blueprint. This defines the stages of work your agents should follow when taking on new tasks.",
+          "zh": "在每个 factory.yaml 中，你还会找到工厂蓝图。它定义了智能体接手新任务时应遵循的工作阶段。"
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "A blueprint is built from three core concepts:",
+          "zh": "蓝图由三个核心概念构成："
+        },
+        {
+          "id": "l036",
+          "type": "list_item",
+          "orig": "Stages: The work an agent performs at a station in the factory, such as triage, spec writing, implementation, or code review.",
+          "zh": "阶段（Stages）：智能体在工厂某个工位上执行的工作，例如分诊、撰写规格说明、实现或代码审查。"
+        },
+        {
+          "id": "l037",
+          "type": "list_item",
+          "orig": "Transitions: The natural-language rules for moving from one stage to the next based on what the agent found or produced.",
+          "zh": "流转（Transitions）：根据智能体发现或产出的内容，决定从一个阶段进入下一阶段的自然语言规则。"
+        },
+        {
+          "id": "l038",
+          "type": "list_item",
+          "orig": "Gates: Checkpoints where work pauses for input or approval from a human before continuing.",
+          "zh": "关卡（Gates）：工作暂停、等待人工提供输入或批准后才能继续的检查点。"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "Agents are free to navigate from one stage to the next using their own judgment, like a construction worker following the instructions laid out in an architectural blueprint.",
+          "zh": "智能体可以运用自己的判断从一个阶段推进到下一个阶段，就像建筑工人按照建筑蓝图上列出的说明施工一样。"
+        },
+        {
+          "id": "p040",
+          "type": "paragraph",
+          "orig": "Compared to a loose set of skills and prompts, blueprints let you (and your agents) understand how work gets done in a clear and visual way. We’ve built a UI into Warp Factories to turn blueprints into state diagrams to watch work flow through the factory and inspect the prompts and gates at each stage.",
+          "zh": "与一组松散的技能和提示词相比，蓝图让你（以及你的智能体）能够以清晰、可视化的方式理解工作是如何完成的。我们在 Warp Factories 中内置了一个界面，把蓝图转化为状态图，以便观察工作在工厂中的流转，并查看每个阶段的提示词和关卡。"
+        },
+        {
+          "id": "i041",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4UiBSW0AAWGr_.jpg",
+          "orig": "Warp Factories blueprint view for Acme Engineering, showing stages such as New task, Delivery, Triage, Plan, Implement, Review, Recap, and End as a flow diagram.",
+          "zh": "Warp Factories 中 Acme Engineering 的蓝图视图，以流程图展示 New task、Delivery、Triage、Plan、Implement、Review、Recap 和 End 等阶段。"
+        },
+        {
+          "id": "p042",
+          "type": "paragraph",
+          "orig": "You can click around an example blueprint on our factory demo explorer, and learn more about the Factory Blueprints format in our docs.",
+          "zh": "你可以在我们的工厂演示浏览器中点开一个示例蓝图四处看看，并在我们的文档中进一步了解工厂蓝图的格式。"
+        },
+        {
+          "id": "h043",
+          "type": "heading",
+          "level": 2,
+          "orig": "Workers (workers/)",
+          "zh": "工人（workers/）"
+        },
+        {
+          "id": "p044",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i045",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4U5R4XoAAMIxC.png",
+          "orig": "workers/implement/worker.md: description “Implements scoped changes.”, workerRole implement, runner linux-standard, followed by instructions to follow the contribution guide and run focused tests before opening a pull request.",
+          "zh": "workers/implement/worker.md：description 为“Implements scoped changes.”，workerRole 为 implement，runner 为 linux-standard；随后是遵循贡献指南、在发起拉取请求前运行针对性测试的指令。"
+        },
+        {
+          "id": "p046",
+          "type": "paragraph",
+          "orig": "Workers define the agents that perform work in a software factory. Every factory starts with a Foreman worker that routes and coordinates tasks, alongside optional specialist workers for tasks like research, merge-readiness, or QA testing.",
+          "zh": "工人定义了在软件工厂中执行工作的智能体。每个工厂都以一个负责分派和协调任务的工头（Foreman）工人开始，此外还可以配备负责调研、合并就绪检查或 QA 测试等任务的可选专职工人。"
+        },
+        {
+          "id": "p047",
+          "type": "paragraph",
+          "orig": "Each worker runs in its own sandbox with its own context window and AI model selection, using a message-passing system to coordinate with the foreman as they work.",
+          "zh": "每个工人都在自己的沙箱中运行，拥有自己的上下文窗口（context window）和 AI 模型选择，并在工作过程中通过消息传递系统与工头协调。"
+        },
+        {
+          "id": "p048",
+          "type": "paragraph",
+          "orig": "Blueprints can assign stages to different workers depending on the delegation strategy you prefer. In our default configuration, we use:",
+          "zh": "蓝图可以根据你偏好的委派策略，把不同阶段分配给不同的工人。在我们的默认配置中，我们使用："
+        },
+        {
+          "id": "l049",
+          "type": "list_item",
+          "orig": "A foreman to accept tasks and chat with the developer",
+          "zh": "一个工头，负责接收任务并与开发者交流"
+        },
+        {
+          "id": "l050",
+          "type": "list_item",
+          "orig": "A (creatively named) task-worker to accomplish the bulk of implementation, from triage to spec writing to implementation.",
+          "zh": "一个（名字起得很有创意的）任务工人（task-worker），负责完成大部分实现工作，从分诊、撰写规格说明到具体实现。"
+        },
+        {
+          "id": "l051",
+          "type": "list_item",
+          "orig": "A specialized researcher to investigate the scope of a task using a lightweight model as a cost-saving measure.",
+          "zh": "一个专职调研员，使用轻量级模型调查任务范围，以节省成本。"
+        },
+        {
+          "id": "l052",
+          "type": "list_item",
+          "orig": "An auto-merge worker to assess the risk of a PR in a separate context window, and to decide whether the change needs human approval before merging.",
+          "zh": "一个自动合并工人，在独立的上下文窗口中评估 PR 的风险，并决定该变更在合并前是否需要人工批准。"
+        },
+        {
+          "id": "p053",
+          "type": "paragraph",
+          "orig": "We’ve landed on these workers by evaling different configurations to see where it pays to delegate vs. allowing a single agent to accomplish a task. More on evals using Factory Benchmarks later on.",
+          "zh": "我们是通过评测不同配置，看清在哪些情况下委派更划算、哪些情况下让单个智能体完成任务更好，才确定了这些工人。关于使用工厂基准测试进行评测，后文会详细介绍。"
+        },
+        {
+          "id": "h054",
+          "type": "heading",
+          "level": 2,
+          "orig": "Automations (automations/)",
+          "zh": "自动化（automations/）"
+        },
+        {
+          "id": "p055",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i056",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4U8V3WEAEAXgl.png",
+          "orig": "automations/sentry-fatal-errors/automation.md: a webhook trigger filtered to fatal Sentry issues, with instructions to read the event payload, find the failing code path, and open a pull request if a fix is found.",
+          "zh": "automations/sentry-fatal-errors/automation.md：一个筛选致命 Sentry 问题的 Webhook 触发器，并附有读取事件载荷、找出出错代码路径、若找到修复则发起拉取请求的指令。"
+        },
+        {
+          "id": "p057",
+          "type": "paragraph",
+          "orig": "Automations define the triggers that connect agents to the outside world. Each automation gets its own directory with the trigger defined in an automation.md with metadata according to the trigger type:",
+          "zh": "自动化定义了把智能体与外部世界连接起来的触发器。每个自动化都有自己的目录，触发器定义在 automation.md 中，并根据触发器类型附带相应的元数据："
+        },
+        {
+          "id": "l058",
+          "type": "list_item",
+          "orig": "GitHub: sets metadata for which repositories the automation applies to.",
+          "zh": "GitHub：设置该自动化适用于哪些代码仓库的元数据。"
+        },
+        {
+          "id": "l059",
+          "type": "list_item",
+          "orig": "Scheduled: defines a cron schedule string for when the agent should run.",
+          "zh": "定时：定义一个 cron 调度字符串，指定智能体应在何时运行。"
+        },
+        {
+          "id": "l060",
+          "type": "list_item",
+          "orig": "Webhook: sets verified webhook source, plus payload filters so only the events you care about can start a run.",
+          "zh": "Webhook：设置经过验证的 Webhook 来源，以及载荷过滤器，确保只有你关心的事件才能启动一次运行。"
+        },
+        {
+          "id": "p061",
+          "type": "paragraph",
+          "orig": "When the trigger fires, the automation passes the payload and an optional instruction prompt to the Foreman. In this example, a Sentry fatal-crash alert starts an automation to investigate that issue. This starts a new sandbox for the foreman agent to start investigating the issue, delegating work according to the Factory Blueprint and opening a pull request if it finds a fix.",
+          "zh": "触发器触发时，自动化会把载荷和一段可选的指令提示词交给工头。在这个例子中，一条 Sentry 致命崩溃警报启动了一个用于调查该问题的自动化。这会为工头智能体启动一个新的沙箱，让它开始调查问题，按照工厂蓝图委派工作，并在找到修复方案时发起拉取请求。"
+        },
+        {
+          "id": "h062",
+          "type": "heading",
+          "level": 2,
+          "orig": "Webhooks (webhooks/)",
+          "zh": "Webhook（webhooks/）"
+        },
+        {
+          "id": "p063",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i064",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4U_sgWgAAJcww.png",
+          "orig": "webhooks/sentry-fatal.yaml: authMode signature, signatureScheme sentry, secretName SENTRY_WEBHOOK_SECRET, deliveryIdHeader Sentry-Hook-Resource, enabled true.",
+          "zh": "webhooks/sentry-fatal.yaml：authMode 为 signature，signatureScheme 为 sentry，secretName 为 SENTRY_WEBHOOK_SECRET，deliveryIdHeader 为 Sentry-Hook-Resource，enabled 为 true。"
+        },
+        {
+          "id": "p065",
+          "type": "paragraph",
+          "orig": "Webhooks register third-party event sources you can connect to automation triggers. This example registers a Sentry webhook to check each incoming request against a managed secret, which can be bound to an automation for investigating those issues using factory agents.",
+          "zh": "Webhook 用于注册第三方事件源，你可以把它连接到自动化触发器。这个示例注册了一个 Sentry Webhook，用托管密钥校验每一个传入请求；它可以绑定到某个自动化，让工厂智能体调查这些问题。"
+        },
+        {
+          "id": "h066",
+          "type": "heading",
+          "level": 2,
+          "orig": "Runners (runners/)",
+          "zh": "运行器（runners/）"
+        },
+        {
+          "id": "p067",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i068",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4VC38WcAEuMIm.png",
+          "orig": "runners/linux-standard.yaml: instanceShape with vcpus 4 and memoryGb 8; platform os linux, arch x86_64; linux dockerImage node:22-bookworm.",
+          "zh": "runners/linux-standard.yaml：instanceShape 为 vcpus 4、memoryGb 8；platform 为 os linux、arch x86_64；linux 下 dockerImage 为 node:22-bookworm。"
+        },
+        {
+          "id": "p069",
+          "type": "paragraph",
+          "orig": "Runner configuration for the operating system, VM size, and Docker image",
+          "zh": "运行器配置：操作系统、虚拟机规格和 Docker 镜像"
+        },
+        {
+          "id": "p070",
+          "type": "paragraph",
+          "orig": "Runners define where that sandbox lives: the operating system, the VM size, and the Docker image to set what is installed in the environment.",
+          "zh": "运行器定义了沙箱所在的位置：操作系统、虚拟机规格，以及决定环境中安装哪些内容的 Docker 镜像。"
+        },
+        {
+          "id": "p071",
+          "type": "paragraph",
+          "orig": "In Warp Factories, every worker agent runs inside its own cloud environment (Docker, k8s, or direct), so agents are isolated from each other to separate secret and MCP server access.",
+          "zh": "在 Warp Factories 中，每个工人智能体都在自己的云环境（Docker、k8s 或直接运行）中运行，因此智能体之间相互隔离，密钥和 MCP 服务器的访问权限也彼此分开。"
+        },
+        {
+          "id": "p072",
+          "type": "paragraph",
+          "orig": "You can run all agents on the default Linux environment, or give each agent their own runner configuration for specialized tasks. For example, our mobile app development team splits work between a foreman agent running on Linux for general chat and investigation, and a task-worker running on a macOS box for implementation and testing.",
+          "zh": "你可以让所有智能体都运行在默认的 Linux 环境中，也可以为每个智能体配置各自的运行器以处理专门任务。例如，我们的移动应用开发团队把工作分开：工头智能体运行在 Linux 上，负责一般性交流和调查；任务工人则运行在一台 macOS 机器上，负责实现和测试。"
+        },
+        {
+          "id": "h073",
+          "type": "heading",
+          "level": 2,
+          "orig": "Skills (skills/)",
+          "zh": "技能（skills/）"
+        },
+        {
+          "id": "p074",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i075",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4VFPtXsAAxfIE.png",
+          "orig": "skills/crash-investigation/SKILL.md: name crash-investigation, description “Investigate crash alerts.”, followed by three steps: identify the service and failing frame, check the commits touching that frame, and report the likely cause and next step.",
+          "zh": "skills/crash-investigation/SKILL.md：name 为 crash-investigation，description 为“Investigate crash alerts.”；随后是三个步骤：确定服务和出错的栈帧，检查涉及该栈帧的提交，报告可能的原因和下一步。"
+        },
+        {
+          "id": "p076",
+          "type": "paragraph",
+          "orig": "Skills work as you might expect, following the skills convention that’s standard across other agent harnesses. These skills can live in the factory configuration itself or in repositories you’ve specified in the factory.yaml for agents to discover. You can also scope skills to specific workers by nesting the skills/ directory within a workers/ configuration.",
+          "zh": "技能的用法和你预想的一样，遵循其他智能体运行框架（agent harnesses）通用的技能约定。这些技能可以放在工厂配置本身之中，也可以放在你于 factory.yaml 中指定的代码仓库里，供智能体发现。你还可以把 skills/ 目录嵌套在 workers/ 配置中，从而把技能限定给特定的工人。"
+        },
+        {
+          "id": "h077",
+          "type": "heading",
+          "level": 2,
+          "orig": "Scorers (scorers/)",
+          "zh": "评分器（scorers/）"
+        },
+        {
+          "id": "p078",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i079",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4VIp_WEAALl2L.png",
+          "orig": "scorers/code-quality/scorer.md: name “Implementation code quality”, stages [implement], labels pass (score 1) and revise (score 0), passingScore 1, samplingRate 50, with the instruction “Check that the diff is focused and tested.”",
+          "zh": "scorers/code-quality/scorer.md：name 为“Implementation code quality”，stages 为 [implement]，labels 为 pass（score 1）和 revise（score 0），passingScore 为 1，samplingRate 为 50，并附有指令“Check that the diff is focused and tested.”"
+        },
+        {
+          "id": "p080",
+          "type": "paragraph",
+          "orig": "Once your factory is configured, it’s time for the second piece: measurement and improvement.",
+          "zh": "工厂配置完成后，就该进入第二部分：度量与改进。"
+        },
+        {
+          "id": "p081",
+          "type": "paragraph",
+          "orig": "These are some questions we hear from teams after setting up a software factory:",
+          "zh": "以下是团队在搭建软件工厂后常向我们提出的一些问题："
+        },
+        {
+          "id": "l082",
+          "type": "list_item",
+          "orig": "Is the factory outputting high quality code?",
+          "zh": "工厂产出的代码质量高吗？"
+        },
+        {
+          "id": "l083",
+          "type": "list_item",
+          "orig": "How efficient is the agent as it works, and how does that affect cost?",
+          "zh": "智能体工作的效率如何？这对成本有什么影响？"
+        },
+        {
+          "id": "l084",
+          "type": "list_item",
+          "orig": "And why is the agent writing so many unnecessary tests?",
+          "zh": "还有，为什么智能体会写这么多不必要的测试？"
+        },
+        {
+          "id": "p085",
+          "type": "paragraph",
+          "orig": "You could have an engineer review every conversation to assess this, but as agents start to accomplish hundreds or even thousands of tasks a week, this isn’t always feasible.",
+          "zh": "你可以让工程师审查每一段对话来评估这些问题，但当智能体每周开始完成数百甚至数千个任务时，这并不总是可行的。"
+        },
+        {
+          "id": "p086",
+          "type": "paragraph",
+          "orig": "Ideally, agents should be reviewing their own conversations to diagnose problems and suggest improvements to the factory configuration. That's what scorers are for.",
+          "zh": "理想情况下，智能体应该审查自己的对话，诊断问题，并对工厂配置提出改进建议。这正是评分器（scorers）的用途。"
+        },
+        {
+          "id": "p087",
+          "type": "paragraph",
+          "orig": "A scorer is an eval agent that uses judging criteria you define to grade the quality of agent conversations. When a conversation finishes, a scorer will review both the transcript and the code output to assign a score. More on this approach in Using LLM-as-a-judge scoring to measure your software factory.",
+          "zh": "评分器是一种评测智能体，它使用你定义的评判标准来给智能体对话的质量打分。一段对话结束后，评分器会同时审查对话记录和代码产出，并给出分数。关于这种方法的更多内容，见《Using LLM-as-a-judge scoring to measure your software factory》。",
+          "is_highlight": true
+        },
+        {
+          "id": "p088",
+          "type": "paragraph",
+          "orig": "In the scorer definition file:",
+          "zh": "在评分器定义文件中："
+        },
+        {
+          "id": "l089",
+          "type": "list_item",
+          "orig": "Labels set the possible verdicts, each with a score between 0 and 1.",
+          "zh": "Labels 设定可能的判定结果，每个结果对应一个 0 到 1 之间的分数。"
+        },
+        {
+          "id": "l090",
+          "type": "list_item",
+          "orig": "passingScore sets the cutoff between pass and fail.",
+          "zh": "passingScore 设定通过与不通过之间的分数线。"
+        },
+        {
+          "id": "l091",
+          "type": "list_item",
+          "orig": "samplingRate sets the share of conversations that get scored. “100” means that all conversations are scored, and lower amounts use a random sample.",
+          "zh": "samplingRate 设定接受评分的对话比例。“100”表示所有对话都会被评分，数值更低时则采用随机抽样。"
+        },
+        {
+          "id": "p092",
+          "type": "paragraph",
+          "orig": "Each scorer evaluates a different aspect of agent quality. Here are some example scorers you might define:",
+          "zh": "每个评分器评估智能体质量的不同方面。以下是你可能会定义的一些评分器示例："
+        },
+        {
+          "id": "l093",
+          "type": "list_item",
+          "orig": "A code quality scorer that reviews code output against your team's skills and preferences to see whether agents follow best practices. This could include test quality, use of abstractions, or adhering to a design system.",
+          "zh": "代码质量评分器：对照团队的技能和偏好审查代码产出，看智能体是否遵循最佳实践。这可以包括测试质量、抽象的使用，或是否遵循设计系统。"
+        },
+        {
+          "id": "l094",
+          "type": "list_item",
+          "orig": "An efficiency scorer that scans the tool calls within a conversation to gauge the agent’s efficiency at reaching a goal. For instance, whether the agent spun its wheels or second-guessed its output instead of solving the problem directly. This may catch whether the agent burned tool calls learning about its environment (where a skill would’ve been helpful) or installing missed dependencies to start work (where an update to the runner configuration would save the agent some time).",
+          "zh": "效率评分器：扫描一段对话中的工具调用，衡量智能体达成目标的效率。例如，智能体是在原地打转或反复怀疑自己的产出，还是直接解决问题。它可能发现智能体把工具调用浪费在了解环境上（这时一个技能会有帮助），或者浪费在安装开始工作前缺失的依赖上（这时更新运行器配置能为智能体节省一些时间）。"
+        },
+        {
+          "id": "h095",
+          "type": "heading",
+          "level": 3,
+          "orig": "Self-improvement",
+          "zh": "自我改进"
+        },
+        {
+          "id": "p096",
+          "type": "paragraph",
+          "orig": "There's one more flag on scorers worth noting: self improvement. When it's enabled, a separate agent runs on a schedule you choose, say every 24 hours, to review those scored runs for improvement opportunities. It collects the scored runs from that window that failed, finds what went wrong, and suggests changes to your skills and agent configuration to try and prevent those failures in the future.",
+          "zh": "评分器还有一个值得注意的标志：自我改进（self improvement）。启用后，一个独立的智能体会按照你选择的周期运行，比如每 24 小时一次，审查这些已评分的运行，寻找改进机会。它会收集该时间窗口内评分未通过的运行，找出问题所在，并对你的技能和智能体配置提出修改建议，尝试防止这些失败再次发生。"
+        },
+        {
+          "id": "p097",
+          "type": "paragraph",
+          "orig": "This agent can review the full factory configuration to propose changes that save tokens, raise code quality, or cut latency, sent as pull requests for the team to review.",
+          "zh": "这个智能体可以审查完整的工厂配置，提出节省 token、提高代码质量或降低延迟的修改，并以拉取请求的形式提交给团队审查。"
+        },
+        {
+          "id": "h098",
+          "type": "heading",
+          "level": 2,
+          "orig": "Benchmarks (benchmarks/)",
+          "zh": "基准测试（benchmarks/）"
+        },
+        {
+          "id": "p099",
+          "type": "paragraph",
+          "orig": "Configuration reference",
+          "zh": "配置参考"
+        },
+        {
+          "id": "i100",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha4VOo2XEAAnoir.png",
+          "orig": "benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml: title, prompt, successCriteria, and a pinned startingRepoRef for a task that adds TOML support to a Markdown editor’s code block language picker.",
+          "zh": "benchmarks/markdown-app-bench/tasks/add-toml-code-fence-support.yaml：包含 title、prompt、successCriteria，以及固定的 startingRepoRef；该任务是为 Markdown 编辑器的代码块语言选择器添加 TOML 支持。"
+        },
+        {
+          "id": "p101",
+          "type": "paragraph",
+          "orig": "Benchmarks help you build eval suites for your software factory by replaying past factory tasks against different factory configurations.",
+          "zh": "基准测试通过针对不同的工厂配置回放过去的工厂任务，帮助你为软件工厂构建评测套件。"
+        },
+        {
+          "id": "p102",
+          "type": "paragraph",
+          "orig": "Think of benchmarks as a science experiment against your factory configuration, changing one variable while holding everything else constant. You may use this to compare different model selections to see how they compare on cost and correctness, or to compare different Factory Blueprints to see how new stages affect output quality. We consider each of these in our interactive course on building software factories.",
+          "zh": "可以把基准测试看作针对工厂配置的科学实验：只改变一个变量，其他一切保持不变。你可以用它比较不同的模型选择在成本和正确性上的表现，或者比较不同的工厂蓝图，看新增的阶段如何影响产出质量。在我们关于构建软件工厂的交互式课程中，这两种情况都有涉及。"
+        },
+        {
+          "id": "p103",
+          "type": "paragraph",
+          "orig": "Benchmarks are defined by a suite.yaml and a set of tasks/ generated from previous agent runs. Each task includes:",
+          "zh": "基准测试由一个 suite.yaml 和一组根据以往智能体运行生成的 tasks/ 定义。每个任务包括："
+        },
+        {
+          "id": "l104",
+          "type": "list_item",
+          "orig": "A pinned repository commit to check out in the agent’s environment before it starts the task.",
+          "zh": "一个固定的代码仓库提交，智能体开始任务前会在其环境中检出该提交。"
+        },
+        {
+          "id": "l105",
+          "type": "list_item",
+          "orig": "An adapted prompt that captures the details of the task so the worker can complete it in one shot. In the future, we'll be adding support for mock responses in Warp Factories to simulate multi-turn conversations.",
+          "zh": "一段经过改写的提示词，包含任务的细节，使工人能够一次性完成任务。未来，我们会在 Warp Factories 中加入对模拟回复（mock responses）的支持，以模拟多轮对话。"
+        },
+        {
+          "id": "l106",
+          "type": "list_item",
+          "orig": "The success criteria for an LLM-as-a-judge to grade the result of each run. This includes the code change and the set of checks an agent is expected to run.",
+          "zh": "供 LLM 评审（LLM-as-a-judge）为每次运行的结果打分的成功标准。其中包括代码变更，以及期望智能体运行的一组检查。"
+        },
+        {
+          "id": "p107",
+          "type": "paragraph",
+          "orig": "You can author these tasks yourself, or if you’re using Warp Factories, we’ll generate this for you based on previous factory conversations.",
+          "zh": "你可以自己编写这些任务；如果你使用的是 Warp Factories，我们会根据以往的工厂对话为你生成这些任务。"
+        },
+        {
+          "id": "h108",
+          "type": "heading",
+          "level": 2,
+          "orig": "Want to set up a software factory as code?",
+          "zh": "想把软件工厂配置为代码吗？"
+        },
+        {
+          "id": "p109",
+          "type": "paragraph",
+          "orig": "If you want to configure your own agents as code, Warp Factories is the simplest place to start. We’ll start you off with our own recommended defaults for coding tasks, along with interactive dashboards to inspect blueprints, review eval results, and chat with your agents. And if you want to adapt this format to your own tooling, point your agents at the Open Factory Spec and start building.",
+          "zh": "如果你想把自己的智能体配置为代码，Warp Factories 是最简单的起点。我们会为你准备我们针对编码任务推荐的默认配置，以及用于查看蓝图、审查评测结果和与智能体对话的交互式仪表盘。如果你想把这一格式适配到自己的工具链中，可以让你的智能体去阅读开放工厂规范，然后开始构建。"
+        },
+        {
+          "id": "p110",
+          "type": "paragraph",
+          "orig": "Get started with Warp Factories here",
+          "zh": "在这里开始使用 Warp Factories"
+        }
+      ]
+    },
+    {
+      "track": "cogsci",
+      "title_orig": "Navigating AI’s “bitter lesson” for humans - how to use the machine without becoming one",
+      "title_zh": "应对 AI 给人类的“苦涩教训”：如何使用机器，而不变成机器",
+      "source_platform": "X Article (via X)",
+      "author_name": "Karina Q",
+      "author_handle": "@karinadoteth",
+      "original_url": "https://x.com/karinadoteth/status/2138555823014199441",
+      "canonical_url": "https://x.com/karinadoteth/status/2138555823014199441",
+      "published_at": "2026-12-31",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 85,
+        "bookmarks": 206,
+        "reposts": 3
+      },
+      "why_selected_zh": "24 小时内认知赛道书签最高的长文，约 2,700 词，206 书签对 85 赞。从元认知、反馈回路与系统设计讨论人如何把 AI 纳入自己的认知基础设施，契合学习科学与思维工具主题。",
+      "tldr_zh": [
+        "善用 AI 的关键不在工具技巧，而在理解自己的认知方式，并设计一个与之互补的人机协同认知系统。",
+        "当获取解释和生成实现变得廉价，领域专长更适合作为探索的起点；学习速度越来越取决于反馈回路的质量，而反馈必须落在 AI 之外的现实证据上。",
+        "元认知告诉你思维如何运作，系统设计则让认知得以扩展：把上下文外置、只把需要判断的决策交给人，并用验证流程约束模型的幻觉。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "metacognition",
+          "term_zh": "元认知",
+          "explanation_zh": "对自己如何思考、学习、判断和犯错的认识，用来决定哪些工作交给 AI、哪些留给自己。",
+          "example_orig": "Metacognition tells you how your mind works."
+        },
+        {
+          "term_orig": "bitter lesson",
+          "term_zh": "苦涩教训",
+          "explanation_zh": "借用 Sutton 的说法：精心积累的人类知识或专长，可能不如通用方法和规模，对人而言则是既有专长的执行价值下降。",
+          "example_orig": "And I wonder if this is a kind of “bitter lesson” for humans."
+        },
+        {
+          "term_orig": "cognitive infrastructure",
+          "term_zh": "认知基础设施",
+          "explanation_zh": "把 AI、文档、数据和验证流程组织起来，用以扩展个人思考与学习能力的系统。",
+          "example_orig": "If you can make AI part of your cognitive infrastructure"
+        },
+        {
+          "term_orig": "feedback loop",
+          "term_zh": "反馈回路",
+          "explanation_zh": "从尝试、发现错误到更新理解的循环；作者认为学习速度取决于它的质量，且终点应在 AI 之外。",
+          "example_orig": "The feedback loop is everything"
+        },
+        {
+          "term_orig": "harness",
+          "term_zh": "运行框架",
+          "explanation_zh": "围绕人和 AI 协作设计的工作方式，用来弥补人会疲劳、会遗忘、注意力有限的约束。",
+          "example_orig": "In fact, a harness is exactly that"
+        },
+        {
+          "term_orig": "verified understanding",
+          "term_zh": "经过验证的理解",
+          "explanation_zh": "经过判断、测试并与现实证据核对的理解，区别于仅仅生成出来的内容。",
+          "example_orig": "generating work and generating verified understanding"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "Most conversations about getting better at AI focus on tool optimization or usage optimization - but they miss the most important variable in the system - YOU! The human. How well you understand your own cognition, and whether you can design an AI system that complements the way you think, that thinks best with you.",
+          "zh": "大多数关于如何更好地使用 AI 的讨论，关注的是工具优化或使用方式的优化，却忽略了系统中最重要的变量——你自己！也就是人。你对自己的认知理解得有多深，以及你能否设计出一个与你的思维方式互补、能与你配合得最好的 AI 系统。"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "I believe the people “best at AI” are those who can create the most effective combined cognitive system between their own brain and AI - and that system will look different for everyone.",
+          "zh": "我相信，“最擅长 AI”的人，是那些能在自己的大脑与 AI 之间建立起最有效的联合认知系统的人——而这个系统对每个人来说都会不一样。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "People have different cognitive strengths, weaknesses, biases, attention patterns, and ways of learning. Some are excellent at generating hypotheses but terrible at execution. Others are meticulous implementers but struggle to decide what to build. Some naturally think abstractly.",
+          "zh": "人们有不同的认知优势、弱点、偏见、注意力模式和学习方式。有些人非常擅长提出假设，却极不擅长执行。另一些人是一丝不苟的执行者，却难以决定该做什么。还有些人天生就习惯抽象地思考。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "If you can make AI part of your cognitive infrastructure, it’ll greatly expand the scope of what you can do. Designing that system requires two key skills I think become more important in the age of AI - metacognition and systems thinking.",
+          "zh": "如果你能让 AI 成为你认知基础设施（cognitive infrastructure）的一部分，它将大大扩展你能做的事情的范围。设计这样的系统需要两项关键技能，我认为它们在 AI 时代会变得更加重要——元认知（metacognition）和系统思维（systems thinking）。"
+        },
+        {
+          "id": "i005",
+          "type": "image",
+          "image_url": "https://pbs.twimg.com/media/Ha2qZMTaQAA6iY9.png",
+          "orig": "Screenshot of the author’s “Hub PWA” dashboard monitoring a GPU workstation, a MacBook Pro, and personal health stats.",
+          "zh": "作者的“Hub PWA”仪表盘截图，监控一台 GPU 工作站、一台 MacBook Pro 以及个人健康数据。"
+        },
+        {
+          "id": "p006",
+          "type": "paragraph",
+          "orig": "See above screenshot of my “Hub PWA” where I monitor the health stats of my ‘compute cluster’ which includes my GPU workstation, Macbook Pro and my physical body.",
+          "zh": "上图是我的“Hub PWA”截图，我用它监控我的“计算集群”的健康状态，其中包括我的 GPU 工作站、MacBook Pro 和我自己的身体。"
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "Metacognition tells you how your mind works.",
+          "zh": "元认知告诉你，你的思维是如何运作的。"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "Systems design lets you extend it with AI.",
+          "zh": "系统设计让你能够用 AI 扩展它。"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "And then reality tells you whether the resulting system works.",
+          "zh": "然后，现实会告诉你，由此得到的系统是否有效。"
+        },
+        {
+          "id": "p010",
+          "type": "paragraph",
+          "orig": "And I wonder if this is a kind of “bitter lesson” for humans.",
+          "zh": "我不禁想，这是否算是一种属于人类的“苦涩教训”（bitter lesson）。"
+        },
+        {
+          "id": "h011",
+          "type": "heading",
+          "level": 2,
+          "orig": "The bitter part",
+          "zh": "苦涩之处"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "For most of history, being knowledgeable was valuable because acquiring knowledge was so expensive.",
+          "zh": "在历史上的大部分时间里，知识渊博之所以有价值，是因为获取知识的代价非常高昂。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "Early on, it was hard to find written knowledge - books were only available to an elite class. Then books were heavy, hard to access and knowledge spread out in different languages. But once the Internet made knowledge readily available and translation easy, you would still spend years learning going to school and then years afterwards specializing in a domain. You accumulated expertise, developed intuition, and learned how to do difficult things yourself.",
+          "zh": "早期，书面知识很难找到——书籍只为精英阶层所有。后来，书籍笨重、不易获取，知识还分散在不同的语言之中。但即使互联网让知识唾手可得、翻译变得容易之后，你仍然要花多年时间上学，之后还要再花多年时间专攻某个领域。你积累专业能力，培养直觉，并学会亲自完成困难的事情。"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "That accumulated knowledge became part of your professional identity. And in some places, like America, most of your personal identity.",
+          "zh": "这些积累起来的知识成为你职业身份的一部分。而在某些地方，比如美国，它几乎成了你个人身份的大部分。"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "But what happens when intelligence becomes cheap?",
+          "zh": "但是，当智能变得廉价时，会发生什么？"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "Not all intelligence - tacit expertise, judgment, experiential learning, emotional intelligence and real-world experience haven’t been captured by AI (yet). But the cost of accessing explanations, generating implementations, and investigating unfamiliar subjects has collapsed.",
+          "zh": "并非所有智能都如此——隐性专长、判断力、经验性学习、情商和现实世界的经验，尚未被 AI 掌握（至少目前还没有）。但获取解释、生成实现方案、探究陌生主题的成本已经大幅下降。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "I can now explore a field I know almost nothing about, ask hundreds of questions, generate hypotheses, read papers, build prototypes, and test whether my understanding is correct.",
+          "zh": "现在，我可以探索一个我几乎一无所知的领域，提出数百个问题，生成假设，阅读论文，构建原型，并检验我的理解是否正确。"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "The bitter lesson is that being a domain expert no longer means you should be executing - especially if your domain has been “slurped up” by AI. And attachment to your existing expertise can be a liability if it prevents you from exploring novel, AI-assisted approaches.",
+          "zh": "这个苦涩教训在于：作为领域专家，不再意味着你应该亲自去执行——尤其是当你的领域已经被 AI“吞下”的时候。而对既有专长的执念，如果妨碍你探索新颖的、借助 AI 的方法，就可能成为一种负担。"
+        },
+        {
+          "id": "p019",
+          "type": "paragraph",
+          "orig": "Expertise isn’t worthless - it gives you priors and taste. But it’s now best understood as a starting point for exploration, rather than a ceiling.",
+          "zh": "专长并非毫无价值——它给你先验（priors）和品味。但如今，最好把它理解为探索的起点，而不是天花板。"
+        },
+        {
+          "id": "h020",
+          "type": "heading",
+          "level": 2,
+          "orig": "Learning is a hill-climbing problem",
+          "zh": "学习是一个爬山问题"
+        },
+        {
+          "id": "p021",
+          "type": "paragraph",
+          "orig": "I don't wait until I understand an entire field before attempting something in it. I just need a reasonable mental model, a way to identify where it's wrong, and a feedback loop to optimize against. AI has supercharged this - now my typical learning process looks like this:",
+          "zh": "我不会等到完全理解整个领域之后才去尝试其中的事情。我只需要一个合理的心智模型（mental model）、一种找出它错在哪里的方法，以及一个可以据以优化的反馈回路（feedback loop）。AI 极大地强化了这一点——如今我典型的学习过程是这样的："
+        },
+        {
+          "id": "l022",
+          "type": "list_item",
+          "orig": "I find something interesting.",
+          "zh": "我发现某个有趣的东西。"
+        },
+        {
+          "id": "l023",
+          "type": "list_item",
+          "orig": "I ask AI to explain it.",
+          "zh": "我请 AI 解释它。"
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "Usually the first explanation is insufficient, so I interrogate it - why does this work? Under what conditions might it fail? What assumptions are we making? How does this relate to something I already know?",
+          "zh": "通常第一次解释并不充分，于是我追问它——这为什么行得通？在什么条件下它可能失效？我们做了哪些假设？这与我已经知道的东西有什么联系？"
+        },
+        {
+          "id": "p025",
+          "type": "paragraph",
+          "orig": "Then I try to build something.I discover that some part of my understanding is wrong. I investigate why. I update my model and try again. And again. And again.",
+          "zh": "然后我试着动手做点东西。我发现自己理解中的某一部分是错的。我探究原因。我更新自己的模型，然后再试一次。一次又一次。"
+        },
+        {
+          "id": "p026",
+          "type": "paragraph",
+          "orig": "AI helps me run hundreds of iterations of this loop in an afternoon, when it would’ve taken me months previously.",
+          "zh": "AI 帮助我在一个下午里把这个循环跑上数百次，而以前这可能要花上几个月。"
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "My learning velocity is increasingly determined by the quality of my feedback loops, not by how much information I can consume.",
+          "zh": "我的学习速度越来越取决于反馈回路的质量，而不是我能消化多少信息。"
+        },
+        {
+          "id": "p028",
+          "type": "paragraph",
+          "orig": "And this is where domain expertise becomes incredibly powerful. If you already understand one complex system, you can use those intuitions to explore another.",
+          "zh": "而这正是领域专长变得极其强大的地方。如果你已经理解了一个复杂系统，就可以利用这些直觉去探索另一个系统。"
+        },
+        {
+          "id": "p029",
+          "type": "paragraph",
+          "orig": "I've spent years working with data, financial markets, and blockchain systems. So when I encounter unfamiliar problems in AI infrastructure, distributed computing, or robotics, I naturally start looking for structural similarities.",
+          "zh": "我多年来一直与数据、金融市场和区块链系统打交道。因此，当我遇到 AI 基础设施、分布式计算或机器人领域中不熟悉的问题时，我自然会开始寻找结构上的相似之处。"
+        },
+        {
+          "id": "l030",
+          "type": "list_item",
+          "orig": "What's the bottleneck?",
+          "zh": "瓶颈在哪里？"
+        },
+        {
+          "id": "l031",
+          "type": "list_item",
+          "orig": "What's the objective function?",
+          "zh": "目标函数（objective function）是什么？"
+        },
+        {
+          "id": "l032",
+          "type": "list_item",
+          "orig": "What are the failure modes?",
+          "zh": "失效模式有哪些？"
+        },
+        {
+          "id": "l033",
+          "type": "list_item",
+          "orig": "Where is the information asymmetry?",
+          "zh": "信息不对称出现在哪里？"
+        },
+        {
+          "id": "l034",
+          "type": "list_item",
+          "orig": "What does the feedback loop look like?",
+          "zh": "反馈回路是什么样的？"
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "Some analogies turn out to be wrong - great! That's learning too.",
+          "zh": "有些类比最后被证明是错的——很好！这也是学习。"
+        },
+        {
+          "id": "p036",
+          "type": "paragraph",
+          "orig": "The goal isn't to defend my original mental model - it’s to get to a better one, as fast as possible.",
+          "zh": "目标不是捍卫我最初的心智模型——而是尽快得到一个更好的模型。"
+        },
+        {
+          "id": "h037",
+          "type": "heading",
+          "level": 2,
+          "orig": "AI as an intellectual companion",
+          "zh": "AI 作为智识伙伴"
+        },
+        {
+          "id": "p038",
+          "type": "paragraph",
+          "orig": "One of the most underrated things about AI is how much it reduces the social cost of learning.",
+          "zh": "AI 最被低估的一点，是它极大地降低了学习的社交成本。"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "I was the kid who asked too many questions growing up, whose parents constantly told me to “please be quiet.” Coworkers in the past have also told me, “you have so many opinions!”",
+          "zh": "我从小就是那个问题太多的孩子，父母总是叫我“请安静”。过去也有同事对我说：“你的观点可真多！”"
+        },
+        {
+          "id": "p040",
+          "type": "paragraph",
+          "orig": "But AI never tires of my questions! And I can ask AI something embarrassingly basic, then immediately ask a question that might require a PhD to answer.",
+          "zh": "但 AI 从来不会对我的问题感到厌倦！我可以先问 AI 一个简单到令人尴尬的问题，紧接着再问一个可能需要博士才能回答的问题。"
+        },
+        {
+          "id": "p041",
+          "type": "paragraph",
+          "orig": "I can change my mind five times. Ask the same question in different ways. Explore some completely ridiculous tangent because I find it interesting. Keep going down rabbit holes then circling back to my original questions.",
+          "zh": "我可以改变五次主意。用不同的方式问同一个问题。因为觉得有趣，去探索某个完全荒谬的岔路。不断钻进一个又一个兔子洞，然后再绕回最初的问题。"
+        },
+        {
+          "id": "p042",
+          "type": "paragraph",
+          "orig": "I don't have to worry about wasting someone's time. In fact, AI is incentivized to keep me asking questions - though I have run into the ChatGPT “you’ve been talking to us for 5+ hours. Do you want to take a break?” 7x times now.",
+          "zh": "我不必担心浪费别人的时间。事实上，AI 是被激励着让我不断提问的——尽管我已经 7 次遇到 ChatGPT 那句“你已经和我们聊了 5 个多小时。要不要休息一下？”。"
+        },
+        {
+          "id": "p043",
+          "type": "paragraph",
+          "orig": "This is a much bigger deal than it sounds.",
+          "zh": "这一点比听起来重要得多。"
+        },
+        {
+          "id": "p044",
+          "type": "paragraph",
+          "orig": "Most current education is gated on access to materials and experts’ desire to teach. And even if you have access to the best teachers and best books, the education you receive is fundamentally what someone else determines you should learn and in what order.",
+          "zh": "当前的大多数教育，受限于能否获得学习材料，以及专家是否愿意施教。而且，即使你能接触到最好的老师和最好的书，你所接受的教育本质上也是别人决定你应该学什么、按什么顺序学。"
+        },
+        {
+          "id": "p045",
+          "type": "paragraph",
+          "orig": "But what if that’s not how you learn best? At least, that's not how I learn best.",
+          "zh": "但如果那并不是你学得最好的方式呢？至少，那不是我学得最好的方式。"
+        },
+        {
+          "id": "p046",
+          "type": "paragraph",
+          "orig": "I learn because I'm curious about something. One question leads to another, and suddenly I've spent six hours investigating a subject I knew nothing about that morning.",
+          "zh": "我学习，是因为我对某件事感到好奇。一个问题引出另一个问题，突然之间，我已经花了六个小时研究一个当天早上还一无所知的主题。"
+        },
+        {
+          "id": "p047",
+          "type": "paragraph",
+          "orig": "AI is incredibly well suited to this kind of self-directed exploration.",
+          "zh": "AI 非常适合这种自主导向的探索。"
+        },
+        {
+          "id": "p048",
+          "type": "paragraph",
+          "orig": "I want an intellectual companion that can keep up, challenge my assumptions, introduce concepts I haven't encountered, and help me test if my ideas make sense.",
+          "zh": "我想要一个能跟得上我、挑战我的假设、引入我未曾接触过的概念，并帮助我检验自己的想法是否说得通的智识伙伴。"
+        },
+        {
+          "id": "p049",
+          "type": "paragraph",
+          "orig": "Sometimes it helps me see connections I missed. Sometimes it makes things up. Sometimes the most useful part of the conversation is realizing that my original question was wrong.",
+          "zh": "有时它帮助我看到自己遗漏的联系。有时它会编造内容。有时，对话中最有用的部分，是意识到我最初的问题本身就问错了。"
+        },
+        {
+          "id": "p050",
+          "type": "paragraph",
+          "orig": "I see all of these as productive, because I use AI to create an environment where I can think more, explore further, and explore new ideas with almost no friction.",
+          "zh": "我认为这些都是有成效的，因为我用 AI 创造了一个环境，让我能够思考得更多、探索得更远，并以几乎没有摩擦的方式探索新想法。"
+        },
+        {
+          "id": "p051",
+          "type": "paragraph",
+          "orig": "For someone who derives deep pleasure from learning, this feels like gaining access to an almost infinite intellectual playground. I am literally having the time of my life, and feel like an excited kid in a gigantic Chuck-e-Cheese.",
+          "zh": "对于一个从学习中获得深层乐趣的人来说，这就像进入了一个几乎无限的智识游乐场。我真的度过了人生中最快乐的时光，感觉自己像个兴奋的孩子，置身于巨大的 Chuck E. Cheese 游乐场里。"
+        },
+        {
+          "id": "h052",
+          "type": "heading",
+          "level": 2,
+          "orig": "Metacognition is the real skill",
+          "zh": "元认知才是真正的技能"
+        },
+        {
+          "id": "p053",
+          "type": "paragraph",
+          "orig": "I think a lot of people fundamentally misunderstand what it means to be good at AI - they assume there's some magical prompting technique that power users have.",
+          "zh": "我认为很多人对“擅长 AI”意味着什么有根本性的误解——他们以为高手掌握了某种神奇的提示词技巧。"
+        },
+        {
+          "id": "p054",
+          "type": "paragraph",
+          "orig": "But I think the deeper skill with AI, as in life, is knowing yourself - specifically, knowing how you think.",
+          "zh": "但我认为，与 AI 相处时更深层的技能，和生活中一样，是了解自己——具体来说，是了解你如何思考。"
+        },
+        {
+          "id": "l055",
+          "type": "list_item",
+          "orig": "What am I actually good at? What do I suck at or dislike?",
+          "zh": "我真正擅长什么？我不擅长或不喜欢什么？"
+        },
+        {
+          "id": "l056",
+          "type": "list_item",
+          "orig": "Where is my judgment valuable?",
+          "zh": "我的判断力在哪里有价值？"
+        },
+        {
+          "id": "l057",
+          "type": "list_item",
+          "orig": "What mistakes do I repeatedly make?",
+          "zh": "我会反复犯哪些错误？"
+        },
+        {
+          "id": "l058",
+          "type": "list_item",
+          "orig": "Which parts of a problem require my attention, and which can be delegated?",
+          "zh": "问题的哪些部分需要我亲自关注，哪些可以委派出去？"
+        },
+        {
+          "id": "l059",
+          "type": "list_item",
+          "orig": "What information do I need before making a decision?",
+          "zh": "做决定之前，我需要哪些信息？"
+        },
+        {
+          "id": "l060",
+          "type": "list_item",
+          "orig": "How will I decide if the output is correct?",
+          "zh": "我将如何判断输出是否正确？"
+        },
+        {
+          "id": "p061",
+          "type": "paragraph",
+          "orig": "These are metacognitive questions. And they're increasingly important because AI lets us delegate so much of the implementation that used to occupy our attention.",
+          "zh": "这些都是元认知层面的问题。它们之所以越来越重要，是因为 AI 让我们能够把过去占据我们注意力的大量实现工作委派出去。"
+        },
+        {
+          "id": "p062",
+          "type": "paragraph",
+          "orig": "I run coding agents across my own compute infrastructure. They write code, process data, investigate discrepancies, and construct systems I never would’ve been able to implement alone at this speed.",
+          "zh": "我在自己的计算基础设施上运行编码智能体。它们编写代码、处理数据、调查差异，并构建出我独自一人绝不可能以这种速度实现的系统。"
+        },
+        {
+          "id": "p063",
+          "type": "paragraph",
+          "orig": "But more agents don't automatically mean more productivity - my attention doesn't parallelize. I still need to understand the architecture, determine what's important, investigate unexpected behavior, and decide whether the resulting system is correct.",
+          "zh": "但智能体更多，并不自动意味着生产力更高——我的注意力无法并行化。我仍然需要理解架构，判断什么是重要的，调查异常行为，并决定最终的系统是否正确。"
+        },
+        {
+          "id": "p064",
+          "type": "paragraph",
+          "orig": "If I spend all day babysitting agents, I've simply traded one bottleneck for another. So I have to think carefully about how to architect the work itself.",
+          "zh": "如果我整天都在照看智能体，那我只是把一个瓶颈换成了另一个瓶颈。因此，我必须仔细思考如何设计工作本身的架构。"
+        },
+        {
+          "id": "p065",
+          "type": "paragraph",
+          "orig": "What should be automated? What should be independently verified? What needs escalation? Which decisions can be made without me?",
+          "zh": "什么应该自动化？什么应该独立验证？什么需要上报？哪些决定可以不经过我来做？"
+        },
+        {
+          "id": "p066",
+          "type": "paragraph",
+          "orig": "The system has to be designed around the limitations of my own cognition - as well as my personal preferences, because I also know I hate doing work I don’t like (and therefore, suck at it).",
+          "zh": "系统必须围绕我自身认知的局限来设计——同时也要考虑我的个人偏好，因为我也知道，我讨厌做自己不喜欢的工作（因此也做不好）。"
+        },
+        {
+          "id": "p067",
+          "type": "paragraph",
+          "orig": "That's metacognition translated into systems engineering.",
+          "zh": "这就是转化为系统工程的元认知。"
+        },
+        {
+          "id": "h068",
+          "type": "heading",
+          "level": 2,
+          "orig": "The feedback loop is everything",
+          "zh": "反馈回路就是一切"
+        },
+        {
+          "id": "p069",
+          "type": "paragraph",
+          "orig": "There's one big caveat - AI can make you feel like you're learning when you're actually just consuming increasingly sophisticated explanations.",
+          "zh": "有一个很大的前提需要注意——AI 会让你感觉自己在学习，而实际上你只是在消费越来越复杂的解释。"
+        },
+        {
+          "id": "p070",
+          "type": "paragraph",
+          "orig": "It can produce code you don't understand, arguments that sound persuasive, and elaborate theories built on completely fabricated premises.",
+          "zh": "它可以生成你并不理解的代码、听起来很有说服力的论证，以及建立在完全虚构前提之上的繁复的理论。"
+        },
+        {
+          "id": "p071",
+          "type": "paragraph",
+          "orig": "I've caught agents making mistakes in blockchain data that would have been very difficult to identify without my own domain knowledge.",
+          "zh": "我曾发现智能体在区块链数据上犯下的错误，如果没有我自己的领域知识，这些错误会非常难以识别。"
+        },
+        {
+          "id": "p072",
+          "type": "paragraph",
+          "orig": "You have to go back to the underlying data & verification -",
+          "zh": "你必须回到底层数据和验证——"
+        },
+        {
+          "id": "l073",
+          "type": "list_item",
+          "orig": "When I work on blockchain data, I check interpretations against actual transactions, node traces, and execution results.",
+          "zh": "当我处理区块链数据时，我会用真实的交易、节点追踪记录和执行结果来核对各种解读。"
+        },
+        {
+          "id": "l074",
+          "type": "list_item",
+          "orig": "When I build infrastructure, I run tests, inspect failures, and measure performance.",
+          "zh": "当我构建基础设施时，我会运行测试、检查失败并测量性能。"
+        },
+        {
+          "id": "l075",
+          "type": "list_item",
+          "orig": "When I investigate a scientific claim, I read the underlying paper rather than relying on a model's summary.",
+          "zh": "当我调查一个科学论断时，我会阅读原始论文，而不是依赖模型的摘要。"
+        },
+        {
+          "id": "p076",
+          "type": "paragraph",
+          "orig": "The feedback loop has to terminate somewhere outside AI - otherwise, you're just using AI to validate AI. The faster these systems become, the more dangerous that can be. Worth mentioning that this is the business plan of the biggest AI companies - which means we need to provide them with meaningful feedback on how things are working. (The 2026 midterms were a particularly strong piece of feedback.)",
+          "zh": "反馈回路必须在 AI 之外的某个地方终止——否则，你只是在用 AI 验证 AI。这些系统变得越快，这样做就越危险。值得一提的是，这正是那些最大的 AI 公司的商业计划——这意味着我们需要就事情的实际运行情况向它们提供有意义的反馈。（2026 年的中期选举就是一次特别有力的反馈。）",
+          "is_highlight": true
+        },
+        {
+          "id": "p077",
+          "type": "paragraph",
+          "orig": "I think a useful distinction is between generating work and generating verified understanding.",
+          "zh": "我认为，区分“生成工作成果”和“生成经过验证的理解”是有用的。"
+        },
+        {
+          "id": "p078",
+          "type": "paragraph",
+          "orig": "The former is becoming incredibly cheap, but the latter still requires judgment, well-designed tests, and contact with reality. The key metric then is how much verified, useful functionality I produce per unit of human attention.",
+          "zh": "前者正变得极其廉价，但后者仍然需要判断力、精心设计的测试，以及与现实的接触。因此，关键指标是：我每投入一单位人类注意力，能产出多少经过验证、真正有用的功能。"
+        },
+        {
+          "id": "h079",
+          "type": "heading",
+          "level": 2,
+          "orig": "Systems design lets cognition scale",
+          "zh": "系统设计让认知得以扩展"
+        },
+        {
+          "id": "p080",
+          "type": "paragraph",
+          "orig": "This brings me to the second half of the argument.",
+          "zh": "这就引出了我论证的另一半。"
+        },
+        {
+          "id": "p081",
+          "type": "paragraph",
+          "orig": "Metacognition tells you how your mind works - but systems design lets you extend it.",
+          "zh": "元认知告诉你，你的思维是如何运作的——但系统设计让你能够扩展它。"
+        },
+        {
+          "id": "p082",
+          "type": "paragraph",
+          "orig": "If I know that I have limited working memory, I can externalize context into durable documentation, structured data, and agent-readable state.",
+          "zh": "如果我知道自己的工作记忆（working memory）有限，我就可以把上下文外置到持久的文档、结构化数据和智能体可读取的状态中。"
+        },
+        {
+          "id": "p083",
+          "type": "paragraph",
+          "orig": "If I know I'm bad at tracking dozens of parallel tasks, I can design orchestration systems that surface only the decisions requiring my judgment.",
+          "zh": "如果我知道自己不擅长追踪几十个并行任务，我就可以设计编排系统，只把需要我判断的决策呈现给我。"
+        },
+        {
+          "id": "p084",
+          "type": "paragraph",
+          "orig": "If I know models hallucinate, I can create verification pipelines that compare outputs against deterministic tests and primary evidence.",
+          "zh": "如果我知道模型会产生幻觉，我就可以建立验证流水线，把输出与确定性测试和一手证据进行比对。"
+        },
+        {
+          "id": "p085",
+          "type": "paragraph",
+          "orig": "If I know I learn best through experimentation, I can design workflows that move rapidly from hypothesis to implementation to feedback.",
+          "zh": "如果我知道自己最擅长通过实验来学习，我就可以设计工作流，快速地从假设推进到实现，再推进到反馈。"
+        },
+        {
+          "id": "p086",
+          "type": "paragraph",
+          "orig": "These are ways of reorganizing cognition around increasingly capable machines. In fact, a harness is exactly that - a way for humans to work with AI given that we don’t have infinitely expandable computational ability and require rest, forget things, etc.",
+          "zh": "这些都是围绕日益强大的机器重新组织认知的方式。事实上，运行框架（harness）正是如此——它是一种让人类与 AI 协作的方式，因为我们没有可以无限扩展的计算能力，需要休息，也会遗忘事情，等等。"
+        },
+        {
+          "id": "p087",
+          "type": "paragraph",
+          "orig": "An ideal system improves recursively to fit you better - I use AI to build tools that make me better at using AI, which let me attempt bigger problems. The problems expose weaknesses in my workflow, which I then continuously re-design.",
+          "zh": "理想的系统会递归地改进，以更好地适应你——我用 AI 构建工具，让自己更擅长使用 AI，从而能够尝试更大的问题。这些问题会暴露我工作流中的弱点，然后我再不断地重新设计它。"
+        },
+        {
+          "id": "p088",
+          "type": "paragraph",
+          "orig": "Eventually, you're not just learning new subjects but also improving the machinery through which you learn - and therefore, increasing your learning rate.",
+          "zh": "最终，你不只是在学习新的学科，也在改进你用来学习的机器本身——从而提升你的学习速率。"
+        },
+        {
+          "id": "h089",
+          "type": "heading",
+          "level": 2,
+          "orig": "Cross-disciplinary learning",
+          "zh": "跨学科学习"
+        },
+        {
+          "id": "p090",
+          "type": "paragraph",
+          "orig": "AI doesn't just make it easier to learn within a field. It makes it dramatically easier to move between fields.",
+          "zh": "AI 不仅让在一个领域内学习变得更容易，也让在不同领域之间迁移变得容易得多。"
+        },
+        {
+          "id": "p091",
+          "type": "paragraph",
+          "orig": "I can become curious about distributed systems, robotics, cognitive science, or some unfamiliar mathematical concept and start investigating it immediately. And because I already have expertise in other domains, I bring existing mental models with me.",
+          "zh": "我可以对分布式系统、机器人学、认知科学或某个陌生的数学概念产生好奇，并立即开始探究。而且因为我已经在其他领域拥有专长，我会带着已有的心智模型进入其中。"
+        },
+        {
+          "id": "p092",
+          "type": "paragraph",
+          "orig": "Something interesting happens when you accumulate enough mental models across different disciplines. You start recognizing patterns, questioning assumptions, and identifying problems that might not be obvious to people working within any single field.",
+          "zh": "当你在不同学科中积累了足够多的心智模型时，会发生一件有趣的事。你开始识别模式、质疑假设，并发现那些只在单一领域内工作的人可能不易察觉的问题。"
+        },
+        {
+          "id": "p093",
+          "type": "paragraph",
+          "orig": "Indeed, much of human innovation comes from recombining existing ideas from different fields in novel ways. AI dramatically expands the number of concepts we can access and understand, while reducing the cost of experimenting with unusual connections.",
+          "zh": "的确，人类的许多创新都来自以新颖的方式重新组合不同领域的既有想法。AI 极大地扩展了我们能够接触和理解的概念数量，同时降低了尝试各种不寻常联系的成本。"
+        },
+        {
+          "id": "p094",
+          "type": "paragraph",
+          "orig": "That creates a compounding feedback loop.",
+          "zh": "这就形成了一个不断增强的反馈回路。"
+        },
+        {
+          "id": "p095",
+          "type": "paragraph",
+          "orig": "The faster you learn, the more mental models you acquire, the more connections you can make. Those connections generate new hypotheses, which create new opportunities to learn.",
+          "zh": "你学得越快，获得的心智模型就越多，能建立的联系也就越多。这些联系会产生新的假设，而新的假设又会创造新的学习机会。"
+        },
+        {
+          "id": "p096",
+          "type": "paragraph",
+          "orig": "And because AI makes it cheaper to test these hypotheses, you can explore ideas that might previously have been too expensive, technically difficult, or time-consuming to pursue.",
+          "zh": "而且，由于 AI 降低了检验这些假设的成本，你可以探索那些以前可能因为太昂贵、技术上太困难或太耗时而无法着手的想法。"
+        },
+        {
+          "id": "p097",
+          "type": "paragraph",
+          "orig": "AI expands not only what you can learn, but the space of ideas you can generate from what you've learned.",
+          "zh": "AI 扩展的不只是你能学到什么，还有你能从已学到的东西中生成的想法空间。"
+        },
+        {
+          "id": "p098",
+          "type": "paragraph",
+          "orig": "This is why I think learning velocity may become such an important source of human advantage. It can help you keep up with a rapidly moving frontier - and might help you discover new ones.",
+          "zh": "这就是为什么我认为，学习速度可能会成为人类优势的一个如此重要的来源。它可以帮助你跟上快速移动的前沿——也可能帮助你发现新的前沿。"
+        },
+        {
+          "id": "p099",
+          "type": "paragraph",
+          "orig": "I’d go as far to argue that this might be the century of cross disciplinary thinkers,  polymaths and autodidacts.",
+          "zh": "我甚至愿意进一步主张，这或许将是跨学科思考者、博学者（polymaths）和自学者（autodidacts）的世纪。"
+        },
+        {
+          "id": "h100",
+          "type": "heading",
+          "level": 2,
+          "orig": "Separating intelligence from craft",
+          "zh": "把智能与技艺分开"
+        },
+        {
+          "id": "p101",
+          "type": "paragraph",
+          "orig": "In 1967, conceptual artist Sol LeWitt wrote, “The idea becomes a machine that makes the art.”",
+          "zh": "1967 年，观念艺术家索尔·勒维特（Sol LeWitt）写道：“观念成为制造艺术的机器。”"
+        },
+        {
+          "id": "p102",
+          "type": "paragraph",
+          "orig": "LeWitt separated the “idea” as the conception of a work from its physical execution, which he called “the craft.” His art was sometimes just a set of instructions (a prompt!) like “draw a line 3 feet from the bottom of the floor, 5 feet long and 1 inch wide” - and someone else (AI?) could carry this out. He argued that this didn’t make him any less of an artist.",
+          "zh": "勒维特把“观念”，即一件作品的构思，与它的实际制作分开，后者他称为“技艺”（craft）。他的艺术有时只是一组指令（一个提示词！），比如“在距地面 3 英尺处画一条线，长 5 英尺，宽 1 英寸”——然后由别人（AI？）来执行。他认为，这并不会让他因此就不是艺术家。"
+        },
+        {
+          "id": "p103",
+          "type": "paragraph",
+          "orig": "“Intelligence” was then simply conceiving the system to generate the work - not the technical skill required to produce the work.",
+          "zh": "于是，“智能”就只是构想出生成作品的系统——而不是制作作品所需的技术技能。"
+        },
+        {
+          "id": "p104",
+          "type": "paragraph",
+          "orig": "I think this distinction applies beautifully to AI. For most of human history, the ability to imagine something and the ability to make it were tightly coupled by the necessity of mastering a craft.",
+          "zh": "我认为这一区分非常适用于 AI。在人类历史的大部分时间里，想象某样东西的能力和把它做出来的能力，因为必须掌握一门技艺而紧密地绑在一起。"
+        },
+        {
+          "id": "p105",
+          "type": "paragraph",
+          "orig": "But AI will eventually fully separate these two.",
+          "zh": "但 AI 最终会把这两者完全分开。"
+        },
+        {
+          "id": "p106",
+          "type": "paragraph",
+          "orig": "Which I don’t think is bad! Building off Sol LeWitt, I believe that true “conceptual intelligence” is coming up with a novel idea, externalizing it effectively in a prompt, specifying its constraints, evaluating its execution, and recognizing whether the result is correct.",
+          "zh": "我不认为这是坏事！沿着索尔·勒维特的思路，我相信真正的“观念智能”在于：提出一个新颖的想法，用提示词有效地把它外化出来，明确它的约束条件，评估它的执行结果，并判断结果是否正确。"
+        },
+        {
+          "id": "p107",
+          "type": "paragraph",
+          "orig": "I’d even go so far as to argue that we as humans need to let go of work and productivity as identity. Much of what we call work is execution and coordination rather than conceptualization anyway. The Europeans are world class at separating what they do for a living and who they are as a person.",
+          "zh": "我甚至愿意进一步主张，我们人类需要放下把工作和生产力当作身份认同。我们称之为工作的许多内容，本来就是执行和协调，而不是构思。欧洲人非常擅长把谋生所做的事与自己是什么样的人区分开来。"
+        },
+        {
+          "id": "p108",
+          "type": "paragraph",
+          "orig": "You're not fundamentally a software engineer, accountant, or mathematician. You're a human who happens to do those things for a living. Your economic productivity was never the measure of your worth.",
+          "zh": "从根本上说，你并不是软件工程师、会计师或数学家。你是一个恰好以这些事情为生的人。你的经济产出从来都不是衡量你价值的标准。"
+        },
+        {
+          "id": "p109",
+          "type": "paragraph",
+          "orig": "You are a human being with curiosity, taste, judgment, and the capacity to imagine things that don't yet exist. Why should your identity depend on personally executing them?",
+          "zh": "你是一个有好奇心、品味、判断力，并且有能力想象尚未存在之物的人。为什么你的身份要取决于你是否亲自去执行这些事情？"
+        },
+        {
+          "id": "h110",
+          "type": "heading",
+          "level": 2,
+          "orig": "The bitter lesson for humans - give away your toys",
+          "zh": "人类的苦涩教训——交出你的玩具"
+        },
+        {
+          "id": "p111",
+          "type": "paragraph",
+          "orig": "Sutton's Bitter Lesson was about researchers repeatedly discovering their carefully engineered human knowledge was less valuable than general methods and scale. (Even he has publicly admitted this is a bit too extreme now!)",
+          "zh": "萨顿（Sutton）的“苦涩教训”讲的是：研究者一再发现，他们精心设计的人类知识，其价值不如通用方法和规模。（甚至他自己也公开承认，这种说法现在有点过于极端了！）"
+        },
+        {
+          "id": "p112",
+          "type": "paragraph",
+          "orig": "I wonder whether humans are about to experience something similar.",
+          "zh": "我想知道，人类是否即将经历类似的事情。"
+        },
+        {
+          "id": "p113",
+          "type": "paragraph",
+          "orig": "We've spent centuries building institutions that reward the accumulation and demonstration of individual expertise.",
+          "zh": "几个世纪以来，我们建立的制度一直奖励个人专长的积累与展示。"
+        },
+        {
+          "id": "p114",
+          "type": "paragraph",
+          "orig": "But AI increasingly rewards the ability to orchestrate intelligence, learn rapidly, verify results, and continuously redesign how work gets done.",
+          "zh": "但 AI 越来越奖励这样的能力：调度智能、快速学习、验证结果，并不断重新设计工作的完成方式。"
+        },
+        {
+          "id": "p115",
+          "type": "paragraph",
+          "orig": "The uncomfortable part is this requires relinquishing some things we've traditionally used to define competence - knowing the most, doing everything ourselves, having the right credentials and being the smartest person in the room.",
+          "zh": "令人不安的是，这要求我们放弃一些传统上用来定义能力的东西——知道得最多、凡事亲力亲为、拥有合适的资历，以及成为房间里最聪明的人。"
+        },
+        {
+          "id": "p116",
+          "type": "paragraph",
+          "orig": "I don't think any of those are reliable proxies for AI leverage.",
+          "zh": "我认为，这些都不能可靠地代表一个人运用 AI 所获得的杠杆。"
+        },
+        {
+          "id": "p117",
+          "type": "paragraph",
+          "orig": "The people who get unusually good at AI may not be the ones who know the most today - but those who are best at learning, unlearning, and rebuilding their own methods of thinking. Especially if they’re already building on top of existing domain expertise, a polymath or autodidact.",
+          "zh": "那些变得异常擅长使用 AI 的人，未必是今天知道得最多的人——而是最擅长学习、忘却旧知（unlearning），并重建自己思维方式的人。尤其是当他们已经建立在既有领域专长之上，本身就是博学者或自学者时。"
+        },
+        {
+          "id": "p118",
+          "type": "paragraph",
+          "orig": "And that's the bitter lesson: the thing you spent years becoming good at may matter less than your ability to become good at something entirely different tomorrow.",
+          "zh": "而这就是那个苦涩教训：你花了多年才擅长的事情，其重要性可能不如你明天学会一件完全不同的事情的能力。",
+          "is_highlight": true
+        },
+        {
+          "id": "p119",
+          "type": "paragraph",
+          "orig": "The most valuable thing you can cultivate might be a better understanding of how you think, learn, and change.",
+          "zh": "你能培养的最有价值的东西，也许是更好地理解自己如何思考、如何学习、如何改变。"
+        }
+      ]
+    }
+  ],
+  "runner_ups": [
+    {
+      "edition_date": "2027-01-01",
+      "track": "ai",
+      "title": "Storing Memories Isn't Enough: Implementing DeepMind's MemOrch for Any Coding Agent",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sergii Makarevych",
+      "author_handle": "@sermakarevich",
+      "original_url": "https://x.com/sermakarevich/status/2138576323664859315",
+      "canonical_url": "https://x.com/sermakarevich/status/2138576323664859315",
+      "published_at": "2026-12-31",
+      "engagement": {
+        "likes": 138,
+        "bookmarks": 254,
+        "reposts": 15
+      },
+      "reason_short_zh": "约 1,200 词，254 个书签，讲解如何把 MemOrch 记忆治理接入编码智能体；工程细节扎实，但篇幅刚过千词，书签也低于胜出篇。"
+    },
+    {
+      "edition_date": "2027-01-01",
+      "track": "ai",
+      "title": "WTH is happening in robotics?",
+      "source_platform": "X Article (via X)",
+      "author_name": "Welton Wang",
+      "author_handle": "@wltnwang",
+      "original_url": "https://x.com/wltnwang/status/2138685378337124854",
+      "canonical_url": "https://x.com/wltnwang/status/2138685378337124854",
+      "published_at": "2026-12-31",
+      "engagement": {
+        "likes": 175,
+        "bookmarks": 220,
+        "reposts": 8
+      },
+      "reason_short_zh": "约 2,100 词，220 个书签，从任务时间跨度与熵的角度讨论机器人能力如何扩展；思想性强，但偏机器人趋势判断，不如胜出篇贴近软件工程与智能体架构实操。"
+    },
+    {
+      "edition_date": "2027-01-01",
+      "track": "cogsci",
+      "title": "You Are So Early.",
+      "source_platform": "X Article (via X)",
+      "author_name": "Jen Zhu",
+      "author_handle": "@jenzhuscott",
+      "original_url": "https://x.com/jenzhuscott/status/2138655107059167400",
+      "canonical_url": "https://x.com/jenzhuscott/status/2138655107059167400",
+      "published_at": "2026-12-31",
+      "engagement": {
+        "likes": 249,
+        "bookmarks": 180,
+        "reposts": 33
+      },
+      "reason_short_zh": "约 1,900 词，180 个书签，写给年轻一代的新年信，讨论在 AI 时代如何保持希望与行动；真诚但偏励志随笔，对学习与认知机制的拆解不及胜出篇。"
+    },
+    {
+      "edition_date": "2027-01-01",
+      "track": "cogsci",
+      "title": "We are all hallucinating (the future)",
+      "source_platform": "X Article (via X)",
+      "author_name": "Linda Xue",
+      "author_handle": "@lindaxue",
+      "original_url": "https://x.com/lindaxue/status/2138699447068680646",
+      "canonical_url": "https://x.com/lindaxue/status/2138699447068680646",
+      "published_at": "2026-12-31",
+      "engagement": {
+        "likes": 43,
+        "bookmarks": 27,
+        "reposts": 2
+      },
+      "reason_short_zh": "约 1,500 词，从 Ganzfeld 效应谈到人类创造力与想象未来，认知科学色彩最浓，但只有 27 个书签，口碑不及胜出篇。"
+    }
+  ]
+}

@@ -9,10 +9,10 @@ tags:
 # 00 · InkCorpus 海外高质量双语语料库总控台 (MOC)
 
 > [!summary] 语料库实时状态
-> - **已入库精读长文**：**20** 篇（AI / Agent 工程 `10` 篇 ｜ 认知 / 教育 / 硬件交互 `10` 篇）
-> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `20` 篇
-> - **沉淀术语与地道表达**：**127** 条 → [[00_术语总索引]]
-> - **落选高分候选池**：共 `30` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
+> - **已入库精读长文**：**22** 篇（AI / Agent 工程 `11` 篇 ｜ 认知 / 教育 / 硬件交互 `11` 篇）
+> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `22` 篇
+> - **沉淀术语与地道表达**：**139** 条 → [[00_术语总索引]]
+> - **落选高分候选池**：共 `34` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
 
 ## 常用本地命令
 
@@ -27,6 +27,8 @@ corpus build-site      # 导出纯静态站点到 site_dist/（用于 Cloudflare
 
 | 日期 | 赛道 | 双语精读笔记 | 知乎专栏稿 | rM2 PDF | rM2 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-01 | 认知 | [[2027-01-01_认知_navigating-ai-s-bitter-lesson-for-hu]] | [[2027-01-01_认知_navigating-ai-s-bitter-lesson-for-hu_知乎稿]] | [[20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a-rm2.pdf]] | ⏳ 待同步 |
+| 2027-01-01 | AI | [[2027-01-01_AI_open-factory-spec-the-open-format-fo]] | [[2027-01-01_AI_open-factory-spec-the-open-format-fo_知乎稿]] | [[20270101-ai-open-factory-spec-the-open-forma-86c09c-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-31 | 认知 | [[2026-12-31_认知_this-is-how-i-d-learn-all-of-compute]] | [[2026-12-31_认知_this-is-how-i-d-learn-all-of-compute_知乎稿]] | [[20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-31 | AI | [[2026-12-31_AI_the-hidden-cost-of-agentic-loops]] | [[2026-12-31_AI_the-hidden-cost-of-agentic-loops_知乎稿]] | [[20261231-ai-the-hidden-cost-of-agentic-loops-544dc1-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-30 | 认知 | [[2026-12-30_认知_is-ai-bad-at-design-or-are-you-tryin]] | [[2026-12-30_认知_is-ai-bad-at-design-or-are-you-tryin_知乎稿]] | [[20261230-cogsci-is-ai-bad-at-design-or-are-you-t-b70ea6-rm2.pdf]] | ⏳ 待同步 |

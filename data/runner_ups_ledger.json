@@ -1,5 +1,77 @@
 [
   {
+    "edition_date": "2027-01-01",
+    "track": "ai",
+    "title": "Storing Memories Isn't Enough: Implementing DeepMind's MemOrch for Any Coding Agent",
+    "source_platform": "X Article (via X)",
+    "author_name": "Sergii Makarevych",
+    "author_handle": "@sermakarevich",
+    "original_url": "https://x.com/sermakarevich/status/2138576323664859315",
+    "canonical_url": "https://x.com/sermakarevich/status/2138576323664859315",
+    "published_at": "2026-12-31",
+    "reason_short_zh": "约 1,200 词，254 个书签，讲解如何把 MemOrch 记忆治理接入编码智能体；工程细节扎实，但篇幅刚过千词，书签也低于胜出篇。",
+    "engagement": {
+      "likes": 138,
+      "bookmarks": 254,
+      "reposts": 15
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2027-01-01",
+    "track": "ai",
+    "title": "WTH is happening in robotics?",
+    "source_platform": "X Article (via X)",
+    "author_name": "Welton Wang",
+    "author_handle": "@wltnwang",
+    "original_url": "https://x.com/wltnwang/status/2138685378337124854",
+    "canonical_url": "https://x.com/wltnwang/status/2138685378337124854",
+    "published_at": "2026-12-31",
+    "reason_short_zh": "约 2,100 词，220 个书签，从任务时间跨度与熵的角度讨论机器人能力如何扩展；思想性强，但偏机器人趋势判断，不如胜出篇贴近软件工程与智能体架构实操。",
+    "engagement": {
+      "likes": 175,
+      "bookmarks": 220,
+      "reposts": 8
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2027-01-01",
+    "track": "cogsci",
+    "title": "You Are So Early.",
+    "source_platform": "X Article (via X)",
+    "author_name": "Jen Zhu",
+    "author_handle": "@jenzhuscott",
+    "original_url": "https://x.com/jenzhuscott/status/2138655107059167400",
+    "canonical_url": "https://x.com/jenzhuscott/status/2138655107059167400",
+    "published_at": "2026-12-31",
+    "reason_short_zh": "约 1,900 词，180 个书签，写给年轻一代的新年信，讨论在 AI 时代如何保持希望与行动；真诚但偏励志随笔，对学习与认知机制的拆解不及胜出篇。",
+    "engagement": {
+      "likes": 249,
+      "bookmarks": 180,
+      "reposts": 33
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2027-01-01",
+    "track": "cogsci",
+    "title": "We are all hallucinating (the future)",
+    "source_platform": "X Article (via X)",
+    "author_name": "Linda Xue",
+    "author_handle": "@lindaxue",
+    "original_url": "https://x.com/lindaxue/status/2138699447068680646",
+    "canonical_url": "https://x.com/lindaxue/status/2138699447068680646",
+    "published_at": "2026-12-31",
+    "reason_short_zh": "约 1,500 词，从 Ganzfeld 效应谈到人类创造力与想象未来，认知科学色彩最浓，但只有 27 个书签，口碑不及胜出篇。",
+    "engagement": {
+      "likes": 43,
+      "bookmarks": 27,
+      "reposts": 2
+    },
+    "ingested_article_id": null
+  },
+  {
     "edition_date": "2026-12-31",
     "track": "cogsci",
     "title": "Proof of Concept in 2026",
