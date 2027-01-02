@@ -2,15 +2,93 @@
   "site_title": "Andy Sun · SlowCorpus",
   "site_subtitle": "独立研究与慢思考实验室",
   "custom_domain": "slowcorpus.com",
-  "generated_at": "2027-01-01T09:34:06+08:00",
+  "generated_at": "2027-01-02T09:13:00+08:00",
   "stats": {
-    "total": 22,
-    "ai": 11,
-    "cogsci": 11,
+    "total": 24,
+    "ai": 12,
+    "cogsci": 12,
     "rm2_synced": 0,
-    "rm2_pending": 22
+    "rm2_pending": 24
   },
   "articles": [
+    {
+      "article_id": "20270102-cogsci-ai-gave-my-adhd-brain-wings-now-32d642",
+      "edition_date": "2027-01-02",
+      "track": "cogsci",
+      "track_label": "认知科学 · 教育科技 · 硬件交互",
+      "track_short": "认知",
+      "track_editorial": "Cognition & Interfaces",
+      "title_orig": "AI gave my ADHD brain wings. Now I’m learning how to land.",
+      "title_zh": "AI 给了我这颗 ADHD 大脑翅膀，现在我在学着落地",
+      "source_platform": "X Article (via X)",
+      "author_name": "Liat Mordechay Hertanu",
+      "author_handle": "@liatmord",
+      "original_url": "https://x.com/liatmord/status/2138994128989852107",
+      "canonical_url": "https://x.com/liatmord/status/2138994128989852107",
+      "published_at": "2027-01-01",
+      "source_lang": "en",
+      "word_count": 1373,
+      "reading_minutes": 6,
+      "fig_count": 0,
+      "meta_line": "1,373 words · 6 min · EN ↔ ZH",
+      "search_blob": "AI gave my ADHD brain wings. Now I’m learning how to land. AI 给了我这颗 ADHD 大脑翅膀，现在我在学着落地 Liat Mordechay Hertanu X Article (via X) 过去 24 小时认知赛道中，贴合执行功能与注意力的达标长文。约 1,400 词，书签 7、点赞 6，书签赞比高于同窗口其他认知向长文。作者从 ADHD 的启动困难、任务切换和何时停止，讨论 AI 如何成为认知支架。 Cognition & Interfaces",
+      "engagement": {
+        "likes": 6,
+        "bookmarks": 7,
+        "reposts": 1
+      },
+      "why_selected_zh": "过去 24 小时认知赛道中，贴合执行功能与注意力的达标长文。约 1,400 词，书签 7、点赞 6，书签赞比高于同窗口其他认知向长文。作者从 ADHD 的启动困难、任务切换和何时停止，讨论 AI 如何成为认知支架。",
+      "tldr_zh": [
+        "对作者而言，ADHD 的难点往往不是缺少想法，而是想法与完成之间的摩擦：表格、旧邮件和繁琐步骤会让注意力中断。",
+        "AI 把执行拆成下一步，并让多个项目各自保留上下文，使注意力离开后，想法仍能继续推进。",
+        "效率提升也会带来停不下来的问题；2027 年的课题是让 AI 保护想法，同时由自己保护睡眠、运动和与人相处的时间。"
+      ],
+      "key_terms_count": 5,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20270102-cogsci-ai-gave-my-adhd-brain-wings-now-32d642-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20270102-cogsci-ai-gave-my-adhd-brain-wings-now-32d642-a4.pdf",
+      "detail_url": "./data/articles/20270102-cogsci-ai-gave-my-adhd-brain-wings-now-32d642.json",
+      "reader_url": "./corpus/20270102-cogsci-ai-gave-my-adhd-brain-wings-now-32d642/"
+    },
+    {
+      "article_id": "20270102-ai-how-to-build-your-own-software-f-347cf7",
+      "edition_date": "2027-01-02",
+      "track": "ai",
+      "track_label": "AI · 大模型 · Agent 与软件工程",
+      "track_short": "AI",
+      "track_editorial": "AI & Systems",
+      "title_orig": "How to Build Your Own Software Factory",
+      "title_zh": "如何搭建你自己的软件工厂",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sergio G. Blanes",
+      "author_handle": "@SergioGBlanes",
+      "original_url": "https://x.com/SergioGBlanes/status/2139053200468504756",
+      "canonical_url": "https://medium.com/@untxen/how-to-build-your-own-software-factory-0c8b2bac3f01",
+      "published_at": "2027-01-01",
+      "source_lang": "en",
+      "word_count": 2955,
+      "reading_minutes": 13,
+      "fig_count": 0,
+      "meta_line": "2,955 words · 13 min · EN ↔ ZH",
+      "search_blob": "How to Build Your Own Software Factory 如何搭建你自己的软件工厂 Sergio G. Blanes X Article (via X) 过去 24 小时内 AI 赛道书签最高的达标长文，约 3,000 词，412 个书签。从日立软件工厂讲到编排、角色分工、质量门禁与发布验证，是智能体软件工程的实操长文，而非发布通稿。 AI & Systems",
+      "engagement": {
+        "likes": 403,
+        "bookmarks": 412,
+        "reposts": 34
+      },
+      "why_selected_zh": "过去 24 小时内 AI 赛道书签最高的达标长文，约 3,000 词，412 个书签。从日立软件工厂讲到编排、角色分工、质量门禁与发布验证，是智能体软件工程的实操长文，而非发布通稿。",
+      "tldr_zh": [
+        "软件工厂把反复出现的开发、验证和发布工作固定下来，使一次投入的检查可以在后续改动中反复复用。",
+        "氛围式编程容易丢掉“原本要做什么”的决定；规格、验收标准和架构决策记录需要独立保存，供人和智能体核对。",
+        "现代工厂由编排器、隔离工作区、验证与发布服务组成，并用质量门禁、制品摘要和人工审批，防止未完成或未批准的改动进入生产。"
+      ],
+      "key_terms_count": 6,
+      "rm2_status": "pending",
+      "pdf_rm2_url": "./pdfs/20270102-ai-how-to-build-your-own-software-f-347cf7-rm2.pdf",
+      "pdf_a4_url": "./pdfs/20270102-ai-how-to-build-your-own-software-f-347cf7-a4.pdf",
+      "detail_url": "./data/articles/20270102-ai-how-to-build-your-own-software-f-347cf7.json",
+      "reader_url": "./corpus/20270102-ai-how-to-build-your-own-software-f-347cf7/"
+    },
     {
       "article_id": "20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a",
       "edition_date": "2027-01-01",
@@ -863,6 +941,78 @@
     }
   ],
   "runner_ups": [
+    {
+      "edition_date": "2027-01-02",
+      "track": "ai",
+      "title": "2027: The Year Robotics Changes Forever",
+      "source_platform": "X Article (via X)",
+      "author_name": "Tonghe Zhang",
+      "author_handle": "@TongheZhang01",
+      "original_url": "https://x.com/TongheZhang01/status/2139119229202784687",
+      "canonical_url": "https://x.com/TongheZhang01/status/2139119229202784687",
+      "published_at": "2027-01-01",
+      "reason_short_zh": "约 3,000 词，90 个书签，回顾机器人学习在 2026 年被修正的判断，并讨论 2027 年的技术与商业方向；偏机器人趋势，不如软件工厂贴近智能体工程实战。",
+      "engagement": {
+        "likes": 108,
+        "bookmarks": 90,
+        "reposts": 11
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2027-01-02",
+      "track": "ai",
+      "title": "2027 is the year of radical scope",
+      "source_platform": "X Article (via X)",
+      "author_name": "john kutay",
+      "author_handle": "@JohnKutay",
+      "original_url": "https://x.com/JohnKutay/status/2139092110892839045",
+      "canonical_url": "https://x.com/JohnKutay/status/2139092110892839045",
+      "published_at": "2027-01-01",
+      "reason_short_zh": "约 1,700 词，20 个书签，讨论高能动性个人如何承担更大范围，并用技能和验证替代频繁同步；有工程组织洞见，但书签明显低于胜出篇。",
+      "engagement": {
+        "likes": 24,
+        "bookmarks": 20,
+        "reposts": 3
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2027-01-02",
+      "track": "cogsci",
+      "title": "I deleted Claude",
+      "source_platform": "X Article (via X)",
+      "author_name": "Khe Hy",
+      "author_handle": "@khemaridh",
+      "original_url": "https://x.com/khemaridh/status/2138846093354103287",
+      "canonical_url": "https://x.com/khemaridh/status/2138846093354103287",
+      "published_at": "2027-01-01",
+      "reason_short_zh": "约 1,200 词，12 个书签，写因地区限制停用 Claude 后，如何用 Markdown 知识库降低供应商锁定；偏个人工具栈，认知机制不如胜出篇集中。",
+      "engagement": {
+        "likes": 27,
+        "bookmarks": 12,
+        "reposts": 2
+      },
+      "ingested_article_id": null
+    },
+    {
+      "edition_date": "2027-01-02",
+      "track": "cogsci",
+      "title": "What’s Still Worth Learning When AI Can Do Everything?",
+      "source_platform": "X Article (via X)",
+      "author_name": "Ari Shaw",
+      "author_handle": "@AristotleShaw",
+      "original_url": "https://x.com/AristotleShaw/status/2139022517423763708",
+      "canonical_url": "https://x.com/AristotleShaw/status/2139022517423763708",
+      "published_at": "2027-01-01",
+      "reason_short_zh": "约 2,000 词，讨论当知识变得廉价时什么仍值得学习，并给出一份自我课程；学习议题契合，但发布后几乎没有书签。",
+      "engagement": {
+        "likes": 0,
+        "bookmarks": 0,
+        "reposts": 0
+      },
+      "ingested_article_id": null
+    },
     {
       "edition_date": "2027-01-01",
       "track": "ai",
