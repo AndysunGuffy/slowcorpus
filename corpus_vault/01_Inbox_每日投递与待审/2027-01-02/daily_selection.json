@@ -1,0 +1,1183 @@
+{
+  "edition_date": "2027-01-02",
+  "winners": [
+    {
+      "track": "ai",
+      "title_orig": "How to Build Your Own Software Factory",
+      "title_zh": "如何搭建你自己的软件工厂",
+      "source_platform": "X Article (via X)",
+      "author_name": "Sergio G. Blanes",
+      "author_handle": "@SergioGBlanes",
+      "original_url": "https://x.com/SergioGBlanes/status/2139053200468504756",
+      "canonical_url": "https://medium.com/@untxen/how-to-build-your-own-software-factory-0c8b2bac3f01",
+      "published_at": "2027-01-01",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 403,
+        "bookmarks": 412,
+        "reposts": 34
+      },
+      "why_selected_zh": "过去 24 小时内 AI 赛道书签最高的达标长文，约 3,000 词，412 个书签。从日立软件工厂讲到编排、角色分工、质量门禁与发布验证，是智能体软件工程的实操长文，而非发布通稿。",
+      "tldr_zh": [
+        "软件工厂把反复出现的开发、验证和发布工作固定下来，使一次投入的检查可以在后续改动中反复复用。",
+        "氛围式编程容易丢掉“原本要做什么”的决定；规格、验收标准和架构决策记录需要独立保存，供人和智能体核对。",
+        "现代工厂由编排器、隔离工作区、验证与发布服务组成，并用质量门禁、制品摘要和人工审批，防止未完成或未批准的改动进入生产。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "software factory",
+          "term_zh": "软件工厂",
+          "explanation_zh": "把从需求到可维护软件的重复工作组织起来，并约定如何开始、交接和验证的方式。",
+          "example_orig": "A software factory is a way of organizing the work involved in turning a product requirement into software that people can use and maintain."
+        },
+        {
+          "term_orig": "orchestrator",
+          "term_zh": "编排器",
+          "explanation_zh": "记录任务、判断前置条件并分配工作的协调软件，中断后仍须保留进度。",
+          "example_orig": "The software that coordinates the work is called an orchestrator."
+        },
+        {
+          "term_orig": "vibe coding",
+          "term_zh": "氛围式编程",
+          "explanation_zh": "用日常语言描述并在使用中修正应用的做法，规格往往在对话中形成，事后难以找回当初的决定。",
+          "example_orig": "The limitations of vibe coding"
+        },
+        {
+          "term_orig": "architecture decision record",
+          "term_zh": "架构决策记录",
+          "explanation_zh": "记录当时要解决的问题、备选方案和接受的后果，便于日后判断约束是否仍然成立。",
+          "example_orig": "An architecture decision record explains the problem the team was trying to solve"
+        },
+        {
+          "term_orig": "quality gate",
+          "term_zh": "质量门禁",
+          "explanation_zh": "工作继续之前必须满足的条件；只有知道哪些检查运行、是否完成、覆盖哪个版本，失败列表才有意义。",
+          "example_orig": "A quality gate is a condition the work has to meet before it can proceed."
+        },
+        {
+          "term_orig": "software bill of materials",
+          "term_zh": "软件物料清单",
+          "explanation_zh": "记录某个发布版本包含哪些组件，并与构建溯源和制品摘要一起保存。",
+          "example_orig": "A software bill of materials records the components"
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "From AI-assisted coding to an automated software engineering lifecycle.",
+          "zh": "从 AI 辅助编码，到自动化的软件工程生命周期。"
+        },
+        {
+          "id": "h001",
+          "type": "heading",
+          "level": 2,
+          "orig": "1. The origins of the Software Factory",
+          "zh": "1. 软件工厂的起源"
+        },
+        {
+          "id": "h002",
+          "type": "heading",
+          "level": 3,
+          "orig": "Hitachi, 1969, and the industrialization of software.",
+          "zh": "日立，1969 年，以及软件的工业化。"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "Hitachi established its Software Works in 1969. The company needed more experienced programmers than it could find, and much of what a new programmer had to learn about a product was known only to the people already working on it.",
+          "zh": "日立在 1969 年设立了软件工厂（Software Works）。公司需要的有经验程序员，比它能找到的更多；而一名新程序员要了解某个产品，其中许多知识只掌握在已经参与该产品的人手里。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "Organizing software development as a factory allowed Hitachi to bring training, development and quality control together. Engineers documented how they worked and collected information about the defects they found. Knowing when a defect had been introduced and when somebody finally discovered it helped them decide where an earlier check would have saved the most work.",
+          "zh": "把软件开发组织成工厂，使日立能够把培训、开发和质量控制放在一起。工程师记录自己的工作方式，并收集所发现缺陷的信息。知道缺陷是何时引入的、又是何时才被发现的，有助于判断在更早的环节加一道检查，最能节省哪些工作。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "Michael Cusumano’s study of Hitachi describes how the company developed these practices over many years.",
+          "zh": "Michael Cusumano 对日立的研究，描述了这家公司如何用许多年发展出这些做法。"
+        },
+        {
+          "id": "h003",
+          "type": "heading",
+          "level": 2,
+          "orig": "2. What makes a Software Factory?",
+          "zh": "2. 什么构成软件工厂？"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "A software factory is a way of organizing the work involved in turning a product requirement into software that people can use and maintain. The team agrees on how to carry out the parts of that work it does repeatedly, what information each person needs to begin and how to verify the result before passing it on.",
+          "zh": "软件工厂（software factory）是一种组织工作的方式，用来把产品需求变成人们能够使用和维护的软件。团队约定如何完成其中反复出现的工作、每个人开始前需要哪些信息，以及在把结果交给下一环节之前如何验证。"
+        },
+        {
+          "id": "p006",
+          "type": "paragraph",
+          "orig": "Much of the benefit comes from how often we can reuse the work we’ve already done. Once we’ve established how to verify a requirement and written an automated test for it, everyone who changes the program can check whether it still meets that requirement. We incurred the cost of working out how to verify it once. The savings accumulate for as long as we maintain the product.",
+          "zh": "很大一部分收益，来自我们已经做过的工作能够被重复使用多少次。一旦确定如何验证某项需求，并为此写好自动化测试，之后每个改动程序的人都能检查它是否仍然满足这项需求。弄清如何验证的成本只付出一次，节省则会在维护产品的整个期间不断累积。"
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "The same principle applies to building the software, assessing the effects of a change and preparing a release. As we come to understand which decisions we make repeatedly and what information we use to make them, we can automate more of the process.",
+          "zh": "同样的原则也适用于构建软件、评估一次改动的影响，以及准备发布。当我们逐渐弄清哪些决定会反复做出、做这些决定时用到哪些信息，就能把流程中更多部分自动化。"
+        },
+        {
+          "id": "h004",
+          "type": "heading",
+          "level": 2,
+          "orig": "3. The limitations of vibe coding",
+          "zh": "3. 氛围式编程的局限"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "Describing an application in everyday language and refining it as we use it helps us discover what we want. Much of the specification develops in the course of the conversation, as we correct misunderstandings and change our minds about how the application should work.",
+          "zh": "用日常语言描述一个应用，并在使用中不断修正，有助于我们发现自己想要什么。规格的很大一部分是在对话过程中形成的：我们纠正误解，也会改变对应用应当如何运作的想法。"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "The difficulty with maintaining software developed this way is recovering those decisions. Reading the code tells us how the application behaves today. It’s considerably harder to work out which parts of that behavior people rely on, which they’ve simply accepted and which nobody has noticed yet.",
+          "zh": "用这种方式开发出来的软件，维护时的难点在于找回那些决定。阅读代码能告诉我们应用今天如何表现，却很难判断这些行为中哪些是人们依赖的，哪些只是被接受了，哪些还没有人注意到。"
+        },
+        {
+          "id": "p010",
+          "type": "paragraph",
+          "orig": "We can write tests that record the current behavior and warn us when it changes. To establish whether the behavior is correct, we also need an independent account of what the application was meant to do. Preserving that information as we develop the product saves us having to reconstruct it every time somebody asks for a change.",
+          "zh": "我们可以写测试，记录当前行为，并在行为改变时发出警告。要判断行为是否正确，还需要一份独立的说明，写明应用原本应当做什么。在开发产品时保存这些信息，就不必在每次有人提出改动时重新把它拼回来。"
+        },
+        {
+          "id": "h005",
+          "type": "heading",
+          "level": 2,
+          "orig": "4. The architecture of a modern AI Software Factory",
+          "zh": "4. 现代 AI 软件工厂的架构"
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "The software that coordinates the work is called an orchestrator. It keeps a record of each task, decides when its prerequisites have been met and assigns it to a person, an agent or an automated process. A language model can help interpret a request and propose how to divide up the work. Once the team has agreed on the procedure, the orchestrator can follow it directly.",
+          "zh": "负责协调工作的软件称为编排器（orchestrator）。它保存每项任务的记录，判断前置条件何时已经满足，并把任务分配给人、智能体或自动化流程。语言模型可以帮助理解请求，并提出如何拆分工作。一旦团队就流程达成一致，编排器就可以直接按该流程执行。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "Component · Responsibility",
+          "zh": "组件 · 职责"
+        },
+        {
+          "id": "l001",
+          "type": "list_item",
+          "orig": "Project repository: Preserves the source, specification and design decisions for each revision",
+          "zh": "项目仓库：保存每个修订版本的源码、规格和设计决定"
+        },
+        {
+          "id": "l002",
+          "type": "list_item",
+          "orig": "Orchestrator: Assigns work, records progress and enforces approval and retry limits",
+          "zh": "编排器：分配工作、记录进度，并执行审批与重试次数限制"
+        },
+        {
+          "id": "l003",
+          "type": "list_item",
+          "orig": "Agent adapter: Provides the information and tools available to each role and checks the format of its response",
+          "zh": "智能体适配器：提供每个角色可用的信息和工具，并检查其响应格式"
+        },
+        {
+          "id": "l004",
+          "type": "list_item",
+          "orig": "Workspace manager: Keeps concurrent changes separate and identifies the revision each worker started from",
+          "zh": "工作区管理器：把并行改动彼此隔离，并标明每个工作者开始时所基于的修订版本"
+        },
+        {
+          "id": "l005",
+          "type": "list_item",
+          "orig": "Verification service: Runs the agreed checks and retains their results",
+          "zh": "验证服务：运行约定的检查，并保留检查结果"
+        },
+        {
+          "id": "l006",
+          "type": "list_item",
+          "orig": "Release service: Controls which builds reach each environment and records what was installed",
+          "zh": "发布服务：控制哪些构建可以进入各个环境，并记录实际安装了什么"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "The record of a task has to survive the process working on it. Otherwise an interruption leaves the next worker with no reliable way of knowing how far the work progressed or which changes have already taken effect. On a shared system, the orchestrator also has to prevent two workers from taking responsibility for the same unfinished operation.",
+          "zh": "任务记录必须在处理它的进程之外继续存在。否则一旦中断，下一个工作者就无法可靠地知道工作推进到了哪里，以及哪些改动已经生效。在共享系统上，编排器还必须防止两个工作者同时接手同一项尚未完成的操作。"
+        },
+        {
+          "id": "h006",
+          "type": "heading",
+          "level": 2,
+          "orig": "5. Defining the product before generating code",
+          "zh": "5. 在生成代码之前定义产品"
+        },
+        {
+          "id": "h007",
+          "type": "heading",
+          "level": 3,
+          "orig": "Product vision",
+          "zh": "产品愿景"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "The product vision describes whose work we intend to improve and how we expect that work to change. It gives the product owner a basis for deciding which requests belong in the product and how to assess the benefit once people start using it.",
+          "zh": "产品愿景说明我们打算改善谁的工作，以及期望这项工作发生怎样的变化。它为产品负责人提供依据，用来判断哪些请求属于这个产品，以及在人们开始使用之后如何评估收益。"
+        },
+        {
+          "id": "h008",
+          "type": "heading",
+          "level": 3,
+          "orig": "Requirements",
+          "zh": "需求"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "A functional requirement describes what someone can do with the software, under what conditions and what the result will be. Some of the most useful information concerns what happens to work already in progress when a user changes a decision or an operation ends prematurely. People who do the job every day often know how to deal with these circumstances without having to think about them. Understanding that part of their work takes time.",
+          "zh": "功能需求描述某人能用软件做什么、在什么条件下做，以及结果会是什么。其中特别有用的信息，是当用户改变决定或某项操作提前结束时，已经进行中的工作会怎样。每天做这项工作的人，往往不用多想就知道如何处理这些情况。理解他们工作中的这一部分需要时间。"
+        },
+        {
+          "id": "h009",
+          "type": "heading",
+          "level": 3,
+          "orig": "Acceptance criteria",
+          "zh": "验收标准"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "Acceptance criteria describe what we must be able to observe to establish that a requirement has been met. Agreeing on them before implementation gives the developer and the tester a common understanding of the expected result. The tester can then assess the work independently of the decisions the developer made while writing the code. This is one of the reasons for involving both of them in behavior-driven development.",
+          "zh": "验收标准描述我们必须能够观察到什么，才能确认某项需求已经满足。在实现之前就此达成一致，能让开发者和测试者对预期结果有共同理解。测试者随后可以独立于开发者写代码时所作的决定来评估工作。这也是行为驱动开发（behavior-driven development）让双方都参与的原因之一。"
+        },
+        {
+          "id": "h010",
+          "type": "heading",
+          "level": 3,
+          "orig": "Non-functional requirements",
+          "zh": "非功能需求"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "Performance, availability and recovery requirements also need a method of verification. For a response time measurement to be reproducible, we need to know where the measurement begins and ends, the load on the system and which requests count toward the result. For recovery we need two separate limits, one on the interruption people can tolerate and another on how much of their work they can afford to lose.",
+          "zh": "性能、可用性和恢复方面的需求，同样需要验证方法。要使响应时间的测量可以复现，我们需要知道测量从哪里开始、到哪里结束，系统当时的负载，以及哪些请求计入结果。对于恢复，我们需要两个彼此分开的限度：一个是人们能够容忍的中断时长，另一个是他们能够承受丢失多少工作。"
+        },
+        {
+          "id": "h011",
+          "type": "heading",
+          "level": 2,
+          "orig": "6. Architecture as an input to AI",
+          "zh": "6. 把架构作为给 AI 的输入"
+        },
+        {
+          "id": "h012",
+          "type": "heading",
+          "level": 3,
+          "orig": "ADRs, C4 diagrams and architectural constraints.",
+          "zh": "架构决策记录、C4 图与架构约束。"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "A developer who’s worked on a product for years knows a great deal about why the team chose to build it the way it did. An agent has access only to the part of that knowledge we’ve preserved and made available to it.",
+          "zh": "在一个产品上工作多年的开发者，很清楚团队为何选择以这种方式构建它。智能体只能接触到我们保存下来并提供给它的那部分知识。"
+        },
+        {
+          "id": "p019",
+          "type": "paragraph",
+          "orig": "An architecture decision record explains the problem the team was trying to solve, the alternatives it considered and the consequences it accepted. Keeping the original reasons is particularly useful when the circumstances that led to a decision have changed. The people maintaining the product can then decide whether the constraint still applies.",
+          "zh": "架构决策记录（architecture decision record，ADR）说明团队当时要解决的问题、考虑过的替代方案，以及接受了哪些后果。当导致某项决定的情况已经改变时，保留当初的理由尤其有用。维护产品的人随后可以判断这项约束是否仍然适用。"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "The C4 model describes the system at several levels of detail. The context diagram identifies its users and the other systems it communicates with. The container diagram shows how the work is divided among applications and data stores. Together with the relevant interface definitions, these diagrams help identify who else will be affected by a change.",
+          "zh": "C4 模型在多个细节层级上描述系统。上下文图标出它的用户，以及它与之通信的其他系统。容器图展示工作如何在应用和数据存储之间划分。这些图再加上相关的接口定义，有助于判断一次改动还会影响谁。"
+        },
+        {
+          "id": "p021",
+          "type": "paragraph",
+          "orig": "Dependency rules and interface compatibility checks can be enforced in the build. They remain in effect regardless of how much of the design history a developer or an agent has read.",
+          "zh": "依赖规则和接口兼容性检查可以在构建中强制执行。无论开发者或智能体读过多少设计历史，它们都仍然有效。"
+        },
+        {
+          "id": "h013",
+          "type": "heading",
+          "level": 2,
+          "orig": "7. Designing your engineering agents",
+          "zh": "7. 设计你的工程智能体"
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "A role defines the work an agent can undertake, the information it receives and the authority it has to change the product. Several roles can use the same language model. Separating them is particularly useful when the person assessing the result needs to arrive at an independent judgment.",
+          "zh": "角色规定智能体可以承担哪些工作、接收哪些信息，以及它有多大权限改动产品。多个角色可以使用同一个语言模型。当评估结果的人需要作出独立判断时，把角色分开尤其有用。"
+        },
+        {
+          "id": "h014",
+          "type": "heading",
+          "level": 3,
+          "orig": "Product Owner",
+          "zh": "产品负责人"
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "The product owner resolves questions about scope and expected behavior with the people who requested the work. An agent can identify conflicting requirements, organize the answers and maintain the specification. Decisions about which competing needs take priority remain with the person responsible for the product.",
+          "zh": "产品负责人与提出工作请求的人一起，解决范围和预期行为方面的问题。智能体可以找出相互冲突的需求、整理答复并维护规格。相互竞争的需求中哪一项优先，这类决定仍由对产品负责的人作出。"
+        },
+        {
+          "id": "h015",
+          "type": "heading",
+          "level": 3,
+          "orig": "Software Architect",
+          "zh": "软件架构师"
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "The architect identifies the parts of the system affected by a requirement and the order in which they can change. This includes the work needed to preserve compatibility with software and data already in use.",
+          "zh": "架构师识别一项需求会影响系统的哪些部分，以及这些部分可以按什么顺序改动。其中也包括为保持与已在使用的软件和数据兼容而需要做的工作。"
+        },
+        {
+          "id": "h016",
+          "type": "heading",
+          "level": 3,
+          "orig": "Developer",
+          "zh": "开发者"
+        },
+        {
+          "id": "p025",
+          "type": "paragraph",
+          "orig": "The development agent receives the approved task, the relevant design decisions and the conditions for accepting the work. It returns a change that can be reviewed independently, together with the results of the checks it ran.",
+          "zh": "开发智能体接收已批准的任务、相关设计决定，以及验收这项工作的条件。它返回一份可供独立审查的改动，并附上它所运行检查的结果。"
+        },
+        {
+          "id": "h017",
+          "type": "heading",
+          "level": 3,
+          "orig": "QA Engineer",
+          "zh": "质量保障工程师"
+        },
+        {
+          "id": "p026",
+          "type": "paragraph",
+          "orig": "The tester derives the expected result from the approved requirement and compares it with the behavior of the application. The report identifies the version tested and separates the failures the tester observed from the checks it was unable to perform.",
+          "zh": "测试者从已批准的需求推出预期结果，并与应用的实际行为比较。报告标明所测试的版本，并把测试者观察到的失败，与它无法执行的检查区分开。"
+        },
+        {
+          "id": "h018",
+          "type": "heading",
+          "level": 3,
+          "orig": "Security Engineer",
+          "zh": "安全工程师"
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "The security review covers changes to permissions, sensitive information and the software the product depends on. Some paths through the application become apparent only after several changes have been combined, so the complete product also needs a review.",
+          "zh": "安全审查覆盖权限、敏感信息以及产品所依赖软件的改动。有些穿过应用的路径，只有在多项改动合并之后才会显现，因此完整产品也需要审查。"
+        },
+        {
+          "id": "h019",
+          "type": "heading",
+          "level": 3,
+          "orig": "DevOps Engineer",
+          "zh": "DevOps 工程师"
+        },
+        {
+          "id": "p028",
+          "type": "paragraph",
+          "orig": "The DevOps role covers the environments in which the software is built, released and operated. Keeping release credentials under separate control limits what a process running unreviewed code can do.",
+          "zh": "DevOps 角色覆盖软件被构建、发布和运行的环境。把发布凭据置于单独控制之下，可以限制运行未经审查代码的进程能够做什么。"
+        },
+        {
+          "id": "h020",
+          "type": "heading",
+          "level": 2,
+          "orig": "8. Repository structure and knowledge management",
+          "zh": "8. 仓库结构与知识管理"
+        },
+        {
+          "id": "p029",
+          "type": "paragraph",
+          "orig": "The information needed to maintain a product has a much longer life than the information needed to finish a particular run. Keeping the specification, interface definitions, tests and architectural decisions under version control alongside the source lets a developer recover the decisions that applied to an older release.",
+          "zh": "维护产品所需的信息，寿命远长于完成某一次运行所需的信息。把规格、接口定义、测试和架构决定与源码一起纳入版本控制，开发者就能找回适用于某个旧版本的那些决定。"
+        },
+        {
+          "id": "p030",
+          "type": "paragraph",
+          "orig": "Task ownership, retry counts and unfinished operations belong to the run. The orchestrator updates these records as the work progresses. Once a build has been released, its test results, component inventory and deployment history need to remain available for as long as the team has to maintain that version.",
+          "zh": "任务归属、重试次数和未完成操作属于这一次运行。编排器随着工作推进更新这些记录。一个构建一旦发布，它的测试结果、组件清单和部署历史，就需要在团队仍须维护该版本的整个期间保持可用。"
+        },
+        {
+          "id": "h021",
+          "type": "heading",
+          "level": 2,
+          "orig": "9. Instructions, skills, prompts and MCP servers",
+          "zh": "9. 指令、技能、提示词与 MCP 服务器"
+        },
+        {
+          "id": "p031",
+          "type": "paragraph",
+          "orig": "Repository instructions describe the conventions that apply throughout the project. A task prompt narrows that information down to the work at hand. Keeping the two separate allows the team to change a project rule in one place.",
+          "zh": "仓库指令描述适用于整个项目的约定。任务提示词则把这些信息收窄到眼前的工作。把两者分开，团队就可以只在一个地方修改项目规则。"
+        },
+        {
+          "id": "p032",
+          "type": "paragraph",
+          "orig": "A skill packages the instructions, scripts and reference material needed to carry out a particular procedure. The agent can load the material when it needs it, leaving the rest of the context available for the work itself.",
+          "zh": "技能（skill）把完成某项特定流程所需的指令、脚本和参考材料打包在一起。智能体可以在需要时再加载这些材料，从而把其余上下文留给工作本身。"
+        },
+        {
+          "id": "p033",
+          "type": "paragraph",
+          "orig": "A Model Context Protocol server makes data and operations available to agents through a shared interface. The server and the operating environment enforce the permissions under which those operations run. Written instructions alone place no limit on what a process can do with the access it already has.",
+          "zh": "模型上下文协议（Model Context Protocol，MCP）服务器通过共享接口，向智能体提供数据和操作。服务器和运行环境负责执行这些操作所依据的权限。单靠书面指令，并不能限制一个进程用它已经拥有的访问权限去做什么。"
+        },
+        {
+          "id": "h022",
+          "type": "heading",
+          "level": 2,
+          "orig": "10. Agent orchestration and task decomposition",
+          "zh": "10. 智能体编排与任务拆分"
+        },
+        {
+          "id": "p034",
+          "type": "paragraph",
+          "orig": "The most useful unit of work is a change whose result we can verify independently. The number of files involved tells us very little about how much of the work can proceed in parallel. What determines the order is the information each developer needs from the others.",
+          "zh": "最有用的工作单元，是其结果可以被独立验证的一项改动。涉及多少文件，几乎说明不了有多少工作可以并行推进。决定先后顺序的，是每位开发者需要从其他人那里得到的信息。",
+          "is_highlight": true
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "Once the team agrees on an interface, the orchestrator can assign the independent work to different agents. Each can check its part against the agreement. The combined changes still need to be tested together because neither agent has worked on the version we intend to release.",
+          "zh": "一旦团队就接口达成一致，编排器就可以把相互独立的工作分配给不同智能体。每个智能体都可以对照约定检查自己负责的部分。合并后的改动仍然需要一起测试，因为任何一个智能体都没有在我们打算发布的那个版本上工作过。"
+        },
+        {
+          "id": "p036",
+          "type": "paragraph",
+          "orig": "The reason a task stopped determines how it should resume. A temporary service interruption can justify another attempt. A defect needs a description of the failed check and the result obtained. A disagreement about the expected behavior requires a decision from the person responsible for that requirement.",
+          "zh": "任务停下的原因，决定它应当如何恢复。暂时的服务中断可以成为再试一次的理由。缺陷则需要说明失败的检查以及实际得到的结果。如果对预期行为存在分歧，就需要由对该需求负责的人作出决定。"
+        },
+        {
+          "id": "h023",
+          "type": "heading",
+          "level": 2,
+          "orig": "11. Automated implementation and code review",
+          "zh": "11. 自动化实现与代码审查"
+        },
+        {
+          "id": "p037",
+          "type": "paragraph",
+          "orig": "An independent reviewer needs the request, the proposed change and the results obtained from running the software. Reading the developer’s explanation after forming an initial opinion reduces the influence of the assumptions that led to the implementation.",
+          "zh": "独立审查者需要请求、拟议的改动，以及运行软件后得到的结果。先形成初步意见，再阅读开发者的解释，可以减少导致该实现的那些假设所带来的影响。"
+        },
+        {
+          "id": "p038",
+          "type": "paragraph",
+          "orig": "The review also covers changes to the tests themselves. Removing an assertion, widening a tolerance or excluding part of a suite changes what we’re prepared to accept from every subsequent version of the program. Each of those decisions needs a reason we can trace back to the requirement.",
+          "zh": "审查也包括对测试本身的改动。删掉一条断言、放宽一个容差，或排除测试套件的一部分，都会改变我们准备从程序此后每一个版本接受什么。这些决定中的每一个，都需要一个能够追溯到需求的理由。"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "A finding becomes useful to the developer when it identifies where the problem arises, what effect it has and how to verify the correction. Keeping this information with the task also allows a different reviewer to resume the work.",
+          "zh": "当一条发现指出问题出现在哪里、造成什么影响，以及如何验证修正时，它对开发者才有用。把这些信息与任务保存在一起，也让另一位审查者能够接着做下去。"
+        },
+        {
+          "id": "h024",
+          "type": "heading",
+          "level": 2,
+          "orig": "12. Testing and quality gates",
+          "zh": "12. 测试与质量门禁"
+        },
+        {
+          "id": "p040",
+          "type": "paragraph",
+          "orig": "A quality gate is a condition the work has to meet before it can proceed. Its reliability depends on how accurately we record what was tested. An empty list of failures tells us very little until we know which checks ran, whether they finished and which revision they covered.",
+          "zh": "质量门禁（quality gate）是工作在继续之前必须满足的条件。它是否可靠，取决于我们是否准确记录了测试了什么。一份空的失败列表说明不了多少问题，除非我们知道运行了哪些检查、它们是否完成，以及覆盖的是哪个修订版本。"
+        },
+        {
+          "id": "p041",
+          "type": "paragraph",
+          "orig": "Stage · Evidence needed to proceed",
+          "zh": "阶段 · 继续推进所需的证据"
+        },
+        {
+          "id": "l007",
+          "type": "list_item",
+          "orig": "Implementation: Clean build and results from the expected unit tests and static checks",
+          "zh": "实现：干净的构建，以及预期单元测试和静态检查的结果"
+        },
+        {
+          "id": "l008",
+          "type": "list_item",
+          "orig": "Integration: Compatibility and integration results for the combined revision",
+          "zh": "集成：合并后修订版本的兼容性与集成结果"
+        },
+        {
+          "id": "l009",
+          "type": "list_item",
+          "orig": "Release: Acceptance, upgrade and recovery results for the release candidate",
+          "zh": "发布：候选发布版本的验收、升级和恢复结果"
+        },
+        {
+          "id": "l010",
+          "type": "list_item",
+          "orig": "Deployment: Measurements of the behavior of the installed version",
+          "zh": "部署：对已安装版本行为的测量"
+        },
+        {
+          "id": "p042",
+          "type": "paragraph",
+          "orig": "A required check stays open while its result is missing. Keeping failed, skipped and unavailable checks separate allows the person responsible for the release to tell whether the product needs a correction or the team still needs to finish testing it.",
+          "zh": "必需检查在结果缺失时保持未完成。把失败、跳过和不可用的检查分开记录，负责发布的人才能判断是产品需要修正，还是团队仍需把测试做完。"
+        },
+        {
+          "id": "h025",
+          "type": "heading",
+          "level": 2,
+          "orig": "13. Integrating security into the factory",
+          "zh": "13. 把安全纳入工厂"
+        },
+        {
+          "id": "p043",
+          "type": "paragraph",
+          "orig": "The factory begins executing new code long before anyone has approved the finished product. Build tools and installation scripts run with the permissions of the worker that starts them. Isolating these workers and limiting their access to the network and to credentials reduces the number of systems an unreviewed change can affect.",
+          "zh": "早在任何人批准成品之前，工厂就已经开始执行新代码。构建工具和安装脚本以启动它们的工作者的权限运行。隔离这些工作者，并限制它们对网络和凭据的访问，可以减少一处未经审查的改动所能影响的系统数量。"
+        },
+        {
+          "id": "p044",
+          "type": "paragraph",
+          "orig": "For software already in use, the team needs to know which components went into each release. A software bill of materials records the components, while build provenance identifies the source and the process that produced the artifact. Both records belong with the digest of the package the customer received.",
+          "zh": "对于已经在使用的软件，团队需要知道每个发布版本包含哪些组件。软件物料清单（software bill of materials）记录组件，构建溯源（build provenance）则标明产生该制品的源码和过程。这两份记录都应与客户收到的软件包摘要放在一起。"
+        },
+        {
+          "id": "h026",
+          "type": "heading",
+          "level": 2,
+          "orig": "14. CI/CD and automated releases",
+          "zh": "14. CI/CD 与自动化发布"
+        },
+        {
+          "id": "p045",
+          "type": "paragraph",
+          "orig": "Continuous integration checks how each change works with the rest of the product. Continuous delivery keeps the resulting software in a condition in which it can be released. In continuous deployment, a change that meets the agreed conditions proceeds to production automatically.",
+          "zh": "持续集成检查每项改动如何与产品其余部分协同工作。持续交付使由此得到的软件保持在可以发布的状态。在持续部署中，满足约定条件的改动会自动进入生产环境。"
+        },
+        {
+          "id": "p046",
+          "type": "paragraph",
+          "orig": "Rebuilding the product after testing introduces another opportunity for a dependency or tool to change. Promoting the artifact we tested and verifying its digest at each transfer preserves the connection between the test results and the software we deliver. The configuration used in each environment needs a revision history of its own.",
+          "zh": "测试之后重新构建产品，会再给依赖或工具一次发生变化的机会。提升我们已经测试过的制品，并在每次传递时核对其摘要，可以保持测试结果与我们交付的软件之间的对应关系。每个环境所用的配置，也需要有自己的修订历史。"
+        },
+        {
+          "id": "p047",
+          "type": "paragraph",
+          "orig": "On GitHub, protected branches govern changes to the source, while deployment environments control access to a release destination. A deployment job can obtain short-lived credentials through federated identity. A canary release limits the initial exposure to a new version while the team compares its behavior with the previous one. Restoring the previous version also requires that it can still read the data written since the upgrade.",
+          "zh": "在 GitHub 上，受保护分支约束对源码的改动，部署环境则控制对发布目标的访问。部署任务可以通过联合身份获取短期凭据。金丝雀发布（canary release）限制新版本最初的暴露范围，同时团队把它的行为与上一版本比较。恢复上一版本，还要求它仍然能够读取升级之后写入的数据。"
+        },
+        {
+          "id": "h027",
+          "type": "heading",
+          "level": 2,
+          "orig": "15. Human approval and decision-making",
+          "zh": "15. 人工审批与决策"
+        },
+        {
+          "id": "p048",
+          "type": "paragraph",
+          "orig": "The earlier we discover a misunderstanding about what somebody wanted, the less work we have to undo. Reviewing the plan before development begins lets the product owner correct the interpretation of a requirement while it’s still a description of work yet to be done.",
+          "zh": "越早发现对某人想要什么的误解，需要返工的就越少。在开发开始之前审查计划，产品负责人就能在需求还只是对尚未开展工作的描述时，纠正对它的理解。"
+        },
+        {
+          "id": "p049",
+          "type": "paragraph",
+          "orig": "Approving a release involves a different decision. The person responsible needs to know what the team verified, what remains unresolved and how the service can be restored. An approval applies to the revision, permissions and destination that person reviewed. A change to any of them calls for a fresh decision.",
+          "zh": "批准发布涉及的是另一种决定。负责人需要知道团队验证了什么、还有什么尚未解决，以及服务如何恢复。一次批准只适用于该人审查过的修订版本、权限和目标。其中任何一项发生变化，都需要重新作出决定。"
+        },
+        {
+          "id": "h028",
+          "type": "heading",
+          "level": 2,
+          "orig": "16. Measuring productivity, quality and cost",
+          "zh": "16. 衡量生产力、质量与成本"
+        },
+        {
+          "id": "p050",
+          "type": "paragraph",
+          "orig": "To work out how much time automation saves, we need to include the time people spend reviewing the result and correcting it. Part of the work previously done during development now takes place after an agent has finished. Leaving those hours out of the calculation overstates the saving.",
+          "zh": "要算出自动化节省了多少时间，需要把人们审查结果和修正结果所花的时间算进去。原先在开发过程中完成的一部分工作，现在发生在智能体完成之后。把这些小时排除在计算之外，会高估节省。"
+        },
+        {
+          "id": "p051",
+          "type": "paragraph",
+          "orig": "Measure · Calculation",
+          "zh": "指标 · 计算方式"
+        },
+        {
+          "id": "l011",
+          "type": "list_item",
+          "orig": "First-pass acceptance: Tasks accepted on the first attempt divided by tasks reaching verification",
+          "zh": "一次通过率：第一次尝试即被接受的任务，除以进入验证的任务"
+        },
+        {
+          "id": "l012",
+          "type": "list_item",
+          "orig": "Human review effort: Review and correction hours per accepted change",
+          "zh": "人工审查投入：每项被接受的改动所花费的审查与修正小时数"
+        },
+        {
+          "id": "l013",
+          "type": "list_item",
+          "orig": "Cost per accepted change: Model, runner and labor costs for all attempts divided by accepted changes",
+          "zh": "每项被接受改动的成本：所有尝试的模型、运行器和人力成本，除以被接受的改动数"
+        },
+        {
+          "id": "l014",
+          "type": "list_item",
+          "orig": "Defects first found after release: Count by release and severity, linked to the checks performed",
+          "zh": "发布后才首次发现的缺陷：按发布版本和严重程度计数，并关联到已执行的检查"
+        },
+        {
+          "id": "p052",
+          "type": "paragraph",
+          "orig": "The cost per task depends on how finely the team divides up the work. To compare performance over time, it helps to follow the same product through to production. DORA’s five delivery measures cover deployment frequency, the time from committing a change to deploying it, the proportion of deployments requiring immediate intervention, recovery time after a failed deployment and the share of deployments prompted by incidents.",
+          "zh": "每项任务的成本，取决于团队把工作拆得多细。要比较不同时期的表现，最好跟踪同一个产品直至进入生产。DORA 的五项交付指标包括：部署频率、从提交改动到部署的时间、需要立即干预的部署比例、部署失败后的恢复时间，以及由事故引发的部署所占比例。"
+        },
+        {
+          "id": "h029",
+          "type": "heading",
+          "level": 2,
+          "orig": "17. Common failure modes",
+          "zh": "17. 常见失败模式"
+        },
+        {
+          "id": "p053",
+          "type": "paragraph",
+          "orig": "Failure · Cause · Correction",
+          "zh": "失败 · 原因 · 纠正"
+        },
+        {
+          "id": "l015",
+          "type": "list_item",
+          "orig": "Repeated implementation error. Cause: The next attempt lacks the original failure details. Correction: Retain the observed result and the failed assertion",
+          "zh": "实现错误反复出现。原因：下一次尝试缺少最初的失败细节。纠正：保留观察到的结果和失败的断言"
+        },
+        {
+          "id": "l016",
+          "type": "list_item",
+          "orig": "Duplicate external change. Cause: A worker resumed without checking the destination. Correction: Reconcile the operation identifier with the destination before retrying",
+          "zh": "外部改动被重复执行。原因：工作者恢复时没有检查目标端。纠正：重试前，先将操作标识与目标端核对"
+        },
+        {
+          "id": "l017",
+          "type": "list_item",
+          "orig": "Integration failure. Cause: Checks covered only the separate branches. Correction: Verify the combined revision",
+          "zh": "集成失败。原因：检查只覆盖了各个单独分支。纠正：验证合并后的修订版本"
+        },
+        {
+          "id": "l018",
+          "type": "list_item",
+          "orig": "Missing tests. Cause: Discovery rules or exclusions changed. Correction: Compare the expected and executed suites",
+          "zh": "测试缺失。原因：发现规则或排除规则发生了变化。纠正：比较预期的测试套件与实际执行的测试套件"
+        },
+        {
+          "id": "l019",
+          "type": "list_item",
+          "orig": "Unapproved work. Cause: Tasks lost their connection to the original request. Correction: Trace each task to the decision that authorized it",
+          "zh": "未经批准的工作。原因：任务失去了与原始请求的关联。纠正：把每项任务追溯到授权它的那项决定"
+        },
+        {
+          "id": "l020",
+          "type": "list_item",
+          "orig": "Premature release. Cause: The pipeline accepted a missing result. Correction: Require confirmation that every mandatory check passed",
+          "zh": "过早发布。原因：流水线接受了缺失的结果。纠正：要求确认每一项强制检查都已通过"
+        },
+        {
+          "id": "h030",
+          "type": "heading",
+          "level": 2,
+          "orig": "18. Building a complete Software Factory step by step",
+          "zh": "18. 一步步建成完整的软件工厂"
+        },
+        {
+          "id": "l021",
+          "type": "list_item",
+          "orig": "1. Establish the baseline. A repeatable build and a record of existing test results let the team separate earlier defects from those introduced during a change.",
+          "zh": "1. 建立基线。可重复的构建，加上已有测试结果的记录，使团队能够把先前就存在的缺陷，与改动过程中引入的缺陷区分开。"
+        },
+        {
+          "id": "l022",
+          "type": "list_item",
+          "orig": "2. Capture the request. The original wording, subsequent answers and acceptance criteria preserve the decisions the team will use to verify the work.",
+          "zh": "2. 记录请求。原始表述、随后的答复和验收标准，保存团队日后用来验证工作的那些决定。"
+        },
+        {
+          "id": "l023",
+          "type": "list_item",
+          "orig": "3. Define the workflow. Each transition specifies who can authorize it and what information the next worker needs.",
+          "zh": "3. 定义工作流。每一次流转都规定谁可以授权，以及下一个工作者需要哪些信息。"
+        },
+        {
+          "id": "l024",
+          "type": "list_item",
+          "orig": "4. Connect the development agent. An isolated workspace and an identified starting revision make the resulting change available for independent review.",
+          "zh": "4. 接入开发智能体。隔离的工作区，加上标明的起始修订版本，使由此产生的改动可供独立审查。"
+        },
+        {
+          "id": "l025",
+          "type": "list_item",
+          "orig": "5. Add verification. Tests and review findings return to the developer with the information needed to correct the work. Limits on attempts prevent indefinite retries.",
+          "zh": "5. 加入验证。测试和审查发现连同修正工作所需的信息一起返回给开发者。对尝试次数设限，可以防止无限重试。"
+        },
+        {
+          "id": "l026",
+          "type": "list_item",
+          "orig": "6. Provide for interruptions. Saving the state of unfinished operations allows a new worker to reconcile them before resuming the job.",
+          "zh": "6. 为中断做好准备。保存未完成操作的状态，使新的工作者能够在恢复任务之前先把它们核对清楚。"
+        },
+        {
+          "id": "l027",
+          "type": "list_item",
+          "orig": "7. Integrate the work. The combined revision goes through the checks required for the product as a whole.",
+          "zh": "7. 集成工作。合并后的修订版本要经过整个产品所要求的检查。"
+        },
+        {
+          "id": "l028",
+          "type": "list_item",
+          "orig": "8. Prepare the release. Deployment and recovery procedures are verified against the actual artifact and the data it has to preserve.",
+          "zh": "8. 准备发布。部署和恢复流程要针对实际制品，以及它必须保全的数据加以验证。"
+        },
+        {
+          "id": "l029",
+          "type": "list_item",
+          "orig": "9. Measure delivery. The results show where people still spend time waiting, reviewing or repeating work and where further automation is likely to save them time.",
+          "zh": "9. 衡量交付。结果会显示人们仍在哪里把时间花在等待、审查或重复劳动上，以及进一步自动化可能在哪里为他们节省时间。"
+        },
+        {
+          "id": "p054",
+          "type": "paragraph",
+          "orig": "This article was originally published in https://medium.com/@untxen/how-to-build-your-own-software-factory-0c8b2bac3f01",
+          "zh": "本文最初发布于 https://medium.com/@untxen/how-to-build-your-own-software-factory-0c8b2bac3f01"
+        }
+      ]
+    },
+    {
+      "track": "cogsci",
+      "title_orig": "AI gave my ADHD brain wings. Now I’m learning how to land.",
+      "title_zh": "AI 给了我这颗 ADHD 大脑翅膀，现在我在学着落地",
+      "source_platform": "X Article (via X)",
+      "author_name": "Liat Mordechay Hertanu",
+      "author_handle": "@liatmord",
+      "original_url": "https://x.com/liatmord/status/2138994128989852107",
+      "canonical_url": "https://x.com/liatmord/status/2138994128989852107",
+      "published_at": "2027-01-01",
+      "source_lang": "en",
+      "engagement": {
+        "likes": 6,
+        "bookmarks": 7,
+        "reposts": 1
+      },
+      "why_selected_zh": "过去 24 小时认知赛道中，贴合执行功能与注意力的达标长文。约 1,400 词，书签 7、点赞 6，书签赞比高于同窗口其他认知向长文。作者从 ADHD 的启动困难、任务切换和何时停止，讨论 AI 如何成为认知支架。",
+      "tldr_zh": [
+        "对作者而言，ADHD 的难点往往不是缺少想法，而是想法与完成之间的摩擦：表格、旧邮件和繁琐步骤会让注意力中断。",
+        "AI 把执行拆成下一步，并让多个项目各自保留上下文，使注意力离开后，想法仍能继续推进。",
+        "效率提升也会带来停不下来的问题；2027 年的课题是让 AI 保护想法，同时由自己保护睡眠、运动和与人相处的时间。"
+      ],
+      "key_terms": [
+        {
+          "term_orig": "ADHD",
+          "term_zh": "注意缺陷多动障碍",
+          "explanation_zh": "作者用来描述自己在启动任务、维持注意和在项目之间切换时的困难。",
+          "example_orig": "I have ADHD."
+        },
+        {
+          "term_orig": "execution",
+          "term_zh": "执行",
+          "explanation_zh": "把想法推进到完成的过程，作者认为这是自己过去最吃力的部分。",
+          "example_orig": "AI helps me with the part I used to struggle with most: execution."
+        },
+        {
+          "term_orig": "task switching",
+          "term_zh": "任务切换",
+          "explanation_zh": "在多个项目之间移动；若同时需要转移注意焦点，ADHD 成年人可能更慢。",
+          "example_orig": "prioritizing and switching between tasks remained challenging"
+        },
+        {
+          "term_orig": "cognitive offloading",
+          "term_zh": "认知卸载",
+          "explanation_zh": "把协调、记住下一步等负担交给工具，从而减轻需要一直放在脑中的事情。",
+          "example_orig": "offloading some of that coordination feels so liberating to me"
+        },
+        {
+          "term_orig": "proactive personal assistant",
+          "term_zh": "主动式个人助理",
+          "explanation_zh": "作者参与创建的 24me，把日历、任务、笔记和提醒合在一起，主动提示下一步。",
+          "example_orig": "We built a proactive personal assistant that brings calendars, tasks, notes and reminders together."
+        }
+      ],
+      "needs_fulltext_fetch": false,
+      "blocks": [
+        {
+          "id": "p001",
+          "type": "paragraph",
+          "orig": "It’s almost 3 a.m. on the first day of 2027, and I have another idea.",
+          "zh": "2027 年第一天，已经快到凌晨 3 点，我又有了一个想法。"
+        },
+        {
+          "id": "p002",
+          "type": "paragraph",
+          "orig": "I should be asleep. Instead, I'm writing about something that has changed the way I experience my own mind. Fittingly, I used AI to help draft this article from my own experiences, then reviewed and revised it myself.",
+          "zh": "我本该睡着。可我却在写一件改变了我体验自己心智方式的事。说来也巧，我用 AI 根据自己的经历协助起草了这篇文章，然后自己审阅并修改。"
+        },
+        {
+          "id": "p003",
+          "type": "paragraph",
+          "orig": "I have ADHD. I'm also a technology entrepreneur, a co-founder of two productivity products, and a mother of five. My brain has always been full of ideas. Some arrive while I'm running, others while I'm working, and some when I'm supposed to be doing something completely different.",
+          "zh": "我有注意缺陷多动障碍（ADHD）。我也是一名科技创业者、两款效率产品的联合创始人，以及五个孩子的母亲。我的脑子里一直装满想法。有些是在跑步时冒出来的，有些是在工作时，还有一些是在我本该做完全不相干的事情时。"
+        },
+        {
+          "id": "p004",
+          "type": "paragraph",
+          "orig": "For years, my biggest challenge wasn't coming up with ideas. It was getting them across the finish line.",
+          "zh": "多年来，我最大的挑战不是想出点子，而是把它们推进到终点。"
+        },
+        {
+          "id": "p005",
+          "type": "paragraph",
+          "orig": "An idea would excite me. I would start working on it, discover that I needed to fill out a form, find an old email, research a tedious detail or navigate some bureaucratic process. Somewhere between the original idea and the next boring step, my brain would switch off.",
+          "zh": "一个想法会让我兴奋。我会开始着手，然后发现自己需要填一张表、找一封旧邮件、查一个乏味的细节，或应付某种繁琐流程。在最初的想法和下一个无聊步骤之间，我的脑子会突然关掉。"
+        },
+        {
+          "id": "p006",
+          "type": "paragraph",
+          "orig": "And another potentially wonderful idea would disappear.",
+          "zh": "于是，又一个本来可能很棒的想法消失了。"
+        },
+        {
+          "id": "h001",
+          "type": "heading",
+          "level": 2,
+          "orig": "My graveyard of unfinished ideas",
+          "zh": "我那些未完成想法的墓地"
+        },
+        {
+          "id": "p007",
+          "type": "paragraph",
+          "orig": "We often talk about the things people with ADHD forget to do. But what about the things we never get to create?",
+          "zh": "我们常常谈论 ADHD 患者会忘记去做的事。可那些我们始终没能创造出来的东西呢？"
+        },
+        {
+          "id": "p008",
+          "type": "paragraph",
+          "orig": "The business ideas that never became businesses. The projects abandoned halfway through. The opportunities we missed because the application process felt overwhelming.",
+          "zh": "那些从未变成生意的商业想法。那些做到一半就被放弃的项目。那些因为申请流程令人不堪重负而错过的机会。"
+        },
+        {
+          "id": "p009",
+          "type": "paragraph",
+          "orig": "How much human potential has been lost, not because of a lack of talent or ambition, but because of the friction between having an idea and bringing it to life?",
+          "zh": "有多少人的潜能被浪费掉，不是因为缺乏才能或抱负，而是因为从产生想法到把它变成现实之间的摩擦？"
+        },
+        {
+          "id": "h002",
+          "type": "heading",
+          "level": 2,
+          "orig": "Finishing what I start",
+          "zh": "把开始的事情做完"
+        },
+        {
+          "id": "p010",
+          "type": "paragraph",
+          "orig": "Over the past few months, as AI has become more capable, something extraordinary has happened to me.",
+          "zh": "过去几个月，随着 AI 变得更强，我身上发生了一件不寻常的事。"
+        },
+        {
+          "id": "p011",
+          "type": "paragraph",
+          "orig": "I can take an idea out of my head, give it a place to live and start developing it immediately.",
+          "zh": "我可以把一个想法从脑子里拿出来，给它一个安放之处，并立刻开始发展它。"
+        },
+        {
+          "id": "p012",
+          "type": "paragraph",
+          "orig": "AI can help me search through years of emails, research an opportunity, prepare an application, compare alternatives and draft the next message. I can review the information, make a decision and move forward.",
+          "zh": "AI 可以帮我翻查多年的邮件、调研一个机会、准备一份申请、比较不同选项，并起草下一封消息。我可以审阅这些信息，作出决定，然后继续往前走。"
+        },
+        {
+          "id": "p013",
+          "type": "paragraph",
+          "orig": "Far fewer of my ideas are left hanging now. AI helps me with the part I used to struggle with most: execution. It breaks the process into manageable next steps, nudges me forward when I get stuck, and helps me see things through to completion.",
+          "zh": "现在悬而未决的想法少多了。AI 帮我处理过去最吃力的那一部分：执行。它把过程拆成可应付的下一步，在我卡住时推我一把，并帮我把事情做到完成。"
+        },
+        {
+          "id": "p014",
+          "type": "paragraph",
+          "orig": "The most exciting thing is not that I can write an email faster. It's that ideas that might never have made it past the first obstacle now have a chance to exist.",
+          "zh": "最令人兴奋的，不是我能更快写完一封邮件，而是那些原本可能过不了第一道障碍的想法，现在有机会存在。"
+        },
+        {
+          "id": "p015",
+          "type": "paragraph",
+          "orig": "I end some days having completed dozens of tasks. Some individual tasks that might once have taken days now take minutes. Others I might never have finished at all.",
+          "zh": "有些日子结束时，我已经完成了几十项任务。有些单项任务过去可能要花几天，现在几分钟就能完成。还有一些，我以前可能根本完不成。"
+        },
+        {
+          "id": "h003",
+          "type": "heading",
+          "level": 2,
+          "orig": "My brain doesn’t work in a straight line",
+          "zh": "我的大脑不是直线运转的"
+        },
+        {
+          "id": "p016",
+          "type": "paragraph",
+          "orig": "My brain rarely follows a straight line. A product idea sparks an idea for an article, which reminds me of a partnership I've been meaning to explore. I enjoy working on several things at once, but moving between them used to leave a trail of half-finished tasks. Every time I returned to one, I had to remember where I'd left off.",
+          "zh": "我的大脑很少沿直线前进。一个产品想法会引出一篇文章的想法，而这又让我想起一直打算探索的一项合作。我喜欢同时做几件事，但在它们之间切换，过去总会留下一串半途而废的任务。每次回到其中一件，我都得重新想起上次停在哪里。"
+        },
+        {
+          "id": "p017",
+          "type": "paragraph",
+          "orig": "Now I can have AI research a potential partnership while I work on an article and have a draft for another project prepared in parallel. Each project has its own context and next steps. When I come back to it, I have something concrete to pick up instead of starting from scratch. I still review the work and make the decisions one at a time, but I can bring several projects across the finish line in the same day.",
+          "zh": "现在，我可以让 AI 调研一个潜在合作，同时自己写文章，并并行准备另一个项目的草稿。每个项目都有自己的上下文和下一步。当我回来时，有具体的东西可以接着做，而不必从零开始。我仍然会审阅工作，并一次做一个决定，但我可以在同一天把几个项目推进到终点。"
+        },
+        {
+          "id": "p018",
+          "type": "paragraph",
+          "orig": "AI hasn't made my brain better at doing everything at once. It's given my ideas a way to keep moving, even when my attention moves elsewhere.",
+          "zh": "AI 并没有让我的大脑更擅长同时做所有事。它给了我的想法一种继续推进的方式，即使我的注意力已经移到别处。",
+          "is_highlight": true
+        },
+        {
+          "id": "p019",
+          "type": "paragraph",
+          "orig": "For the first time in a long time, I feel lighter.",
+          "zh": "很久以来第一次，我感到轻松了一些。"
+        },
+        {
+          "id": "p020",
+          "type": "paragraph",
+          "orig": "As the co-founder of 24me, I've spent more than a decade thinking about this very problem. We built a proactive personal assistant that brings calendars, tasks, notes and reminders together. It can suggest an open slot in your calendar for a task you've been putting off. That is a small but meaningful example of what I need: help turning an intention into a plan I can act on. With a completion button next to each task, marking it done takes just one tap. 24me gives me a heads-up about tomorrow's agenda, reminds me when to leave for a meeting, and even alerts me when rain is forecast so I remember my umbrella. Each of these is one less thing I have to hold in my head.",
+          "zh": "作为 24me 的联合创始人，我思考这个问题已经超过十年。我们做了一个主动式个人助理，把日历、任务、笔记和提醒放在一起。它可以为你一直拖延的任务，在日历里建议一个空档。这是一个很小却有意义的例子，说明我需要什么：帮助把一个意图变成我能够执行的计划。每项任务旁边都有完成按钮，标记完成只需点一下。24me 会提前告诉我明天的安排，提醒我何时该出门赴会，甚至在预报有雨时提醒我带伞。这些每一件，都让我脑子里少记一件事。"
+        },
+        {
+          "id": "p021",
+          "type": "paragraph",
+          "orig": "What excites me about AI today is how much further we can take that idea. General AI can help me get an idea off the ground, and a proactive personal assistant can help me make time to follow through.",
+          "zh": "今天的 AI 让我兴奋的，是这个想法还能被推进多远。通用 AI 可以帮我让一个想法起步，主动式个人助理则可以帮我腾出时间把它做完。"
+        },
+        {
+          "id": "h004",
+          "type": "heading",
+          "level": 2,
+          "orig": "Is it just me?",
+          "zh": "只是我这样吗？"
+        },
+        {
+          "id": "p022",
+          "type": "paragraph",
+          "orig": "In a December 2026 report from the US National Center for Health Statistics, 7.7% of US adults reported having a diagnosis of ADHD and currently having the condition in 2025. Of women who reported current ADHD, 58.1% had first received their diagnosis as adults.",
+          "zh": "美国国家卫生统计中心 2026 年 12 月的一份报告显示，7.7% 的美国成年人报告自己曾被诊断为 ADHD，并且在 2025 年仍然患有该状况。在报告当前患有 ADHD 的女性中，58.1% 是在成年后才首次得到诊断。"
+        },
+        {
+          "id": "p023",
+          "type": "paragraph",
+          "orig": "And yet, so much of our conversation about AI at work is about productivity: how many hours we can save, how many people we can replace, how much more we can produce.",
+          "zh": "然而，我们关于工作中 AI 的讨论，很多都围绕生产力：能节省多少小时，能替代多少人，能多产出多少。"
+        },
+        {
+          "id": "p024",
+          "type": "paragraph",
+          "orig": "I think there's another conversation worth having. What happens when technology makes it easier for people whose brains work differently to participate, create and follow through?",
+          "zh": "我认为还有另一场值得进行的讨论。当技术让大脑运作方式不同的人更容易参与、创造并坚持到底时，会发生什么？"
+        },
+        {
+          "id": "p025",
+          "type": "paragraph",
+          "orig": "In a small 2025 diary and interview study of 13 adults with ADHD who already used ChatGPT regularly, participants described using it to help them begin tasks and stay focused. That doesn't tell us how well it works for everyone, but the part about getting started felt familiar to me.",
+          "zh": "2025 年一项小型日记与访谈研究，对象是 13 名已经经常使用 ChatGPT 的 ADHD 成年人。参与者描述自己用它来帮助开始任务并保持专注。这并不能说明它对每个人效果如何，但关于如何开始的那部分，我感到很熟悉。"
+        },
+        {
+          "id": "p026",
+          "type": "paragraph",
+          "orig": "There is research that helps explain this, too. A 2024 survey of 49 UK knowledge workers who identified as having ADHD found that prioritizing and switching between tasks remained challenging despite the use of planning tools. Those who used AI reported that it helped them move their work forward. In a 2018 experiment, adults with ADHD were slower than those without ADHD when switching tasks also required shifting their focus of attention. Neither study tested my approach of running AI-assisted workflows in parallel, but they offer a plausible explanation for why offloading some of that coordination feels so liberating to me.",
+          "zh": "也有研究有助于解释这一点。2024 年一项针对 49 名自认为有 ADHD 的英国知识工作者的调查发现，尽管使用了规划工具，确定优先级和在任务之间切换仍然困难。使用 AI 的人报告说，它帮助他们把工作向前推进。2018 年的一项实验发现，当切换任务同时还需要转移注意焦点时，有 ADHD 的成年人比没有 ADHD 的人更慢。这两项研究都没有检验我这种并行运行 AI 辅助工作流的做法，但它们提供了一个说得通的解释：为什么把一部分协调工作交出去，会让我感到如此解脱。"
+        },
+        {
+          "id": "p027",
+          "type": "paragraph",
+          "orig": "Not everyone with ADHD experiences creativity or attention in the same way. AI isn't a treatment for ADHD, and it certainly doesn't make the challenges disappear. But for me, it feels like having a second pair of hands for my brain. I bring the ideas, the experience and the judgment. AI helps me keep them moving.",
+          "zh": "并非每个有 ADHD 的人，都以同样方式体验创造力或注意力。AI 不是 ADHD 的治疗手段，当然也不会让这些挑战消失。但对我来说，它像是给大脑多了一双手。我带来想法、经验和判断。AI 帮助它们继续向前。"
+        },
+        {
+          "id": "h005",
+          "type": "heading",
+          "level": 2,
+          "orig": "Just one more thing",
+          "zh": "再做一件就好"
+        },
+        {
+          "id": "p028",
+          "type": "paragraph",
+          "orig": "I love running. I usually exercise several times a week. This week I missed a workout because I was so absorbed in work. On the last day of the year, I didn't run.",
+          "zh": "我喜欢跑步。我通常每周锻炼几次。这一周我因为太投入工作，错过了一次锻炼。在这一年的最后一天，我没有跑步。"
+        },
+        {
+          "id": "p029",
+          "type": "paragraph",
+          "orig": "I find myself eating in front of the computer, drinking another cup of coffee and telling myself I'll stop after I've finished just one more thing.",
+          "zh": "我发现自己在电脑前吃饭，又喝一杯咖啡，并告诉自己再做完一件事就停。"
+        },
+        {
+          "id": "p030",
+          "type": "paragraph",
+          "orig": "Except there's always one more thing.",
+          "zh": "只是，总还有下一件事。"
+        },
+        {
+          "id": "p031",
+          "type": "paragraph",
+          "orig": "When a tool allows me to finish in minutes something that previously took hours, it's tempting to fill every minute I've gained with something else.",
+          "zh": "当一个工具让我能在几分钟内完成过去要花几小时的事，就很容易把省下来的每一分钟再填进别的事情。"
+        },
+        {
+          "id": "p032",
+          "type": "paragraph",
+          "orig": "I recognize the tension between getting started and knowing when to stop. AI has helped remove some of my barriers to getting started, but now I need to pay more attention to the barriers to stopping.",
+          "zh": "我意识到开始做事和知道何时停下之间的张力。AI 帮我去掉了一些开始做事的障碍，但现在我需要更留意停下这件事的障碍。"
+        },
+        {
+          "id": "p033",
+          "type": "paragraph",
+          "orig": "A technology that is designed to give me time back shouldn't end up taking the time I spend sleeping, exercising or being with the people I love.",
+          "zh": "一项本应把时间还给我的技术，不该最终拿走我用来睡觉、锻炼或陪伴所爱之人的时间。"
+        },
+        {
+          "id": "h006",
+          "type": "heading",
+          "level": 2,
+          "orig": "Learning to land",
+          "zh": "学会落地"
+        },
+        {
+          "id": "p034",
+          "type": "paragraph",
+          "orig": "My challenge for 2027 is to use this extraordinary technology without letting the excitement consume everything else.",
+          "zh": "我在 2027 年的挑战，是使用这项非凡的技术，同时不让兴奋吞掉其他一切。"
+        },
+        {
+          "id": "p035",
+          "type": "paragraph",
+          "orig": "I need to protect my time while AI protects my ideas. An unfinished project can wait until tomorrow. AI can help me decide which ideas are worth pursuing instead of chasing every one of them. But it's up to me to know when it's time to close the laptop and go for a run.",
+          "zh": "我需要保护自己的时间，同时让 AI 保护我的想法。一个未完成的项目可以等到明天。AI 可以帮助我判断哪些想法值得追求，而不是每一个都去追。但何时该合上电脑去跑步，要由我自己知道。"
+        },
+        {
+          "id": "p036",
+          "type": "paragraph",
+          "orig": "I don't want to measure the quality of my life by the number of tasks I finish.",
+          "zh": "我不想用完成了多少任务，来衡量生活的质量。"
+        },
+        {
+          "id": "p037",
+          "type": "paragraph",
+          "orig": "I want to measure it by what those completed tasks make possible.",
+          "zh": "我想用这些完成的任务使什么成为可能，来衡量它。"
+        },
+        {
+          "id": "p038",
+          "type": "paragraph",
+          "orig": "AI gave my ADHD brain wings.",
+          "zh": "AI 给了我这颗 ADHD 大脑翅膀。"
+        },
+        {
+          "id": "p039",
+          "type": "paragraph",
+          "orig": "Now I want to learn how to fly without forgetting to land.",
+          "zh": "现在，我想学会飞翔，同时不忘记落地。"
+        }
+      ]
+    }
+  ],
+  "runner_ups": [
+    {
+      "edition_date": "2027-01-02",
+      "track": "ai",
+      "title": "2027: The Year Robotics Changes Forever",
+      "source_platform": "X Article (via X)",
+      "author_name": "Tonghe Zhang",
+      "author_handle": "@TongheZhang01",
+      "original_url": "https://x.com/TongheZhang01/status/2139119229202784687",
+      "canonical_url": "https://x.com/TongheZhang01/status/2139119229202784687",
+      "published_at": "2027-01-01",
+      "engagement": {
+        "likes": 108,
+        "bookmarks": 90,
+        "reposts": 11
+      },
+      "reason_short_zh": "约 3,000 词，90 个书签，回顾机器人学习在 2026 年被修正的判断，并讨论 2027 年的技术与商业方向；偏机器人趋势，不如软件工厂贴近智能体工程实战。"
+    },
+    {
+      "edition_date": "2027-01-02",
+      "track": "ai",
+      "title": "2027 is the year of radical scope",
+      "source_platform": "X Article (via X)",
+      "author_name": "john kutay",
+      "author_handle": "@JohnKutay",
+      "original_url": "https://x.com/JohnKutay/status/2139092110892839045",
+      "canonical_url": "https://x.com/JohnKutay/status/2139092110892839045",
+      "published_at": "2027-01-01",
+      "engagement": {
+        "likes": 24,
+        "bookmarks": 20,
+        "reposts": 3
+      },
+      "reason_short_zh": "约 1,700 词，20 个书签，讨论高能动性个人如何承担更大范围，并用技能和验证替代频繁同步；有工程组织洞见，但书签明显低于胜出篇。"
+    },
+    {
+      "edition_date": "2027-01-02",
+      "track": "cogsci",
+      "title": "I deleted Claude",
+      "source_platform": "X Article (via X)",
+      "author_name": "Khe Hy",
+      "author_handle": "@khemaridh",
+      "original_url": "https://x.com/khemaridh/status/2138846093354103287",
+      "canonical_url": "https://x.com/khemaridh/status/2138846093354103287",
+      "published_at": "2027-01-01",
+      "engagement": {
+        "likes": 27,
+        "bookmarks": 12,
+        "reposts": 2
+      },
+      "reason_short_zh": "约 1,200 词，12 个书签，写因地区限制停用 Claude 后，如何用 Markdown 知识库降低供应商锁定；偏个人工具栈，认知机制不如胜出篇集中。"
+    },
+    {
+      "edition_date": "2027-01-02",
+      "track": "cogsci",
+      "title": "What’s Still Worth Learning When AI Can Do Everything?",
+      "source_platform": "X Article (via X)",
+      "author_name": "Ari Shaw",
+      "author_handle": "@AristotleShaw",
+      "original_url": "https://x.com/AristotleShaw/status/2139022517423763708",
+      "canonical_url": "https://x.com/AristotleShaw/status/2139022517423763708",
+      "published_at": "2027-01-01",
+      "engagement": {
+        "likes": 0,
+        "bookmarks": 0,
+        "reposts": 0
+      },
+      "reason_short_zh": "约 2,000 词，讨论当知识变得廉价时什么仍值得学习，并给出一份自我课程；学习议题契合，但发布后几乎没有书签。"
+    }
+  ]
+}

@@ -1,5 +1,77 @@
 [
   {
+    "edition_date": "2027-01-02",
+    "track": "ai",
+    "title": "2027: The Year Robotics Changes Forever",
+    "source_platform": "X Article (via X)",
+    "author_name": "Tonghe Zhang",
+    "author_handle": "@TongheZhang01",
+    "original_url": "https://x.com/TongheZhang01/status/2139119229202784687",
+    "canonical_url": "https://x.com/TongheZhang01/status/2139119229202784687",
+    "published_at": "2027-01-01",
+    "reason_short_zh": "约 3,000 词，90 个书签，回顾机器人学习在 2026 年被修正的判断，并讨论 2027 年的技术与商业方向；偏机器人趋势，不如软件工厂贴近智能体工程实战。",
+    "engagement": {
+      "likes": 108,
+      "bookmarks": 90,
+      "reposts": 11
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2027-01-02",
+    "track": "ai",
+    "title": "2027 is the year of radical scope",
+    "source_platform": "X Article (via X)",
+    "author_name": "john kutay",
+    "author_handle": "@JohnKutay",
+    "original_url": "https://x.com/JohnKutay/status/2139092110892839045",
+    "canonical_url": "https://x.com/JohnKutay/status/2139092110892839045",
+    "published_at": "2027-01-01",
+    "reason_short_zh": "约 1,700 词，20 个书签，讨论高能动性个人如何承担更大范围，并用技能和验证替代频繁同步；有工程组织洞见，但书签明显低于胜出篇。",
+    "engagement": {
+      "likes": 24,
+      "bookmarks": 20,
+      "reposts": 3
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2027-01-02",
+    "track": "cogsci",
+    "title": "I deleted Claude",
+    "source_platform": "X Article (via X)",
+    "author_name": "Khe Hy",
+    "author_handle": "@khemaridh",
+    "original_url": "https://x.com/khemaridh/status/2138846093354103287",
+    "canonical_url": "https://x.com/khemaridh/status/2138846093354103287",
+    "published_at": "2027-01-01",
+    "reason_short_zh": "约 1,200 词，12 个书签，写因地区限制停用 Claude 后，如何用 Markdown 知识库降低供应商锁定；偏个人工具栈，认知机制不如胜出篇集中。",
+    "engagement": {
+      "likes": 27,
+      "bookmarks": 12,
+      "reposts": 2
+    },
+    "ingested_article_id": null
+  },
+  {
+    "edition_date": "2027-01-02",
+    "track": "cogsci",
+    "title": "What’s Still Worth Learning When AI Can Do Everything?",
+    "source_platform": "X Article (via X)",
+    "author_name": "Ari Shaw",
+    "author_handle": "@AristotleShaw",
+    "original_url": "https://x.com/AristotleShaw/status/2139022517423763708",
+    "canonical_url": "https://x.com/AristotleShaw/status/2139022517423763708",
+    "published_at": "2027-01-01",
+    "reason_short_zh": "约 2,000 词，讨论当知识变得廉价时什么仍值得学习，并给出一份自我课程；学习议题契合，但发布后几乎没有书签。",
+    "engagement": {
+      "likes": 0,
+      "bookmarks": 0,
+      "reposts": 0
+    },
+    "ingested_article_id": null
+  },
+  {
     "edition_date": "2027-01-01",
     "track": "ai",
     "title": "Storing Memories Isn't Enough: Implementing DeepMind's MemOrch for Any Coding Agent",

@@ -9,10 +9,10 @@ tags:
 # 00 · InkCorpus 海外高质量双语语料库总控台 (MOC)
 
 > [!summary] 语料库实时状态
-> - **已入库精读长文**：**22** 篇（AI / Agent 工程 `11` 篇 ｜ 认知 / 教育 / 硬件交互 `11` 篇）
-> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `22` 篇
-> - **沉淀术语与地道表达**：**139** 条 → [[00_术语总索引]]
-> - **落选高分候选池**：共 `34` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
+> - **已入库精读长文**：**24** 篇（AI / Agent 工程 `12` 篇 ｜ 认知 / 教育 / 硬件交互 `12` 篇）
+> - **reMarkable 2 同步**：已同步 `0` 篇 ｜ 待推队列 `24` 篇
+> - **沉淀术语与地道表达**：**150** 条 → [[00_术语总索引]]
+> - **落选高分候选池**：共 `38` 篇（可在 `01_Inbox_每日投递与待审/` 中勾选 `[x]` 一键补抓）
 
 ## 常用本地命令
 
@@ -27,6 +27,8 @@ corpus build-site      # 导出纯静态站点到 site_dist/（用于 Cloudflare
 
 | 日期 | 赛道 | 双语精读笔记 | 知乎专栏稿 | rM2 PDF | rM2 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-02 | 认知 | [[2027-01-02_认知_ai-gave-my-adhd-brain-wings-now-i-m]] | [[2027-01-02_认知_ai-gave-my-adhd-brain-wings-now-i-m_知乎稿]] | [[20270102-cogsci-ai-gave-my-adhd-brain-wings-now-32d642-rm2.pdf]] | ⏳ 待同步 |
+| 2027-01-02 | AI | [[2027-01-02_AI_how-to-build-your-own-software-facto]] | [[2027-01-02_AI_how-to-build-your-own-software-facto_知乎稿]] | [[20270102-ai-how-to-build-your-own-software-f-347cf7-rm2.pdf]] | ⏳ 待同步 |
 | 2027-01-01 | 认知 | [[2027-01-01_认知_navigating-ai-s-bitter-lesson-for-hu]] | [[2027-01-01_认知_navigating-ai-s-bitter-lesson-for-hu_知乎稿]] | [[20270101-cogsci-navigating-ai-s-bitter-lesson-fo-ff505a-rm2.pdf]] | ⏳ 待同步 |
 | 2027-01-01 | AI | [[2027-01-01_AI_open-factory-spec-the-open-format-fo]] | [[2027-01-01_AI_open-factory-spec-the-open-format-fo_知乎稿]] | [[20270101-ai-open-factory-spec-the-open-forma-86c09c-rm2.pdf]] | ⏳ 待同步 |
 | 2026-12-31 | 认知 | [[2026-12-31_认知_this-is-how-i-d-learn-all-of-compute]] | [[2026-12-31_认知_this-is-how-i-d-learn-all-of-compute_知乎稿]] | [[20261231-cogsci-this-is-how-i-d-learn-all-of-com-ca891e-rm2.pdf]] | ⏳ 待同步 |
